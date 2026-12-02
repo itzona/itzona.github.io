@@ -28,7 +28,7 @@
 .c-amber  { --c: #D97706; --cs: #FEF3C7; --cb: #FDE68A; }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; overflow-x: hidden; }
 body {
   margin: 0;
   background: var(--bg);
@@ -76,7 +76,7 @@ button { font: inherit; }
 .main-nav a:hover { color: var(--ink); background: rgba(0, 0, 0, .05); }
 
 /* ---------- заглавна част ---------- */
-.hero { position: relative; isolation: isolate; padding: clamp(48px, 8vw, 96px) 0 clamp(56px, 8vw, 104px); }
+.hero { position: relative; isolation: isolate; overflow-x: clip; padding: clamp(48px, 8vw, 96px) 0 clamp(56px, 8vw, 104px); }
 /* меки цветни петна зад прозореца */
 .hero::before, .hero::after {
   content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(60px); pointer-events: none;
