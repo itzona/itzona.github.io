@@ -26,6 +26,10 @@
 .c-rose   { --c: #E11D48; --cs: #FFE4E6; --cb: #FECDD3; }
 .c-sky    { --c: #0284C7; --cs: #E0F2FE; --cb: #BAE6FD; }
 .c-amber  { --c: #D97706; --cs: #FEF3C7; --cb: #FDE68A; }
+.c-lime   { --c: #65A30D; --cs: #ECFCCB; --cb: #D9F99D; }
+.c-fuchsia{ --c: #C026D3; --cs: #FAE8FF; --cb: #F5D0FE; }
+.c-indigo { --c: #4F46E5; --cs: #E0E7FF; --cb: #C7D2FE; }
+.c-cyan   { --c: #0891B2; --cs: #CFFAFE; --cb: #A5F3FC; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; overflow-x: hidden; }
@@ -293,3 +297,9 @@ button { font: inherit; }
   .card:hover, .btn:hover { transform: none; }
   .float, .eyebrow .dot, .mock-code .ln, .mock-code .cursor { animation: none; }
 }
+
+/* карти за класове, за които уроците предстоят (5.–8. клас) */
+.card.soon { cursor: default; }
+.card.soon:hover { transform: none; border-color: var(--cb); }
+.card.soon .card-go { color: var(--muted); }
+.card.soon:hover .tile { transform: none; }
