@@ -123,25 +123,60 @@
     let tk=0;addEventListener("scroll",()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;mark();stuck()})}},{passive:true});
     mark();stuck();arr();setTimeout(arr,300);
   }
-  // краткият тест на урока е скрит зад бутон „Покажи теста“ – страницата е по-къса, по-малко превъртане.
-  // (страниците, които са самият тест – test-….html, urok-N-test-….html – остават отворени)
+  // краткият тест, задачите и практиката на урока са скрити зад бутон („Покажи теста“, „Покажи задачите“…) –
+  // страницата е по-къса, по-малко превъртане. Страниците, които са самият тест (test-….html, urok-N-test-….html), остават отворени.
+  const ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  let nf=0;
+  function fold(first,parts,what){
+    if(!parts.length)return;
+    const box=document.createElement("div");box.className="qz-fold";box.id="qz-fold-"+(nf++);box.hidden=true;
+    const b=document.createElement("button");b.type="button";b.className="qz-open";
+    b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls",box.id);
+    const lab=o=>{b.innerHTML="<span>"+(o?"Скрий ":"Покажи ")+what+"</span>"+ICO};lab(false);
+    first.parentNode.insertBefore(b,first);b.after(box);parts.forEach(p=>box.appendChild(p));
+    box._open=o=>{box.hidden=!o;b.setAttribute("aria-expanded",String(o));lab(o);if(o)dispatchEvent(new Event("resize"))};
+    b.onclick=()=>{const o=box.hidden;box._open(o);if(!o&&b.getBoundingClientRect().top<0)b.scrollIntoView({block:"center"})};
+  }
   function quizFold(){
-    if(/\/(test-|urok-\d+-test)[^\/]*$/i.test(location.pathname))return;
-    document.querySelectorAll("#quizBox, #quiz:not(section), #kquiz, #dquiz").forEach((q,k)=>{
+    document.querySelectorAll("#quizBox, #quiz:not(section), #kquiz, #dquiz").forEach(q=>{
       if(q.closest(".qz-fold"))return;
       const parts=[q];let s=q.nextElementSibling;
       // заедно с теста се скриват бутоните „Провери“ / „Започни отначало“ и резултатът
       while(s&&(s.matches(".result,.score,.qz-score,[id$='score'],[id$='result']")||s.querySelector("#check,#again,#score"))){parts.push(s);s=s.nextElementSibling}
-      const box=document.createElement("div");box.className="qz-fold";box.id="qz-fold-"+k;box.hidden=true;
-      const b=document.createElement("button");b.type="button";b.className="qz-open";
-      b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls",box.id);
-      const ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-      const lab=o=>{b.innerHTML="<span>"+(o?"Скрий теста":"Покажи теста")+"</span>"+ICO};lab(false);
-      q.parentNode.insertBefore(b,q);b.after(box);parts.forEach(p=>box.appendChild(p));
-      b.onclick=()=>{const o=box.hidden;box.hidden=!o;b.setAttribute("aria-expanded",String(o));lab(o);
-        if(!o&&b.getBoundingClientRect().top<0)b.scrollIntoView({block:"center"})};
+      fold(q,parts,"теста");
     });
   }
-  function start(){quizFold();build()}
+  // разделите „Задачи“, „Задача за часа“, „Практика“, „Упражнения с проверка“… – заглавието и уводът остават, останалото се скрива
+  const TASK=/^(Задачи( за (упражнение|изпълнение))?|Задачи с решение.*|Задачи \d.*|Допълнителни задачи|Въпроси и задачи|Задача( за (часа|изпълнение|Notepad\+\+))?|Практика.*|Практически задачи|Упражнения( с проверка.*)?|Въпроси и упражнения за класа)$/i;
+  const whatOf=t=>/^Практика/i.test(t)?"практиката":/задачи/i.test(t)?"задачите":/^Задача/i.test(t)?"задачата":"упражненията";
+  function taskFold(){
+    const m=document.querySelector("main")||document.body;
+    m.querySelectorAll("h2, h3").forEach(h=>{
+      if(h.closest(".qz-fold,.urok-toc,header,nav,footer,.task,.card"))return;
+      const t=(h.textContent||"").replace(EMO,"").replace(/\s+/g," ").trim().replace(/^\d+\.\s*/,"");if(!TASK.test(t))return;
+      const sec=h.closest("section");
+      const head=sec&&sec.querySelector("h2, h3")===h&&h.tagName==="H2";
+      let s=h.nextElementSibling;const parts=[];
+      if(head){
+        // разделът: остават заглавието и уводът (абзаците веднага след него), скрива се останалото
+        while(s&&s.tagName==="P"&&!s.querySelector("a,button,img")&&s.textContent.length<400)s=s.nextElementSibling;
+        while(s){parts.push(s);s=s.nextElementSibling}
+      }else{
+        // заглавие в текста (уроците по уеб дизайн и ИКТ): скрива се всичко до следващото заглавие
+        while(s&&!/^H[1-3]$/.test(s.tagName)&&!s.matches(".pager,#quiz,.qz-open,.qz-fold")){parts.push(s);s=s.nextElementSibling}
+      }
+      if(parts.length)fold(parts[0],parts,whatOf(t));
+    });
+  }
+  // връзка към място в скрит раздел (лентата на урока, „Задачи 1–3“…) – разделът се отваря
+  function openTo(id){const el=id&&document.getElementById(id);if(!el)return;let f=el.closest(".qz-fold");
+    while(f){f._open(true);f=f.parentElement&&f.parentElement.closest(".qz-fold")}}
+  function hashOpen(){
+    document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a)openTo(decodeURIComponent(a.getAttribute("href").slice(1)))},true);
+    addEventListener("hashchange",()=>openTo(decodeURIComponent(location.hash.slice(1))));
+    if(location.hash){const id=decodeURIComponent(location.hash.slice(1)),el=document.getElementById(id);
+      if(el&&el.closest(".qz-fold")){openTo(id);setTimeout(()=>el.scrollIntoView(),50)}}
+  }
+  function start(){if(!/\/(test-|urok-\d+-test)[^\/]*$/i.test(location.pathname)){quizFold();taskFold();hashOpen()}build()}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
