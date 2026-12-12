@@ -175,3 +175,15 @@ html body:has(.urok-toc) nav:has(>.dd [aria-expanded="true"]){position:relative!
 
 /* в уроците лентата на урока е веднага под менюто на модула, без празно място */
 html.uc body.clean #nav,html.uc body.clean .wrap>nav:not(.urok-toc){margin-bottom:6px!important}
+
+/* ---------- краткият тест в урока е скрит зад бутон (urok-menu.js) ---------- */
+.qz-fold[hidden]{display:none!important}
+.qz-fold{margin-top:6px}
+button.qz-open{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 8px!important;padding:13px 26px!important;min-height:48px;
+  background:var(--ua,#EA580C)!important;color:#fff!important;border:0!important;border-radius:999px!important;box-shadow:0 4px 14px rgba(0,0,0,.12)!important;
+  font:700 16px/1.2 Inter,system-ui,sans-serif!important;cursor:pointer;text-transform:none;letter-spacing:0;transition:filter .15s,transform .15s}
+button.qz-open:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button.qz-open:focus-visible{outline:3px solid var(--ua,#EA580C);outline-offset:3px}
+button.qz-open svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+button.qz-open[aria-expanded="true"]{background:#fff!important;color:var(--ua-d,var(--ua,#C2410C))!important;box-shadow:inset 0 0 0 2px var(--ua,#EA580C)!important}
+button.qz-open[aria-expanded="true"] svg{transform:rotate(180deg)}

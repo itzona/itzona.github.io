@@ -123,5 +123,25 @@
     let tk=0;addEventListener("scroll",()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;mark();stuck()})}},{passive:true});
     mark();stuck();arr();setTimeout(arr,300);
   }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
+  // краткият тест на урока е скрит зад бутон „Покажи теста“ – страницата е по-къса, по-малко превъртане.
+  // (страниците, които са самият тест – test-….html, urok-N-test-….html – остават отворени)
+  function quizFold(){
+    if(/\/(test-|urok-\d+-test)[^\/]*$/i.test(location.pathname))return;
+    document.querySelectorAll("#quizBox, #quiz:not(section), #kquiz, #dquiz").forEach((q,k)=>{
+      if(q.closest(".qz-fold"))return;
+      const parts=[q];let s=q.nextElementSibling;
+      // заедно с теста се скриват бутоните „Провери“ / „Започни отначало“ и резултатът
+      while(s&&(s.matches(".result,.score,.qz-score,[id$='score'],[id$='result']")||s.querySelector("#check,#again,#score"))){parts.push(s);s=s.nextElementSibling}
+      const box=document.createElement("div");box.className="qz-fold";box.id="qz-fold-"+k;box.hidden=true;
+      const b=document.createElement("button");b.type="button";b.className="qz-open";
+      b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls",box.id);
+      const ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+      const lab=o=>{b.innerHTML="<span>"+(o?"Скрий теста":"Покажи теста")+"</span>"+ICO};lab(false);
+      q.parentNode.insertBefore(b,q);b.after(box);parts.forEach(p=>box.appendChild(p));
+      b.onclick=()=>{const o=box.hidden;box.hidden=!o;b.setAttribute("aria-expanded",String(o));lab(o);
+        if(!o&&b.getBoundingClientRect().top<0)b.scrollIntoView({block:"center"})};
+    });
+  }
+  function start(){quizFold();build()}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();

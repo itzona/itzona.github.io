@@ -5,7 +5,7 @@
 import html, json, sys, os, importlib, re
 D = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(D, "../../interaktivni/")
-V = dict(ipjs_mod="20261210b", css="20261210d", js="20261210b", ip="20261232", ipjs="20261127", fmt="20261205", foot="20261128", top="20261203f", totop="20261202c")
+V = dict(ipjs_mod="20261212q", css="20261210d", js="20261210b", ip="20261232", ipjs="20261127", fmt="20261205", foot="20261128", top="20261203f", totop="20261202c")
 E = lambda s: html.escape(s, quote=False)
 OFF = 6  # урок 1 от програмата е P[7]
 
