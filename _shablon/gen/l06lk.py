@@ -169,6 +169,16 @@ code.fo{font:italic 700 1em Inter,"Nunito Sans",sans-serif;color:var(--acc,#1d6f
 .lk-ck input{width:20px;height:20px;accent-color:var(--acc,#1d6f42)}
 .lk-dl{display:grid;gap:8px;margin:8px 0 0}.lk-dl div{border-radius:10px;padding:9px 12px;font-size:15px}
 .lk-dl .bad{background:#fee2e2;color:#7f1d1d}.lk-dl .good{background:#dcfce7;color:#064e3b}
+.lk-n{color:#be185d;background:#fce7f3}span.lk-n,b.lk-n{padding:1px 6px;border-radius:5px;font-weight:700}
+.lk-fx .lk-mt{white-space:normal;border:1.5px dashed #be185d;border-radius:7px;padding:1px 4px;background:#fdf2f8}
+.lk-lg i.rg{background:#eff6ff;box-shadow:inset 0 0 0 1px #93c5fd}
+.lk-md{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 12px}
+.lk-md button{font:inherit;font-size:14.5px;font-weight:700;border:1px solid #d1d5db;border-radius:999px;background:#fff;padding:7px 14px;cursor:pointer;color:#374151}
+.lk-md button.on{background:var(--acc,#1d6f42);border-color:var(--acc,#1d6f42);color:#fff}
+.lk-t td[data-n]{position:relative}
+.lk-t td[data-n]::before{content:attr(data-n);position:absolute;top:1px;right:3px;font:700 10.5px/1.2 Inter,sans-serif;color:#be185d}
+.lk-red .lk-rr{margin:6px 0;animation:lkin .35s ease}
+@keyframes lkin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .lk-grp{margin:30px 0 4px;font-size:20px;text-align:left;border-bottom:2px solid #e5e7eb;padding-bottom:6px}
 """
 
@@ -337,9 +347,80 @@ function danger(el,W){let sorted=false;
         +(good?"":`<p class="lk-hint" style="margin-top:8px">LOOKUP „разполовява“ списъка, като предполага, че е подреден – при несортирани данни тръгва в грешна посока. Отметнете „Подреди“ и опитайте пак.</p>`)})};
   draw()}
 
+/* ---------- MATCH, INDEX и INDEX + MATCH ---------- */
+function im(el,W){const D=W.data,nr=D.length-1,nc=D[0].length;let md=W.mode||0,tk=0;
+  const a={v:"Линия",mr:"B2:B5",ir:"C2:C5",n:"3",c:"3",h:"Цена"};
+  const cell=(r,c)=>D[r]&&D[r][c]!=null?String(D[r][c]):"";
+  const vec=R=>{const L=[];for(let r=R.r1;r<=R.r2;r++)for(let c=R.c1;c<=R.c2;c++)L.push([r,c]);return L};
+  const colName=R=>R.c1===R.c2&&R.r1>0?` (${cell(0,R.c1)})`:R.r1===R.r2&&R.r1===0?" (заглавията)":R.c1!==R.c2&&R.r1!==R.r2?" (цялата таблица)":"";
+  const MR=["B2:B5","A2:A5","A1:D1"],IR=["C2:C5","A2:A5","D2:D5","A2:D5"],MODES=["MATCH","INDEX","INDEX + MATCH","INDEX + 2 × MATCH"];
+  const q=s=>`"${s}"`;
+  const fxS={
+    m:()=>`=MATCH(<span class="lk-v">${E(q(a.v))}</span><span class="s">;</span><span class="lk-r">${a.mr}</span><span class="s">;</span><span class="lk-m">0</span>)`,
+    i:()=>{const R=RG(a.ir),two=R.c1!==R.c2;return `=INDEX(<span class="lk-i">${a.ir}</span><span class="s">;</span><span class="lk-n">${a.n}</span>${two?`<span class="s">;</span><span class="lk-n">${a.c}</span>`:""})`},
+    im:()=>`=INDEX(<span class="lk-i">${a.ir}</span><span class="s">;</span><span class="lk-mt"><span>MATCH(</span><span class="lk-v">${E(q(a.v))}</span><span class="s">;</span><span class="lk-r">B2:B5</span><span class="s">;</span><span class="lk-m">0</span>)</span>)`,
+    i2:()=>`=INDEX(<span class="lk-i">A2:D5</span><span class="s">;</span><span class="lk-mt"><span>MATCH(</span><span class="lk-v">${E(q(a.v))}</span><span class="s">;</span><span class="lk-r">B2:B5</span><span class="s">;</span><span class="lk-m">0</span>)</span><span class="s">;</span><span class="lk-mt"><span>MATCH(</span><span class="lk-v">${E(q(a.h))}</span><span class="s">;</span><span class="lk-r">A1:D1</span><span class="s">;</span><span class="lk-m">0</span>)</span>)`};
+  /* MATCH: позицията на v в областта */
+  const match=(v,rs,o,tag)=>{const R=RG(rs),L=vec(R);L.forEach(([r,c],i)=>{o.mk(r,c,"sc");o.b[r+","+c]=(o.b[r+","+c]?o.b[r+","+c]+" ":"")+(tag||"")+(i+1)});
+    const k=L.findIndex(([r,c])=>cmp(cell(r,c),v)===0);
+    o.st.push(`<b>MATCH</b> търси <b class="lk-v">${E(v)}</b> в <b class="lk-r">${R.s}</b>${colName(R)} и брои ${R.r1===R.r2?"отляво надясно":"отгоре надолу"}: 1, 2, 3…`);
+    if(k<0){o.err="#N/A";o.st.push(`<b class="lk-v">${E(v)}</b> я няма в областта → <b class="lk-err">#N/A</b> (от англ. Not Available – няма я).`);return null}
+    o.mk(L[k][0],L[k][1],"key");o.st.push(`Намира я на <b class="lk-n">${k+1}</b>-о място (клетка ${COL(L[k][1])}${L[k][0]+1}) → MATCH връща <b class="lk-n">${k+1}</b> – номер, а не текста.`);return k+1};
+  /* INDEX: стойността на ред n (и колона c) в областта */
+  const index=(rs,n,c,o,nob)=>{const R=RG(rs),two=R.c1!==R.c2&&R.r1!==R.r2,N=R.r1===R.r2?R.c2-R.c1+1:R.r2-R.r1+1;
+    vec(R).forEach(([r,cc])=>o.mk(r,cc,"rg"));
+    if(nob);else if(two){for(let r=R.r1;r<=R.r2;r++)o.b[r+","+R.c1]=(o.b[r+","+R.c1]?o.b[r+","+R.c1]+" ":"")+"р"+(r-R.r1+1);for(let cc=R.c1;cc<=R.c2;cc++){const K=R.r1+","+cc;o.b[K]=(o.b[K]?o.b[K]+" ":"")+"к"+(cc-R.c1+1)}}
+    else vec(R).forEach(([r,cc],i)=>{o.b[r+","+cc]=(o.b[r+","+cc]?o.b[r+","+cc]+" ":"")+(i+1)});
+    o.st.push(`<b>INDEX</b> взима областта <b class="lk-i">${R.s}</b>${colName(R)} и брои ${two?`<b class="lk-n">${n}</b> реда надолу и <b class="lk-n">${c}</b> колони надясно`:`<b class="lk-n">${n}</b> ${R.r1===R.r2?"клетки надясно":"клетки надолу"}`} – не търси нищо.`);
+    if(n>N||two&&c>R.c2-R.c1+1){o.err="#REF!";o.st.push(`Областта има само ${N} ${two||R.r1!==R.r2?"реда":"клетки"}${two?` и ${R.c2-R.c1+1} колони`:""} → <b class="lk-err">#REF!</b> (няма такова място).`);return null}
+    const rr=R.r1===R.r2?R.r1:R.r1+n-1,rc=two?R.c1+c-1:R.r1===R.r2?R.c1+n-1:R.c1;
+    if(two){for(let cc=R.c1;cc<=R.c2;cc++)o.mk(rr,cc,"pt");for(let r=R.r1;r<=R.r2;r++)o.mk(r,rc,"pt")}
+    o.mk(rr,rc,"res");o.res=cell(rr,rc);o.st.push(`На това място (клетка ${COL(rc)}${rr+1}) е <b class="lk-res">${E(o.res)}</b>.`);return o.res};
+  const calc=()=>{const o={c:{},b:{},st:[],res:null,err:null,red:[]};o.mk=(r,c,k)=>{const K=r+","+c;(o.c[K]=o.c[K]||[]).push(k)};
+    if(md===0){const k=match(a.v,a.mr,o);o.res=k;o.red=[k==null?o.err:String(k)]}
+    else if(md===1){index(a.ir,+a.n,+a.c,o);o.red=[o.err||o.res]}
+    else if(md===2){const k=match(a.v,"B2:B5",o);if(k==null)o.red=[`=INDEX(<span class="lk-i">${a.ir}</span><span class="s">;</span><b class="lk-err">#N/A</b>)`,"#N/A"];
+      else{o.st.push(`Числото <b class="lk-n">${k}</b> става вторият аргумент на INDEX: <code class="fnl">=INDEX(${a.ir}; ${k})</code>.`);index(a.ir,k,1,o);
+        o.red=[`=INDEX(<span class="lk-i">${a.ir}</span><span class="s">;</span><span class="lk-n">${k}</span>)`,o.err||o.res]}}
+    else{const k=match(a.v,"B2:B5",o,"р"),j=k==null?null:match(a.h,"A1:D1",o,"к");
+      if(k==null||j==null)o.red=["#N/A"];
+      else{o.st.push(`Двете числа (ред <b class="lk-n">${k}</b>, колона <b class="lk-n">${j}</b>) влизат в INDEX: <code class="fnl">=INDEX(A2:D5; ${k}; ${j})</code>.`);index("A2:D5",k,j,o,1);
+        o.red=[`=INDEX(<span class="lk-i">A2:D5</span><span class="s">;</span><span class="lk-n">${k}</span><span class="s">;</span><span class="lk-n">${j}</span>)`,o.err||o.res]}}
+    return o};
+  const opt=(k,L)=>`<select id="${el.id}-${k}" data-a="${k}">${L.map(x=>{const [v,t]=Array.isArray(x)?x:[x,x];return `<option value="${E(v)}"${String(v)===String(a[k])?" selected":""}>${E(t)}</option>`}).join("")}</select>`;
+  const fld=(k,l,L,cl)=>`<div class="lk-f ${cl}"><label for="${el.id}-${k}">${l}</label>${opt(k,L)}</div>`;
+  const vals=rs=>{const R=RG(rs);return vec(R).map(([r,c])=>cell(r,c)).concat(R.r1===0?["Отстъпка"]:R.c1===1?["Гума"]:["P09"]).map((x,i,A)=>i===A.length-1?[x,x+" (няма я – грешка)"]:x)};
+  const rname=rs=>[rs,rs+colName(RG(rs))];
+  const ctl=()=>{
+    if(md===0)return fld("mr","Къде търсим? (областта – един ред или колона)",MR.map(rname),"r")+fld("v","Какво търсим?",vals(a.mr),"v");
+    if(md===1){const R=RG(a.ir),two=R.c1!==R.c2,N=R.r2-R.r1+1;return fld("ir","Откъде взимаме? (областта)",IR.map(rname),"i")+fld("n","Номер на реда",Array.from({length:N+1},(_,i)=>[i+1,i+1+(i===N?" (извън областта)":"")]),"n")+(two?fld("c","Номер на колоната",[1,2,3,4].map(x=>[x,x+" ("+cell(0,x-1)+")"]),"n"):"")}
+    if(md===2)return fld("v","Кой продукт търсим? (в B2:B5)",vals("B2:B5"),"v")+fld("ir","Какво да върне? (областта на INDEX)",IR.slice(0,3).map(rname),"i");
+    return fld("v","Кой продукт? (ред – в B2:B5)",vals("B2:B5"),"v")+fld("h","Коя колона? (заглавие – в A1:D1)",D[0].concat(["Отстъпка"]).map((x,i)=>i===nc?[x,x+" (няма я – грешка)"]:x),"v")};
+  const EXP=["MATCH отговаря на въпроса <b>„На кое място е?“</b> – връща номер (позиция), а не стойност.",
+    "INDEX отговаря на въпроса <b>„Какво има на място N?“</b> – вие казвате номера, тя връща стойността.",
+    "Заедно: <b>MATCH</b> намира <b>на кое място</b> е продуктът, а <b>INDEX</b> взима от <b>същото място</b> в друга колона – дори вляво (кода).",
+    "Две MATCH: едното намира <b>реда</b> (продукта), другото – <b>колоната</b> (заглавието), INDEX връща пресечната точка."];
+  const draw=()=>{const fk=["m","i","im","i2"][md];
+    el.innerHTML=`<div class="lk-md" role="tablist">${MODES.map((m,i)=>`<button type="button" class="${i===md?"on":""}" data-md="${i}">${m}</button>`).join("")}</div>
+      <div class="lk-box"><div><div class="lk-hd">${E(W.title||"Таблица")}<small>Опитай</small></div>${tbl({f:"D",data:D})}
+      <div class="lk-lg">${md===1?"":'<span><i class="sc"></i>MATCH търси тук (номерата са местата)</span><span><i class="key"></i>намерено</span>'}${md===0?"":'<span><i class="rg"></i>областта на INDEX</span><span><i class="res"></i>резултат</span>'}</div></div>
+      <div class="lk-p"><h4>Симулатор: ${MODES[md]}</h4><p class="lk-hint" style="margin:0 0 12px">${EXP[md]}</p>${ctl()}<div class="lk-fx">${fxS[fk]()}</div>
+      <button class="lk-go" type="button">Изпълни</button><div class="lk-red"></div><div class="lk-out" aria-live="polite"></div></div></div>`;
+    el.querySelectorAll(".lk-md button").forEach(b=>b.addEventListener("click",()=>{md=+b.dataset.md;if(md===2&&a.ir==="A2:D5")a.ir="C2:C5";draw()}));
+    el.querySelectorAll("select[data-a]").forEach(x=>x.addEventListener("change",()=>{a[x.dataset.a]=x.value;
+      if(x.dataset.a==="mr"){const L=vals(a.mr).map(v=>Array.isArray(v)?v[0]:v);if(!L.includes(a.v))a.v=L[0]}
+      if(x.dataset.a==="ir"){const R=RG(a.ir);if(+a.n>R.r2-R.r1+1)a.n="1"}draw()}));
+    el.querySelector(".lk-go").addEventListener("click",go)};
+  const go=()=>{const o=calc(),t=++tk;paint(el,o);
+    el.querySelectorAll(".lk-t td").forEach(td=>{const b=o.b[td.dataset.k];if(b)td.dataset.n=b;else delete td.dataset.n});
+    const red=el.querySelector(".lk-red"),out=el.querySelector(".lk-out");red.innerHTML="";out.innerHTML="";
+    const L=o.red.map((x,i)=>i===o.red.length-1?`<div class="lk-fx lk-rr"><span class="s">→</span> ${String(x).startsWith("#")?`<b class="lk-err">${E(x)}</b>`:`<b class="lk-res">${E(x)}</b>`}</div>`:`<div class="lk-fx lk-rr"><span class="s">→</span> ${x}</div>`);
+    L.forEach((h,i)=>setTimeout(()=>{if(t!==tk)return;red.insertAdjacentHTML("beforeend",h);if(i===L.length-1)out.innerHTML=`<ol class="lk-st">${o.st.map(s=>`<li>${s}</li>`).join("")}</ol>`},400+i*500))};
+  draw()}
+
 const C=window.LKW||{};
 for(const id in C){const el=document.getElementById(id);if(!el)continue;const W=C[id];
-  if(W.f==="D")danger(el,W);else if(W.ctl)sim(el,W);else exer(el,W)}
+  if(W.f==="IM")im(el,W);else if(W.f==="D")danger(el,W);else if(W.ctl)sim(el,W);else exer(el,W)}
 })();
 """.replace("%LEG%", json.dumps(LEG))
 
