@@ -227,3 +227,13 @@ canvas.pix{image-rendering:pixelated}
 .k6cmp figcaption{font-size:14px;margin-top:6px;color:var(--mute)}
 .k6ctl .wnl{display:block;font-size:14px;color:var(--mute);margin:4px 0}.k6ctl .wnl input{width:90px;font:600 15px Inter,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:8px;min-height:36px}
 main .band p{max-width:none}
+/* K6.pixart – коледна работилница */
+.k6pa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.k6pa{grid-template-columns:1fr}}
+.k6pg{touch-action:none;user-select:none;-webkit-user-select:none}
+.k6pg i{background-image:repeating-conic-gradient(#eceef2 0 25%,#fff 0 50%);background-size:50% 50%;cursor:crosshair}
+.k6pal{display:flex;flex-wrap:wrap;gap:6px}
+.k6pal button{width:34px;height:34px;border-radius:9px;border:1px solid #cbd5e1;cursor:pointer;padding:0}
+.k6pal button.on{outline:3px solid var(--acc);outline-offset:2px}
+.k6pa .k6btns{margin-top:4px}
+table.k6pt{margin-top:10px}

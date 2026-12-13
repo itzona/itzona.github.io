@@ -5,7 +5,7 @@
 import html, json, sys, os, importlib, subprocess, re
 D = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(D, "../../6-klas/kmit/")
-V = dict(js="20261212t", css="20261213a", mk="20261230", mkjs="20261230", ip="20261213p", ipjs="20261127", foot="20261128", top="20261203f", totop="20261202c")
+V = dict(js="20261213x", css="20261213x", mk="20261230", mkjs="20261230", ip="20261213p", ipjs="20261127", foot="20261128", top="20261203f", totop="20261202c")
 E = lambda s: html.escape(s, quote=False)
 EQ = lambda s: html.escape(s, quote=True)
 
@@ -150,6 +150,8 @@ def build(m):
     if tasks: navl += '<a href="#zadachi">Задачи</a>'
     quiz = getattr(m, "QUIZ", [])
     if quiz: navl += '<a href="#test">Тест</a>'
+    after = getattr(m, "AFTER", [])  # [(id, заглавие, html)] – раздели след теста (напр. празнична работилница)
+    navl += ''.join(f'<a href="#{a[0]}">{a[1]}</a>' for a in after)
     main = ''
     for k, s in enumerate(secs):
         sid = s[0].lstrip("_"); alt = " alt" if k % 2 else ""
@@ -167,6 +169,10 @@ def build(m):
         main += (f'<section class="band{alt}" id="test">\n  <div class="wrap" style="max-width:820px">\n    <h2>{"Тест" if isTest else "Тест: провери знанията си"}</h2>\n'
                  f'    <p class="muted">{len(quiz)} въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>\n'
                  '    <form id="quiz" style="margin-top:18px"></form>\n    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>\n  </div>\n</section>\n')
+    for a in after:
+        k += 1; alt = " alt" if k % 2 else ""
+        intro = f'<p class="muted">{a[3]}</p>' if len(a) > 3 and a[3] else ''
+        main += f'<section class="band{alt}" id="{a[0]}">\n  <div class="wrap">\n    <h2>{a[1]}</h2>\n    {intro}\n{a[2]}\n  </div>\n</section>\n'
     # предишен / следващ готов урок
     ready = [i for i, p in enumerate(plist) if p[0]]
     j = ready.index(cur)

@@ -373,6 +373,7 @@ return{sheet,formula,chart,climate,evalF};
    K6.zoom(id)                       – растерно и векторно изображение при увеличение
    K6.formats(id)                    – един и същ образ, записан като BMP, JPG, PNG, GIF и WEBP: размер на файла, качество, прозрачност
    K6.scan(id)                       – сканиране: разделителна способност (dpi) → пиксели и размер на файла
+   K6.pixart(id)                     – пиксел-арт 16 × 16 (коледна работилница): шаблони, молив, запълване, гума, изтегляне като PNG/JPG/BMP
    K6.editor(id,{src,tools,goals,title}) – редактор: завъртане, обръщане, изрязване, яркост, контраст, размер, запис;
         src: "scene" (снимка) или "bad" (тъмна, бледа и обърната настрани); goals – цели за упражнение (проверка с бутон);
         ученикът може да отвори и своя снимка. */
@@ -571,5 +572,59 @@ const G6={
   crop:i=>!!i.crop&&i.crop[2]*i.crop[3]<.8,
   width:n=>i=>i.out.width==n||Math.abs(i.out.width-n)<=5,
   savedAs:ext=>i=>!!i.saved&&i.saved.ext==ext};
-return{scene,logo,pixels,zoom,formats,scan,editor,cmp,G6,stats};
+
+/* ---------- 8. пиксел-арт (коледна работилница): рисуване по пиксели 16 × 16, шаблони, изтегляне като PNG/JPG/BMP ---------- */
+function pixart(id){const el=document.getElementById(id);if(!el)return;el.classList.add("k6box");
+  const N=16,S=20;
+  const COL={r:["#dc2626","червено"],g:["#16a34a","зелено"],d:["#14532d","тъмнозелено"],y:["#facc15","жълто"],o:["#f97316","оранжево"],w:["#ffffff","бяло"],
+    s:["#bae6fd","светлосиньо"],u:["#2563eb","синьо"],p:["#ec4899","розово"],b:["#92400e","кафяво"],e:["#9ca3af","сиво"],k:["#1f2937","черно"]};
+  const TPL={"Елха":[".......y........","......yyy.......",".......y........",".......g........","......ggg.......",".....ggrgg......","....gggggug.....",".....ggggg......",
+      "....gyggggg.....","...gggggrggg....","..ggrggggggug...","....ggggggg.....","...gguggggyg....",".gggrggggggygg..",".......b........","......bbb......."],
+    "Снежен човек":["................","......kkkk......","......kkkk......",".....kkkkkk.....","......wwww......",".....wkwwkw.....",".....wwwooo.....","......wwww......",
+      "....rrrrrrrr....","....wwwwrwww....","...wwwwkwwwww...","..wwwwwwwwwwww..","..wwwwwkwwwwww..","..wwwwwwwwwwww..","...wwwwwwwwww...","................"],
+    "Подарък":["................",".....r....r.....","......r..r......",".......rr.......","..uuuuurruuuuu..","..uuuuurruuuuu..","..uuuuurruuuuu..","..uuuuurruuuuu..",
+      "..rrrrrrrrrrrr..","..rrrrrrrrrrrr..","..uuuuurruuuuu..","..uuuuurruuuuu..","..uuuuurruuuuu..","..uuuuurruuuuu..","..uuuuurruuuuu..","................"],
+    "Звезда":["................",".......y........",".......y........","......yyy.......","......yyy.......","yyyyyyyyyyyyyyy.",".yyyyyyyyyyyyy..","..yyyyyyyyyyy...",
+      "...yyyyoyyyy....","...yyyyyyyyy....","..yyyyyyyyyyy...","..yyyy...yyyy...",".yyy.......yyy..",".yy.........yy..","................","................"]};
+  let a=Array(N*N).fill(""),col="r",tool="pen",down=false,hist=[];
+  const sw=Object.entries(COL).map(([k,[c,n]])=>`<button type="button" data-c="${k}" title="${n}" aria-label="${n}" style="background:${c}"${k==col?' class="on"':''}></button>`).join("");
+  el.innerHTML=`<div class="k6pa"><div><div class="k6grid k6pg" style="--n:${N}">${Array.from({length:N*N},(_,i)=>`<i data-i="${i}"></i>`).join("")}</div>
+  <p class="note" style="text-align:center">Рисувай с мишката или с пръст. Шахматното поле означава <b>прозрачен</b> пиксел.</p></div>
+  <div class="k6ctl"><div class="lb">Започни от шаблон</div><div class="k6tabs tpl">${Object.keys(TPL).map(t=>`<button type="button" data-t="${t}">${t}</button>`).join("")}<button type="button" data-t="">Празно платно</button></div>
+  <div class="lb">Инструмент</div><div class="k6tabs tl"><button type="button" data-k="pen" class="on">Молив</button><button type="button" data-k="fill">Запълване с цвят</button><button type="button" data-k="er">Гума</button><button type="button" class="un">Отмени</button></div>
+  <div class="lb">Цвят</div><div class="k6pal">${sw}</div>
+  <div class="k6size"><span>Оцветени пиксели</span><b class="cnt">0 от ${N*N}</b><span class="ncol"></span></div>
+  <div class="lb">Изтегли рисунката (${N*S} × ${N*S} пиксела)</div>
+  <div class="k6btns"><button type="button" class="btn" data-f="png">PNG</button><button type="button" class="btn ghost" data-f="jpg">JPG</button><button type="button" class="btn ghost" data-f="bmp">BMP</button></div>
+  <div class="scroll"><table class="k6pt"><thead><tr><th>Формат</th><th>Размер на файла</th><th>Прозрачният фон</th></tr></thead><tbody>
+  <tr><td>PNG</td><td class="zp">…</td><td>остава прозрачен</td></tr><tr><td>JPG</td><td class="zj">…</td><td>става бял</td></tr><tr><td>BMP</td><td class="zb">…</td><td>става бял</td></tr></tbody></table></div></div></div>`;
+  const gr=$(".k6pg",el),cells=$$("i",gr);
+  const paint=()=>{cells.forEach((c,i)=>c.style.background=a[i]?COL[a[i]][0]:"");
+    const n=a.filter(Boolean).length,u=new Set(a.filter(Boolean)).size;$(".cnt",el).textContent=`${n} от ${N*N}`;$(".ncol",el).textContent=u?`${u} ${u==1?"цвят":"цвята"}`:"";sizes()};
+  const draw=(bg)=>{const c=cv(N*S,N*S),x=c.getContext("2d");if(bg){x.fillStyle=bg;x.fillRect(0,0,N*S,N*S)}
+    a.forEach((v,i)=>{if(v){x.fillStyle=COL[v][0];x.fillRect(i%N*S,Math.floor(i/N)*S,S,S)}});return c};
+  const bmp=()=>{const c=draw("#fff"),W=c.width,H=c.height,d=c.getContext("2d").getImageData(0,0,W,H).data,row=Math.ceil(W*3/4)*4,sz=54+row*H,b=new ArrayBuffer(sz),v=new DataView(b);
+    v.setUint16(0,0x4D42,true);v.setUint32(2,sz,true);v.setUint32(10,54,true);v.setUint32(14,40,true);v.setInt32(18,W,true);v.setInt32(22,H,true);v.setUint16(26,1,true);v.setUint16(28,24,true);v.setUint32(34,row*H,true);v.setInt32(38,2835,true);v.setInt32(42,2835,true);
+    const u=new Uint8Array(b);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const s=((H-1-y)*W+x)*4,o=54+y*row+x*3;u[o]=d[s+2];u[o+1]=d[s+1];u[o+2]=d[s]}
+    return new Blob([b],{type:"image/bmp"})};
+  const get=f=>f=="bmp"?Promise.resolve(bmp()):f=="jpg"?blob(draw("#fff"),"image/jpeg",.9):blob(draw(),"image/png");
+  let tm;const sizes=()=>{clearTimeout(tm);tm=setTimeout(async()=>{for(const[f,k]of[["png","zp"],["jpg","zj"],["bmp","zb"]]){const b=await get(f);$("."+k,el).textContent=b?kb(b.size):"–"}},250)};
+  const fill=(i,to)=>{const from=a[i];if(from===to)return;const st=[i];while(st.length){const j=st.pop();if(a[j]!==from)continue;a[j]=to;const x=j%N,y=(j-x)/N;
+    if(x>0)st.push(j-1);if(x<N-1)st.push(j+1);if(y>0)st.push(j-N);if(y<N-1)st.push(j+N)}};
+  const at=e=>{const t=document.elementFromPoint(e.clientX,e.clientY);return t&&t.parentNode==gr?+t.dataset.i:-1};
+  const act=(i,first)=>{if(i<0)return;if(tool=="fill"){if(first)fill(i,col)}else a[i]=tool=="er"?"":col;paint()};
+  const save=()=>{hist.push(a.slice());if(hist.length>40)hist.shift()};
+  gr.addEventListener("pointerdown",e=>{e.preventDefault();save();down=true;try{gr.setPointerCapture(e.pointerId)}catch(_){}act(at(e),true)});
+  gr.addEventListener("pointermove",e=>{if(down&&tool!="fill")act(at(e))});
+  const up=()=>down=false;gr.addEventListener("pointerup",up);gr.addEventListener("pointercancel",up);
+  $(".tpl",el).onclick=e=>{const b=e.target.closest("button");if(!b)return;save();const t=TPL[b.dataset.t];a=t?t.join("").split("").map(ch=>ch=="."?"":ch):Array(N*N).fill("");paint()};
+  $(".tl",el).onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.classList.contains("un")){if(hist.length){a=hist.pop();paint()}return}
+    tool=b.dataset.k;$$(".tl button",el).forEach(x=>x.classList.toggle("on",x==b))};
+  $(".k6pal",el).onclick=e=>{const b=e.target.closest("button");if(!b)return;col=b.dataset.c;$$(".k6pal button",el).forEach(x=>x.classList.toggle("on",x==b));
+    if(tool=="er"){tool="pen";$$(".tl button",el).forEach(x=>x.classList.toggle("on",x.dataset.k=="pen"))}};
+  $(".k6btns",el).onclick=async e=>{const b=e.target.closest("button[data-f]");if(!b)return;const f=b.dataset.f,bl=await get(f);if(!bl)return;
+    const l=document.createElement("a");l.href=URL.createObjectURL(bl);l.download="koleda."+f;document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(l.href);l.remove()},1500)};
+  a=TPL["Елха"].join("").split("").map(ch=>ch=="."?"":ch);paint()}
+
+return{scene,logo,pixels,zoom,formats,scan,editor,cmp,G6,stats,pixart};
 })();
