@@ -12,6 +12,173 @@
 <link rel="stylesheet" href="../../urok-format.css?v=20261205">
 <link rel="stylesheet" href="danni.css?v=20261211gl">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
+<style>
+
+/* текстът – през цялата ширина на кутията; два примера един до друг */
+main .band p{max-width:none}.mid{max-width:none}
+.lk-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;margin:8px 0}.lk-2>div{min-width:0}
+@media(max-width:760px){.lk-2{grid-template-columns:1fr}}
+/* ---------- урок 6: цветове на аргументите ---------- */
+.lk-v{color:#c2410c;background:#ffedd5}.lk-r{color:#1d4ed8;background:#dbeafe}.lk-i{color:#047857;background:#d1fae5}.lk-m{color:#6d28d9;background:#ede9fe}
+span.lk-v,span.lk-r,span.lk-i,span.lk-m,b.lk-v,b.lk-r,b.lk-i,b.lk-m{padding:1px 6px;border-radius:5px;font-weight:700}
+.lk-fx{font:600 15px "JetBrains Mono",Consolas,monospace;font-variant-ligatures:none;background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;padding:12px 16px;margin:12px 0;overflow-wrap:anywhere;line-height:2;text-align:left}
+.lk-fx .s{color:#94a3b8;padding:0 2px}
+.lk-fx span{white-space:nowrap}
+/* преглед */
+.lk-ovs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:18px 0}
+.lk-ov{background:#fff;border:1px solid #e5e7eb;border-top:4px solid var(--c);border-radius:14px;padding:16px 16px 12px;box-shadow:0 8px 22px -16px rgba(0,0,0,.35);text-align:center}
+.lk-ov.gr{--c:#10b981}.lk-ov.bl{--c:#3b82f6}.lk-ov.or{--c:#f59e0b}.lk-ov.pu{--c:#8b5cf6}
+.lk-ov h3{margin:10px 0 0;font-size:21px}.lk-ov .lk-ovf{margin:0 0 6px;color:var(--c);font-weight:700;font-size:14px}
+.lk-ov p{margin:4px 0;color:#4b5563;font-size:15px}
+.lk-ov p.lk-ovo{margin:2px 0 0;font-size:14px;color:#374151}.lk-ov p.lk-ovo i{color:var(--c);font-weight:700}
+.fn-or{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.fn-or span{background:#f3f4f6;border:1px solid #e5e7eb;border-radius:8px;padding:4px 10px;font-size:14px;color:#374151;text-align:left}
+code.fo{font:italic 700 1em Inter,"Nunito Sans",sans-serif;color:var(--acc,#1d6f42);background:none;padding:0;border:0}
+.lk-ov p.lk-ovo code.fo{color:var(--c)}code.fnl{font:inherit;background:none;padding:0;border:0;color:inherit}
+.lk-f[hidden]{display:none}
+.lk-ov dl{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;text-align:left;margin:10px 0 0;font-size:14px;border-top:1px dashed #e5e7eb;padding-top:8px}
+.lk-ov dt{font-weight:700;color:#374151}.lk-ov dd{margin:0;color:#4b5563}
+.lk-dg{position:relative;display:inline-grid;grid-template-columns:repeat(5,22px);gap:3px;padding:6px;background:#f8fafc;border-radius:8px}
+.lk-dg i{display:block;height:15px;border-radius:3px;background:#e5e7eb}
+.lk-dg b{position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:var(--c);font-size:18px}
+.lk-dg i.sc,.lk-lg i.sc{background:#fde68a}.lk-dg i.key,.lk-lg i.key{background:#f59e0b}.lk-dg i.pt,.lk-lg i.pt{background:#bbf7d0}.lk-dg i.res,.lk-lg i.res{background:#10b981}.lk-dg i.rg{background:#93c5fd}
+.lk-steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0;counter-reset:s}
+.lk-steps4>div{background:#fff;border:1px solid #e5e7eb;border-left:5px solid var(--c);border-radius:12px;padding:10px 14px;text-align:left}
+.lk-steps4>div>b{display:block;color:var(--c)}.lk-steps4>div span{font-size:14.5px;color:#4b5563}
+.lk-cmp td:first-child{font-weight:700;white-space:nowrap}
+.lk-cmp td.ok{color:#047857;font-weight:700}.lk-cmp td.no{color:#b91c1c;font-weight:700}
+/* симулатор и упражнение */
+.lk{margin:20px 0;text-align:left}
+.lk-box{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px;box-shadow:0 10px 26px -18px rgba(0,0,0,.4)}
+.lk-box.ex{background:#f5f9ff;border-color:#cfe0fb}
+@media(max-width:760px){.lk-box{grid-template-columns:1fr;padding:14px}}
+.lk-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-weight:700;color:#374151}
+.lk-hd small{background:#d1fae5;color:#047857;border-radius:6px;padding:2px 8px;font-size:12px}
+.lk-hd small.e{background:#dbeafe;color:#1d4ed8}
+.lk-tw{overflow-x:auto;border:1px solid #e5e7eb;border-radius:10px}
+.lk-t{border-collapse:collapse;width:100%;min-width:0;margin:0;border-radius:0;background:#fff;font-size:15px}
+.lk-t th,.lk-t td{border:1px solid #eef0f3;padding:8px 12px;text-align:left;white-space:nowrap;transition:background .25s,color .25s}
+.lk-t th{background:#f3f4f6;color:#6b7280;font-size:12.5px;text-align:center;font-weight:600}
+.lk-t td.h{font-weight:700;background:#f9fafb;color:#374151}.lk-t td.n{text-align:right;font-variant-numeric:tabular-nums}
+.lk-t td.rg{background:#eff6ff}
+.lk-t td.sc{background:#fef3c7}
+.lk-t td.pt{background:#dcfce7}
+.lk-t td.key{background:#fcd34d;font-weight:800;color:#1f2937}
+.lk-t td.res{background:#34d399;font-weight:800;color:#064e3b;box-shadow:inset 0 0 0 2px #059669}
+.lk-t td.bad{background:#fca5a5;font-weight:800;color:#7f1d1d;box-shadow:inset 0 0 0 2px #dc2626}
+.lk-lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 2px 0;font-size:13px;color:#6b7280}
+.lk-lg span{display:inline-flex;align-items:center;gap:5px}.lk-lg i{display:inline-block;width:14px;height:14px;border-radius:3px}
+.lk-p h4{margin:0 0 10px;font-size:18px}.lk-p .q{font-weight:700;color:#1e3a8a;margin:0 0 12px}
+.lk-f{display:grid;gap:4px;margin:0 0 12px}
+.lk-f label{font-size:13.5px;font-weight:700;color:#4b5563}
+.lk-f select,.lk-f input,.lk-in{font:inherit;font-size:16px;padding:9px 12px;border:1px solid #d1d5db;border-radius:9px;background:#fff;min-width:0;border-left:5px solid var(--k,#d1d5db)}
+.lk-f.v{--k:#ea580c}.lk-f.r{--k:#2563eb}.lk-f.i,.lk-f.r2{--k:#059669}.lk-f.m{--k:#7c3aed}
+.lk-in{width:7.5em;font:700 15px "JetBrains Mono",Consolas,monospace;padding:5px 8px;text-align:center;border-left-width:1px;border:2px solid var(--k)}
+.lk-in.v{--k:#ea580c}.lk-in.r{--k:#2563eb}.lk-in.i,.lk-in.r2{--k:#059669}.lk-in.m{--k:#7c3aed}.lk-in.res{--k:#111827;width:9em}
+.lk-in:focus,.lk-f select:focus,.lk-f input:focus{outline:3px solid #bfdbfe}
+.lk-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
+.lk-two div{display:grid;gap:4px}.lk-two label{font-size:12.5px;font-weight:700;color:#4b5563;text-transform:uppercase}
+.lk-two output,.lk-two span{display:block;border:1px solid #d1d5db;border-radius:9px;background:#fff;padding:9px 12px;font:700 16px "JetBrains Mono",Consolas,monospace;min-height:44px}
+.lk-two output{background:#f3f4f6;text-align:center}.lk-two output.ok{background:#34d399;color:#064e3b;border-color:#059669}.lk-two output.er{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+.lk-go{display:inline-block;border:0;border-radius:10px;background:var(--acc,#1d6f42);color:#fff;font:700 16px Inter,sans-serif;padding:11px 22px;cursor:pointer;width:100%}
+.lk-box.ex .lk-go{background:#2563eb;width:auto}
+.lk-go:hover{filter:brightness(1.08)}
+.lk-hint{font-size:13.5px;color:#6b7280;margin:-4px 0 12px}
+.lk-out{margin-top:12px}
+.lk-msg{border-radius:10px;padding:10px 14px;font-weight:700;margin:0 0 8px}
+.lk-msg.ok{background:#dcfce7;color:#065f46}.lk-msg.no{background:#fee2e2;color:#991b1b}.lk-msg.er{background:#fff7ed;color:#9a3412}
+.lk-st{margin:0;padding-left:22px;font-size:15px;color:#374151}.lk-st li{margin:5px 0}
+.lk-res{background:#34d399;color:#064e3b;padding:1px 7px;border-radius:5px;font-weight:800}
+.lk-err{background:#fee2e2;color:#b91c1c;padding:1px 7px;border-radius:5px;font-weight:800}
+.lk-ck{display:flex;align-items:center;gap:8px;font-weight:700;margin:0 0 12px;cursor:pointer}
+.lk-ck input{width:20px;height:20px;accent-color:var(--acc,#1d6f42)}
+.lk-dl{display:grid;gap:8px;margin:8px 0 0}.lk-dl div{border-radius:10px;padding:9px 12px;font-size:15px}
+.lk-dl .bad{background:#fee2e2;color:#7f1d1d}.lk-dl .good{background:#dcfce7;color:#064e3b}
+.lk-grp{margin:30px 0 4px;font-size:20px;text-align:left;border-bottom:2px solid #e5e7eb;padding-bottom:6px}
+
+.lk-t td.no{background:#fee2e2;color:#991b1b}
+.lk-t td.dim{color:#c0c4cc}
+.lk-t td.sp{background:#f0fdf4;border:1px dashed #059669}
+.lk-t td.sp0{background:#d1fae5;font-weight:800;box-shadow:inset 0 0 0 2px #059669}
+.lk-t td.x{background:#f5f3ff;color:#5b21b6;font-weight:700}
+.lk-sub{margin:14px 0 6px;font-weight:700;color:#374151;font-size:14.5px}
+.lk-ch{display:flex;flex-wrap:wrap;gap:4px;padding:12px;background:#fff;border:1px solid #e5e7eb;border-radius:12px}
+.lk-ch span{display:grid;justify-items:center;min-width:30px;border:1px solid #e5e7eb;border-radius:7px;padding:5px 3px 2px;background:#f9fafb;transition:background .25s}
+.lk-ch b{font:700 17px "JetBrains Mono",Consolas,monospace;color:#111827;min-height:22px}
+.lk-ch small{font-size:11px;color:#9ca3af}
+.lk-ch span.res{background:#34d399;border-color:#059669}.lk-ch span.res small{color:#064e3b}
+.lk-ch span.key{background:#fcd34d;border-color:#d97706}
+.lk-ch span.sc{background:#fef3c7}
+.lk-ch span.no{background:#fee2e2;border-color:#fca5a5}.lk-ch span.no b{color:#dc2626;text-decoration:line-through}
+.lk-ch span.chg{background:#dbeafe;border-color:#3b82f6}
+.lk-ch.out span{background:#ecfdf5;border-color:#a7f3d0}
+.lk-f.dis{opacity:.45}
+.lk-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:500px){.lk-grid2{grid-template-columns:1fr}}
+
+.lk-t td[contenteditable]{cursor:text;outline:1px dashed #a7f3d0;outline-offset:-3px}
+.lk-t td[contenteditable]:focus{outline:2px solid #059669;background:#fff}
+.lk-fr{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#fff;border:1px solid #e5e7eb;border-radius:12px}
+.lk-fr span{display:grid;justify-items:center;min-width:46px;border:1px solid #e5e7eb;border-radius:8px;padding:5px 6px;background:#f9fafb}
+.lk-fr b{font:700 16px "JetBrains Mono",Consolas,monospace}.lk-fr small{font-size:11.5px;color:#6b7280}
+.lk-fr span.res{background:#34d399;border-color:#059669}.lk-fr span.res small{color:#064e3b}
+.lk-sv{display:block;width:100%;max-width:520px;height:auto;background:#fff;border:1px solid #e5e7eb;border-radius:12px;margin-top:10px}
+.lk-t td.yy{background:#bfdbfe}
+.lk-note{font-size:13px;color:#6b7280;margin:6px 2px 0}
+
+.lk-fb{display:flex;align-items:stretch;border:1px solid #e5e7eb;border-radius:10px 10px 0 0;border-bottom:0;background:#fff;font:600 14px "JetBrains Mono",Consolas,monospace;min-height:38px}
+.lk-fb .nb{padding:8px 10px;border-right:1px solid #e5e7eb;min-width:52px;color:#374151}
+.lk-fb .fs{padding:8px 8px;color:#9ca3af;font-style:italic;border-right:1px solid #e5e7eb}
+.lk-fb .fv{padding:8px 10px;overflow-wrap:anywhere;flex:1}
+.lk-fb .fv span{border-radius:4px;padding:0 3px;cursor:pointer}
+.lk-fb+.lk-tw{border-radius:0 0 10px 10px}
+.lk-t td[data-a]{cursor:pointer}
+.lk-t td.f{color:#065f46}
+.lk-t td.sel{box-shadow:inset 0 0 0 2px #15803d}
+.lk-t td.chg{animation:lkchg 1.2s ease-out}
+@keyframes lkchg{0%{background:#fde047}100%{background:inherit}}
+.lk-t td.tmp{background:#fcd34d;font-weight:800;color:#7c2d12;box-shadow:inset 0 0 0 2px #ea580c}
+.lk-t td.cor{background:#ecfdf5;color:#065f46;font-weight:700}
+.lk-t td.dv{background:#fef3c7;font-weight:700}
+.lk-scl{display:grid;gap:8px;margin:0 0 12px}
+.lk-scl button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;font:inherit;font-size:15px;border:1px solid #d1d5db;border-radius:10px;background:#fff;padding:9px 12px;cursor:pointer}
+.lk-scl button small{color:#6b7280;font-size:13px}
+.lk-scl button.on{border-color:var(--acc,#1d6f42);box-shadow:0 0 0 2px var(--acc,#1d6f42) inset;background:#f0fdf4}
+.lk-row{display:flex;flex-wrap:wrap;gap:8px}.lk-row .lk-go{width:auto;flex:1}
+.lk-go.gh{background:#fff;color:#374151;border:1px solid #d1d5db}
+.lk-add{border:1px dashed #d1d5db;border-radius:12px;padding:10px 12px;margin:12px 0 0}
+.lk-add summary{cursor:pointer;font-weight:700;color:#374151}
+.lk-add .lk-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.lk-dlgt{background:#f3f4f6;border:1px solid #e5e7eb;border-radius:10px 10px 0 0;padding:6px 12px;font-weight:700;font-size:14px;color:#374151;margin:0}
+.lk-dlgb{border:1px solid #e5e7eb;border-top:0;border-radius:0 0 10px 10px;padding:12px 12px 2px;margin:0 0 12px;background:#fff}
+.lk-stat{border:1px solid #e5e7eb;border-radius:10px;background:#fff;padding:10px 12px;margin:0 0 10px;font-size:14.5px}
+.lk-stat b{display:block;margin:0 0 4px}
+.lk-sum td,.lk-sum th{text-align:right}.lk-sum td:first-child,.lk-sum th:first-child{text-align:left}
+.lk-sum tr.g td{background:#f3f4f6;font-weight:700;color:#6b7280;font-size:13px}
+.lk-pk{display:grid;gap:14px}
+.lk-pk>div{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px}
+.lk-pk p{margin:0 0 8px;font-weight:600;color:#1f2937}
+.lk-pk .lk-row button{font:inherit;font-size:15px;border:1px solid #d1d5db;border-radius:9px;background:#f9fafb;padding:7px 12px;cursor:pointer}
+.lk-pk .lk-row button.ok{background:#34d399;border-color:#059669;color:#064e3b;font-weight:700}
+.lk-pk .lk-row button.no{background:#fee2e2;border-color:#fca5a5;color:#991b1b;text-decoration:line-through}
+.lk-pk .lk-msg{margin:8px 0 0;font-weight:500}
+.lk-box.one{grid-template-columns:1fr}
+.lk-lg i.rg{background:#93c5fd}
+
+.fx code .fa{cursor:pointer;border-radius:4px;padding:0 1px;border-bottom:2px dotted currentColor;transition:background .2s}
+.fx code .fa:hover{background:#fef3c7}
+.fx code .fa.on{background:#fde68a;border-bottom-style:solid}
+.fx .fxn{display:block;margin-top:6px;padding:7px 10px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;font:14px/1.5 Inter,"Nunito Sans",sans-serif;color:#374151}
+.fx .fxn b.c{padding:0 5px;border-radius:4px}
+.fx .fxn[hidden]{display:none}
+.fx-tip{font-size:13px;color:#6b7280;margin:2px 0 0}
+table.sh td{transition:background .2s,box-shadow .2s}
+table.sh td.hl-r{background:#dbeafe}
+table.sh td.hl-v{background:#fcd34d;font-weight:800}
+table.sh td.hl-i{background:#d1fae5}
+table.sh td.hl-res{background:#34d399;font-weight:800;box-shadow:inset 0 0 0 2px #059669}
+table.sh td.hl-no{background:#fee2e2;color:#991b1b}
+
+</style>
 </head>
 <body>
 <script src="../../site-top.js?v=20261203f"></script>
@@ -29,44 +196,68 @@
 
 <nav aria-label="Съдържание">
   <div class="wrap">
-    <details><summary>Теория</summary><div class="menu"><a href="#whatif">Какво е</a><a href="#scenarii">Scenario Manager</a><a href="#goalseek">Goal Seek</a><a href="#datatable">Data Table</a></div></details><a href="#zadachi">Задачи</a><a href="#praktika">Практика</a><a href="#test">Тест</a><a href="#rechnik">Речник</a>
+    <details><summary>Теория</summary><div class="menu"><a href="#obzor">Преглед</a><a href="#whatif">Какво е</a><a href="#scenarii">Scenario Manager</a><a href="#goalseek">Goal Seek</a><a href="#datatable">Data Table</a><a href="#obobshtenie">Обобщение</a><a href="#proverka">Упражнения с проверка</a></div></details><a href="#zadachi">Задачи</a><a href="#praktika">Практика</a><a href="#test">Тест</a><a href="#rechnik">Речник</a>
   </div>
 </nav>
 
 <main>
-<section class="band" id="whatif">
+<section class="band" id="obzor">
+  <div class="wrap">
+    <h2>Анализ „Какво ще стане, ако…“ – преглед</h2>
+    <p class="muted">Три инструмента в <b>Data <span class="tr">(Данни)</span> → What-If Analysis <span class="tr">(Анализ „Какво-ако“)</span></b>. Всички работят с един и същ модел: <b>входни клетки</b> (числа, които сменяме) и <b>резултатни клетки</b> (формули, които зависят от тях). Разликата е какво знаем и какво искаме да получим.</p>
+<div class="lk-ovs"><div class="lk-ov gr"><div class="lk-dg" aria-hidden="true"><i class="key"></i><i class="key"></i><i class=""></i><i class="res"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="key"></i><i class="key"></i><i class=""></i><i class="res"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><h3><code class="fnl">Scenario Manager</code></h3><p class="lk-ovo">диспечер (управител) на сценарии</p><p class="lk-ovf">няколко готови варианта</p><p>Записва именувани набори от входни стойности и ги сменя с един клик или ги сравнява в отчет.</p><dl><dt>Въпрос</dt><dd>Какво става при тези 3 варианта?</dd></dl></div><div class="lk-ov or"><div class="lk-dg" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="res"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="key"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><b>←</b></div><h3><code class="fnl">Goal Seek</code></h3><p class="lk-ovo">търсене на цел</p><p class="lk-ovf">от резултата към входа</p><p>Знаем желания резултат – Excel намира каква да е <b>една</b> входна клетка.</p><dl><dt>Въпрос</dt><dd>Каква да е цената, за да е сумата 250?</dd></dl></div><div class="lk-ov bl"><div class="lk-dg" aria-hidden="true"><i class="sc"></i><i class="res"></i><i class="res"></i><i class="res"></i><i class="res"></i><i class="sc"></i><i class="res"></i><i class="res"></i><i class="res"></i><i class="res"></i><i class="sc"></i><i class="res"></i><i class="res"></i><i class="res"></i><i class="res"></i><i class="sc"></i><i class="res"></i><i class="res"></i><i class="res"></i><i class="res"></i></div><h3><code class="fnl">Data Table</code></h3><p class="lk-ovo">таблица с данни</p><p class="lk-ovf">много стойности наведнъж</p><p>Таблица с резултата за цял ред от стойности на една или две входни клетки.</p><dl><dt>Въпрос</dt><dd>Как се мени сумата при цена 40, 50 … 80?</dd></dl></div></div><h3 style="margin-top:28px">Откъде идват имената</h3><p>Инструментите и полетата в прозорците им са на английски – ако знаете думите, лесно помните какво се пише във всяко поле:</p><div class="fn-or"><span><b><code class="fnl">What-If Analysis</code></b> – анализ „Какво ще стане, ако…“</span><span><b><code class="fnl">Scenario Manager</code></b> – диспечер (управител) на сценарии</span><span><b><code class="fnl">Goal Seek</code></b> – търсене на цел</span><span><b><code class="fnl">Data Table</code></b> – таблица с данни</span><span><b><code class="fnl">Solver</code></b> – решаващ – намира решение при много условия</span></div><div class="fn-or"><span><b><code class="fnl">Changing cells</code></b> – променящи се клетки</span><span><b><code class="fnl">Show</code></b> – покажи – прилага сценария</span><span><b><code class="fnl">Summary</code></b> – обобщение – отчет за сравнение</span><span><b><code class="fnl">Set cell</code></b> – задай клетка – клетката с резултата</span><span><b><code class="fnl">To value</code></b> – към стойност – желаният резултат</span><span><b><code class="fnl">By changing cell</code></b> – като се сменя клетка – входната клетка</span><span><b><code class="fnl">Row input cell</code></b> – входна клетка за реда</span><span><b><code class="fnl">Column input cell</code></b> – входна клетка за колоната</span></div><h3 style="margin-top:28px">Кой инструмент да избера – 3 въпроса</h3><p>В симулаторите цветовете са едни и същи: <span class="lk-v">входна клетка</span>, <span class="lk-i">резултат</span>, <span class="lk-r">от тези клетки зависи</span>.</p><div class="lk-steps4"><div style="--c:#ea580c"><b>1. Знам ли желания резултат?</b><span>„Сумата трябва да е точно 250“ → <b>Goal Seek <span class="tr">(Търсене на цел)</span></b> намира входната стойност.</span></div><div style="--c:#059669"><b>2. Имам ли няколко готови варианта?</b><span>„Скромен, Нормален, Луксозен“ с имена → <b>Scenario Manager <span class="tr">(Диспечер на сценарии)</span></b>.</span></div><div style="--c:#2563eb"><b>3. Искам ли резултата за много стойности?</b><span>„за цена 40, 50, 60, 70, 80“ → <b>Data Table <span class="tr">(Таблица с данни)</span></b>.</span></div><div style="--c:#7c3aed"><b>Много входни клетки и условия?</b><span>„бюджет до 3000, поне 50 гости…“ → добавката <b>Solver <span class="tr">(Решаване)</span></b> (урок 14).</span></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="whatif">
   <div class="wrap">
     <h2>Анализ „Какво ще стане, ако…“</h2>
     <p class="muted"><b>Data <span class="tr">(Данни)</span> → What-If Analysis <span class="tr">(Анализ „Какво-ако“)</span></b> съдържа три инструмента. Всички работят с модел: <b>входни клетки</b> (числа, които сменяме) и <b>резултатни клетки</b> (формули, които зависят от тях).</p>
-<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Scenario Manager <span class="tr">(Диспечер на сценарии)</span></h3><p>Записва няколко <b>набора</b> от входни стойности (Скромен, Нормален, Луксозен) и ги сменя с един клик или ги сравнява в отчет.</p><p><b>Въпрос:</b> какво става при тези 3 варианта?</p></div><div class="card fn or"><h3>Goal Seek <span class="tr">(Търсене на цел)</span></h3><p>Знаем <b>желания резултат</b> и търсим каква да е <b>една</b> входна стойност.</p><p><b>Въпрос:</b> каква цена, за да е вноската 250?</p></div><div class="card fn bl"><h3>Data Table <span class="tr">(Таблица с данни)</span></h3><p>Таблица с резултата за <b>много</b> стойности на една или две входни клетки наведнъж.</p><p><b>Въпрос:</b> как се мени резултатът при цена 40, 50, 60, 70, 80?</p></div></div><div class="ex"><b class="t">Моделът, с който ще работим: абитуриентски бал</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td class="h">Параметър</td><td class="h">Стойност</td></tr><tr><th>2</th><td>Брой гости</td><td class="y n">80</td></tr><tr><th>3</th><td>Цена на куверт</td><td class="y n">60</td></tr><tr><th>4</th><td>Наем на зала</td><td class="n">1500</td></tr><tr><th>5</th><td>Музика</td><td class="n">800</td></tr><tr><th>6</th><td>Общо разходи</td><td class="f">=B2*B3+B4+B5</td></tr><tr><th>7</th><td>Брой ученици</td><td class="n">25</td></tr><tr><th>8</th><td>Сума на ученик</td><td class="f">=B6/B7</td></tr></table></div><p>Жълтите клетки са входни. При 80 гости и 60 € на куверт общите разходи са <b>7100 €</b>, а на ученик – <b>284 €</b>.</p></div><div class="tip">💡 Добрият модел има всички входни стойности в отделни клетки, а формулите сочат към тях. Ако числото 60 е написано вътре във формулата, инструментите не могат да го сменят.</div><figure class="xlw"><div class="xl-title"><span>📗 Бал.xlsx – Excel</span><i>— ▢ ✕</i></div><div class="xl-tabs"><span class="">File</span><span class="">Home</span><span class="">Insert</span><span class="">Page Layout</span><span class="">Formulas</span><span class="on">Data</span><span class="">Review</span><span class="">View</span></div><div class="xl-rib"><div class="xl-grp"><div class="xl-btns"><span class="xl-b">Get Data</span><span class="xl-b">From Text/CSV</span><span class="xl-b">From Web</span><span class="xl-b">From Table/Range</span></div><div class="xl-gn">Get &amp; Transform Data</div></div><div class="xl-grp"><div class="xl-btns"><span class="xl-b">Refresh All</span><span class="xl-b">Queries &amp; Connections</span></div><div class="xl-gn">Queries &amp; Connections</div></div><div class="xl-grp"><div class="xl-btns"><span class="xl-b">A→Z</span><span class="xl-b">Z→A</span><span class="xl-b">Sort</span><span class="xl-b">Filter</span><span class="xl-b">Advanced</span></div><div class="xl-gn">Sort &amp; Filter</div></div><div class="xl-grp"><div class="xl-btns"><span class="xl-b">Text to Columns</span><span class="xl-b">Flash Fill</span><span class="xl-b">Remove Duplicates</span><span class="xl-b">Data Validation</span></div><div class="xl-gn">Data Tools</div></div><div class="xl-grp has"><div class="xl-btns"><span class="xl-b hi">What-If Analysis<i class="xl-m">1</i></span><span class="xl-b">Forecast Sheet</span></div><div class="xl-gn">Forecast</div></div><div class="xl-grp"><div class="xl-btns"><span class="xl-b">Group</span><span class="xl-b">Subtotal</span></div><div class="xl-gn">Outline</div></div><div class="xl-grp"><div class="xl-btns"><span class="xl-b">Solver</span></div><div class="xl-gn">Analyze</div></div></div><div class="xl-menu"><div class="hi">Scenario Manager…</div><div class="">Goal Seek…</div><div class="">Data Table…</div></div><div class="xl-fb"><span class="xl-nb">B8<i class="xl-m">2</i></span><span class="xl-fx">fx</span><span class="xl-f">=B6/B7<i class="xl-m">3</i></span></div><div class="xl-grid"><table><tr><th></th><th class="">A</th><th class="on">B</th></tr><tr><th class="">1</th><td class="h">Параметър</td><td class="h">Стойност</td></tr><tr><th class="">2</th><td class="">Брой гости</td><td class="y n">80</td></tr><tr><th class="">3</th><td class="">Цена на куверт</td><td class="y n">60</td></tr><tr><th class="">4</th><td class="">Наем на зала</td><td class="n">1500</td></tr><tr><th class="">5</th><td class="">Музика</td><td class="n">800</td></tr><tr><th class="">6</th><td class="">Общо разходи</td><td class="n">7 100</td></tr><tr><th class="">7</th><td class="">Брой ученици</td><td class="n">25</td></tr><tr><th class="on">8</th><td class="">Сума на ученик</td><td class="n sel">284</td></tr></table></div><div class="xl-sheets"><span class="on">Лист1</span><span>⊕</span></div><figcaption><b class="k">1</b>бутонът <b>What-If Analysis <span class="tr">(Анализ „Какво-ако“)</span></b> в раздел <b>Data <span class="tr">(Данни)</span></b> → <b>Scenario Manager <span class="tr">(Диспечер на сценарии)</span>…</b> · <b class="k">2</b><b>Name Box <span class="tr">(Поле за име)</span></b> – адресът на избраната клетка · <b class="k">3</b><b>лентата за формули</b> – тук се пише и се вижда формулата; в клетката се вижда резултатът<br><b>Data <span class="tr">(Данни)</span> → What-If Analysis <span class="tr">(Анализ „Какво-ако“)</span></b> отваря меню с трите инструмента.</figcaption></figure>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Scenario Manager <span class="tr">(Диспечер на сценарии)</span></h3><p>Записва няколко <b>набора</b> от входни стойности (Скромен, Нормален, Луксозен) и ги сменя с един клик или ги сравнява в отчет.</p><p><b>Въпрос:</b> какво става при тези 3 варианта?</p></div><div class="card fn or"><h3>Goal Seek <span class="tr">(Търсене на цел)</span></h3><p>Знаем <b>желания резултат</b> и търсим каква да е <b>една</b> входна стойност.</p><p><b>Въпрос:</b> каква цена, за да е вноската 250?</p></div><div class="card fn bl"><h3>Data Table <span class="tr">(Таблица с данни)</span></h3><p>Таблица с резултата за <b>много</b> стойности на една или две входни клетки наведнъж.</p><p><b>Въпрос:</b> как се мени резултатът при цена 40, 50, 60, 70, 80?</p></div></div><div class="ex"><b class="t">Моделът, с който ще работим: абитуриентски бал</b><div class="lk-2"><div><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td class="h">Параметър</td><td class="h">Стойност</td></tr><tr><th>2</th><td>Брой гости</td><td class="y n">80</td></tr><tr><th>3</th><td>Цена на куверт</td><td class="y n">60</td></tr><tr><th>4</th><td>Наем на зала</td><td class="n">1500</td></tr><tr><th>5</th><td>Музика</td><td class="n">800</td></tr><tr><th>6</th><td>Общо разходи</td><td class="f">=B2*B3+B4+B5</td></tr><tr><th>7</th><td>Брой ученици</td><td class="n">25</td></tr><tr><th>8</th><td>Сума на ученик</td><td class="f">=B6/B7</td></tr></table></div></div><div><p>Жълтите клетки са входни. При 80 гости и 60 € на куверт общите разходи са <b>7100 €</b>, а на ученик – <b>284 €</b>.</p><p><b>B6</b> зависи от B2, B3, B4 и B5; <b>B8</b> – от B6 и B7. Сменим ли входна клетка, Excel преизчислява всички формули, които зависят от нея.</p></div></div></div><div class="lk" id="lk-m"></div><div class="tip">💡 Добрият модел има всички входни стойности в отделни клетки, а формулите сочат към тях. Ако числото 60 е написано вътре във формулата, инструментите не могат да го сменят.</div><figure class="xlw"><div class="xl-title"><span>📗 Бал.xlsx – Excel</span><i>— ▢ ✕</i></div><div class="xl-tabs"><span class="">File</span><span class="">Home</span><span class="">Insert</span><span class="">Page Layout</span><span class="">Formulas</span><span class="on">Data</span><span class="">Review</span><span class="">View</span></div><div class="xl-rib"><div class="xl-grp"><div class="xl-btns"><span class="xl-b">Get Data</span><span class="xl-b">From Text/CSV</span><span class="xl-b">From Web</span><span class="xl-b">From Table/Range</span></div><div class="xl-gn">Get &amp; Transform Data</div></div><div class="xl-grp"><div class="xl-btns"><span class="xl-b">Refresh All</span><span class="xl-b">Queries &amp; Connections</span></div><div class="xl-gn">Queries &amp; Connections</div></div><div class="xl-grp"><div class="xl-btns"><span class="xl-b">A→Z</span><span class="xl-b">Z→A</span><span class="xl-b">Sort</span><span class="xl-b">Filter</span><span class="xl-b">Advanced</span></div><div class="xl-gn">Sort &amp; Filter</div></div><div class="xl-grp"><div class="xl-btns"><span class="xl-b">Text to Columns</span><span class="xl-b">Flash Fill</span><span class="xl-b">Remove Duplicates</span><span class="xl-b">Data Validation</span></div><div class="xl-gn">Data Tools</div></div><div class="xl-grp has"><div class="xl-btns"><span class="xl-b hi">What-If Analysis<i class="xl-m">1</i></span><span class="xl-b">Forecast Sheet</span></div><div class="xl-gn">Forecast</div></div><div class="xl-grp"><div class="xl-btns"><span class="xl-b">Group</span><span class="xl-b">Subtotal</span></div><div class="xl-gn">Outline</div></div><div class="xl-grp"><div class="xl-btns"><span class="xl-b">Solver</span></div><div class="xl-gn">Analyze</div></div></div><div class="xl-menu"><div class="hi">Scenario Manager…</div><div class="">Goal Seek…</div><div class="">Data Table…</div></div><div class="xl-fb"><span class="xl-nb">B8<i class="xl-m">2</i></span><span class="xl-fx">fx</span><span class="xl-f">=B6/B7<i class="xl-m">3</i></span></div><div class="xl-grid"><table><tr><th></th><th class="">A</th><th class="on">B</th></tr><tr><th class="">1</th><td class="h">Параметър</td><td class="h">Стойност</td></tr><tr><th class="">2</th><td class="">Брой гости</td><td class="y n">80</td></tr><tr><th class="">3</th><td class="">Цена на куверт</td><td class="y n">60</td></tr><tr><th class="">4</th><td class="">Наем на зала</td><td class="n">1500</td></tr><tr><th class="">5</th><td class="">Музика</td><td class="n">800</td></tr><tr><th class="">6</th><td class="">Общо разходи</td><td class="n">7 100</td></tr><tr><th class="">7</th><td class="">Брой ученици</td><td class="n">25</td></tr><tr><th class="on">8</th><td class="">Сума на ученик</td><td class="n sel">284</td></tr></table></div><div class="xl-sheets"><span class="on">Лист1</span><span>⊕</span></div><figcaption><b class="k">1</b>бутонът <b>What-If Analysis <span class="tr">(Анализ „Какво-ако“)</span></b> в раздел <b>Data <span class="tr">(Данни)</span></b> → <b>Scenario Manager <span class="tr">(Диспечер на сценарии)</span>…</b> · <b class="k">2</b><b>Name Box <span class="tr">(Поле за име)</span></b> – адресът на избраната клетка · <b class="k">3</b><b>лентата за формули</b> – тук се пише и се вижда формулата; в клетката се вижда резултатът<br><b>Data <span class="tr">(Данни)</span> → What-If Analysis <span class="tr">(Анализ „Какво-ако“)</span></b> отваря меню с трите инструмента.</figcaption></figure>
   </div>
 </section>
 
-<section class="band alt" id="scenarii">
+<section class="band" id="scenarii">
   <div class="wrap">
     <h2>Диспечер на сценарии (Scenario Manager)</h2>
     <p class="muted">Сценарият е именуван набор от стойности за входните клетки.</p>
-<div class="mid stack2"><div class="card fn gr"><h3>Стъпки</h3><ol><li>Data <span class="tr">(Данни)</span> → What-If Analysis <span class="tr">(Анализ „Какво-ако“)</span> → <b>Scenario Manager <span class="tr">(Диспечер на сценарии)</span></b> → <b>Add <span class="tr">(Добавяне)</span></b>.</li><li>Scenario name <span class="tr">(Име на сценарий)</span>: <b>Скромен</b>; Changing cells <span class="tr">(Променящи се клетки)</span>: <b>B2:B3</b> → OK <span class="abr">(от англ. <i lang="en">Okay</i> – добре, потвърди)</span>.</li><li>Въведете стойностите: 60 и 45 → OK.</li><li>Повторете за <b>Нормален</b> (80; 60) и <b>Луксозен</b> (100; 85).</li><li><b>Show <span class="tr">(Показване)</span></b> – прилага избрания сценарий в листа.</li><li><b>Summary <span class="tr">(Обобщение)</span></b> → Result cells <span class="tr">(Клетки с резултат)</span>: <b>B8</b> → създава нов лист „Scenario Summary <span class="tr">(Обобщение на сценариите)</span>“ с таблица за сравнение.</li></ol><div class="tip">💡 Дайте имена на клетките (Гости, Цена, НаУченик) – тогава в отчета се виждат имената, а не $B$2.</div></div></div><div class="ex"><b class="t">Резултат: Scenario Summary <span class="tr">(Обобщение на сценариите)</span></b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>1</th><td class="h"></td><td class="h">Текущи</td><td class="h">Скромен</td><td class="h">Нормален</td><td class="h">Луксозен</td></tr><tr><th>2</th><td>Брой гости</td><td class="n">80</td><td class="n">60</td><td class="n">80</td><td class="n">100</td></tr><tr><th>3</th><td>Цена на куверт</td><td class="n">60</td><td class="n">45</td><td class="n">60</td><td class="n">85</td></tr><tr><th>4</th><td class="y">Сума на ученик</td><td class="n">284</td><td class="g n">200</td><td class="n">284</td><td class="r n">432</td></tr></table></div><p>Класът вижда трите варианта един до друг и гласува информирано.</p></div><div class="grid" style="margin-top:20px"><div class="card fn bl"><h3>Къде още</h3><ul><li><b>Бизнес план:</b> песимистичен, реалистичен, оптимистичен сценарий за продажбите.</li><li><b>Семеен бюджет:</b> с нова работа / без / с кредит.</li><li><b>Екскурзия:</b> автобус или влак, 2 или 3 нощувки.</li></ul></div><div class="card fn or"><h3>Ограничения</h3><p>До 32 променящи се клетки на сценарий. Сценариите се пазят в листа, в който са създадени. <b>Merge</b> взима сценарии от друг лист/колега.</p></div></div><div class="grid2"><figure class="xdw"><div class="xdl"><div class="t"><span>Scenario Manager <small class="tr">(Диспечер на сценарии)</small></span><i>? ✕</i></div><div class="bd"><div class="in" style="font-family:inherit;min-height:70px">Скромен<br><b style="background:#cce4d5">Нормален</b><br>Луксозен</div><div class="r"><span>Changing cells <small class="tr">(Променящи се клетки)</small>:</span><span class="in">$B$2:$B$3</span></div><div class="r"><span>Comment:</span><span class="in">80 гости, 60 € куверт</span></div></div><div class="ft"><span class="">Add…</span><span class="">Delete</span><span class="">Edit… <small class="tr">(Редактиране)</small></span><span class="hi">Summary…</span><span class="">Show</span><span class="">Close</span></div></div><figcaption>Scenario Manager <span class="tr">(Диспечер на сценарии)</span>: списък със сценариите</figcaption></figure><figure class="xdw"><div class="xdl"><div class="t"><span>Scenario Values</span><i>? ✕</i></div><div class="bd"><div class="sec">Enter values for each of the changing cells</div><div class="r"><span>1: $B$2</span><span class="in hi">100</span></div><div class="r"><span>2: $B$3</span><span class="in hi">85</span></div></div><div class="ft"><span class="hi">OK</span><span class="">Cancel</span></div></div><figcaption>При Add <span class="tr">(Добавяне)</span> → име „Луксозен“ → стойностите за B2 и B3</figcaption></figure></div>
+<div class="mid stack2"><div class="card fn gr"><h3>Стъпки</h3><ol><li>Data <span class="tr">(Данни)</span> → What-If Analysis <span class="tr">(Анализ „Какво-ако“)</span> → <b>Scenario Manager <span class="tr">(Диспечер на сценарии)</span></b> → <b>Add <span class="tr">(Добавяне)</span></b>.</li><li>Scenario name <span class="tr">(Име на сценарий)</span>: <b>Скромен</b>; Changing cells <span class="tr">(Променящи се клетки)</span>: <b>B2:B3</b> → OK <span class="abr">(от англ. <i lang="en">Okay</i> – добре, потвърди)</span>.</li><li>Въведете стойностите: 60 и 45 → OK.</li><li>Повторете за <b>Нормален</b> (80; 60) и <b>Луксозен</b> (100; 85).</li><li><b>Show <span class="tr">(Показване)</span></b> – прилага избрания сценарий в листа.</li><li><b>Summary <span class="tr">(Обобщение)</span></b> → Result cells <span class="tr">(Клетки с резултат)</span>: <b>B8</b> → създава нов лист „Scenario Summary <span class="tr">(Обобщение на сценариите)</span>“ с таблица за сравнение.</li></ol><div class="tip">💡 Дайте имена на клетките (Гости, Цена, НаУченик) – тогава в отчета се виждат имената, а не $B$2.</div></div></div><div class="lk" id="lk-sc"></div><div class="ex"><b class="t">Резултат: Scenario Summary <span class="tr">(Обобщение на сценариите)</span></b><div class="lk-2"><div><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>1</th><td class="h"></td><td class="h">Текущи</td><td class="h">Скромен</td><td class="h">Нормален</td><td class="h">Луксозен</td></tr><tr><th>2</th><td>Брой гости</td><td class="n">80</td><td class="n">60</td><td class="n">80</td><td class="n">100</td></tr><tr><th>3</th><td>Цена на куверт</td><td class="n">60</td><td class="n">45</td><td class="n">60</td><td class="n">85</td></tr><tr><th>4</th><td class="y">Сума на ученик</td><td class="n">284</td><td class="g n">200</td><td class="n">284</td><td class="r n">432</td></tr></table></div></div><div><p>Класът вижда трите варианта един до друг и гласува информирано.</p></div></div></div><div class="grid" style="margin-top:20px"><div class="card fn bl"><h3>Къде още</h3><ul><li><b>Бизнес план:</b> песимистичен, реалистичен, оптимистичен сценарий за продажбите.</li><li><b>Семеен бюджет:</b> с нова работа / без / с кредит.</li><li><b>Екскурзия:</b> автобус или влак, 2 или 3 нощувки.</li></ul></div><div class="card fn or"><h3>Ограничения</h3><p>До 32 променящи се клетки на сценарий. Сценариите се пазят в листа, в който са създадени. <b>Merge</b> взима сценарии от друг лист/колега.</p></div></div><div class="grid2"><figure class="xdw"><div class="xdl"><div class="t"><span>Scenario Manager <small class="tr">(Диспечер на сценарии)</small></span><i>? ✕</i></div><div class="bd"><div class="in" style="font-family:inherit;min-height:70px">Скромен<br><b style="background:#cce4d5">Нормален</b><br>Луксозен</div><div class="r"><span>Changing cells <small class="tr">(Променящи се клетки)</small>:</span><span class="in">$B$2:$B$3</span></div><div class="r"><span>Comment:</span><span class="in">80 гости, 60 € куверт</span></div></div><div class="ft"><span class="">Add…</span><span class="">Delete</span><span class="">Edit… <small class="tr">(Редактиране)</small></span><span class="hi">Summary…</span><span class="">Show</span><span class="">Close</span></div></div><figcaption>Scenario Manager <span class="tr">(Диспечер на сценарии)</span>: списък със сценариите</figcaption></figure><figure class="xdw"><div class="xdl"><div class="t"><span>Scenario Values</span><i>? ✕</i></div><div class="bd"><div class="sec">Enter values for each of the changing cells</div><div class="r"><span>1: $B$2</span><span class="in hi">100</span></div><div class="r"><span>2: $B$3</span><span class="in hi">85</span></div></div><div class="ft"><span class="hi">OK</span><span class="">Cancel</span></div></div><figcaption>При Add <span class="tr">(Добавяне)</span> → име „Луксозен“ → стойностите за B2 и B3</figcaption></figure></div>
   </div>
 </section>
 
-<section class="band" id="goalseek">
+<section class="band alt" id="goalseek">
   <div class="wrap">
     <h2>Търсене на цел (Goal Seek)</h2>
     <p class="muted">Обратната задача: искаме резултатът да е точно X – каква да е входната стойност?</p>
-<div class="grid2"><figure class="xdw"><div class="xdl"><div class="t"><span>Goal Seek <small class="tr">(Търсене на цел)</small></span><i>? ✕</i></div><div class="bd"><div class="r"><span>Set cell <small class="tr">(Задаване на клетка)</small>:</span><span class="in hi">B8</span></div><div class="r"><span>To value <small class="tr">(До стойност)</small>:</span><span class="in hi">250</span></div><div class="r"><span>By changing cell <small class="tr">(Чрез промяна на клетка)</small>:</span><span class="in hi">$B$3</span></div></div><div class="ft"><span class="hi">OK</span><span class="">Cancel</span></div></div><figcaption>Data <span class="tr">(Данни)</span> → What-If Analysis <span class="tr">(Анализ „Какво-ако“)</span> → Goal Seek <span class="tr">(Търсене на цел)</span></figcaption></figure><figure class="xdw"><div class="xdl"><div class="t"><span>Goal Seek <small class="tr">(Търсене на цел)</small> Status</span><i>? ✕</i></div><div class="bd"><div>Goal Seeking with Cell B8<br>found a solution.</div><div class="r"><span>Target value:</span><span class="in">250</span></div><div class="r"><span>Current value:</span><span class="in">250</span></div></div><div class="ft"><span class="hi">OK</span><span class="">Cancel</span></div></div><figcaption>Excel е записал в B3 стойността 49.375</figcaption></figure></div><div class="mid stack2"><div class="card fn or"><h3>Стъпки</h3><p>Data <span class="tr">(Данни)</span> → What-If Analysis <span class="tr">(Анализ „Какво-ако“)</span> → <b>Goal Seek <span class="tr">(Търсене на цел)</span></b>:</p><div class="scroll"><table><tr><th>Поле</th><th>Значение</th><th>В примера</th></tr><tr><td><b>Set cell <span class="tr">(Задаване на клетка)</span></b></td><td>клетката с формулата (резултата)</td><td>B8</td></tr><tr><td><b>To value <span class="tr">(До стойност)</span></b></td><td>желаната стойност</td><td>250</td></tr><tr><td><b>By changing cell <span class="tr">(Чрез промяна на клетка)</span></b></td><td>входната клетка, която да се смени</td><td>B3</td></tr></table></div><p>Excel пробва стойности, докато намери отговора: цената на куверта трябва да е <b>49.38 €</b>. Натиснете OK, за да я запишете, или Cancel.</p></div></div><div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Пример: каква оценка ми трябва?</h3><p>Имам 5, 4, 6 и ми предстои още една оценка. В B5 е средното: <code>=AVERAGE(B1:B4)</code>. Goal Seek <span class="tr">(Търсене на цел)</span>: Set cell <span class="tr">(Задаване на клетка)</span> B5, To value <span class="tr">(До стойност)</span> 5.5, By changing <span class="tr">(Чрез промяна на)</span> B4 → <b>7</b>. Значи средно 5.50 е невъзможно – полезен отговор!</p></div><div class="card fn bl"><h3>Пример: какъв кредит мога да взема?</h3><p>B4 = <code>=PMT(B2/12; B3*12; -B1)</code>. Искам вноска 400 €. Goal Seek <span class="tr">(Търсене на цел)</span>: Set cell <span class="tr">(Задаване на клетка)</span> B4, To value <span class="tr">(До стойност)</span> 400, By changing <span class="tr">(Чрез промяна на)</span> B1 → сумата на кредита.</p></div><div class="card fn rd"><h3>Пример: точка на рентабилност</h3><p>Печалба = Брой × (Цена − Разход за брой) − Постоянни разходи. Goal Seek <span class="tr">(Търсене на цел)</span>: Печалба = 0, By changing <span class="tr">(Чрез промяна на)</span> Брой → колко бройки трябва да продадем, за да не сме на загуба.</p></div></div><div class="tip">💡 Goal Seek <span class="tr">(Търсене на цел)</span> сменя само <b>една</b> клетка. Ако трябва да се сменят няколко с ограничения – ползвайте добавката <b>Solver <span class="tr">(Решаване)</span></b> (урок 14).</div>
+<div class="grid2"><figure class="xdw"><div class="xdl"><div class="t"><span>Goal Seek <small class="tr">(Търсене на цел)</small></span><i>? ✕</i></div><div class="bd"><div class="r"><span>Set cell <small class="tr">(Задаване на клетка)</small>:</span><span class="in hi">B8</span></div><div class="r"><span>To value <small class="tr">(До стойност)</small>:</span><span class="in hi">250</span></div><div class="r"><span>By changing cell <small class="tr">(Чрез промяна на клетка)</small>:</span><span class="in hi">$B$3</span></div></div><div class="ft"><span class="hi">OK</span><span class="">Cancel</span></div></div><figcaption>Data <span class="tr">(Данни)</span> → What-If Analysis <span class="tr">(Анализ „Какво-ако“)</span> → Goal Seek <span class="tr">(Търсене на цел)</span></figcaption></figure><figure class="xdw"><div class="xdl"><div class="t"><span>Goal Seek <small class="tr">(Търсене на цел)</small> Status</span><i>? ✕</i></div><div class="bd"><div>Goal Seeking with Cell B8<br>found a solution.</div><div class="r"><span>Target value:</span><span class="in">250</span></div><div class="r"><span>Current value:</span><span class="in">250</span></div></div><div class="ft"><span class="hi">OK</span><span class="">Cancel</span></div></div><figcaption>Excel е записал в B3 стойността 49.375</figcaption></figure></div><div class="mid stack2"><div class="card fn or"><h3>Стъпки</h3><p>Data <span class="tr">(Данни)</span> → What-If Analysis <span class="tr">(Анализ „Какво-ако“)</span> → <b>Goal Seek <span class="tr">(Търсене на цел)</span></b>:</p><div class="scroll"><table><tr><th>Поле</th><th>Значение</th><th>В примера</th></tr><tr><td><b>Set cell <span class="tr">(Задаване на клетка)</span></b></td><td>клетката с формулата (резултата)</td><td>B8</td></tr><tr><td><b>To value <span class="tr">(До стойност)</span></b></td><td>желаната стойност</td><td>250</td></tr><tr><td><b>By changing cell <span class="tr">(Чрез промяна на клетка)</span></b></td><td>входната клетка, която да се смени</td><td>B3</td></tr></table></div><p>Excel пробва стойности, докато намери отговора: цената на куверта трябва да е <b>49.38 €</b>. Натиснете OK, за да я запишете, или Cancel.</p></div></div><div class="lk" id="lk-gs"></div><div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Пример: каква оценка ми трябва?</h3><p>Имам 5, 4, 6 и ми предстои още една оценка. В B5 е средното: <code>=AVERAGE(B1:B4)</code>. Goal Seek <span class="tr">(Търсене на цел)</span>: Set cell <span class="tr">(Задаване на клетка)</span> B5, To value <span class="tr">(До стойност)</span> 5.5, By changing <span class="tr">(Чрез промяна на)</span> B4 → <b>7</b>. Значи средно 5.50 е невъзможно – полезен отговор!</p></div><div class="card fn bl"><h3>Пример: какъв кредит мога да взема?</h3><p>B4 = <code>=PMT(B2/12; B3*12; -B1)</code>. Искам вноска 400 €. Goal Seek <span class="tr">(Търсене на цел)</span>: Set cell <span class="tr">(Задаване на клетка)</span> B4, To value <span class="tr">(До стойност)</span> 400, By changing <span class="tr">(Чрез промяна на)</span> B1 → сумата на кредита.</p></div><div class="card fn rd"><h3>Пример: точка на рентабилност</h3><p>Печалба = Брой × (Цена − Разход за брой) − Постоянни разходи. Goal Seek <span class="tr">(Търсене на цел)</span>: Печалба = 0, By changing <span class="tr">(Чрез промяна на)</span> Брой → колко бройки трябва да продадем, за да не сме на загуба.</p></div></div><div class="tip">💡 Goal Seek <span class="tr">(Търсене на цел)</span> сменя само <b>една</b> клетка. Ако трябва да се сменят няколко с ограничения – ползвайте добавката <b>Solver <span class="tr">(Решаване)</span></b> (урок 14).</div>
   </div>
 </section>
 
-<section class="band alt" id="datatable">
+<section class="band" id="datatable">
   <div class="wrap">
     <h2>Таблица с данни (Data Table)</h2>
     <p class="muted">Показва наведнъж как резултатът зависи от една или две входни стойности.</p>
-<div class="grid2"><figure class="xlw"><div class="xl-title"><span>📗 Бал.xlsx – Excel</span><i>— ▢ ✕</i></div><div class="xl-tabs"><span class="">File</span><span class="on">Home</span><span class="">Insert</span><span class="">Page Layout</span><span class="">Formulas</span><span class="">Data</span><span class="">Review</span><span class="">View</span></div><div class="xl-fb"><span class="xl-nb">E2<i class="xl-m">1</i></span><span class="xl-fx">fx</span><span class="xl-f">=B8<i class="xl-m">2</i></span></div><div class="xl-grid"><table><tr><th></th><th class="">D</th><th class="on">E</th></tr><tr><th class="">1</th><td class=""></td><td class="h">Сума на ученик</td></tr><tr><th class="on">2</th><td class="rg"></td><td class="n rg sel">284</td></tr><tr><th class="">3</th><td class="n rg">40</td><td class="rg"></td></tr><tr><th class="">4</th><td class="n rg">50</td><td class="rg"></td></tr><tr><th class="">5</th><td class="n rg">60</td><td class="rg"></td></tr><tr><th class="">6</th><td class="n rg">70</td><td class="rg"></td></tr><tr><th class="">7</th><td class="n rg">80</td><td class="rg"></td></tr></table></div><div class="xl-sheets"><span class="on">Лист1</span><span>⊕</span></div><figcaption><b class="k">1</b><b>Name Box <span class="tr">(Поле за име)</span></b> – адресът на избраната клетка · <b class="k">2</b><b>лентата за формули</b> – тук се пише и се вижда формулата; в клетката се вижда резултатът<br>Подготовка: стойностите в колона D, връзка към резултата в E2, маркирана област D2:E7.</figcaption></figure><figure class="xdw"><div class="xdl"><div class="t"><span>Data Table <small class="tr">(Таблица с данни)</small></span><i>? ✕</i></div><div class="bd"><div class="r"><span>Row input cell <small class="tr">(Входна клетка за ред)</small>:</span><span class="in"></span></div><div class="r"><span>Column input cell <small class="tr">(Входна клетка за колона)</small>:</span><span class="in hi">$B$3</span></div></div><div class="ft"><span class="hi">OK</span><span class="">Cancel</span></div></div><figcaption>What-If Analysis <span class="tr">(Анализ „Какво-ако“)</span> → Data Table <span class="tr">(Таблица с данни)</span>. Стойностите са в колона → Column input cell <span class="tr">(Входна клетка за колона)</span> = клетката с цената.</figcaption></figure></div><div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>С една променлива</h3><ol><li>В D3:D7 напишете стойностите за цената: 40, 50, 60, 70, 80.</li><li>В E2 (ред по-горе, колона вдясно) – връзка към резултата: <code>=B8</code>.</li><li>Маркирайте D2:E7 → What-If Analysis <span class="tr">(Анализ „Какво-ако“)</span> → <b>Data Table <span class="tr">(Таблица с данни)</span></b>.</li><li>Column input cell <span class="tr">(Входна клетка за колона)</span>: <b>B3</b> (стойностите са в колона) → OK.</li></ol><div class="scroll"><table class="sh"><tr><th></th><th>D</th><th>E</th></tr><tr><th>2</th><td></td><td class="f">=B8</td></tr><tr><th>3</th><td class="n">40</td><td class="n">220</td></tr><tr><th>4</th><td class="n">50</td><td class="n">252</td></tr><tr><th>5</th><td class="n">60</td><td class="n">284</td></tr><tr><th>6</th><td class="n">70</td><td class="n">316</td></tr><tr><th>7</th><td class="n">80</td><td class="n">348</td></tr></table></div></div><div class="card fn or"><h3>С две променливи</h3><p>Цени в колона (D3:D5), брой гости в ред (E2:G2), а в ъгъла D2 – <code>=B8</code>. Маркирайте D2:G5 → Data Table <span class="tr">(Таблица с данни)</span> → Row input cell <span class="tr">(Входна клетка за ред)</span>: <b>B2</b>, Column input cell <span class="tr">(Входна клетка за колона)</span>: <b>B3</b>.</p><div class="scroll"><table class="sh"><tr><th></th><th>D</th><th>E</th><th>F</th><th>G</th></tr><tr><th>2</th><td class="f">=B8</td><td class="n">60</td><td class="n">80</td><td class="n">100</td></tr><tr><th>3</th><td class="n">40</td><td class="n">188</td><td class="n">220</td><td class="n">252</td></tr><tr><th>4</th><td class="n">60</td><td class="n">236</td><td class="n">284</td><td class="n">332</td></tr><tr><th>5</th><td class="n">80</td><td class="n">284</td><td class="n">348</td><td class="n">412</td></tr></table></div></div></div><div class="ex"><b class="t">Пример: вноска по кредит при различни лихви и срокове</b><p>В ъгъла е формулата <code>=PMT(B2/12;B3*12;-B1)</code>, по редове – лихви 3%, 4%, 5%, 6%, по колони – срок 10, 15, 20 години. Data Table <span class="tr">(Таблица с данни)</span> показва 12 вноски наведнъж – удобно за избор на оферта.</p></div><div class="tip">💡 Резултатът е формула {=TABLE(…)} – не може да се изтрие една клетка от нея, а само цялата таблица. Таблиците се преизчисляват при всяка промяна; при много големи таблици: Formulas <span class="tr">(Формули)</span> → Calculation Options <span class="tr">(Опции за изчисление)</span> → Automatic Except for Data Tables <span class="tr">(Автоматично, без таблиците с данни)</span>.</div>
+<div class="grid2"><figure class="xlw"><div class="xl-title"><span>📗 Бал.xlsx – Excel</span><i>— ▢ ✕</i></div><div class="xl-tabs"><span class="">File</span><span class="on">Home</span><span class="">Insert</span><span class="">Page Layout</span><span class="">Formulas</span><span class="">Data</span><span class="">Review</span><span class="">View</span></div><div class="xl-fb"><span class="xl-nb">E2<i class="xl-m">1</i></span><span class="xl-fx">fx</span><span class="xl-f">=B8<i class="xl-m">2</i></span></div><div class="xl-grid"><table><tr><th></th><th class="">D</th><th class="on">E</th></tr><tr><th class="">1</th><td class=""></td><td class="h">Сума на ученик</td></tr><tr><th class="on">2</th><td class="rg"></td><td class="n rg sel">284</td></tr><tr><th class="">3</th><td class="n rg">40</td><td class="rg"></td></tr><tr><th class="">4</th><td class="n rg">50</td><td class="rg"></td></tr><tr><th class="">5</th><td class="n rg">60</td><td class="rg"></td></tr><tr><th class="">6</th><td class="n rg">70</td><td class="rg"></td></tr><tr><th class="">7</th><td class="n rg">80</td><td class="rg"></td></tr></table></div><div class="xl-sheets"><span class="on">Лист1</span><span>⊕</span></div><figcaption><b class="k">1</b><b>Name Box <span class="tr">(Поле за име)</span></b> – адресът на избраната клетка · <b class="k">2</b><b>лентата за формули</b> – тук се пише и се вижда формулата; в клетката се вижда резултатът<br>Подготовка: стойностите в колона D, връзка към резултата в E2, маркирана област D2:E7.</figcaption></figure><figure class="xdw"><div class="xdl"><div class="t"><span>Data Table <small class="tr">(Таблица с данни)</small></span><i>? ✕</i></div><div class="bd"><div class="r"><span>Row input cell <small class="tr">(Входна клетка за ред)</small>:</span><span class="in"></span></div><div class="r"><span>Column input cell <small class="tr">(Входна клетка за колона)</small>:</span><span class="in hi">$B$3</span></div></div><div class="ft"><span class="hi">OK</span><span class="">Cancel</span></div></div><figcaption>What-If Analysis <span class="tr">(Анализ „Какво-ако“)</span> → Data Table <span class="tr">(Таблица с данни)</span>. Стойностите са в колона → Column input cell <span class="tr">(Входна клетка за колона)</span> = клетката с цената.</figcaption></figure></div><div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>С една променлива</h3><ol><li>В D3:D7 напишете стойностите за цената: 40, 50, 60, 70, 80.</li><li>В E2 (ред по-горе, колона вдясно) – връзка към резултата: <code>=B8</code>.</li><li>Маркирайте D2:E7 → What-If Analysis <span class="tr">(Анализ „Какво-ако“)</span> → <b>Data Table <span class="tr">(Таблица с данни)</span></b>.</li><li>Column input cell <span class="tr">(Входна клетка за колона)</span>: <b>B3</b> (стойностите са в колона) → OK.</li></ol><div class="scroll"><table class="sh"><tr><th></th><th>D</th><th>E</th></tr><tr><th>2</th><td></td><td class="f">=B8</td></tr><tr><th>3</th><td class="n">40</td><td class="n">220</td></tr><tr><th>4</th><td class="n">50</td><td class="n">252</td></tr><tr><th>5</th><td class="n">60</td><td class="n">284</td></tr><tr><th>6</th><td class="n">70</td><td class="n">316</td></tr><tr><th>7</th><td class="n">80</td><td class="n">348</td></tr></table></div></div><div class="card fn or"><h3>С две променливи</h3><p>Цени в колона (D3:D5), брой гости в ред (E2:G2), а в ъгъла D2 – <code>=B8</code>. Маркирайте D2:G5 → Data Table <span class="tr">(Таблица с данни)</span> → Row input cell <span class="tr">(Входна клетка за ред)</span>: <b>B2</b>, Column input cell <span class="tr">(Входна клетка за колона)</span>: <b>B3</b>.</p><div class="scroll"><table class="sh"><tr><th></th><th>D</th><th>E</th><th>F</th><th>G</th></tr><tr><th>2</th><td class="f">=B8</td><td class="n">60</td><td class="n">80</td><td class="n">100</td></tr><tr><th>3</th><td class="n">40</td><td class="n">188</td><td class="n">220</td><td class="n">252</td></tr><tr><th>4</th><td class="n">60</td><td class="n">236</td><td class="n">284</td><td class="n">332</td></tr><tr><th>5</th><td class="n">80</td><td class="n">284</td><td class="n">348</td><td class="n">412</td></tr></table></div></div></div><div class="lk" id="lk-dt"></div><div class="ex"><b class="t">Пример: вноска по кредит при различни лихви и срокове</b><p>В ъгъла е формулата <code>=PMT(B2/12;B3*12;-B1)</code>, по редове – лихви 3%, 4%, 5%, 6%, по колони – срок 10, 15, 20 години. Data Table <span class="tr">(Таблица с данни)</span> показва 12 вноски наведнъж – удобно за избор на оферта.</p></div><div class="tip">💡 Резултатът е формула {=TABLE(…)} – не може да се изтрие една клетка от нея, а само цялата таблица. Таблиците се преизчисляват при всяка промяна; при много големи таблици: Formulas <span class="tr">(Формули)</span> → Calculation Options <span class="tr">(Опции за изчисление)</span> → Automatic Except for Data Tables <span class="tr">(Автоматично, без таблиците с данни)</span>.</div>
   </div>
 </section>
 
-<section class="band" id="zadachi">
+<section class="band alt" id="obobshtenie">
+  <div class="wrap">
+    <h2>Обобщение: трите инструмента</h2>
+    <p class="muted">Трите инструмента на едно място – какво знаем, какво получаваме и какво се пише в прозореца.</p>
+<div class="lk-cmp"><div class="scroll"><table><tr><th>Инструмент</th><th>Превод</th><th>Какво знаем</th><th>Какво получаваме</th><th>Входни клетки</th><th>В прозореца</th></tr><tr><td><b>Scenario Manager <span class="tr">(Диспечер на сценарии)</span></b></td><td>диспечер (управител) на сценарии</td><td>няколко варианта на входните стойности</td><td>смяна с Show и отчет Summary на нов лист</td><td>до 32</td><td>Add <span class="tr">(Добавяне)</span> → име, Changing cells <span class="tr">(Променящи се клетки)</span>, стойности</td></tr><tr><td><b>Goal Seek <span class="tr">(Търсене на цел)</span></b></td><td>търсене на цел</td><td>желания резултат</td><td>една входна стойност</td><td>1</td><td>Set cell <span class="tr">(Задаване на клетка)</span>, To value <span class="tr">(До стойност)</span>, By changing cell <span class="tr">(Чрез промяна на клетка)</span></td></tr><tr><td><b>Data Table <span class="tr">(Таблица с данни)</span></b> (1 промен.)</td><td>таблица с данни</td><td>списък стойности за един вход</td><td>колона с резултатите</td><td>1</td><td>Column input cell <span class="tr">(Входна клетка за колона)</span> (стойности в колона)</td></tr><tr><td><b>Data Table <span class="tr">(Таблица с данни)</span></b> (2 промен.)</td><td>таблица с данни</td><td>стойности в ред и в колона</td><td>таблица с всички комбинации</td><td>2</td><td>Row input cell <span class="tr">(Входна клетка за ред)</span> и Column input cell <span class="tr">(Входна клетка за колона)</span></td></tr><tr><td><b>Solver <span class="tr">(Решаване)</span></b> (урок 14)</td><td>решаващ – намира решение при много условия</td><td>цел и ограничения</td><td>няколко входни стойности</td><td>много</td><td>Objective, Variable cells, Constraints</td></tr></table></div></div><div class="card fn bl"><h3>Да не се объркаме</h3><ul><li><b>Set cell <span class="tr">(Задаване на клетка)</span></b> е винаги клетка с <b>формула</b> (резултатът); <b>By changing cell <span class="tr">(Чрез промяна на клетка)</span></b> – винаги клетка с <b>число</b> (входът). Обратното дава грешка.</li><li>В Data Table <span class="tr">(Таблица с данни)</span> стойностите в <b>колона</b> → <b>Column input cell <span class="tr">(Входна клетка за колона)</span></b>; в <b>ред</b> → <b>Row input cell <span class="tr">(Входна клетка за ред)</span></b>. Input cell е клетката от модела, в която Excel слага стойностите временно.</li><li>Goal Seek <span class="tr">(Търсене на цел)</span> <b>сменя</b> входната клетка (ако натиснете OK); Data Table <span class="tr">(Таблица с данни)</span> и Summary <b>не</b> пипат модела.</li><li>Входните числа трябва да са в отделни клетки – ако 60 е написано вътре във формулата, нито един инструмент не може да го смени.</li></ul></div>
+  </div>
+</section>
+
+<section class="band" id="proverka">
+  <div class="wrap">
+    <h2>Упражнения с проверка</h2>
+    <p class="muted">Изберете или попълнете полетата и натиснете „Провери отговора“. В таблицата се вижда какво прави Excel с вашия отговор – и при верен, и при грешен.</p>
+<h3 class="lk-grp">Кой инструмент?</h3><div class="lk" id="lk-e1"></div><h3 class="lk-grp">Сценарии</h3><div class="lk" id="lk-e2"></div><div class="lk" id="lk-e3"></div><h3 class="lk-grp">Goal Seek <span class="tr">(Търсене на цел)</span></h3><div class="lk" id="lk-e4"></div><div class="lk" id="lk-e5"></div><div class="lk" id="lk-e6"></div><div class="lk" id="lk-e7"></div><h3 class="lk-grp">Data Table <span class="tr">(Таблица с данни)</span></h3><div class="lk" id="lk-e8"></div><div class="lk" id="lk-e9"></div>
+  </div>
+</section>
+
+<section class="band alt" id="zadachi">
   <div class="wrap" style="max-width:900px">
     <h2>Задачи за упражнение</h2>
     <p class="muted">Опитайте да решите задачите сами – в тетрадка или в Excel, – преди да видите отговора.</p>
@@ -76,7 +267,7 @@
   </div>
 </section>
 
-<section class="band alt" id="praktika">
+<section class="band" id="praktika">
   <div class="wrap" style="max-width:900px">
     <h2>Практика с файл в Excel</h2>
     <p class="muted">Изтегли файла, отвори го в Excel и реши задачите. Отговорите са пресметнати за данните във файла – сравни своя резултат.</p>
@@ -87,7 +278,7 @@
   </div>
 </section>
 
-<section class="band" id="test">
+<section class="band alt" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
     <p class="muted">10 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
@@ -95,12 +286,12 @@
     <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
   </div>
 </section>
-<section class="band alt" id="rechnik">
+<section class="band" id="rechnik">
   <div class="wrap">
     <h2>Речник на урока</h2>
     <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
     <details class="gl-dd"><summary><span class="gl-o">Покажи речника</span><span class="gl-c">Скрий речника</span></summary>
-<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>CSV</b></td><td><i lang="en">Comma-Separated Values</i><br>стойности, разделени със запетая</td></tr><tr><td><b>OK</b></td><td><i lang="en">Okay</i><br>добре, потвърди</td></tr><tr><td><b>PMT</b></td><td><i lang="en">Payment</i><br>плащане – периодичната вноска</td></tr></table></div></div><div class="card fn gr gl"><h3>Функции</h3><p class="note">В Excel на български имената на функциите са същите – на английски. Разделителят между аргументите е <b>;</b> (точка и запетая), а при английски регионални настройки – <b>,</b> (запетая).</p><div class="scroll"><table><tr><th>Функция</th><th>Какво значи името</th></tr><tr><td><b>AVERAGE</b></td><td>средно аритметично</td></tr><tr><td><b>TABLE</b></td><td>таблица</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">Formulas</td><td>Формули</td></tr><tr><td lang="en">Data</td><td>Данни</td></tr><tr><td lang="en">Name Box</td><td>Поле за име</td></tr><tr><td lang="en">Calculation Options</td><td>Опции за изчисление</td></tr><tr><td lang="en">Automatic Except for Data Tables</td><td>Автоматично, без таблиците с данни</td></tr><tr><td lang="en">What-If Analysis</td><td>Анализ „Какво-ако“</td></tr><tr><td lang="en">Goal Seek</td><td>Търсене на цел</td></tr><tr><td lang="en">Scenario Manager</td><td>Диспечер на сценарии</td></tr><tr><td lang="en">Data Table</td><td>Таблица с данни</td></tr><tr><td lang="en">Solver</td><td>Решаване</td></tr><tr><td lang="en">Scenario Summary</td><td>Обобщение на сценариите</td></tr><tr><td lang="en">Set cell</td><td>Задаване на клетка</td></tr><tr><td lang="en">To value</td><td>До стойност</td></tr><tr><td lang="en">By changing cell</td><td>Чрез промяна на клетка</td></tr><tr><td lang="en">Changing cells</td><td>Променящи се клетки</td></tr><tr><td lang="en">Result cells</td><td>Клетки с резултат</td></tr><tr><td lang="en">Row input cell</td><td>Входна клетка за ред</td></tr><tr><td lang="en">Column input cell</td><td>Входна клетка за колона</td></tr><tr><td lang="en">Edit…</td><td>Редактиране</td></tr><tr><td lang="en">Summary</td><td>Обобщение</td></tr><tr><td lang="en">By changing</td><td>Чрез промяна на</td></tr><tr><td lang="en">Add</td><td>Добавяне</td></tr><tr><td lang="en">Scenario name</td><td>Име на сценарий</td></tr><tr><td lang="en">Show</td><td>Показване</td></tr></table></div></div></div>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>CSV</b></td><td><i lang="en">Comma-Separated Values</i><br>стойности, разделени със запетая</td></tr><tr><td><b>OK</b></td><td><i lang="en">Okay</i><br>добре, потвърди</td></tr><tr><td><b>PMT</b></td><td><i lang="en">Payment</i><br>плащане – периодичната вноска</td></tr></table></div></div><div class="card fn gr gl"><h3>Функции</h3><p class="note">В Excel на български имената на функциите са същите – на английски. Разделителят между аргументите е <b>;</b> (точка и запетая), а при английски регионални настройки – <b>,</b> (запетая).</p><div class="scroll"><table><tr><th>Функция</th><th>Какво значи името</th></tr><tr><td><b>AVERAGE</b></td><td>средно аритметично</td></tr><tr><td><b>TABLE</b></td><td>таблица</td></tr></table></div></div><div class="card fn gr gl"><h3>Команди в Python</h3><p class="note">Думите в Python са на английски – ето какво значат.</p><div class="scroll"><table><tr><th>Дума</th><th>Какво значи</th></tr><tr><td lang="en"><b>input</b></td><td>въведи – прочети от клавиатурата</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">Formulas</td><td>Формули</td></tr><tr><td lang="en">Data</td><td>Данни</td></tr><tr><td lang="en">Name Box</td><td>Поле за име</td></tr><tr><td lang="en">Calculation Options</td><td>Опции за изчисление</td></tr><tr><td lang="en">Automatic Except for Data Tables</td><td>Автоматично, без таблиците с данни</td></tr><tr><td lang="en">What-If Analysis</td><td>Анализ „Какво-ако“</td></tr><tr><td lang="en">Goal Seek</td><td>Търсене на цел</td></tr><tr><td lang="en">Scenario Manager</td><td>Диспечер на сценарии</td></tr><tr><td lang="en">Data Table</td><td>Таблица с данни</td></tr><tr><td lang="en">Solver</td><td>Решаване</td></tr><tr><td lang="en">Scenario Summary</td><td>Обобщение на сценариите</td></tr><tr><td lang="en">Set cell</td><td>Задаване на клетка</td></tr><tr><td lang="en">To value</td><td>До стойност</td></tr><tr><td lang="en">By changing cell</td><td>Чрез промяна на клетка</td></tr><tr><td lang="en">Changing cells</td><td>Променящи се клетки</td></tr><tr><td lang="en">Result cells</td><td>Клетки с резултат</td></tr><tr><td lang="en">Row input cell</td><td>Входна клетка за ред</td></tr><tr><td lang="en">Column input cell</td><td>Входна клетка за колона</td></tr><tr><td lang="en">Edit…</td><td>Редактиране</td></tr><tr><td lang="en">Summary</td><td>Обобщение</td></tr><tr><td lang="en">By changing</td><td>Чрез промяна на</td></tr><tr><td lang="en">Add</td><td>Добавяне</td></tr><tr><td lang="en">Scenario name</td><td>Име на сценарий</td></tr><tr><td lang="en">Show</td><td>Показване</td></tr></table></div></div></div>
     </details>
   </div>
 </section>
@@ -159,5 +350,341 @@ const QUIZ=[["Къде се намират инструментите за сц�
 })();
 </script>
 <script src="../../totop.js?v=20261202c" defer></script>
+<script>
+window.LKW={"lk-m": {"k": "model", "title": "Абитуриентски бал (A1:B8)", "data": [["Параметър", "Стойност"], ["Брой гости", "80"], ["Цена на куверт", "60"], ["Наем на зала", "1500"], ["Музика", "800"], ["Общо разходи", "=B2*B3+B4+B5"], ["Брой ученици", "25"], ["Сума на ученик", "=B6/B7"]], "edit": ["B2", "B3", "B4", "B5", "B7"], "h": "Изпробвайте модела", "intro": "Щракнете върху <b>B8</b> – вижда се формулата и от кои клетки зависи. После сменете числото в <b>B3</b> (цената на куверта), например на 50, и вижте кои клетки се преизчисляват."}, "lk-sc": {"k": "sc", "title": "Абитуриентски бал (A1:B8)", "data": [["Параметър", "Стойност"], ["Брой гости", "80"], ["Цена на куверт", "60"], ["Наем на зала", "1500"], ["Музика", "800"], ["Общо разходи", "=B2*B3+B4+B5"], ["Брой ученици", "25"], ["Сума на ученик", "=B6/B7"]], "ch": ["B2", "B3"], "rc": ["B6", "B8"], "sc": [["Скромен", {"B2": 60, "B3": 45}], ["Нормален", {"B2": 80, "B3": 60}], ["Луксозен", {"B2": 100, "B3": 85}]], "h": "Симулатор: Scenario Manager"}, "lk-gs": {"k": "gs", "title": "Моделът", "h": "Симулатор: Goal Seek", "models": [{"name": "Бал: каква цена на куверта за 250 € на ученик?", "data": [["Параметър", "Стойност"], ["Брой гости", "80"], ["Цена на куверт", "60"], ["Наем на зала", "1500"], ["Музика", "800"], ["Общо разходи", "=B2*B3+B4+B5"], ["Брой ученици", "25"], ["Сума на ученик", "=B6/B7"]], "a": {"set": "B8", "to": "250", "by": "B3"}}, {"name": "Успех: каква последна оценка за среден успех 5.50?", "data": [["Предмет", "Оценка"], ["Математика", "5"], ["БЕЛ", "4"], ["Английски", "6"], ["Последна оценка", "4"], ["Среден успех", "=AVERAGE(B2:B5)"]], "a": {"set": "B6", "to": "5.5", "by": "B5"}}, {"name": "Лимонада: колко чаши, за да няма загуба?", "data": [["Параметър", "Стойност"], ["Цена на чаша", "2"], ["Продадени чаши", "400"], ["Разход за чаша", "0.6"], ["Постоянни разходи", "150"], ["Печалба", "=B3*(B2-B4)-B5"]], "a": {"set": "B6", "to": "0", "by": "B3"}}, {"name": "Кредит: колко мога да взема при вноска 400 €?", "data": [["Параметър", "Стойност"], ["Сума на кредита", "10000"], ["Годишна лихва", "0.06"], ["Срок (години)", "5"], ["Месечна вноска", "=PMT(B3/12;B4*12;-B2)"]], "a": {"set": "B5", "to": "400", "by": "B2"}}]}, "lk-dt": {"k": "dt", "title": "Абитуриентски бал (A1:B8)", "data": [["Параметър", "Стойност"], ["Брой гости", "80"], ["Цена на куверт", "60"], ["Наем на зала", "1500"], ["Музика", "800"], ["Общо разходи", "=B2*B3+B4+B5"], ["Брой ученици", "25"], ["Сума на ученик", "=B6/B7"]], "h": "Симулатор: Data Table", "a": {"two": "0", "cv": "40; 50; 60; 70; 80", "rv": "60; 80; 100", "res": "=B8", "ci": "B3", "ri": ""}}, "lk-e1": {"k": "pick", "title": "Кой инструмент ще ползвате?", "q": "Щракнете върху инструмента за всяка задача.", "qs": [["Каква трябва да е цената на билет, за да съберем точно 2000 € от концерта?", 1, "Знаем резултата (2000) и търсим една входна стойност."], ["Сравнете три варианта на екскурзия – евтин, среден и скъп – с различен транспорт и нощувки.", 0, "Три именувани варианта и отчет Summary."], ["Покажете общата цена за 10, 20, 30, 40 и 50 участника.", 2, "Една входна клетка, много стойности – Data Table с една променлива."], ["Колко бройки трябва да продаде магазинът, за да няма загуба?", 1, "Печалба = 0 е желаният резултат."], ["Каква е вноската по кредит при лихви 3%, 4%, 5%, 6% и срок 10, 15, 20 години?", 2, "Две входни клетки – Data Table с две променливи."], ["Бизнес план с песимистичен, реалистичен и оптимистичен вариант на продажбите и разходите.", 0, "Набори от стойности с имена – сценарии."]]}, "lk-e2": {"k": "scx", "ex": true, "title": "Абитуриентски бал (A1:B8)", "data": [["Параметър", "Стойност"], ["Брой гости", "80"], ["Цена на куверт", "60"], ["Наем на зала", "1500"], ["Музика", "800"], ["Общо разходи", "=B2*B3+B4+B5"], ["Брой ученици", "25"], ["Сума на ученик", "=B6/B7"]], "sc": ["Скромен", {"B2": 60, "B3": 45}], "rc": "B8", "q": "Задача: Какво ще покаже сценарият „Скромен“ в B8? Пресметнете и напишете."}, "lk-e3": {"k": "scx", "ex": true, "title": "Абитуриентски бал (A1:B8)", "data": [["Параметър", "Стойност"], ["Брой гости", "80"], ["Цена на куверт", "60"], ["Наем на зала", "1500"], ["Музика", "800"], ["Общо разходи", "=B2*B3+B4+B5"], ["Брой ученици", "25"], ["Сума на ученик", "=B6/B7"]], "sc": ["Луксозен", {"B2": 100, "B3": 85}], "rc": "B8", "q": "Задача: А сценарият „Луксозен“?"}, "lk-e4": {"k": "gs", "ex": true, "title": "Абитуриентски бал (A1:B8)", "data": [["Параметър", "Стойност"], ["Брой гости", "80"], ["Цена на куверт", "60"], ["Наем на зала", "1500"], ["Музика", "800"], ["Общо разходи", "=B2*B3+B4+B5"], ["Брой ученици", "25"], ["Сума на ученик", "=B6/B7"]], "a": {"set": "B8", "to": "250", "by": "B3"}, "q": "Задача: Каква трябва да е цената на куверта, за да е сумата на ученик точно 250 €? Попълнете прозореца на Goal Seek.", "okmsg": "Цената на куверта трябва да е 49.375 €."}, "lk-e5": {"k": "gs", "ex": true, "title": "Абитуриентски бал (A1:B8)", "data": [["Параметър", "Стойност"], ["Брой гости", "80"], ["Цена на куверт", "60"], ["Наем на зала", "1500"], ["Музика", "800"], ["Общо разходи", "=B2*B3+B4+B5"], ["Брой ученици", "25"], ["Сума на ученик", "=B6/B7"]], "a": {"set": "B8", "to": "300", "by": "B2"}, "q": "Задача: Колко гости могат да се поканят, за да е сумата на ученик 300 € (при цена 60 €)?", "okmsg": "86.67 – значи най-много 86 гости."}, "lk-e6": {"k": "gs", "ex": true, "title": "Успех (A1:B6)", "data": [["Предмет", "Оценка"], ["Математика", "5"], ["БЕЛ", "4"], ["Английски", "6"], ["Последна оценка", "4"], ["Среден успех", "=AVERAGE(B2:B5)"]], "a": {"set": "B6", "to": "5", "by": "B5"}, "q": "Задача: Каква трябва да е последната оценка, за да е средният успех 5.00?", "okmsg": "Трябва шестица."}, "lk-e7": {"k": "gs", "ex": true, "title": "Лимонада (A1:B6)", "data": [["Параметър", "Стойност"], ["Цена на чаша", "2"], ["Продадени чаши", "400"], ["Разход за чаша", "0.6"], ["Постоянни разходи", "150"], ["Печалба", "=B3*(B2-B4)-B5"]], "a": {"set": "B6", "to": "0", "by": "B3"}, "q": "Задача: Колко чаши лимонада трябва да се продадат, за да няма загуба (печалба 0)?", "okmsg": "107.14 – значи поне 108 чаши."}, "lk-e8": {"k": "dt", "ex": true, "title": "Абитуриентски бал (A1:B8)", "data": [["Параметър", "Стойност"], ["Брой гости", "80"], ["Цена на куверт", "60"], ["Наем на зала", "1500"], ["Музика", "800"], ["Общо разходи", "=B2*B3+B4+B5"], ["Брой ученици", "25"], ["Сума на ученик", "=B6/B7"]], "a": {"two": "0", "cv": "40; 50; 60; 70; 80", "res": "=B8", "ci": "B3", "ri": ""}, "blank": ["ci", "ri"], "q": "Задача: В D3:D7 са цени на куверта, в D2 е =B8. Попълнете прозореца на Data Table.", "okmsg": "Цените са в колона → Column input cell = B3 (цената на куверта)."}, "lk-e9": {"k": "dt", "ex": true, "title": "Абитуриентски бал (A1:B8)", "data": [["Параметър", "Стойност"], ["Брой гости", "80"], ["Цена на куверт", "60"], ["Наем на зала", "1500"], ["Музика", "800"], ["Общо разходи", "=B2*B3+B4+B5"], ["Брой ученици", "25"], ["Сума на ученик", "=B6/B7"]], "a": {"two": "1", "cv": "40; 60; 80", "rv": "60; 80; 100", "res": "=B8", "ci": "B3", "ri": "B2"}, "blank": ["ci", "ri"], "q": "Задача: В ред 2 (E2:G2) е броят гости, в колона D (D3:D5) – цената на куверта. Попълнете прозореца.", "okmsg": "Ред → брой гости (B2), колона → цена (B3)."}};
+
+/* Урок 11: модел, сценарии, Goal Seek, Data Table */
+(function(){
+const NUM=/^-?\d+([.,]\d+)?$/,E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const COL=c=>String.fromCharCode(65+c),RC=a=>{const m=String(a).match(/^([A-Z])(\d+)$/);return m?[+m[2]-1,m[1].charCodeAt(0)-65]:null};
+const fmt=x=>typeof x!=="number"?String(x):!isFinite(x)?"#NUM!":String(+x.toFixed(2)),fmt3=x=>typeof x==="number"?String(+x.toFixed(3)):String(x);
+const raw=(W,a)=>{const p=RC(a);if(!p)return"";const v=W.data[p[0]]&&W.data[p[0]][p[1]];return v==null?"":String(v)};
+const isF=(W,a)=>raw(W,a).startsWith("=");
+const lab=(W,a)=>{const p=RC(a);const t=p&&W.data[p[0]]&&W.data[p[0]][0];return t?String(t):""};
+const L=(W,a)=>`${a}${lab(W,a)?" – "+lab(W,a):""}`;
+/* ---------- изчисляване на модела ---------- */
+function calc(W,over){over=over||{};const memo={},busy={};
+  const val=a=>{if(a in over)return over[a];if(a in memo)return memo[a];const s=raw(W,a);let v;
+    if(s.startsWith("=")){if(busy[a])return NaN;busy[a]=1;v=ev(s.slice(1));busy[a]=0}else v=NUM.test(s)?+s.replace(",","."):s===""?0:s;return memo[a]=v};
+  const rng=(x,y)=>{const p=RC(x),q=RC(y),out=[];for(let r=p[0];r<=q[0];r++)for(let c=p[1];c<=q[1];c++){const k=COL(c)+(r+1);if(!(k in over)&&raw(W,k)==="")continue;const v=val(k);if(typeof v==="number")out.push(v)}return out};
+  const F={SUM:(...a)=>a.flat().reduce((p,q)=>p+q,0),AVERAGE:(...a)=>{const l=a.flat();return l.length?l.reduce((p,q)=>p+q,0)/l.length:NaN},
+    PMT:(r,n,pv)=>r?-pv*r/(1-Math.pow(1+r,-n)):-pv/n};
+  function ev(s){const js=s.replace(/\$/g,"").replace(/([A-Z])(\d+):([A-Z])(\d+)/g,'R("$1$2","$3$4")').replace(/(?<![A-Z"])([A-Z])(\d+)(?![\d"])/g,'V("$1$2")')
+      .replace(/;/g,",").replace(/\b(SUM|AVERAGE|PMT)\(/g,"F.$1(");
+    if(!/^[\d\s.+\-*/(),]*$/.test(js.replace(/F\.(SUM|AVERAGE|PMT)|[RV]\("[A-Z]\d+"(,"[A-Z]\d+")?\)/g,"")))return NaN;
+    try{const v=new Function("V","R","F","return ("+js+")")(val,rng,F);return typeof v==="number"?v:NaN}catch(e){return NaN}}
+  return val}
+const refs=s=>{const o=[];String(s).replace(/\$/g,"").replace(/([A-Z])(\d+)(?::([A-Z])(\d+))?/g,(m,a,b,c,d)=>{if(!c){o.push(a+b);return m}
+  for(let r=+b;r<=+d;r++)for(let k=a.charCodeAt(0);k<=c.charCodeAt(0);k++)o.push(String.fromCharCode(k)+r);return m});return o};
+function dep(W,a,b,seen){seen=seen||{};if(seen[a])return false;seen[a]=1;if(!isF(W,a))return false;return refs(raw(W,a)).some(x=>x===b||dep(W,x,b,seen))}
+const cellsB=W=>{const o=[];W.data.forEach((r,i)=>{if(i>0&&r[1]!=null&&String(r[1])!=="")o.push("B"+(i+1))});return o};
+
+/* ---------- рисуване ---------- */
+function fbar(W,a){if(!a)return '<div class="lk-fb"><span class="nb"></span><span class="fs">fx</span><span class="fv"></span></div>';
+  const s=raw(W,a),f=s.startsWith("=")?E(s).replace(/([A-Z])(\d+)/g,'<span class="lk-r" data-ref="$1$2">$1$2</span>'):E(s);
+  return `<div class="lk-fb"><span class="nb">${a}</span><span class="fs">fx</span><span class="fv">${f}</span></div>`}
+function tbl(W,st){const v=calc(W,st.over),n=Math.max(...W.data.map(r=>r.length));let h='<div class="lk-tw"><table class="lk-t"><tr><th></th>';
+  for(let c=0;c<n;c++)h+=`<th>${COL(c)}</th>`;h+="</tr>";
+  W.data.forEach((row,r)=>{h+=`<tr><th>${r+1}</th>`;for(let c=0;c<n;c++){const a=COL(c)+(r+1),s=row[c]==null?"":String(row[c]),f=s.startsWith("="),x=(a in (st.over||{}))||f?v(a):s;
+      const cl=[r===0?"h":"",f?"f":"",typeof x==="number"||NUM.test(x)?"n":""].concat((st.cls&&st.cls[a])||[]);if(st.sel===a)cl.push("sel");
+      const ed=W.edit&&W.edit.includes(a)&&!(a in (st.over||{}));
+      h+=`<td data-a="${a}" class="${cl.join(" ")}"${ed?' contenteditable="true" spellcheck="false" inputmode="decimal"':""}>${E(typeof x==="number"?fmt(x):x)}</td>`}h+="</tr>"});
+  return h+"</table></div>"}
+const LEGM='<div class="lk-lg"><span><i class="key"></i>входна клетка, която се сменя</span><span><i class="res"></i>резултатна клетка (формула)</span><span><i class="rg"></i>от тези клетки зависи</span></div>';
+function bindCells(el,W,st,redraw){el.querySelectorAll(".lk-t td[data-a]").forEach(td=>td.addEventListener("click",()=>{if(td.isContentEditable&&st.sel===td.dataset.a)return;st.sel=td.dataset.a;st.cls={};
+    const a=st.sel;if(isF(W,a)){refs(raw(W,a)).forEach(x=>(st.cls[x]=st.cls[x]||[]).push("rg"));(st.cls[a]=st.cls[a]||[]).push("res")}
+    redraw();const ed=el.querySelector(`td[data-a="${a}"][contenteditable]`);if(ed){ed.focus();const r=document.createRange();r.selectNodeContents(ed);const s=getSelection();s.removeAllRanges();s.addRange(r)}}));
+  el.querySelectorAll(".lk-fb [data-ref]").forEach(sp=>sp.addEventListener("click",()=>{const td=el.querySelector(`td[data-a="${sp.dataset.ref}"]`);if(td){td.classList.remove("chg");void td.offsetWidth;td.classList.add("chg")}}))}
+const steps=(L)=>`<ol class="lk-st">${L.map(s=>`<li>${s}</li>`).join("")}</ol>`;
+const sel=(id,k,label,opts,v,cls)=>`<div class="lk-f ${cls||""}"><label for="${id}-${k}">${label}</label><select id="${id}-${k}" data-a="${k}">${opts.map(([a,t])=>`<option value="${E(a)}"${String(a)===String(v)?" selected":""}>${E(t)}</option>`).join("")}</select></div>`;
+const inp=(id,k,label,v,cls)=>`<div class="lk-f ${cls||""}"><label for="${id}-${k}">${label}</label><input id="${id}-${k}" data-a="${k}" value="${E(v==null?"":v)}" autocomplete="off" spellcheck="false" inputmode="decimal"></div>`;
+const shell=(el,W,h,right)=>{el.innerHTML=`<div class="lk-box${W.ex?" ex":""}"><div><div class="lk-hd">${E(W.title||"")}<small${W.ex?' class="e"':""}>${W.ex?"Упражнение":"Опитай"}</small></div><div class="lk-l"></div></div><div class="lk-p">${W.q?`<p class="q">${W.q}</p>`:""}${h?`<h4>${E(h)}</h4>`:""}${right}<div class="lk-out" aria-live="polite"></div></div></div>`;
+  return{lf:el.querySelector(".lk-l"),out:el.querySelector(".lk-out")}};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- 1. модел ---------- */
+function model(el,W){const st={over:{},cls:{},sel:null},{lf,out}=shell(el,W,W.h||"Моделът",`<p>${W.intro||""}</p>`);
+  const draw=keep=>{lf.innerHTML=fbar(W,st.sel)+tbl(W,st)+LEGM+'<p class="lk-note">Щракнете върху клетка – горе се вижда какво има в нея. Жълтите числа може да се променят.</p>';bindCells(el,W,st,draw);
+    lf.querySelectorAll("td[contenteditable]").forEach(td=>{td.addEventListener("blur",()=>commit(td));td.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();td.blur()}})});
+    if(!keep)explain()};
+  const explain=()=>{const a=st.sel;if(!a){out.innerHTML="";return}const v=calc(W,st.over);
+    if(isF(W,a)){const s=raw(W,a),sub=s.replace(/\$/g,"").replace(/([A-Z])(\d+)/g,(m,c,r)=>fmt(v(c+r)));
+      out.innerHTML=steps([`<b>${L(W,a)}</b> е формула: <code>${E(s)}</code>`,`Синьо – клетките, от които зависи: ${refs(s).map(x=>`<b class="lk-r">${x}</b>`).join(", ")}.`,`Сметката: ${E(sub.slice(1))} = <b class="lk-res">${fmt(v(a))}</b>`])}
+    else{const d=cellsB(W).filter(x=>dep(W,x,a));out.innerHTML=steps([`<b>${L(W,a)}</b> е входна клетка (число): ${E(raw(W,a))}.`,d.length?`От нея зависят: ${d.map(x=>`<b class="lk-i">${L(W,x)}</b>`).join(", ")}. Сменете числото и вижте как се променят.`:"От нея не зависи нито една формула."])}};
+  const commit=td=>{const a=td.dataset.a,t=td.textContent.trim().replace(",",".");if(!NUM.test(t)||t===raw(W,a)){draw(true);return}
+    const snap=()=>{const v=calc(W,{}),o={};cellsB(W).forEach(x=>o[x]=v(x));return o},b0=snap(),p=RC(a);W.data[p[0]][p[1]]=t;const b1=snap(),before=x=>b0[x],after=x=>b1[x],ch=cellsB(W).filter(x=>isF(W,x)&&before(x)!==after(x));
+    st.sel=a;st.cls={[a]:["key"]};ch.forEach(x=>st.cls[x]=["res"]);draw(true);ch.forEach(x=>{const c=el.querySelector(`td[data-a="${x}"]`);c&&c.classList.add("chg")});
+    out.innerHTML=steps([`Сменихте <b class="lk-v">${L(W,a)}</b> на ${t}.`,ch.length?`Excel преизчисли веднага: `+ch.map(x=>`${L(W,x)}: ${fmt(before(x))} → <b class="lk-res">${fmt(after(x))}</b>`).join("; ")+".":"Нито една формула не зависи от тази клетка."])};
+  draw()}
+
+/* ---------- 2. сценарии ---------- */
+function scen(el,W){const st={over:{},cls:{},sel:null,on:-1},id=el.id;
+  const right=`<div class="lk-dlgt">Scenario Manager (Диспечер на сценарии)</div><div class="lk-dlgb"><div class="lk-scl"></div>
+    <div class="lk-row"><button class="lk-go" type="button" data-b="show">Show (Покажи)</button><button class="lk-go gh" type="button" data-b="sum">Summary (Обобщение)</button></div>
+    <details class="lk-add"><summary>Add (Добави) – свой сценарий</summary><div class="lk-grid3">${inp(id,"nm","Име","Мой")}${W.ch.map(a=>inp(id,a,L(W,a),raw(W,a))).join("")}</div><button class="lk-go gh" type="button" data-b="add" style="margin:4px 0 10px">Добави сценария</button></details></div>`;
+  const {lf,out}=shell(el,W,W.h||"Симулатор: сценарии",right),list=el.querySelector(".lk-scl");
+  const draw=()=>{lf.innerHTML=fbar(W,st.sel)+tbl(W,st)+LEGM;bindCells(el,W,st,draw)};
+  const drawList=()=>{list.innerHTML=W.sc.map(([n,o],i)=>`<button type="button" data-i="${i}" class="${i===st.on?"on":""}"><span><b>${E(n)}</b></span><small>${W.ch.map(a=>`${a} = ${o[a]}`).join(", ")}</small></button>`).join("");
+    list.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{st.on=+b.dataset.i;drawList()}))};
+  const show=()=>{if(st.on<0){out.innerHTML='<div class="lk-msg er">Изберете сценарий от списъка.</div>';return}const [n,o]=W.sc[st.on],v0=calc(W,st.over);
+    st.over=Object.assign({},o);const v=calc(W,st.over);st.cls={};W.ch.forEach(a=>st.cls[a]=["key"]);W.rc.forEach(a=>st.cls[a]=["res"]);st.sel=W.rc[0];draw();
+    out.innerHTML=steps([`Show слага стойностите на сценария „${E(n)}“ във входните клетки: `+W.ch.map(a=>`<b class="lk-v">${a} = ${o[a]}</b>`).join(", ")+".",
+      "Формулите се преизчисляват: "+W.rc.map(a=>`${L(W,a)}: ${fmt(v0(a))} → <b class="lk-res">${fmt(v(a))}</b>`).join("; ")+"."])};
+  const sum=()=>{const cur=calc(W,st.over),vs=W.sc.map(([,o])=>calc(W,o));
+    let h='<div class="lk-sub">Нов лист „Scenario Summary“</div><div class="lk-tw"><table class="lk-t lk-sum"><tr><th></th><th>Текущи</th>'+W.sc.map(([n])=>`<th>${E(n)}</th>`).join("")+"</tr>";
+    h+=`<tr class="g"><td colspan="${W.sc.length+2}">Changing Cells (променящи се клетки)</td></tr>`+W.ch.map(a=>`<tr><td>${E(lab(W,a)||a)}</td><td>${fmt(cur(a))}</td>`+W.sc.map(([,o])=>`<td class="sc">${o[a]}</td>`).join("")+"</tr>").join("");
+    h+=`<tr class="g"><td colspan="${W.sc.length+2}">Result Cells (резултатни клетки)</td></tr>`+W.rc.map(a=>{const xs=vs.map(v=>v(a)),mn=Math.min(...xs),mx=Math.max(...xs);
+      return `<tr><td><b>${E(lab(W,a)||a)}</b></td><td>${fmt(cur(a))}</td>`+xs.map(x=>`<td class="${x===mn?"res":x===mx?"bad":"pt"}">${fmt(x)}</td>`).join("")+"</tr>"}).join("");
+    out.innerHTML=h+'</table></div><p class="lk-note">Зелено – най-малката, червено – най-голямата стойност на резултата. Summary не променя листа – прави нов лист с таблица за сравнение.</p>'};
+  el.querySelector('[data-b="show"]').addEventListener("click",show);el.querySelector('[data-b="sum"]').addEventListener("click",sum);
+  el.querySelector('[data-b="add"]').addEventListener("click",()=>{const g=k=>el.querySelector(`[data-a="${k}"]`).value.trim().replace(",","."),o={},nm=g("nm")||"Мой";
+    for(const a of W.ch){if(!NUM.test(g(a))){out.innerHTML=`<div class="lk-msg er">Стойността за ${a} трябва да е число.</div>`;return}o[a]=+g(a)}
+    W.sc.push([nm,o]);st.on=W.sc.length-1;drawList();out.innerHTML=`<div class="lk-msg ok">Сценарият „${E(nm)}“ е добавен – натиснете Show или Summary.</div>`});
+  drawList();draw()}
+
+/* ---------- 3. Goal Seek ---------- */
+function seek(W,base,set,by,t){const f=x=>calc(W,Object.assign({},base,{[by]:x}))(set)-t,tries=[];let x0=+calc(W,base)(by),y0=f(x0);tries.push([x0,y0+t]);
+  if(Math.abs(y0)<1e-9)return{ok:true,x:x0,tries};let x1=x0?x0*1.1:1,y1=f(x1);tries.push([x1,y1+t]);
+  for(let i=0;i<60&&Math.abs(y1)>1e-9;i++){if(y1===y0||!isFinite(y1))break;const x2=x1-y1*(x1-x0)/(y1-y0);x0=x1;y0=y1;x1=x2;y1=f(x1);tries.push([x1,y1+t])}
+  return{ok:isFinite(y1)&&Math.abs(y1)<1e-6,x:x1,tries}}
+function gs(el,W){const id=el.id,M=W.models||[{name:"",data:W.data}],st={over:{},cls:{},sel:null,m:0};let run=0;
+  const opts=(pre)=>(pre?[["","?"]]:[]).concat(cellsB(W).map(a=>[a,L(W,a)]));const a=W.ex?{set:"",to:"",by:""}:Object.assign({},W.a||M[0].a);
+  const right=(M.length>1?sel(id,"m","Модел",M.map((m,i)=>[i,m.name]),0):"")+`<div class="lk-dlgt">Goal Seek (Търсене на цел)</div><div class="lk-dlgb"><div class="lk-fs"></div></div>
+    <button class="lk-go" type="button">${W.ex?"Провери отговора":"OK – търси"}</button>`;
+  const {lf,out}=shell(el,W,W.h||"Симулатор: Goal Seek",right),fs=el.querySelector(".lk-fs");
+  const fields=()=>{fs.innerHTML=sel(id,"set","Set cell (клетката с резултата – формула)",opts(W.ex),a.set,"i")+inp(id,"to","To value (желаният резултат)",a.to,"v")+sel(id,"by","By changing cell (коя входна клетка да се смени)",opts(W.ex),a.by,"r");
+    fs.querySelectorAll("[data-a]").forEach(x=>x.addEventListener(x.tagName==="SELECT"?"change":"input",()=>{a[x.dataset.a]=x.value;run++;st.over={};st.cls={};draw();out.innerHTML=""}))};
+  const draw=()=>{lf.innerHTML=fbar(W,st.sel)+tbl(W,st)+'<div class="lk-lg"><span><i class="key"></i>By changing cell – сменя се</span><span><i class="res"></i>Set cell – резултатът</span><span><i class="rg"></i>от тези клетки зависи</span></div>';bindCells(el,W,st,draw)};
+  if(M.length>1)el.querySelector(`[data-a="m"]`).addEventListener("change",e=>{W.data=M[+e.target.value].data;st.m=+e.target.value;W.a=M[st.m].a||{};Object.assign(a,W.ex?{}:W.a);run++;st.over={};st.cls={};st.sel=null;fields();draw();out.innerHTML=""});
+  if(M.length>1){W.data=M[0].data}
+  const go=async()=>{const my=++run,to=String(a.to).trim().replace(",","."),bad=m=>{out.innerHTML=`<div class="lk-msg no">${m}</div>`};
+    if(!a.set||!a.by||to===""){bad("Попълнете трите полета.");return}
+    if(!isF(W,a.set)){bad(`Excel: „Cell must contain a formula.“ (Клетката трябва да съдържа формула.) – ${a.set} е число, а в Set cell се посочва клетката с <b>резултата</b>.`);st.cls={[a.set]:["bad"]};draw();return}
+    if(isF(W,a.by)){bad(`Excel: „Cell must contain a value.“ (Клетката трябва да съдържа стойност.) – ${a.by} е формула, а By changing cell трябва да е <b>входна</b> клетка с число.`);st.cls={[a.by]:["bad"]};draw();return}
+    if(!NUM.test(to)){bad("Excel: „Invalid value.“ – в To value се пише число.");return}
+    const T=+to,r=seek(W,{},a.set,a.by,T),orig=raw(W,a.by),L0=[`Set cell <b class="lk-i">${L(W,a.set)}</b> трябва да стане <b class="lk-v">${fmt(T)}</b>, като се сменя само <b class="lk-r">${L(W,a.by)}</b>.`];
+    if(!dep(W,a.set,a.by))L0.push(`Формулата в ${a.set} не зависи от ${a.by} – каквото и да се сложи там, резултатът не се променя.`);
+    out.innerHTML=steps(L0.concat(["Excel пробва стойности една след друга:"]));const ol=out.querySelector("ol");
+    for(let i=0;i<r.tries.length&&i<8;i++){if(run!==my)return;const [x,y]=r.tries[i];st.over={[a.by]:x};st.cls={[a.by]:["tmp"],[a.set]:[Math.abs(y-T)<1e-6?"res":"dv"]};st.sel=a.set;draw();
+      ol.insertAdjacentHTML("beforeend",`<li>Опит ${i+1}: ${a.by} = <b>${fmt3(x)}</b> → ${a.set} = <b>${fmt(y)}</b> ${Math.abs(y-T)<1e-6?"✔":y>T?"(повече от "+fmt(T)+")":"(по-малко от "+fmt(T)+")"}</li>`);await wait(450)}
+    if(run!==my)return;
+    const v=calc(W,{[a.by]:r.x});const stat=r.ok?`<div class="lk-stat"><b>Goal Seek Status</b>Goal Seeking with Cell ${a.set} found a solution. (Намерено е решение.)<br>Target value: ${fmt(T)} · Current value: ${fmt(v(a.set))}</div>`
+      :`<div class="lk-stat"><b>Goal Seek Status</b>Goal Seeking with Cell ${a.set} may not have found a solution. (Може да не е намерено решение.)</div>`;
+    st.over=r.ok?{[a.by]:r.x}:{};st.cls=r.ok?{[a.by]:["key"],[a.set]:["res"]}:{};draw();
+    let msg="";if(W.ex){const ok=a.set===W.a.set&&a.by===W.a.by&&Math.abs(T-+W.a.to)<1e-9;
+      msg=ok?`<div class="lk-msg ok">✔ Вярно! ${W.okmsg||""}</div>`:`<div class="lk-msg no">✘ Не е вярно. `+(a.set!==W.a.set?"Set cell трябва да е клетката с резултата, за който е въпросът. ":"")+(Math.abs(T-+W.a.to)>1e-9?"To value е числото, което искаме да получим. ":"")+(a.by!==W.a.by?"By changing cell трябва да е входната клетка, която търсим. ":"")+"</div>"}
+    out.insertAdjacentHTML("afterbegin",msg);out.insertAdjacentHTML("beforeend",stat+(r.ok?`<p>Excel записва в <b class="lk-r">${a.by}</b> стойността <b class="lk-res">${fmt3(r.x)}</b>`+".</p>":"")+(!W.ex&&r.ok?'<div class="lk-row"><button class="lk-go" type="button" data-b="ok">OK – запази</button><button class="lk-go gh" type="button" data-b="cn">Cancel – върни '+E(orig)+"</button></div>":""));
+    const bo=out.querySelector('[data-b="ok"]'),bc=out.querySelector('[data-b="cn"]');
+    if(bo)bo.addEventListener("click",()=>{const p=RC(a.by);W.data[p[0]][p[1]]=String(+r.x.toFixed(6));st.over={};draw();bo.parentNode.outerHTML=`<p class="lk-note">Стойността е записана в ${a.by}.</p>`});
+    if(bc)bc.addEventListener("click",()=>{st.over={};st.cls={};draw();bc.parentNode.outerHTML=`<p class="lk-note">Нищо не е променено – в ${a.by} остава ${E(orig)}.</p>`})};
+  el.querySelector(".lk-p>.lk-go").addEventListener("click",go);fields();draw()}
+
+/* ---------- 4. Data Table ---------- */
+const list=s=>String(s).split(/[;\s]+/).map(x=>x.replace(",",".")).filter(x=>NUM.test(x)).map(Number);
+function dt(el,W){const id=el.id,a=Object.assign({},W.a);if(W.ex){if(W.blank.includes("ci"))a.ci="";if(W.blank.includes("ri"))a.ri=""}
+  const inps=[["","(празно)"]].concat(cellsB(W).filter(x=>!isF(W,x)).map(x=>[x,L(W,x)]));let run=0;
+  const right=(W.ex?"":sel(id,"two","Вид",[["0","с една променлива (стойности в колона)"],["1","с две променливи (колона и ред)"]],a.two||"0")+inp(id,"cv","Стойности в колона D (през ;)",a.cv,"v")+`<div data-w="two">${inp(id,"rv","Стойности в ред 2 (през ;)",a.rv,"v")}</div>`+sel(id,"res","В ъгъла D2 – връзка към резултата",cellsB(W).filter(x=>isF(W,x)).map(x=>["="+x,"="+x+" ("+lab(W,x)+")"]),a.res,"i"))+
+    `<div class="lk-dlgt">Data Table (Таблица с данни)</div><div class="lk-dlgb">${sel(id,"ri","Row input cell (стойностите от реда отиват в…)",inps,a.ri,"m")}${sel(id,"ci","Column input cell (стойностите от колоната отиват в…)",inps,a.ci,"r")}</div>
+    <button class="lk-go" type="button">${W.ex?"Провери отговора":"OK – попълни таблицата"}</button>`;
+  const {lf,out}=shell(el,W,W.h||"Симулатор: Data Table",right),st={over:{},cls:{},sel:null};let D=null;
+  const vis=()=>{const w=el.querySelector('[data-w="two"]');if(w)w.hidden=String(a.two)!=="1"};
+  const dtab=()=>{const cv=list(a.cv),rv=String(a.two)==="1"?list(a.rv):[],nc=Math.max(1,rv.length),Lr=COL(3);let h=`<div class="lk-sub">Таблицата с данни (D2:${COL(3+nc)}${cv.length+2})</div><div class="lk-tw"><table class="lk-t"><tr><th></th>`;
+    for(let c=0;c<=nc;c++)h+=`<th>${COL(3+c)}</th>`;h+="</tr>";const v=calc(W,{}),res=String(a.res).slice(1);
+    h+=`<tr><th>2</th><td class="cor" title="${E(a.res)}">${E(a.res)} → ${fmt(v(res))}</td>`+(rv.length?rv.map((x,j)=>`<td class="n sc" data-d="h,${j}">${fmt(x)}</td>`).join(""):`<td class="h">${E(lab(W,res))}</td>`)+"</tr>";
+    cv.forEach((x,i)=>{h+=`<tr><th>${i+3}</th><td class="n sc">${fmt(x)}</td>`;for(let j=0;j<nc;j++){const k=D&&D[i]&&D[i][j];h+=`<td class="n ${k?k[1]:""}" data-d="${i},${j}">${k?E(k[0]):""}</td>`}h+="</tr>"});
+    return h+"</table></div>"};
+  const draw=()=>{lf.innerHTML=fbar(W,st.sel)+tbl(W,st)+dtab()+'<div class="lk-lg"><span><i class="sc"></i>стойностите, които се пробват</span><span><i class="key"></i>input cell – там се слагат временно</span><span><i class="res"></i>резултатът</span></div>';bindCells(el,W,st,draw)};
+  el.querySelectorAll(".lk-p [data-a]").forEach(x=>x.addEventListener(x.tagName==="SELECT"?"change":"input",()=>{a[x.dataset.a]=x.value;run++;D=null;st.over={};st.cls={};vis();draw();out.innerHTML=""}));
+  el.querySelector(".lk-p>.lk-go").addEventListener("click",async()=>{const my=++run,two=String(a.two)==="1",cv=list(a.cv),rv=two?list(a.rv):[],res=String(a.res).slice(1),no=m=>{out.innerHTML=`<div class="lk-msg no">${m}</div>`};
+    if(!cv.length||(two&&!rv.length)){no("Напишете стойностите, разделени с ;.");return}
+    if(!two&&!a.ci){no(a.ri?"✘ Стойностите са в <b>колона</b> D – попълва се <b>Column input cell</b>. Row input cell е за стойности, подредени в ред.":"Попълнете Column input cell – клетката, в която Excel да слага стойностите от колоната.");return}
+    if(!two&&a.ri){no("✘ За таблица с една променлива се попълва само едното поле – Column input cell. Row input cell остава празно.");return}
+    if(two&&(!a.ri||!a.ci)){no("За таблица с две променливи се попълват и двете полета: Row input cell – за стойностите в ред 2, Column input cell – за стойностите в колона D.");return}
+    const want=W.ex?(two?(a.ri===W.a.ri&&a.ci===W.a.ci):(a.ci===W.a.ci)):true;
+    D=cv.map(()=>[]);const L0=[`Excel взима всяка стойност от колона D и я слага <b>временно</b> в Column input cell <b class="lk-r">${L(W,a.ci)}</b>`+(two?`, а стойността от ред 2 – в Row input cell <b class="lk-m">${L(W,a.ri)}</b>`:"")+`. После записва какво става в <b class="lk-i">${L(W,res)}</b>.`];
+    out.innerHTML=steps(L0);const ol=out.querySelector("ol");let n=0;
+    for(let i=0;i<cv.length;i++)for(let j=0;j<(two?rv.length:1);j++){if(run!==my)return;const o={[a.ci]:cv[i]};if(two)o[a.ri]=rv[j];const y=calc(W,o)(res);
+      st.over=o;st.cls={[a.ci]:["tmp"],[res]:["res"]};if(two)st.cls[a.ri]=["tmp"];st.sel=res;D[i][j]=[fmt(y),"res"];if(i||j)D.forEach(r=>r.forEach(c=>{if(c&&c!==D[i][j])c[1]="pt"}));draw();
+      if(n<2)ol.insertAdjacentHTML("beforeend",`<li>${a.ci} = <b>${fmt(cv[i])}</b>${two?`, ${a.ri} = <b>${fmt(rv[j])}</b>`:""} → ${res} = <b>${fmt(y)}</b> – записва се в ${COL(4+j)}${i+3}.</li>`);
+      else if(n===2)ol.insertAdjacentHTML("beforeend","<li>…и така за всяка стойност.</li>");n++;await wait(two?260:380)}
+    if(run!==my)return;st.over={};st.cls={};D.forEach(r=>r.forEach(c=>c&&(c[1]=want?"pt":"bad")));draw();
+    ol.insertAdjacentHTML("beforeend",`<li>Накрая входните клетки са <b>както преди</b> – Excel не ги променя. В таблицата е формулата <code>{=TABLE(${two?a.ri:""};${a.ci})}</code>.</li>`);
+    if(W.ex)out.insertAdjacentHTML("afterbegin",want?`<div class="lk-msg ok">✔ Вярно! ${W.okmsg||""}</div>`:`<div class="lk-msg no">✘ Не е вярно. Стойностите от ${two?"реда и колоната":"колоната"} се слагат в грешна клетка – затова числата в таблицата (червено) не отговарят на въпроса.</div>`)});
+  vis();draw()}
+
+/* ---------- 5. упражнение: какво ще покаже сценарият ---------- */
+function scx(el,W){const st={over:{},cls:{},sel:null},[n,o]=W.sc,want=calc(W,o)(W.rc);
+  const {lf,out}=shell(el,W,"",`<p>Сценарий „${E(n)}“: ${Object.keys(o).map(a=>`<b class="lk-v">${a} = ${o[a]}</b>`).join(", ")}</p><div class="lk-f"><label for="${el.id}-r">Колко ще бъде ${E(L(W,W.rc))}?</label><input id="${el.id}-r" class="lk-in res" style="width:100%" autocomplete="off" inputmode="decimal"></div><button class="lk-go" type="button">Провери отговора</button>`);
+  const draw=()=>{lf.innerHTML=fbar(W,st.sel)+tbl(W,st)+LEGM;bindCells(el,W,st,draw)};const i=el.querySelector("input");
+  const go=()=>{const u=i.value.trim().replace(",",".");if(!NUM.test(u)){out.innerHTML='<div class="lk-msg er">Напишете число.</div>';return}
+    const ok=Math.abs(+u-want)<0.01;st.over=o;st.cls={};Object.keys(o).forEach(a=>st.cls[a]=["key"]);st.cls[W.rc]=[ok?"res":"bad"];st.sel=W.rc;draw();const v=calc(W,o);
+    out.innerHTML=(ok?`<div class="lk-msg ok">✔ Вярно!</div>`:`<div class="lk-msg no">✘ Не е вярно – вижте сметката.</div>`)+steps(cellsB(W).filter(a=>isF(W,a)).map(a=>`${L(W,a)}: <code>${E(raw(W,a))}</code> = ${E(raw(W,a).slice(1).replace(/\$/g,"").replace(/([A-Z])(\d+)/g,(m,c,r)=>fmt(v(c+r))))} = <b${a===W.rc?' class="lk-res"':""}>${fmt(v(a))}</b>`))};
+  el.querySelector(".lk-go").addEventListener("click",go);i.addEventListener("keydown",e=>{if(e.key==="Enter")go()});draw()}
+
+/* ---------- 6. Кой инструмент? ---------- */
+function pick(el,W){const T=W.tools||["Scenario Manager","Goal Seek","Data Table"];
+  el.innerHTML=`<div class="lk-box ex one"><div><div class="lk-hd">${E(W.title||"Кой инструмент?")}<small class="e">Упражнение</small></div><p class="q" style="font-weight:700;color:#1e3a8a">${W.q||""}</p><div class="lk-pk">`+
+    W.qs.map(([q],i)=>`<div data-i="${i}"><p>${i+1}. ${q}</p><div class="lk-row">${T.map((t,j)=>`<button type="button" data-j="${j}">${E(t)}</button>`).join("")}</div><div class="o"></div></div>`).join("")+"</div></div></div>";
+  el.querySelectorAll(".lk-pk>div").forEach(d=>{const [,k,why]=W.qs[+d.dataset.i];d.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const j=+b.dataset.j;
+    d.querySelectorAll("button").forEach(x=>x.className="");b.className=j===k?"ok":"no";
+    d.querySelector(".o").innerHTML=j===k?`<div class="lk-msg ok">✔ Вярно! ${why}</div>`:`<div class="lk-msg no">✘ Не е вярно. Опитайте пак.</div>`}))})}
+
+const K={model,sc:scen,gs,dt,scx,pick},C=window.LKW||{};
+for(const id in C){const el=document.getElementById(id);if(el&&K[C[id].k])K[C[id].k](el,C[id])}
+})();
+
+/* Щракване върху част от формулата: оцветява в таблицата какво означава тази част */
+(function(){
+const NUM=/^-?\d+([.,]\d+)?$/,E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const C2N=s=>[...s].reduce((n,ch)=>n*26+ch.charCodeAt(0)-64,0),N2C=n=>{let s="";while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=(n-m-1)/26}return s};
+const REF=/(?:'[^']*'!|[A-Za-zА-Яа-я_0-9.]+!)?\$?([A-Z]{1,2})\$?(\d+)(?::\$?([A-Z]{1,2})\$?(\d+))?/g;
+/* ---------- разбор на формулата ---------- */
+function parse(s){let i=0;
+  function args(){const out=[];let cur=[],buf="",p=0;const fl=()=>{if(buf){cur.push(buf);buf=""}};
+    while(i<s.length){const c=s[i];
+      if(c==='"'){let j=s.indexOf('"',i+1);if(j<0)j=s.length-1;buf+=s.slice(i,j+1);i=j+1;continue}
+      if(c==="'"){let j=s.indexOf("'",i+1);if(j<0)j=s.length-1;buf+=s.slice(i,j+1);i=j+1;continue}
+      const m=/[A-Za-z]/.test(c)&&!/[A-Za-z0-9.$!:]/.test(s[i-1]||"")?s.slice(i).match(/^([A-Za-z][A-Za-z0-9.]*)\(/):null;
+      if(m){fl();i+=m[0].length;cur.push({fn:m[1].toUpperCase(),a:args()});continue}
+      if(c==="("){p++;buf+=c;i++;continue}
+      if(c===")"){if(p>0){p--;buf+=c;i++;continue}fl();out.push(cur);i++;return out}
+      if(c===";"&&p===0){fl();out.push(cur);cur=[];i++;continue}
+      buf+=c;i++}
+    fl();out.push(cur);return out}
+  return args()[0]||[]}
+const txt=a=>a.map(x=>typeof x==="string"?x:x.fn+"("+x.a.map(txt).join(";")+")").join("");
+const KNOWN=/^(VLOOKUP|HLOOKUP|LOOKUP|XLOOKUP|MATCH|INDEX|SUMIFS|COUNTIFS|AVERAGEIFS|MAXIFS|MINIFS|SUMIF|COUNTIF|SORT|FILTER|UNIQUE|SUMPRODUCT|AVERAGE|MEDIAN|MODE\.SNGL|MIN|MAX|COUNT|STDEV\.S|STDEV\.P|VAR\.S|RANK\.EQ|LARGE|SMALL|QUARTILE\.INC|PERCENTILE\.INC|TRIMMEAN|FREQUENCY|CORREL|FORECAST\.LINEAR|SLOPE)$/;
+function html(nodes){return nodes.map(x=>typeof x==="string"?E(x):call(x)).join("")}
+function call(x){const A=x.a.map(a=>txt(a).trim());
+  return `<span class="fc" data-f="${x.fn}" data-a="${E(JSON.stringify(A)).replace(/"/g,"&quot;")}">${x.fn}(`+x.a.map((a,k)=>{
+    if(a.every(y=>typeof y==="string")){const t=txt(a),l=t.match(/^\s*/)[0],r=t.match(/\s*$/)[0],m=t.trim();
+      if(!KNOWN.test(x.fn)&&!/[A-Z]{1,2}\$?\d/.test(m.replace(/"[^"]*"/g,"")))return E(t);
+      return E(l)+(m?`<span class="fa" data-i="${k}" title="Щракнете – вижте в таблицата">${E(m)}</span>`:"")+E(r)}
+    return html(a)}).join(";")+")</span>"}
+
+/* ---------- таблицата ---------- */
+function sheetMap(tb){const rows=[...tb.rows],let_=[...rows[0].cells].slice(1).map(c=>c.textContent.trim());
+  const M={},R=[];rows.slice(1).forEach(tr=>{const cs=[...tr.cells],rn=+cs[0].textContent.trim();R.push(rn);cs.slice(1).forEach((td,j)=>{if(let_[j])M[let_[j]+rn]=td})});
+  return{tb,M,cols:let_.map(C2N),rows:R}}
+function cellsOf(S,t){const L=[];String(t).replace(/"[^"]*"/g,"").replace(REF,(m,a,b,c,d)=>{if(/!/.test(m))return m;const c1=C2N(a),r1=+b,c2=c?C2N(c):c1,r2=d?+d:r1;
+  for(let r=Math.min(r1,r2);r<=Math.max(r1,r2);r++)for(let k=Math.min(c1,c2);k<=Math.max(c1,c2);k++){const td=S.M[N2C(k)+r];if(td)L.push({td,r,c:k})}return m});return L}
+function area(t){REF.lastIndex=0;const m=REF.exec(String(t).replace(/"[^"]*"/g,""));REF.lastIndex=0;if(!m||/!/.test(m[0]))return null;
+  const c1=C2N(m[1]),r1=+m[2],c2=m[3]?C2N(m[3]):c1,r2=m[4]?+m[4]:r1;return{c1:Math.min(c1,c2),c2:Math.max(c1,c2),r1:Math.min(r1,r2),r2:Math.max(r1,r2),s:m[0].replace(/\$/g,"")}}
+const val=(S,t)=>{t=String(t).trim();if(/^".*"$/.test(t))return t.slice(1,-1);const a=/^\$?[A-Z]{1,2}\$?\d+$/.test(t)?area(t):null;
+  if(a){const td=S.M[N2C(a.c1)+a.r1];return td?td.textContent.trim():null}return t};
+const eq=(x,v)=>NUM.test(x)&&NUM.test(v)?+x.replace(",",".")===+v.replace(",","."):x.localeCompare(v,"bg",{sensitivity:"base"})===0;
+const cell=(S,c,r)=>S.M[N2C(c)+r];
+const ord=(n,f)=>n+"-"+(n===1?(f?"ва":"ви"):n===2?(f?"ра":"ри"):n===7||n===8?(f?"ма":"ми"):(f?"та":"ти"));
+function crit(c){let s=String(c).trim();if(/^".*"$/.test(s))s=s.slice(1,-1);const m=s.match(/^(>=|<=|<>|>|<|=)?(.*)$/),op=m[1]||"=",v=m[2].replace(/^"|"$/g,"");
+  return x=>{if(NUM.test(v)){if(!NUM.test(x))return op==="<>";const a=+x,b=+v;return op==="="?a===b:op==="<>"?a!==b:op===">"?a>b:op==="<"?a<b:op===">="?a>=b:a<=b}
+    const e=x.localeCompare(v,"bg",{sensitivity:"base"})===0;return op==="<>"?!e:e}}
+/* търсене в първата колона/ред: точно или последното <= (приблизително) */
+function seek(S,ar,v,byRow,approx){if(!ar||v==null)return null;const L=[];
+  if(byRow)for(let c=ar.c1;c<=ar.c2;c++)L.push([cell(S,c,ar.r1),c]);else for(let r=ar.r1;r<=ar.r2;r++)L.push([cell(S,ar.c1,r),r]);
+  let hit=null;L.forEach(([td,k])=>{if(!td)return;const x=td.textContent.trim();
+    if(approx){if(NUM.test(x)&&NUM.test(v)&&+x<=+v)hit=[td,k]}else if(!hit&&eq(x,v))hit=[td,k]});return hit}
+const NAMES={VLOOKUP:["търсена стойност","табличен масив – къде търсим","номер на колона – откъде връщаме","начин на търсене"],
+  HLOOKUP:["търсена стойност","табличен масив – къде търсим","номер на ред – откъде връщаме","начин на търсене"],
+  LOOKUP:["търсена стойност","вектор за търсене","вектор на резултатите"],XLOOKUP:["търсена стойност","къде търсим","откъде връщаме","ако няма"],
+  MATCH:["търсена стойност","къде търсим","вид на съвпадението"],INDEX:["област","номер на ред","номер на колона"]};
+const STW={AVERAGE:"средното",MEDIAN:"медианата",MIN:"най-малкото",MAX:"най-голямото",COUNT:"броят на числата",STDEV:"",TRIMMEAN:"средното без крайните стойности","STDEV.S":"стандартното отклонение (извадка)","STDEV.P":"стандартното отклонение (цялата съвкупност)","VAR.S":"дисперсията","MODE.SNGL":"модата – най-честото число",LARGE:"k-тото по големина",SMALL:"k-тото най-малко","QUARTILE.INC":"квартилът","PERCENTILE.INC":"перцентилът","RANK.EQ":"мястото",FREQUENCY:"честотата",CORREL:"корелацията","FORECAST.LINEAR":"прогнозата",SLOPE:"наклонът"};
+function explain(S,fn,A,k){const on=[],no=(cl,L)=>L.forEach(x=>on.push([x.td,cl]));const t=A[k];let n="";
+  const nm=(NAMES[fn]||[])[k],lab=nm?`<b>${E(t)}</b> – ${nm}`:`<b>${E(t)}</b>`;
+  if(fn==="VLOOKUP"||fn==="HLOOKUP"){const H=fn==="HLOOKUP",ar=area(A[1]),v=val(S,A[0]),approx=A[3]==null||/^(TRUE|1)$/i.test(A[3]);
+    const hit=seek(S,ar,v,H,approx),idx=+A[2];
+    const line=(L,cl)=>{if(!ar)return;if(H)for(let c=ar.c1;c<=ar.c2;c++){const td=cell(S,c,L);td&&on.push([td,cl])}else for(let r=ar.r1;r<=ar.r2;r++){const td=cell(S,L,r);td&&on.push([td,cl])}};
+    if(k===0){if(ar)line(H?ar.r1:ar.c1,"hl-r");if(hit)on.push([hit[0],"hl-v"]);no("hl-v",cellsOf(S,t));
+      n=`${lab}. Търси се в ${H?"първия ред":"първата колона"} на ${E(A[1])}`+(v!=null&&!/^"/.test(t)&&t!==v?` (в ${E(t)} е „${E(v)}“)`:"")+(hit?` – ${approx&&!eq(hit[0].textContent.trim(),v)?"най-близката по-малка стойност е":"намерена"} ${H?"в колона "+N2C(hit[1]):"на ред "+hit[1]}.`:v==null?".":" – няма я в таблицата.")}
+    else if(k===1){no("hl-r",cellsOf(S,t));if(ar)line(H?ar.r1:ar.c1,"hl-v");n=`${lab}. В ${H?"първия му ред (ред "+(ar&&ar.r1)+")":"първата му колона ("+(ar&&N2C(ar.c1))+")"} се търси, от другите се връща.`}
+    else if(k===2&&ar&&idx>=1){const L=H?ar.r1+idx-1:ar.c1+idx-1;line(L,"hl-i");let res="";
+      if(hit){const td=H?cell(S,hit[1],L):cell(S,L,hit[1]);if(td){on.push([td,"hl-res"]);res=` На реда на намерената стойност това е <b>${E(td.textContent.trim())}</b>.`}}
+      const hd=H?cell(S,ar.c1,L):cell(S,L,ar.r1-1)||cell(S,L,ar.r1);
+      n=`${lab}: ${ord(idx,!H)} ${H?"ред":"колона"} на ${E(A[1])}, броено от началото на областта → ${H?"ред "+L:"колона "+N2C(L)}`+(hd&&!H?` („${E(hd.textContent.trim())}“)`:"")+"."+res}
+    else if(k===3){if(hit)on.push([hit[0],"hl-v"]);n=/^(FALSE|0)$/i.test(t)?`<b>${E(t)}</b> – точно съвпадение: ако стойността я няма, резултатът е #N/A.`:`<b>${E(t)}</b> – приблизително: взима най-близката по-малка стойност; ${H?"първият ред":"първата колона"} трябва да е сортиран(а) възходящо.`}}
+  else if(fn==="LOOKUP"||fn==="XLOOKUP"||fn==="MATCH"){const ar=area(A[1]),v=val(S,A[0]),byRow=ar&&ar.r1===ar.r2&&ar.c1!==ar.c2;
+    const hit=seek(S,ar,v,byRow,fn==="LOOKUP"||(fn==="MATCH"&&A[2]!=null&&A[2]!=="0"));
+    if(k===0){no("hl-r",cellsOf(S,A[1]));if(hit)on.push([hit[0],"hl-v"]);no("hl-v",cellsOf(S,t));n=`${lab}`+(hit?` – намерена ${byRow?"в колона "+N2C(hit[1]):"на ред "+hit[1]}.`:".")}
+    else if(k===1){no("hl-r",cellsOf(S,t));if(hit)on.push([hit[0],"hl-v"]);n=lab+".";
+      if(fn==="MATCH"&&hit&&ar)n+=` Стойността е на <b>${(byRow?hit[1]-ar.c1:hit[1]-ar.r1)+1}</b>-о място в областта – това връща MATCH.`}
+    else if(k===2&&fn!=="MATCH"){const b=area(t);no("hl-i",cellsOf(S,t));if(hit&&ar&&b){const pos=byRow?hit[1]-ar.c1:hit[1]-ar.r1,bR=b.r1===b.r2&&b.c1!==b.c2,td=bR?cell(S,b.c1+pos,b.r1):cell(S,b.c1,b.r1+pos);
+        if(td){on.push([td,"hl-res"]);n=`${lab}. На същото място е <b>${E(td.textContent.trim())}</b> – това е резултатът.`}}if(!n)n=lab+"."}
+    else n=fn==="MATCH"?`<b>${E(t)}</b> – ${t==="0"?"точно съвпадение":"приблизително съвпадение (сортирани данни)"}.`:lab+"."}
+  else if(fn==="INDEX"){const ar=area(A[0]),r=+A[1],c=A[2]==null?1:+A[2];
+    if(k===0)no("hl-r",cellsOf(S,t));
+    if(ar&&r>=1){const one=ar.c1===ar.c2,R=ar.r1+r-1,C=ar.c1+c-1;
+      if(k===1){for(let q=ar.c1;q<=ar.c2;q++){const td=cell(S,q,R);td&&on.push([td,"hl-i"])}}
+      if(k===2){for(let q=ar.r1;q<=ar.r2;q++){const td=cell(S,C,q);td&&on.push([td,"hl-i"])}}
+      const td=cell(S,C,R);if(td)on.push([td,"hl-res"]);
+      n=`${lab}`+(k===0?".":k===1?`: ${ord(r,false)} ред на областта → ред ${R}.`:`: ${ord(c,true)} колона на областта → колона ${N2C(C)}.`)+(td?` В пресечната клетка е <b>${E(td.textContent.trim())}</b>.`:"")}
+    else n=lab+"."}
+  else if(/^(SUM|COUNT|AVERAGE|MAX|MIN)IFS$/.test(fn)||fn==="SUMIF"||fn==="COUNTIF"){
+    const cnt=fn.startsWith("COUNT"),sumif=fn==="SUMIF"||fn==="COUNTIF",pairs=[];
+    if(sumif)pairs.push([A[0],A[1]]);else for(let j=cnt?0:1;j+1<A.length;j+=2)pairs.push([A[j],A[j+1]]);
+    const sr=fn==="SUMIF"?area(A[2]||A[0]):cnt?null:area(A[0]);
+    const isCritR=sumif?k===0:cnt?k%2===0:k%2===1&&k>0,isCrit=sumif?k===1:cnt?k%2===1:k%2===0&&k>0;
+    const ok=r=>pairs.every(([ra,cv])=>{const a=area(ra);if(!a)return true;const td=cell(S,a.c1,a.r1+r);return td&&crit(cv)(td.textContent.trim())});
+    const base=area(pairs[0]&&pairs[0][0]),nR=base?base.r2-base.r1+1:0,good=[];for(let r=0;r<nR;r++)if(ok(r))good.push(r);
+    if(isCritR){no("hl-r",cellsOf(S,t));n=`<b>${E(t)}</b> – колоната, в която се проверява условието ${E(A[sumif?1:k+1])}.`}
+    else if(isCrit){const ra=area(A[sumif?0:k-1]);let y=0;if(ra)for(let r=ra.r1;r<=ra.r2;r++){const td=cell(S,ra.c1,r);if(!td)continue;const g=crit(t)(td.textContent.trim());if(g)y++;on.push([td,g?"hl-v":"hl-no"])}
+      n=`<b>${E(t)}</b> – условието: отговарят ${y} ${y===1?"клетка":"клетки"} (жълто), останалите не (червено).`}
+    else if(sr&&(k===0||fn==="SUMIF"&&k===2)){const v=[];for(let r=sr.r1;r<=sr.r2;r++){const td=cell(S,sr.c1,r);if(!td)continue;const g=good.includes(r-sr.r1);on.push([td,g?"hl-res":"hl-i"]);if(g)v.push(td.textContent.trim())}
+      n=`<b>${E(t)}</b> – колоната, от която се ${fn.startsWith("SUM")?"сумира":fn.startsWith("AVERAGE")?"пресмята средното":"търси най-"+(fn.startsWith("MAX")?"голямото":"малкото")}. Взимат се само редовете, които отговарят на всички условия: ${v.join(", ")||"няма"}.`}}
+  else if(fn==="UNIQUE"){const seen=[];cellsOf(S,t).forEach(x=>{const v=x.td.textContent.trim(),d=seen.some(y=>eq(y,v));if(!d)seen.push(v);on.push([x.td,d?"hl-no":"hl-v"])});
+    n=`<b>${E(t)}</b> – взима всяка стойност при първата ѝ поява (жълто), повторенията се пропускат (червено): ${seen.map(E).join(", ")}.`}
+  else if(fn==="SORT"){const ar=area(A[0]);if(k===0){no("hl-r",cellsOf(S,t));n=`<b>${E(t)}</b> – таблицата, която се подрежда (изходните данни не се променят).`}
+    else if(k===1&&ar){const C=ar.c1+(+t)-1;for(let r=ar.r1;r<=ar.r2;r++){const td=cell(S,C,r);td&&on.push([td,"hl-i"])}const hd=cell(S,C,ar.r1-1);
+      n=`<b>${E(t)}</b> – подрежда се по ${ord(+t,true)} колона на областта → колона ${N2C(C)}`+(hd?` („${E(hd.textContent.trim())}“)`:"")+"."}
+    else n=`<b>${E(t)}</b> – ${t==="-1"?"низходящо (от голямо към малко)":"възходящо (от малко към голямо, А→Я)"}.`}
+  else if(STW[fn]){const nums=L=>L.filter(x=>NUM.test(x.td.textContent.trim()));
+    if(/^(CORREL|FORECAST\.LINEAR|SLOPE)$/.test(fn)){const fc=fn==="FORECAST.LINEAR",j=fc?k-1:k,isY=fc||fn==="SLOPE"?j===0:j===1;
+      if(fc&&k===0)n=`<b>${E(t)}</b> – стойността на x, за която се прави прогноза.`;
+      else{no(isY?"hl-r":"hl-i",cellsOf(S,t));n=`<b>${E(t)}</b> – ${isY?"стойностите y (това, което се прогнозира / зависи)":"стойностите x (това, от което зависи)"}; ${fn==="CORREL"?"CORREL сравнява двойките x и y":"по двойките (x; y) се прекарва права линия"}.`}}
+    else if(fn==="FREQUENCY"){no(k===0?"hl-r":"hl-i",cellsOf(S,t));n=k===0?`<b>${E(t)}</b> – числата, които се разпределят по интервали.`:`<b>${E(t)}</b> – горните граници на интервалите (≤ граница); резултатът има с 1 число повече – за всичко над последната граница.`}
+    else if(fn==="RANK.EQ"){if(k===0){no("hl-v",cellsOf(S,t));n=`<b>${E(t)}</b> – числото, чието място търсим.`}
+      else if(k===1){no("hl-r",cellsOf(S,t));n=`<b>${E(t)}</b> – всички числа, сред които се класира${/\$/.test(t)?"; с $ областта не се мести при копиране надолу":""}.`}
+      else n=`<b>${E(t)}</b> – ${t==="1"?"възходящо: най-малкото число е 1-во (напр. време в бягане)":"низходящо: най-голямото число е 1-во"}.`}
+    else if(/^(LARGE|SMALL|PERCENTILE\.INC|QUARTILE\.INC|TRIMMEAN)$/.test(fn)&&k===1){const L=nums(cellsOf(S,A[0])),v=L.map(x=>+x.td.textContent.trim()),kk=+t;
+      if(/^(LARGE|SMALL)$/.test(fn)){const srt=v.slice().sort((a,b)=>fn==="LARGE"?b-a:a-b),w=srt[kk-1];L.forEach(x=>on.push([x.td,"hl-r"]));const h=L.find(x=>+x.td.textContent.trim()===w);if(h)on.push([h.td,"hl-res"]);
+        n=`<b>${E(t)}</b> – ${kk}-${kk===1?"вото":kk===2?"рото":kk===7||kk===8?"мото":"тото"} ${fn==="LARGE"?"по големина":"най-малко"} число`+(w!=null?` → <b>${w}</b> (зелено).`:".")}
+      else n=fn==="TRIMMEAN"?`<b>${E(t)}</b> – каква част от стойностите се махат (поравно отгоре и отдолу), преди да се сметне средното.`:fn==="QUARTILE.INC"?`<b>${E(t)}</b> – кой квартил: 0 = най-малкото, 1 = 25%, 2 = медианата, 3 = 75%, 4 = най-голямото.`:`<b>${E(t)}</b> – процентът стойности под търсената граница (0.9 = 90%).`}
+    else{no("hl-r",nums(cellsOf(S,t)));n=`<b>${E(t)}</b> – числата, от които се смята ${STW[fn]}.`}}
+  else{const cs=conds(S,A.join(";"));
+    if(fn==="FILTER"&&k===2){n=`<b>${E(t)}</b> – какво да се покаже, ако нито един ред не отговаря (иначе #CALC!).`}
+    else if(fn==="FILTER"&&k===0){const ar=area(t);let y=0;if(ar)for(let r=ar.r1;r<=ar.r2;r++){const g=cs.every(c=>c.ok(r));if(g)y++;for(let q=ar.c1;q<=ar.c2;q++){const td=cell(S,q,r);td&&on.push([td,g?"hl-res":"hl-r"])}}
+      n=`<b>${E(t)}</b> – таблицата; FILTER връща само редовете, които отговарят на условието (зелено) – ${y} ${y===1?"ред":"реда"}.`}
+    else{const c2=conds(S,t);
+      if(c2.length){c2.forEach(c=>c.cells.forEach(([td,g])=>on.push([td,g?"hl-v":"hl-no"])));cellsOf(S,t.replace(/(\$?[A-Z]{1,2}\$?\d+:\$?[A-Z]{1,2}\$?\d+)\s*(>=|<=|<>|>|<|=)\s*("[^"]*"|-?\d+(\.\d+)?)/g,"")).forEach(x=>on.push([x.td,"hl-i"]));
+        n=`<b>${E(t)}</b> – `+c2.map(c=>`условието <b>${E(c.s)}</b> е вярно (1) за жълтите клетки и невярно (0) за червените`).join("; ")+(/\*/.test(t)?". Знакът * означава „и“ – редът се брои само ако всички условия са 1.":".")}
+      else{no(fn==="SUMPRODUCT"?"hl-i":"hl-r",cellsOf(S,t));n=`<b>${E(t)}</b>`+(cellsOf(S,t).length?(fn==="SUMPRODUCT"?" – тези стойности се умножават по двойки с другите области и се събират.":" – оцветено в таблицата."):".")}}}
+  return{on,n}}
+
+/* ---------- свързване ---------- */
+/* условия в израз: B2:B7="Север", F2:F7>=2000 */
+function conds(S,t){const L=[];String(t).replace(/(\$?[A-Z]{1,2}\$?\d+:\$?[A-Z]{1,2}\$?\d+)\s*(>=|<=|<>|>|<|=)\s*("[^"]*"|-?\d+(\.\d+)?)/g,(m,ref,op,v)=>{
+  const ar=area(ref),f=crit(op+v.replace(/^"|"$/g,"")),cells=[];if(ar)for(let r=ar.r1;r<=ar.r2;r++){const td=cell(S,ar.c1,r);if(td)cells.push([td,f(td.textContent.trim())])}
+  L.push({s:m,cells,ok:r=>{const td=ar&&cell(S,ar.c1,r);return !!td&&f(td.textContent.trim())}});return m});return L}
+function findSheet(fx){let a=fx.parentElement;
+  while(a&&a!==document.body){if(a.tagName==="MAIN")return null;const c=[...a.querySelectorAll("table.sh")].filter(s=>(s.compareDocumentPosition(fx)&Node.DOCUMENT_POSITION_FOLLOWING)&&(()=>{const k=s.closest(".card,.lk-2>div,.ex"),n=k&&k.matches(".lk-2>div")&&k.nextElementSibling;return !k||k.contains(fx)||!!n&&n.contains(fx)&&!n.querySelector("table.sh")})());
+    if(c.length)return c[c.length-1];if(a.tagName==="SECTION")return null;a=a.parentElement}return null}
+const tipDone=new Set();
+document.querySelectorAll("main .fx").forEach(fx=>{const code=fx.querySelector("code");if(!code)return;const f=code.textContent.trim();
+  if(!/^=/.test(f)||!/[A-Z]{1,2}\d/.test(f))return;const tb=findSheet(fx);if(!tb)return;const S=sheetMap(tb);
+  if(!cellsOf(S,f).length||/!/.test(f.replace(/"[^"]*"/g,"")))return;const nodes=parse(f.slice(1));if(!nodes.some(x=>typeof x!=="string"))return;
+  /* само ако всички области са в таблицата и няма имена на области */
+  let fits=true;const walk=ns=>ns.forEach(x=>{if(typeof x==="string")return;x.a.forEach(a=>{if(a.every(y=>typeof y==="string")){const t=txt(a).trim();
+      if(/^[A-Za-zА-Яа-я_][A-Za-zА-Яа-я_0-9.]*$/.test(t)&&!/^(TRUE|FALSE|\$?[A-Z]{1,2}\$?\d+)$/i.test(t))fits=false}walk(a)})});walk(nodes);
+  String(f).replace(/"[^"]*"/g,"").replace(/\$?([A-Z]{1,2})\$?(\d+):\$?([A-Z]{1,2})\$?(\d+)/g,(m,a,b,c,d)=>{if(!S.M[a+b]||!S.M[c+d])fits=false;return m});
+  if(!fits)return;
+  code.innerHTML="="+html(nodes);const sec=fx.closest("section");
+  if(!tipDone.has(sec)){tipDone.add(sec);const p=document.createElement("p");p.className="fx-tip";p.textContent="Щракнете върху част от формулата – в таблицата се оцветява какво означава.";fx.appendChild(p)}
+  const note=document.createElement("span");note.className="fxn";note.hidden=true;fx.appendChild(note);
+  code.addEventListener("click",e=>{const sp=e.target.closest(".fa");if(!sp)return;const fc=sp.closest(".fc"),A=JSON.parse(fc.dataset.a),k=+sp.dataset.i;
+    document.querySelectorAll("table.sh td").forEach(td=>td.classList.remove("hl-r","hl-v","hl-i","hl-res","hl-no"));document.querySelectorAll(".fx .fa.on").forEach(x=>x.classList.remove("on"));
+    document.querySelectorAll(".fx .fxn").forEach(x=>{if(x!==note)x.hidden=true});
+    if(note.dataset.k===fc.dataset.f+k+sp.textContent&&!note.hidden){note.hidden=true;note.dataset.k="";return}
+    const r=explain(S,fc.dataset.f,A,k);r.on.forEach(([td,cl])=>td.classList.add(cl));sp.classList.add("on");note.innerHTML=r.n;note.hidden=false;note.dataset.k=fc.dataset.f+k+sp.textContent})});
+})();
+
+</script>
 </body>
 </html>
