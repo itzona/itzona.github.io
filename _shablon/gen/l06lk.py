@@ -59,10 +59,17 @@ ORIG = {
  "FREQUENCY": ("Frequency", "честота – колко пъти"), "TRIMMEAN": ("Trimmed Mean", "подрязано средно – без крайните стойности"),
  "CORREL": ("Correlation", "корелация – връзка между две величини"),
  "FORECAST.LINEAR": ("Forecast + Linear", "прогноза по права линия"), "SLOPE": ("Slope", "наклон"),
+ "What-If Analysis": ("What-If Analysis", "анализ „Какво ще стане, ако…“"), "Scenario Manager": ("Scenario Manager", "диспечер (управител) на сценарии"),
+ "Goal Seek": ("Goal Seek", "търсене на цел"), "Data Table": ("Data Table", "таблица с данни"), "Solver": ("Solver", "решаващ – намира решение при много условия"),
+ "Set cell": ("Set cell", "задай клетка – клетката с резултата"), "To value": ("To value", "към стойност – желаният резултат"),
+ "By changing cell": ("By changing cell", "като се сменя клетка – входната клетка"), "Changing cells": ("Changing cells", "променящи се клетки"),
+ "Row input cell": ("Row input cell", "входна клетка за реда"), "Column input cell": ("Column input cell", "входна клетка за колоната"),
+ "Summary": ("Summary", "обобщение – отчет за сравнение"), "Show": ("Show", "покажи – прилага сценария"),
 }
 def orig(*fns):
-    """ред с етикети: ИМЕ ← английските думи – превод"""
-    return '<div class="fn-or">' + ''.join(f'<span><b><code class="fnl">{f}</code></b> ← <code class="fo" lang="en">{ORIG[f][0]}</code> – {ORIG[f][1]}</span>' for f in fns) + '</div>'
+    """ред с етикети: ИМЕ ← английските думи – превод (ако името е самите думи – само ИМЕ – превод)"""
+    return '<div class="fn-or">' + ''.join(f'<span><b><code class="fnl">{f}</code></b> ← <code class="fo" lang="en">{ORIG[f][0]}</code> – {ORIG[f][1]}</span>' if ORIG[f][0] != f
+                                           else f'<span><b><code class="fnl">{f}</code></b> – {ORIG[f][1]}</span>' for f in fns) + '</div>'
 def origt(f): return f'<code class="fo" lang="en">{ORIG[f][0]}</code> – {ORIG[f][1]}'
 
 def ovcard(c, name, full, what, where, ret, kind):
