@@ -226,3 +226,4 @@ canvas.pix{image-rendering:pixelated}
 .k6cmp canvas{width:100%;height:auto;border-radius:8px;display:block}
 .k6cmp figcaption{font-size:14px;margin-top:6px;color:var(--mute)}
 .k6ctl .wnl{display:block;font-size:14px;color:var(--mute);margin:4px 0}.k6ctl .wnl input{width:90px;font:600 15px Inter,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:8px;min-height:36px}
+main .band p{max-width:none}
