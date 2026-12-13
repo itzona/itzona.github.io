@@ -65,6 +65,16 @@ ORIG = {
  "By changing cell": ("By changing cell", "като се сменя клетка – входната клетка"), "Changing cells": ("Changing cells", "променящи се клетки"),
  "Row input cell": ("Row input cell", "входна клетка за реда"), "Column input cell": ("Column input cell", "входна клетка за колоната"),
  "Summary": ("Summary", "обобщение – отчет за сравнение"), "Show": ("Show", "покажи – прилага сценария"),
+ "CSV": ("Comma-Separated Values", "стойности, разделени със запетая"), "TXT": ("Text", "текст – обикновен текстов файл"),
+ "UTF-8": ("Unicode Transformation Format – 8-bit", "кодиране на Unicode с 8-битови части – всички азбуки"),
+ "XML": ("eXtensible Markup Language", "разширяем език за маркиране"), "JSON": ("JavaScript Object Notation", "запис на обекти като в JavaScript"),
+ "SQL": ("Structured Query Language", "език за структурирани заявки към бази данни"), "Get Data": ("Get Data", "вземи данни"),
+ "From Text/CSV": ("From Text/CSV", "от текстов/CSV файл"), "From Web": ("From Web", "от уеб страница"), "From Folder": ("From Folder", "от папка"),
+ "From Database": ("From Database", "от база данни"), "Power Query": ("Power Query", "мощна заявка – редактор за внасяне и почистване"),
+ "Transform Data": ("Transform Data", "преобразувай данните"), "Applied Steps": ("Applied Steps", "приложени стъпки"),
+ "Text to Columns": ("Text to Columns", "текст в колони"), "File Origin": ("File Origin", "произход на файла – кодировката му"),
+ "Delimiter": ("Delimiter", "разделител"), "Load": ("Load", "зареди – в листа"), "Refresh": ("Refresh", "обнови – вземи данните отново"),
+ "Navigator": ("Navigator", "навигатор – избор на таблица"), "Close & Load": ("Close & Load", "затвори и зареди"),
 }
 def orig(*fns):
     """ред с етикети: ИМЕ ← английските думи – превод (ако името е самите думи – само ИМЕ – превод)"""
