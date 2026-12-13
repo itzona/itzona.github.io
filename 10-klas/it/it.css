@@ -138,3 +138,4 @@ span.chip{display:inline-block;cursor:default;min-height:0;padding:5px 9px;font-
 .gl-dd>summary .gl-c,.gl-dd[open]>summary .gl-o{display:none}
 .gl-dd[open]>summary .gl-c{display:inline}
 .gl-dd .glw{text-align:left}
+main .band p{max-width:none}
