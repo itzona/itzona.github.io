@@ -2,3 +2,4 @@
 body{--acc:#c2410c}
 .hero.xl{background:#c2410c}
 .hero.xl .tag{background:#ffedd5}
+main .band p{max-width:none}

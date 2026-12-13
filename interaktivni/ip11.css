@@ -190,3 +190,4 @@ body{--acc:#0369A1;--blue:#0369A1}
 @media(max-width:620px){.pair{grid-template-columns:1fr}}
 @media(max-width:560px){.ipw .stage{aspect-ratio:4/3}.tr-opts{top:38%}.tm-row{grid-template-columns:1fr 1fr}.pk-r div{grid-template-columns:96px 1fr 36px}.tmr-laps{columns:1}}
 @media(prefers-reduced-motion:reduce){.an-obj,.tr-fb{animation-duration:.01s!important}}
+main .band p{max-width:none}
