@@ -184,3 +184,4 @@ svg.k7c .pl{font:700 13px Inter,sans-serif;fill:#fff}
 .gl-dd>summary .gl-c,.gl-dd[open]>summary .gl-o{display:none}
 .gl-dd[open]>summary .gl-c{display:inline}
 .gl-dd .glw{text-align:left}
+main .band p{max-width:none}
