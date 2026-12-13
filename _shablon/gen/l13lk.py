@@ -24,6 +24,9 @@ def ovcard(c, name, full, what, fns, d):
             f'<dl><dt>Функции</dt><dd><code class="fnl">{fns}</code></dd></dl></div>')
 
 CSS2 = r"""
+.lk-ns{border:1px solid #e5e7eb;border-left:4px solid #be185d;border-radius:10px;background:#fff;padding:10px 14px;margin:0 0 10px;font-size:15px;color:#374151;animation:lkin .35s ease}
+.lk-ns .t{font-weight:800;color:#1f2937;margin:0 0 6px}
+.lk-ns .lk-tw,.lk-ns .lk-ch{margin-top:8px}
 .lk-t td.no{background:#fee2e2;color:#991b1b}
 .lk-t td.dim{color:#c0c4cc}
 .lk-t td.sp{background:#f0fdf4;border:1px dashed #059669}
@@ -261,8 +264,82 @@ function exer(el,W){const a=Object.assign({},W.a),bl=W.blank;W._a=a;const want=K
   el.querySelector(".lk-go").addEventListener("click",go);
   inp.addEventListener("keydown",e=>{if(e.key==="Enter")go()});inp.addEventListener("input",reset)}
 
+/* ---------- вложени функции: вътрешната поотделно, после заедно ---------- */
+function nest(el,W){const D=W.data;let md=W.mode||0,tk=0;
+  const a={col:"C2:C7",o:"1",cond:"F2:F7>=2000",k:"6",o2:"-1",t1:"Иван Петров",t2:"  иВАН   петров  "};
+  const MODES=["COUNTA(UNIQUE)","SORT(UNIQUE)","SORT(FILTER)","LEFT(FIND)","PROPER(TRIM)"];
+  const COLS=[["B2:B7","B (Регион)"],["C2:C7","C (Продавач)"],["D2:D7","D (Продукт)"]];
+  const CONDS=[["F2:F7>=2000","Сума ≥ 2000"],['C2:C7="Ема"',"Продавач = Ема"],['D2:D7="Лаптоп"',"Продукт = Лаптоп"],['B2:B7="Юг"',"Регион = Юг"]];
+  const S='<span class="s">;</span>',sp=(c,t)=>`<span class="lk-${c}">${E(t)}</span>`,box=h=>`<span class="lk-mt">${h}</span>`;
+  const q=s=>'"'+s+'"';
+  const arrLit=L=>"{"+L.map(x=>NUM.test(x)?x:q(x)).join(";")+"}";
+  const mini=(rows,head)=>{if(!rows.length)return'<p class="lk-hint">(празно)</p>';const n=Math.max(...rows.map(r=>r.length));
+    return '<div class="lk-tw"><table class="lk-t">'+(head?`<tr>${head.map(h=>`<th>${E(h)}</th>`).join("")}</tr>`:"")+rows.map(r=>"<tr>"+r.map(x=>`<td class="sp${NUM.test(x)?" n":""}">${E(x)}</td>`).join("")+"</tr>").join("")+"</table></div>"};
+  const ccol=rs=>{const R=RG(rs);return R.c1};
+  const sortRows=(rows,k,o)=>rows.slice().sort((x,y)=>{const A=x[k],B=y[k],r=NUM.test(A)&&NUM.test(B)?+A-+B:bgc(A,B);return o<0?-r:r});
+  const condF=c=>{const m=c.match(/^([A-F])2:[A-F]7(>=|=)"?([^"]*)"?$/),ci=m[1].charCodeAt(0)-65;return{ci,f:r=>m[2]===">="?+r[ci]>=+m[3]:r[ci]===m[3],txt:m[0]}};
+  const fxOf=()=>{
+    if(md===0)return `=COUNTA(${box(`UNIQUE(${sp("r",a.col)})`)})`;
+    if(md===1)return `=SORT(${box(`UNIQUE(${sp("r",a.col)})`)}${S}${sp("i","1")}${S}${sp("m",a.o)})`;
+    if(md===2){const c=a.cond.split(/(>=|=)/);return `=SORT(${box(`FILTER(${sp("r","A2:F7")}${S}<span class="lk-v">${E(a.cond)}</span>)`)}${S}${sp("i",a.k)}${S}${sp("m",a.o2)})`}
+    if(md===3)return `=LEFT(${sp("v","A2")}${S}${box(`FIND(${sp("r",'" "')}${S}${sp("v","A2")})`)}<span class="lk-i">-1</span>)`;
+    return `=PROPER(${box(`TRIM(${sp("v","A2")})`)})`};
+  const calc=()=>{const o={c:{},red:[],parts:[],st:[]},mk=(r,c,k)=>{const K=r+","+c;(o.c[K]=o.c[K]||[]).push(k)};
+    if(md<=1){const ci=ccol(a.col),seen=[],cn=D[0][ci];
+      for(let r=1;r<D.length;r++){mk(r,ci,"sc");if(!seen.includes(D[r][ci])){seen.push(D[r][ci]);mk(r,ci,"key")}}
+      o.parts.push([`Отделно: <code class="fnl">=UNIQUE(${a.col})</code>`,`Минава през ${D.length-1} клетки в колона ${COL(ci)} (${E(cn)}) и взима всяка стойност по веднъж (оцветените в таблицата) → ${seen.length} стойности:`+mini(seen.map(x=>[x]))]);
+      o.red.push((md===0?"=COUNTA(":"=SORT(")+`<span class="lk-n">${E(arrLit(seen))}</span>`+(md===1?`${S}${sp("i","1")}${S}${sp("m",a.o)}`:"")+")");
+      if(md===0){o.parts.push([`Заедно: <code class="fnl">=COUNTA(UNIQUE(${a.col}))</code>`,`COUNTA получава списъка от UNIQUE и брои стойностите в него → <b class="lk-res">${seen.length}</b> различни. (Сама COUNTA(${a.col}) би дала ${D.length-1} – с повторенията.)`]);o.red.push(String(seen.length))}
+      else{const s=seen.slice().sort((x,y)=>+a.o<0?bgc(y,x):bgc(x,y));o.parts.push([`Заедно: <code class="fnl">=SORT(UNIQUE(${a.col});1;${a.o})</code>`,`SORT получава списъка от UNIQUE и го подрежда ${+a.o<0?"низходящо (Я → А)":"възходящо (А → Я)"}. Резултатът се разлива от клетката с формулата:`+mini(s.map(x=>[x]))]);o.red.push(arrLit(s))}}
+    else if(md===2){const C=condF(a.cond),rows=[];D.slice(1).forEach((r,i)=>{mk(i+1,C.ci,"sc");if(C.f(r)){rows.push(r);for(let c=0;c<r.length;c++)mk(i+1,c,"pt");mk(i+1,C.ci,"key")}else mk(i+1,C.ci,"no")});
+      const k=+a.k-1,s=sortRows(rows,k,+a.o2);
+      o.parts.push([`Отделно: <code class="fnl">=FILTER(A2:F7;${E(a.cond)})</code>`,`Проверява условието за всеки ред (колона ${COL(C.ci)}) и взима редовете, за които е вярно (зелени в таблицата) → ${rows.length} ${rows.length===1?"ред":"реда"} в реда, в който са в таблицата:`+mini(rows.map(r=>r.slice()),D[0])]);
+      o.red.push(`=SORT(<span class="lk-n">{${rows.length} ${rows.length===1?"ред":"реда"} × 6 колони}</span>${S}${sp("i",a.k)}${S}${sp("m",a.o2)})`);
+      o.parts.push([`Заедно: <code class="fnl">=SORT(FILTER(…);${a.k};${a.o2})</code>`,`SORT получава тези редове и ги подрежда по ${a.k}-та колона (${E(D[0][k])}) ${+a.o2<0?"низходящо":"възходящо"}:`+mini(s,D[0])]);o.red.push(`таблица от ${s.length} ${s.length===1?"ред":"реда"}`)}
+    else if(md===3){const t=a.t1,p=t.indexOf(" ");o.t=t;o.ch=[...t].map(()=>"sc");
+      if(p<0){o.parts.push([`Отделно: <code class="fnl">=FIND(" ";A2)</code>`,`В текста няма интервал → <b class="lk-err">#VALUE!</b>. Цялата формула също дава #VALUE!.`]);o.red.push(`=LEFT(${sp("v","A2")}${S}<b class="lk-err">#VALUE!</b>-1)`,"#VALUE!");return o}
+      o.ch[p]="key";for(let i=0;i<p;i++)o.ch[i]="res";
+      o.parts.push([`Отделно: <code class="fnl">=FIND(" ";A2)</code>`,`Търси интервала отляво надясно и връща номера на знака, на който е → <b class="lk-n">${p+1}</b> (жълто).`]);
+      o.parts.push([`После: <code class="fnl">${p+1}-1</code>`,`Махаме 1, за да не влезе самият интервал → <b class="lk-n">${p}</b>.`]);
+      o.parts.push([`Заедно: <code class="fnl">=LEFT(A2;FIND(" ";A2)-1)</code>`,`LEFT взима първите <b class="lk-n">${p}</b> знака (зелено) → <b class="lk-res">${E(t.slice(0,p))}</b>. Работи за всяко име, колкото и да е дълго – затова числото не се пише на ръка.`]);
+      o.red.push(`=LEFT(${sp("v","A2")}${S}<span class="lk-n">${p+1}</span><span class="lk-i">-1</span>)`,`=LEFT(${sp("v","A2")}${S}<span class="lk-n">${p}</span>)`,q(t.slice(0,p)))}
+    else{const t=a.t2,tr=t.trim().replace(/ +/g," "),pr=tr.toLowerCase().replace(/(^|[\s\-])(\S)/g,(m,x,y)=>x+y.toUpperCase());o.t=t;
+      const keep=[];let prev=" ";[...t].forEach((ch,i)=>{const lead=t.slice(0,i).trim()==="",trail=t.slice(i).trim()==="";keep.push(ch===" "&&(lead||trail||prev===" ")?"no":"");prev=ch});o.ch=keep;
+      o.parts.push([`Отделно: <code class="fnl">=TRIM(A2)</code>`,`Маха интервалите в началото и в края и оставя по един между думите (зачертаните) → <b>„${E(tr)}“</b>`+chars({ch:[...tr].map(()=>"chg")},tr)]);
+      o.parts.push([`Заедно: <code class="fnl">=PROPER(TRIM(A2))</code>`,`PROPER получава вече изчистения текст и прави първата буква на всяка дума главна, а другите – малки → <b class="lk-res">${E(pr)}</b>`+chars({ch:[...pr].map((c,i)=>i===0||pr[i-1]===" "?"res":"")},pr)]);
+      o.red.push(`=PROPER(<span class="lk-n">${E(q(tr))}</span>)`,q(pr))}
+    return o};
+  const opt=(k,L)=>`<select id="${el.id}-${k}" data-a="${k}">${L.map(x=>{const [v,t]=Array.isArray(x)?x:[x,x];return `<option value="${E(v)}"${String(v)===String(a[k])?" selected":""}>${E(t)}</option>`}).join("")}</select>`;
+  const fld=(k,l,L,cl)=>`<div class="lk-f ${cl}"><label for="${el.id}-${k}">${l}</label>${L==="in"?`<input id="${el.id}-${k}" data-a="${k}" value="${E(a[k])}" autocomplete="off" spellcheck="false">`:opt(k,L)}</div>`;
+  const ctl=()=>md<=1?fld("col","От коя колона? (UNIQUE)",COLS,"r")+(md===1?fld("o","Посока (SORT)",[["1","1 – възходящо"],["-1","-1 – низходящо"]],"m"):"")
+    :md===2?fld("cond","Условие (FILTER)",CONDS,"v")+fld("k","По коя колона подреждаме? (SORT)",D[0].map((h,i)=>[String(i+1),`${i+1} (${h})`]),"i")+fld("o2","Посока (SORT)",[["1","1 – възходящо"],["-1","-1 – низходящо"]],"m")
+    :md===3?fld("t1","Текст в A2 (напишете свой)","in","v"):fld("t2","Текст в A2 (напишете свой)","in","v");
+  const EXP=["Вътрешната функция UNIQUE връща списък без повторения, външната COUNTA го брои.",
+    "Вътрешната UNIQUE маха повторенията, външната SORT подрежда резултата.",
+    "Вътрешната FILTER взима редовете по условие, външната SORT ги подрежда.",
+    "Вътрешната FIND намира на кой знак е интервалът, външната LEFT взима знаците преди него.",
+    "Вътрешната TRIM маха излишните интервали, външната PROPER оправя главните букви."];
+  const left=o=>md>=3?'<div class="lk-sub">Текстът в A2 – номерата на знаците</div>'+chars(o||{},md===3?a.t1:a.t2)+(md===3?'<div class="lk-lg"><span><i class="key"></i>интервалът (FIND)</span><span><i class="res"></i>LEFT взима</span></div>':'<div class="lk-lg"><span><i style="background:#fee2e2"></i>TRIM ги маха</span></div>')
+    :tbl(W)+`<div class="lk-lg"><span><i class="sc"></i>${md===2?"проверява условието":"UNIQUE минава тук"}</span><span><i class="key"></i>${md===2?"условието е вярно":"взима се (първата поява)"}</span>${md===2?'<span><i class="pt"></i>редът влиза</span><span><i style="background:#fee2e2"></i>не влиза</span>':""}</div>`;
+  const draw=()=>{
+    el.innerHTML=`<div class="lk-md">${MODES.map((m,i)=>(W.only&&!W.only.includes(i))?"":`<button type="button" class="${i===md?"on":""}" data-md="${i}">${m}</button>`).join("")}</div>
+      <div class="lk-box"><div><div class="lk-hd">${md>=3?"Клетка A2":E(W.title||"Таблица")}<small>Опитай</small></div><div class="lk-lf">${left(null)}</div></div>
+      <div class="lk-p"><h4>Симулатор: функция във функция</h4><p class="lk-hint" style="margin:0 0 12px">${EXP[md]} Excel смята <b>отвътре навън</b> – първо функцията в рамката.</p>${ctl()}<div class="lk-fx">${fxOf()}</div>
+      <button class="lk-go" type="button">Изпълни</button><div class="lk-red"></div><div class="lk-out" aria-live="polite"></div></div></div>`;
+    el.querySelectorAll(".lk-md button").forEach(b=>b.addEventListener("click",()=>{md=+b.dataset.md;draw()}));
+    el.querySelectorAll("[data-a]").forEach(x=>x.addEventListener(x.tagName==="SELECT"?"change":"input",()=>{a[x.dataset.a]=x.value;
+      el.querySelector(".lk-fx").innerHTML=fxOf();el.querySelector(".lk-red").innerHTML="";el.querySelector(".lk-out").innerHTML="";el.querySelector(".lk-lf").innerHTML=left(null)}));
+    el.querySelector(".lk-go").addEventListener("click",go)};
+  const go=()=>{const o=calc(),t=++tk;paint(el,o);if(md>=3)el.querySelector(".lk-lf").innerHTML=left(o);
+    const red=el.querySelector(".lk-red"),out=el.querySelector(".lk-out");red.innerHTML="";out.innerHTML="";
+    const L=o.red.map((x,i)=>`<div class="lk-fx lk-rr"><span class="s">→</span> `+(i===o.red.length-1&&!x.startsWith("=")?(x.startsWith("#")?`<b class="lk-err">${E(x)}</b>`:`<b class="lk-res">${E(x)}</b>`):x)+"</div>");
+    const P=o.parts.map((p,i)=>`<div class="lk-ns"><div class="t">${i+1}. ${p[0]}</div>${p[1]}</div>`);
+    L.forEach((h,i)=>setTimeout(()=>{if(t===tk)red.insertAdjacentHTML("beforeend",h)},300+i*450));
+    setTimeout(()=>{if(t===tk)out.innerHTML=P.join("")},300+L.length*450)};
+  draw()}
+
 const C=window.LKW||{};
-for(const id in C){const el=document.getElementById(id);if(!el)continue;const W=C[id];if(W.ctl)sim(el,W);else exer(el,W)}
+for(const id in C){const el=document.getElementById(id);if(!el)continue;const W=C[id];if(W.k==="nest")nest(el,W);else if(W.ctl)sim(el,W);else exer(el,W)}
 })();
 """
 
