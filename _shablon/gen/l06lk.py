@@ -75,6 +75,16 @@ ORIG = {
  "Text to Columns": ("Text to Columns", "текст в колони"), "File Origin": ("File Origin", "произход на файла – кодировката му"),
  "Delimiter": ("Delimiter", "разделител"), "Load": ("Load", "зареди – в листа"), "Refresh": ("Refresh", "обнови – вземи данните отново"),
  "Navigator": ("Navigator", "навигатор – избор на таблица"), "Close & Load": ("Close & Load", "затвори и зареди"),
+ "Data Validation": ("Data Validation", "проверка (валидиране) на данните"), "Allow": ("Allow", "разреши – какво е позволено"),
+ "Whole number": ("Whole number", "цяло число"), "Decimal": ("Decimal", "десетично (дробно) число"), "List": ("List", "списък – падащ"),
+ "Text length": ("Text length", "дължина на текста"), "Custom": ("Custom", "по избор – по формула"),
+ "Input Message": ("Input Message", "съобщение при въвеждане – подсказка"), "Error Alert": ("Error Alert", "предупреждение за грешка"),
+ "Stop": ("Stop", "спри – не позволява"), "Warning": ("Warning", "предупреждение – пита"), "Information": ("Information", "информация – само съобщава"),
+ "Circle Invalid Data": ("Circle Invalid Data", "огради невалидните данни"), "Locked": ("Locked", "заключена"), "Hidden": ("Hidden", "скрита – формулата"),
+ "Protect Sheet": ("Protect Sheet", "защити листа"), "Unprotect Sheet": ("Unprotect Sheet", "махни защитата на листа"),
+ "Protect Workbook": ("Protect Workbook", "защити работната книга – структурата"), "Encrypt with Password": ("Encrypt with Password", "шифровай с парола"),
+ "Mark as Final": ("Mark as Final", "отбележи като окончателен"), "Allow Edit Ranges": ("Allow Edit Ranges", "разреши редактиране на области"),
+ "Read-only": ("Read-only", "само за четене"), "GDPR": ("General Data Protection Regulation", "Общ регламент за защита на данните (ЕС)"),
 }
 def orig(*fns):
     """ред с етикети: ИМЕ ← английските думи – превод (ако името е самите думи – само ИМЕ – превод)"""

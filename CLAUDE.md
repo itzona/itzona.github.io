@@ -165,6 +165,9 @@
   Симулаторът `lk-im` (`f="IM"`) показва MATCH, INDEX, INDEX + MATCH и INDEX + 2 × MATCH поотделно: розовите числа в клетките са местата,
   а формулата се „свива“ стъпка по стъпка (MATCH → число → INDEX → резултат).
   Урок 13 (големи обеми) е устроен така от `_shablon/gen/l13lk.py` (функции с условия, SUMPRODUCT, динамични масиви, текстови функции; симулаторът `k="nest"` показва вложени функции – COUNTA(UNIQUE), SORT(UNIQUE), SORT(FILTER), LEFT(FIND), PROPER(TRIM): първо вътрешната поотделно, после заедно, формулата се „свива“ стъпка по стъпка; `only` – кои режими се виждат).
+  Урок 7 (защита) – от `_shablon/gen/l07lk.py`: Data Validation (прозорец с Settings/Input Message/Error Alert, въвеждане със Stop/Warning/Information,
+  Circle Invalid Data, Custom с COUNTIF – абсолютна и относителна област), Locked/Hidden + Protect Sheet (маркиране на клетки, опит за промяна,
+  Tab само през отключените) и нивата на защита (какво може друг човек при Protect Sheet/Workbook, Encrypt, Mark as Final); упражненията проверяват настройките.
   Урок 10 (статистически функции) – от `_shablon/gen/l10lk.py` (средни, разсейване с колони за отклоненията, класиране, COUNTIF/FREQUENCY,
   CORREL/FORECAST/SLOPE с точкова диаграма; числата в таблицата на симулаторите могат да се променят – `edit`).
   Урок 11 (сценарии) – от `_shablon/gen/l11lk.py`: моделът се смята в браузъра (формули с + − * /, SUM, AVERAGE, PMT; щракване върху клетка
