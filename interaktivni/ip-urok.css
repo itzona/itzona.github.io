@@ -205,3 +205,4 @@ footer{background:var(--deep);color:#cfd8ff;text-align:center;padding:26px 16px;
 .phone{max-width:100%}
 @media(max-width:560px){figure.ph2{grid-template-columns:minmax(0,1fr)!important}}
 .qz legend,.qz label{overflow-wrap:anywhere}
+main .band p{max-width:none}

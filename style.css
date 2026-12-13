@@ -796,3 +796,6 @@ body.theme-12klas.page-ip::after{inset:-560px;background:url("data:image/svg+xml
 
 /* Код без лигатури: <!-- --> , -> , != се виждат точно както се пишат */
 pre,code,kbd,samp,pre *,code *{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0,"dlig" 0!important}
+
+/* 12. клас (уеб дизайн, ИКТ): текстът в уроците заема цялата ширина */
+body.theme-12klas.clean.has-urok-toc main p{max-width:none}
