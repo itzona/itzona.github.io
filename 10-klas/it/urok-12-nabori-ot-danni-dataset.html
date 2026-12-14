@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 12: Набори от данни (Dataset) – Информационни технологии, 10 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/10-klas.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261213p">
+<link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
+<link rel="stylesheet" href="it.css?v=20261214b">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body class="s2">
+<script src="../../site-top.js?v=20261203f"></script>
+
+<header class="hero s2">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 12 · Програмиране и изкуствен интелект · 10 клас</span>
+      <h1>Набори от данни (Dataset)</h1>
+      <p>Какво е набор от данни, какво са запис и поле, къде се използват наборите от данни, в кои публични хранилища се намират, в какви формати се съхраняват, как се избира подходящ набор и защо качеството на данните е важно за изкуствения интелект.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">📊</div><span class="w" style="left:8%;top:10%">Dataset</span><span class="w" style="left:66%;top:4%">Запис</span><span class="w" style="left:2%;top:72%">Поле</span><span class="w" style="left:70%;top:80%">CSV</span><span class="w" style="left:74%;top:40%">JSON</span><span class="w" style="left:0%;top:40%">data.egov.bg</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <a href="#ponyatia">Основни понятия</a><a href="#kakvo">Какво е набор от данни</a><a href="#izpolzvane">Използване</a><a href="#hranilishta">Публични хранилища</a><a href="#formati">Формати</a><a href="#izbor">Избор и качество</a><a href="#ii">Набори от данни и ИИ</a><a href="#zadachi">Практически задачи</a><a href="#obobshtenie">Обобщение</a><a href="#vaprosi">Въпроси и задачи</a><a href="#test">Тест</a><a href="#rechnik">Речник</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="ponyatia">
+  <div class="wrap">
+    <div class="learn"><h3>Тук ще научите</h3><ul><li>какво представлява набор от данни (dataset);</li><li>какво са запис и поле;</li><li>за какво се използват наборите от данни;</li><li>къде се намират публични набори от данни;</li><li>в какви формати се съхраняват;</li><li>как се избира подходящ и качествен набор от данни.</li></ul></div>
+    <h2>Основни понятия</h2>
+    <table class="defs" style="margin-top:12px"><tr><th>Понятие</th><th>Значение</th></tr>
+      <tr><td>Набор от данни (dataset)</td><td>Съвкупност от свързани данни, организирани по определен начин, обикновено във вид на таблица.</td></tr>
+      <tr><td>Публично хранилище</td><td>Сайт, от който всеки може свободно да изтегли набори от данни.</td></tr>
+      <tr><td>Запис (record)</td><td>Един ред от таблицата – данните за един обект (ученик, ден, книга).</td></tr>
+      <tr><td>Поле (field)</td><td>Една колона от таблицата – един вид информация за всички записи.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="band alt" id="kakvo">
+  <div class="wrap">
+    <h2>1. Какво е набор от данни?</h2>
+    <div class="grid2" style="margin-top:12px">
+      <div><p>Всеки ден се събират огромни количества данни – оценки, температури, пътувания, покупки. За да могат да се обработват, те се подреждат в <b>набори от данни</b>. Най-често наборът от данни е таблица, в която всеки ред описва един обект, а всяка колона – едно негово свойство.</p>
+      <p>Щракни върху клетка от таблицата: ще видиш кой е <b>записът</b> (редът) и кое е <b>полето</b> (колоната).</p>
+      <div class="tip"><b>Запис</b> = ред = един ученик. <b>Поле</b> = колона = един вид данни (например „Среден успех“) за всички ученици.</div></div>
+      <div class="card"><h3>Пример: успех на учениците</h3><div class="scroll"><table class="dtable" id="rf"></table></div><p class="note" id="rfM">Щракни върху клетка.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="izpolzvane">
+  <div class="wrap">
+    <h2>2. Използване на наборите от данни</h2>
+    <p>Наборите от данни се използват навсякъде, където трябва да се вземе решение въз основа на факти.</p>
+    <table class="defs" style="margin-top:12px"><tr><th>Набор от данни</th><th>Приложение</th></tr>
+      <tr><td>Метеорологични измервания</td><td>прогноза за времето</td></tr>
+      <tr><td>Пътувания с градския транспорт</td><td>планиране на разписания и маршрути</td></tr>
+      <tr><td>Покупки в онлайн магазин</td><td>препоръки за продукти</td></tr>
+      <tr><td>Медицински изследвания</td><td>откриване на заболявания</td></tr>
+      <tr><td>Оценки на учениците</td><td>анализ на успеха и планиране на обучението</td></tr>
+    </table>
+    <div class="flow"><div class="fs"><b>Данни <span class="tr" lang="en">(Data)</span></b><span>събрани измервания</span></div><div class="fa">→</div><div class="fs"><b>Dataset</b><span>подредена таблица</span></div><div class="fa">→</div><div class="fs"><b>Обработка</b><span>почистване, изчисления</span></div><div class="fa">→</div><div class="fs"><b>Анализ</b><span>изводи, закономерности</span></div><div class="fa">→</div><div class="fs"><b>Решение</b><span>действие</span></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="hranilishta">
+  <div class="wrap">
+    <h2>3. Публични хранилища за данни</h2>
+    <p>Много институции публикуват данните си свободно – така те могат да се използват от граждани, ученици, учени и фирми. Такива данни се наричат <b>отворени данни</b>.</p>
+    <div class="grid" style="margin-top:12px">
+      <div class="card"><h3>data.egov.bg</h3><p>Портал за отворени данни на България – данни от министерства, общини и агенции: образование, транспорт, околна среда.</p></div>
+      <div class="card"><h3>data.europa.eu</h3><p>Европейският портал за данни – набори от данни от всички държави в Европейския съюз.</p></div>
+      <div class="card"><h3>НСИ (nsi.bg)</h3><p>Националният статистически институт – население, икономика, образование, цени.</p></div>
+      <div class="card"><h3>Университети и научни организации</h3><p>Публикуват данни от изследвания, които могат да се използват повторно.</p></div>
+    </div>
+    <h3 style="margin-top:22px">Стъпка по стъпка: от портала до таблицата</h3>
+    <div class="walk" data-walk="egov" data-title="Сваляне на CSV от data.egov.bg и отваряне в Excel"></div>
+  </div>
+</section>
+
+<section class="band" id="formati">
+  <div class="wrap">
+    <h2>4. Формати на наборите от данни</h2>
+    <div class="grid" style="margin-top:12px">
+      <div class="card"><h3>CSV</h3><p>Текстов файл, в който стойностите са разделени със запетая (Comma-Separated Values). Отваря се с Excel, Google Таблици, Notepad и Python.</p><pre class="cv">ime,klas,uspeh
+Ива,10А,5.50
+Мартин,10Б,4.75</pre></div>
+      <div class="card"><h3>Excel (.xlsx)</h3><p>Файл на електронна таблица. Може да съдържа няколко листа, формули, форматиране и диаграми.</p></div>
+      <div class="card"><h3>JSON</h3><p>Текстов формат, в който данните се записват като двойки „име: стойност“. Използва се често при обмен на данни между сайтове и приложения.</p><pre class="cv">{"ime": "Ива", "klas": "10А", "uspeh": 5.50}</pre></div>
+    </div>
+    <h3 style="margin-top:20px">Кой файл е подходящ за табличен набор от данни?</h3><div id="clsFile"></div>
+  </div>
+</section>
+
+<section class="band alt" id="izbor">
+  <div class="wrap">
+    <h2>5. Избор на набор от данни. Качество на данните</h2>
+    <div class="grid2" style="margin-top:12px">
+      <div><p>Преди да използваме набор от данни, проверяваме:</p>
+      <ul><li><b>Подходящ ли е</b> за задачата – съдържа ли нужните полета?</li><li><b>Актуален ли е</b> – кога е обновен?</li><li><b>Надежден ли е източникът</b> – кой го публикува?</li><li><b>Пълен ли е</b> – има ли липсващи стойности?</li><li><b>Верни ли са данните</b> – има ли грешки, дубликати, различни единици?</li></ul>
+      <div class="card"><h3>Почистване на данни</h3><p>Преди анализ данните се <b>почистват</b>: премахват се дубликатите, поправят се грешките, уеднаквяват се единиците и записите („10а“ → „10А“), решава се какво да се прави с липсващите стойности.</p></div></div>
+      <div><h3>Намери проблемите в данните</h3><p>В таблицата има <b>5 проблема</b>: липсваща стойност, невъзможна стойност, дубликат, различни единици и различен запис. Щракни върху клетките.</p>
+      <div class="scroll"><table class="dtable" id="dq"></table></div>
+      <div class="fbk" id="dqF"></div><p class="score" id="dqS"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ii">
+  <div class="wrap">
+    <h2>6. Набори от данни и изкуствен интелект</h2>
+    <div class="grid2" style="margin-top:12px">
+      <div><p>Системите с изкуствен интелект се <b>обучават</b> с помощта на големи набори от данни. Например за да разпознава котки на снимки, моделът „разглежда“ хиляди снимки, на които е отбелязано дали има котка.</p>
+      <p>Затова качеството на данните е изключително важно: ако данните са непълни, грешни или едностранчиви, и резултатите на изкуствения интелект ще бъдат грешни.</p></div>
+      <div class="vs"><div class="side g"><b>Качествени данни</b><span>много, разнообразни, верни примери</span></div><div class="neq">→</div><div class="side b"><b>Точни резултати</b><span>моделът разпознава правилно</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="zadachi">
+  <div class="wrap">
+    <h2>Практически задачи</h2>
+    <div class="task"><div class="num">1</div><div class="b"><h3>Набор от данни ли е?</h3><p>Определете кое представлява набор от данни.</p><div id="clsDs"></div></div></div>
+    <div class="task"><div class="num">2</div><div class="b"><h3>Свържете набора от данни с приложението</h3><div id="clsApp"></div></div></div>
+    <div class="task"><div class="num">3</div><div class="b"><h3>Изберете подходящ набор</h3><p>Общината иска да разбере в кои часове се използват най-много велосипедите под наем. Кой набор от данни е най-подходящ?</p><div class="pick" id="pkBike"></div><p class="fbk" id="pkBikeF"></p></div></div>
+    <div class="task"><div class="num">4</div><div class="b"><h3>Работа с публично хранилище</h3><p>Отворете <b>data.egov.bg</b>, намерете набор от данни по тема, която ви интересува, и изтеглете го във формат CSV <span class="abr">(от англ. <i lang="en">Comma-Separated Values</i> – стойности, разделени със запетая)</span>. Отворете файла и определете: колко са записите, кои са полетата, кой е издателят и кога е обновен наборът.</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Отговорът зависи от избрания набор. Броят на записите е броят на редовете без заглавния; полетата са заглавията на колоните; издателят и датата на обновяване са в описанието на набора в портала.</p></div></div></div>
+    <div class="task"><div class="num">5</div><div class="b"><h3>Формати</h3><p>Кои файлове са подходящи за табличен набор от данни: image.jpg, temperatures.csv, music.mp3, students.xlsx, data.json?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p><b>temperatures.csv</b>, <b>students.xlsx</b> и <b>data.json</b>. Файловете image.jpg (снимка) и music.mp3 (музика) не съдържат таблични данни.</p></div></div></div>
+  </div>
+</section>
+
+<section class="band" id="obobshtenie">
+  <div class="wrap">
+    <div class="remember"><h3>Обобщение</h3><ul>
+      <li>Наборът от данни е съвкупност от свързани данни, организирани най-често в таблица.</li>
+      <li>Записът е ред от таблицата, а полето – колона.</li>
+      <li>Публични набори от данни има в data.egov.bg, data.europa.eu, НСИ <span class="abr">(Национален статистически институт)</span> и др.</li>
+      <li>Най-често използваните формати са CSV, Excel (.xlsx) и JSON <span class="abr">(от англ. <i lang="en">JavaScript Object Notation</i> – запис на обекти като в JavaScript)</span>.</li>
+      <li>Наборът от данни трябва да е подходящ, актуален, надежден, пълен и верен.</li>
+      <li>Изкуственият интелект се обучава с набори от данни – качеството им определя качеството на резултатите.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="band alt" id="vaprosi">
+  <div class="wrap">
+    <h2>Въпроси и задачи</h2>
+    <ol class="qs" style="margin-top:12px">
+      <li>Какво е набор от данни?<details><summary>Покажи отговора</summary><p>Съвкупност от свързани данни, организирани по определен начин, обикновено в таблица.</p></details></li>
+      <li>Каква е разликата между запис и поле?<details><summary>Покажи отговора</summary><p>Записът е ред – данните за един обект. Полето е колона – един вид данни за всички обекти.</p></details></li>
+      <li>Дайте два примера за използване на набори от данни.<details><summary>Покажи отговора</summary><p>Например: метеорологични измервания за прогноза за времето; данни за покупки за препоръки в онлайн магазин.</p></details></li>
+      <li>Какво е публично хранилище за данни? Посочете пример.<details><summary>Покажи отговора</summary><p>Сайт, от който всеки може свободно да изтегли данни, например data.egov.bg или data.europa.eu.</p></details></li>
+      <li>Какво е CSV файл?<details><summary>Покажи отговора</summary><p>Текстов файл, в който стойностите във всеки ред са разделени със запетая.</p></details></li>
+      <li>Какво трябва да проверим, преди да използваме набор от данни?<details><summary>Покажи отговора</summary><p>Дали е подходящ за задачата, актуален, от надежден източник, пълен и без грешки.</p></details></li>
+      <li>Посочете три проблема, които могат да се срещнат в набор от данни.<details><summary>Покажи отговора</summary><p>Липсващи стойности, дубликати, грешни (невъзможни) стойности, различни единици, различен запис на едно и също нещо.</p></details></li>
+      <li>Защо качеството на данните е важно за изкуствения интелект?<details><summary>Покажи отговора</summary><p>Защото моделът се учи от данните – ако те са грешни или непълни, и неговите резултати ще бъдат грешни.</p></details></li>
+    </ol>
+  </div>
+</section>
+<section class="band" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">10 въпроса. Избери отговор на всеки и натисни „Провери“. Под всеки въпрос ще видиш обяснение.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+<section class="band alt" id="rechnik">
+  <div class="wrap">
+    <h2>Речник на урока</h2>
+    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
+    <details class="gl-dd"><summary><span class="gl-o">Покажи речника</span><span class="gl-c">Скрий речника</span></summary>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>НСИ</b></td><td>Национален статистически институт</td></tr><tr><td><b>CSV</b></td><td><i lang="en">Comma-Separated Values</i><br>стойности, разделени със запетая</td></tr><tr><td><b>.xlsx</b></td><td><i lang="en">eXcel Spreadsheet, XML</i><br>работна книга без макроси</td></tr><tr><td><b>JSON</b></td><td><i lang="en">JavaScript Object Notation</i><br>запис на обекти като в JavaScript</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">Data</td><td>Данни</td></tr></table></div></div></div>
+    </details>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-11-danni-v-programa.html"><small>← Урок 11</small>Работа с данни в програма</a><a class="nx" href="urok-13-obrabotka-i-analiz-na-danni.html"><small>Урок 13 →</small>Обработка и анализ на данни със скриптов език</a></div><p class="note" style="text-align:center;margin:18px auto 0;max-width:none">Изгледите на програмите и сайтовете са схематични – бутоните може леко да се различават.</p></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=13;</script>
+<script src="it.js?v=20261214b"></script>
+<script src="../../interaktivni/mk.js?v=20261230"></script>
+<script>
+/* „Покажи отговора“ в задачите */
+document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.parentElement.querySelector(".ans");a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+{
+/* запис и поле */
+(()=>{const H=["Име","Клас","Среден успех"],R=[["Ива","10А","5.50"],["Мартин","10Б","4.75"],["Сара","10А","5.90"],["Петър","10В","4.20"]],t=document.getElementById('rf'),m=document.getElementById('rfM');
+ t.innerHTML='<thead><tr>'+H.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+R.map((r,i)=>'<tr>'+r.map((c,j)=>`<td data-r="${i}" data-c="${j}" style="cursor:pointer">${c}</td>`).join('')+'</tr>').join('')+'</tbody>';
+ t.querySelectorAll('td').forEach(td=>td.onclick=()=>{const r=+td.dataset.r,c=+td.dataset.c;t.querySelectorAll('td').forEach(x=>{const a=+x.dataset.r==r,b=+x.dataset.c==c;x.style.background=a&&b?'#fde68a':a?'#dbeafe':b?'#dcfce7':''});
+  m.innerHTML=`<b style="color:#1d4ed8">Запис</b> (ред ${r+1}): ${R[r].join(', ')}. <b style="color:#15803d">Поле</b> „${H[c]}“: ${R.map(x=>x[c]).join(', ')}.`})})();
+const br=(url,inner)=>`<div class="app"><div class="bar"><i></i><i></i><i></i><span class="url">${url}</span></div>${inner}</div>`;
+const portal=(inner)=>br("data.egov.bg",`<div class="tb2"><b style="color:#0b5cad">Портал за отворени данни</b><span class="muted">Набори от данни · Организации</span></div>${inner}`);
+MK.walk("egov",[
+ {t:"Търсене",m:portal(`<div style="padding:20px"><div class="inp hot nohand" style="max-width:420px">училища<span class="typing"> </span></div><p class="muted">Напиши ключова дума и натисни Enter.</p></div>`),c:"Отвори <b>data.egov.bg</b> и потърси тема – напр. „училища“, „качество на въздуха“, „транспорт“."},
+ {t:"Избери набор",m:portal(`<div style="padding:20px"><div class="src" style="margin-bottom:8px"><b>Регистър на училищата</b><br><span class="muted">Министерство на образованието · CSV · обновен 2024</span></div><div class="src hot nohand"><b>Брой ученици по класове и области</b><br><span class="muted">Организация · CSV, XLSX · лиценз CC BY</span></div></div>`),c:"Прочети описанието: кой е издателят, кога е обновен, какъв е лицензът."},
+ {t:"Свали CSV",m:portal(`<div style="padding:20px"><h3 style="margin:0 0 8px">Брой ученици по класове и области</h3><p class="muted">Ресурси:</p><div class="row"><span class="pri hot nohand">Изтегляне CSV</span><span class="pill2">XLSX</span><span class="pill2">Преглед</span></div></div>`),c:"При ресурса избери <b>CSV</b> и го свали в папката за проекта."},
+ {t:"Excel: Данни → От текст/CSV",m:MK.xl({file:"Книга1",tab:"Данни",cells:[],nc:5,rows:8,hot:"btn:sortaz"}).replace('🔤</i>Сортиране','📄</i>От текст/CSV'),c:"В Excel: <b>Данни → От текст/CSV</b> (Data → From Text/CSV). Не отваряй CSV с двоен клик, ако кирилицата излиза като „Ð¡Ð¾…“."},
+ {t:"Кодировка и разделител",m:br("Excel",`<div style="padding:24px"><div class="card2" style="width:auto;box-shadow:none;border:1px solid #ccc"><h4>broi-uchenici.csv</h4><div class="row"><span>Произход на файла:</span><span class="pill2 hot nohand">65001: Unicode (UTF-8)</span><span>Разделител:</span><span class="pill2">Запетая</span></div><table class="dtable" style="margin-top:10px"><tr><th>oblast</th><th>klas</th><th>broi</th></tr><tr><td>София</td><td>10</td><td>…</td></tr></table><div class="row" style="justify-content:flex-end;margin-top:10px"><span class="pri">Зареждане</span></div></div></div>`),c:"Избери <b>UTF-8</b>, за да се чете кирилицата, и правилния <b>разделител</b>. Натисни <b>Зареждане</b>. В Google Таблици: <b>Файл → Импортиране</b>."}]);
+IT.classify("clsFile",{cats:["Подходящ","Неподходящ"],items:[["temperatures.csv",0,"Текстова таблица."],["students.xlsx",0,"Електронна таблица."],["data.json",0,"Структурирани данни."],["image.jpg",1,"Снимка."],["music.mp3",1,"Звуков файл."]]});
+/* проблеми в данните */
+(()=>{const D=[["Ива","10А","7.0","5.50",0],["Мартин","10Б","","4.75","Липсваща стойност – часовете сън не са попълнени."],["Никола","10В","75","5.20","Невъзможно: 75 часа сън на ден – вероятно 7.5."],["Сара","10а","7.0","5.90","Различен запис: „10а“ вместо „10А“ – за компютъра това са различни класове."],["Петър","10Б","420 мин","4.20","Различни единици – минути вместо часове."],["Ива","10А","7.0","5.50","Дубликат – същият ред като първия."]];
+ const pos={"1,2":1,"2,2":2,"3,1":3,"4,2":4,"5,0":5,"5,1":5,"5,2":5,"5,3":5};let found=new Set();
+ document.getElementById('dq').innerHTML='<thead><tr><th>ime</th><th>klas</th><th>san_chasa</th><th>uspeh</th></tr></thead><tbody>'+D.map((r,i)=>'<tr>'+r.slice(0,4).map((c,j)=>`<td data-k="${i},${j}" style="cursor:pointer">${c||'&nbsp;'}</td>`).join('')+'</tr>').join('')+'</tbody>';
+ document.querySelectorAll('#dq td').forEach(td=>td.onclick=()=>{const p=pos[td.dataset.k],f=document.getElementById('dqF');
+  if(p){found.add(p);document.querySelectorAll('#dq td').forEach(x=>{if(pos[x.dataset.k]==p)x.style.background='#dff7e8'});f.className='fbk ok';f.textContent='✔ '+D[p][4]}else{td.style.background='#ffe3dc';f.className='fbk bad';f.textContent='✘ Тази клетка е наред.'}
+  document.getElementById('dqS').textContent=`Открити: ${found.size} от 5`+(found.size==5?' – браво!':'')})})();
+IT.classify("clsDs",{cats:["Набор от данни","Не е набор от данни"],items:[["Таблица с дневни температури",0,"Подредени измервания."],["Списък с книгите в библиотека",0,"Записи с полета: заглавие, автор, година."],["Таблица с футболни резултати",0,""],["Електронен дневник с оценки",0,"Записи за всеки ученик."],["Една снимка",1,"Самостоятелна снимка не е подредена съвкупност от данни (но хиляди описани снимки могат да образуват набор от данни)."]]});
+IT.classify("clsApp",{cats:["Прогноза за времето","Препоръки за продукти","Разписание на автобусите","Откриване на заболявания"],items:[["Метеорологични измервания",0,""],["Покупки в онлайн магазин",1,""],["Пътувания с градския транспорт",2,""],["Медицински изследвания",3,""]]});
+(()=>{const O=[["Брой наети велосипеди по часове и дни за последната година",1,"Точно така – има данни за часовете и е актуален."],["Списък с марките велосипеди в магазините",0,"Не съдържа данни за използването."],["Брой наети велосипеди за 2012 г. по месеци",0,"Остарял е и няма данни по часове."],["Анкета с 10 души кой цвят велосипед харесват",0,"Не е свързана със задачата и е твърде малка."]];
+ const el=document.getElementById('pkBike'),f=document.getElementById('pkBikeF');
+ el.innerHTML=O.map((o,i)=>`<button type="button" data-i="${i}">${o[0]}</button>`).join('');
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=O[+b.dataset.i];el.querySelectorAll('button').forEach(x=>x.classList.remove('ok','bad'));b.classList.add(o[1]?'ok':'bad');f.className='fbk '+(o[1]?'ok':'bad');f.textContent=(o[1]?'✔ ':'✘ ')+o[2]})})();
+IT.init();MK.init();
+}
+</script>
+<script>
+const QUIZ=[["Какво е набор от данни?", ["Една снимка", "Съвкупност от свързани данни, организирани обикновено в таблица", "Програма за обработка на текст", "Вид компютърен вирус"], 1, ""], ["Как се нарича един ред от таблицата на набор от данни?", ["Поле", "Запис", "Формат", "Хранилище"], 1, ""], ["Как се нарича една колона?", ["Запис", "Поле", "Файл", "Ред"], 1, ""], ["Кое е публично хранилище за отворени данни на България?", ["data.egov.bg", "youtube.com", "wikipedia.org", "gmail.com"], 0, ""], ["Какво е CSV?", ["Снимка", "Текстов файл със стойности, разделени със запетая", "Видео", "Програмен език"], 1, ""], ["Кой файл НЕ е подходящ за табличен набор от данни?", ["students.xlsx", "temperatures.csv", "music.mp3", "data.json"], 2, ""], ["В клетка „Часове сън“ пише 75. Какъв е проблемът?", ["Липсваща стойност", "Невъзможна стойност", "Дубликат", "Нищо"], 1, ""], ["Кой набор е най-подходящ за анализ в кои часове се ползват велосипедите под наем?", ["Марки велосипеди в магазините", "Брой наеми по часове за последната година", "Брой наеми за 2012 г. по месеци", "Анкета за любим цвят"], 1, ""], ["Защо качеството на данните е важно за изкуствения интелект?", ["Не е важно", "Моделът се учи от данните – грешните данни водят до грешни резултати", "За да заемат по-малко място", "За да са по-красиви"], 1, ""], ["Кой е правилният ред?", ["Решение → Данни (Data) → Анализ", "Данни (Data) → Dataset → Обработка → Анализ → Решение", "Анализ → Данни (Data) → Dataset", "Dataset → Решение → Данни (Data)"], 1, ""]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

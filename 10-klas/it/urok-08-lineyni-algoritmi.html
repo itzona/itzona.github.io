@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 8: Линейни алгоритми – Информационни технологии, 10 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/10-klas.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261213p">
+<link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
+<link rel="stylesheet" href="it.css?v=20261214b">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body class="s2">
+<script src="../../site-top.js?v=20261203f"></script>
+
+<header class="hero s2">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 8 · Програмиране и изкуствен интелект · 10 клас</span>
+      <h1>Линейни алгоритми</h1>
+      <p>Алгоритми, при които действията се изпълняват едно след друго: входни данни, обработка и изход, въвеждане с input() и извеждане с print(), променливи и първата програма за лице на правоъгълник.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🧩</div><span class="w" style="left:8%;top:10%">Вход</span><span class="w" style="left:66%;top:4%">Обработка</span><span class="w" style="left:2%;top:72%">Изход</span><span class="w" style="left:70%;top:80%">input()</span><span class="w" style="left:74%;top:40%">print()</span><span class="w" style="left:0%;top:40%">Променлива</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <a href="#ponyatia">Основни понятия</a><a href="#lineen">Линеен алгоритъм</a><a href="#vhod">Вход и изход</a><a href="#primer">Програма: лице</a><a href="#promenlivi">Променливи</a><a href="#zadachi">Практически задачи</a><a href="#obobshtenie">Обобщение</a><a href="#vaprosi">Въпроси и задачи</a><a href="#test">Тест</a><a href="#rechnik">Речник</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="ponyatia">
+  <div class="wrap">
+    <div class="learn"><h3>Тук ще научите</h3><ul><li>какво представлява линейният алгоритъм;</li><li>какво са входни и изходни данни;</li><li>как програмата въвежда данни с <code>input()</code> и извежда резултат с <code>print()</code>;</li><li>какво е променлива;</li><li>да съставяте и проследявате проста линейна програма.</li></ul></div>
+    <h2>Основни понятия</h2>
+    <table class="defs" style="margin-top:12px"><tr><th>Понятие</th><th>Значение</th></tr>
+      <tr><td>Линеен алгоритъм</td><td>Алгоритъм, при който действията се изпълняват последователно, едно след друго, без проверка на условия и без повторения.</td></tr>
+      <tr><td>Входни данни</td><td>Данните, които програмата получава, например въведени от потребителя.</td></tr>
+      <tr><td>Изходни данни</td><td>Резултатът, който програмата показва след обработката.</td></tr>
+      <tr><td>Променлива</td><td>Именувано място в паметта, в което се съхранява стойност.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="band alt" id="lineen">
+  <div class="wrap">
+    <h2>1. Какво е линеен алгоритъм?</h2>
+    <div class="grid2" style="margin-top:12px">
+      <div><p>При <b>линейния алгоритъм</b> всяко действие се изпълнява точно веднъж и винаги в един и същ ред – от първото към последното. Няма избор между различни пътища и няма повторения.</p>
+      <p>Повечето прости програми следват схемата:</p>
+      <div class="flow"><div class="fs"><b>Вход</b><span>получаваме данни</span></div><div class="fa">→</div><div class="fs"><b>Обработка</b><span>изчисляваме</span></div><div class="fa">→</div><div class="fs"><b>Изход</b><span>показваме резултата</span></div></div>
+      <div class="card"><h3>Примери от ежедневието</h3><ul><li>Пресмятане на цената на няколко еднакви продукта.</li><li>Превръщане на сантиметри в метри.</li><li>Изчисляване на лицето на правоъгълник.</li></ul></div></div>
+      <div><h3>Изпълни блок-схемата</h3><div id="flLin"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="vhod">
+  <div class="wrap">
+    <h2>2. Вход и изход на данни</h2>
+    <p>За да работи с данни, програмата трябва да може да ги получава и да показва резултата.</p>
+    <div class="grid2" style="margin-top:12px">
+      <div class="card"><h3>input() – въвеждане</h3><p>Функцията <code>input()</code> изчаква потребителят да въведе текст от клавиатурата и го връща на програмата. Текстът в скобите е подсказка, която се показва на екрана.</p>
+      <pre class="pyc">name = input("Въведете име: ")</pre></div>
+      <div class="card"><h3>print() – извеждане</h3><p>Функцията <code>print()</code> показва на екрана текст, числа или стойности на променливи. Отделните части се разделят със запетая – тогава между тях се поставя интервал.</p>
+      <pre class="pyc">print("Здравей,", name)</pre></div>
+    </div>
+    <div class="py" data-title="Опитай – ще се появи прозорче за името" data-out="Въведете име: Мария
+Здравей, Мария">
+name = input("Въведете име: ")
+print("Здравей,", name)
+</div>
+    <div class="note-box" style="margin-top:12px"><b>Важно:</b> <code>input()</code> винаги връща <b>текст</b>. Ако ще смятаме с въведеното, го превръщаме в число: <code>int(input())</code> за цели числа и <code>float(input())</code> за дробни.</div>
+  </div>
+</section>
+
+<section class="band alt" id="primer">
+  <div class="wrap">
+    <h2>3. Програма за лице на правоъгълник</h2>
+    <div class="grid2" style="margin-top:12px">
+      <div><p>Програмата получава дължината и ширината, изчислява лицето и го извежда. Всеки ред се изпълнява точно веднъж, отгоре надолу.</p>
+      <pre class="pyc" data-title="Лице на правоъгълник">length = int(input("Дължина: "))
+width = int(input("Ширина: "))
+area = length * width
+print("Лице =", area)</pre>
+      <table class="defs"><tr><th>Етап</th><th>Какво става</th></tr><tr><td>Вход</td><td>5 и 4</td></tr><tr><td>Обработка</td><td>5 × 4</td></tr><tr><td>Резултат</td><td>20</td></tr><tr><td>Изход</td><td>Лице = 20</td></tr></table></div>
+      <div id="trArea"></div>
+    </div>
+    <div class="py" data-title="Пусни програмата с твои числа" data-out="Дължина: 5
+Ширина: 4
+Лице = 20">
+length = int(input("Дължина: "))
+width = int(input("Ширина: "))
+area = length * width
+print("Лице =", area)
+</div>
+  </div>
+</section>
+
+<section class="band" id="promenlivi">
+  <div class="wrap">
+    <h2>4. Променливи – кутийки с имена</h2>
+    <div class="grid2" style="margin-top:12px">
+      <div><p><b>Променливата</b> е име, под което програмата запомня стойност. Записът <code>a = 8</code> означава „сложи 8 в кутийката с име a“. Знакът <code>=</code> тук не е „равно“, а <b>присвояване</b>.</p>
+      <p>Когато в променлива се запише нова стойност, старата изчезва.</p>
+      <div class="tip">Имената на променливите се пишат на латиница, без интервали, и е добре да подсказват какво съхраняват: <code>price</code>, <code>width</code>, <code>name</code>.</div></div>
+      <div class="card"><h3>Симулатор: кутийките в паметта</h3>
+        <div class="row lab"><label>Цена на тетрадка (лв.)<input type="number" id="pP" value="2.5" step="0.1"></label><label>Брой<input type="number" id="pQ" value="4"></label></div>
+        <div class="stepper" id="mem" style="margin-top:10px"></div>
+        <div class="row" style="margin-top:8px"><button type="button" class="btn" id="memN">Стъпка ▶</button><button type="button" class="btn ghost" id="memR">↺ Отначало</button></div>
+        <div class="cons"><div class="ch">Изход</div><pre id="memO"></pre></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="zadachi">
+  <div class="wrap">
+    <h2>Практически задачи</h2>
+    <div class="task"><div class="num">1</div><div class="b"><h3>Подредете етапите</h3><p>Подредете етапите на линеен алгоритъм.</p><div id="ordLin"></div></div></div>
+    <div class="task"><div class="num">2</div><div class="b"><h3>Проследете програмата</h3><pre class="pyc">a = 8
+b = 5
+result = a + b
+print(result)</pre><p>Какво ще изведе програмата?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p><b>13</b>. В <code>a</code> се записва 8, в <code>b</code> – 5, в <code>result</code> – 8 + 5 = 13, след което <code>print</code> показва 13.</p><div id="trAb"></div></div></div></div>
+    <div class="task"><div class="num">3</div><div class="b"><h3>Входни и изходни данни</h3><p>В програмата за лице на правоъгълник определете кои са входните и кои – изходните данни.</p><div id="clsIO"></div></div></div>
+  </div>
+</section>
+
+<section class="band" id="obobshtenie">
+  <div class="wrap">
+    <div class="remember"><h3>Обобщение</h3><ul>
+      <li>При линейния алгоритъм действията се изпълняват последователно, едно след друго.</li>
+      <li>Всяка линейна програма следва схемата вход → обработка → изход.</li>
+      <li><code>input()</code> въвежда данни, а <code>print()</code> извежда резултат.</li>
+      <li><code>input()</code> връща текст – за изчисления се използват <code>int()</code> и <code>float()</code>.</li>
+      <li>Променливите съхраняват стойности, с които програмата работи.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="band alt" id="vaprosi">
+  <div class="wrap">
+    <h2>Въпроси и задачи</h2>
+    <ol class="qs" style="margin-top:12px">
+      <li>Какво представлява линейният алгоритъм?<details><summary>Покажи отговора</summary><p>Алгоритъм, при който действията се изпълняват последователно, без условия и без повторения.</p></details></li>
+      <li>Какво са входни и изходни данни?<details><summary>Покажи отговора</summary><p>Входните данни програмата получава (например от клавиатурата), а изходните са резултатът, който тя показва.</p></details></li>
+      <li>За какво служат функциите input() и print()?<details><summary>Покажи отговора</summary><p><code>input()</code> въвежда данни от потребителя, а <code>print()</code> показва текст и стойности на екрана.</p></details></li>
+      <li>Какво е променлива?<details><summary>Покажи отговора</summary><p>Именувано място в паметта, в което програмата съхранява стойност.</p></details></li>
+      <li>Дайте пример за задача, която се решава с линеен алгоритъм.<details><summary>Покажи отговора</summary><p>Например: цена на няколко еднакви продукта; превръщане на километри в метри; обиколка на квадрат; средно аритметично на три числа.</p></details></li>
+    </ol>
+  </div>
+</section>
+<section class="band" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">10 въпроса. Избери отговор на всеки и натисни „Провери“. Под всеки въпрос ще видиш обяснение.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+<section class="band alt" id="rechnik">
+  <div class="wrap">
+    <h2>Речник на урока</h2>
+    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
+    <details class="gl-dd"><summary><span class="gl-o">Покажи речника</span><span class="gl-c">Скрий речника</span></summary>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>int</b></td><td><i lang="en">integer</i><br>цяло число</td></tr><tr><td><b>float</b></td><td><i lang="en">floating point number</i><br>число с плаваща запетая – дробно число</td></tr></table></div></div><div class="card fn gr gl"><h3>Команди в Python</h3><p class="note">Думите в Python са на английски – ето какво значат.</p><div class="scroll"><table><tr><th>Дума</th><th>Какво значи</th></tr><tr><td lang="en"><b>print</b></td><td>отпечатай – изведи на екрана</td></tr><tr><td lang="en"><b>input</b></td><td>въведи – прочети от клавиатурата</td></tr><tr><td lang="en"><b>int</b></td><td>цяло число (integer)</td></tr><tr><td lang="en"><b>float</b></td><td>дробно число (floating point)</td></tr></table></div></div></div>
+    </details>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-07-predstavyane-na-algoritmi.html"><small>← Урок 7</small>Представяне на алгоритми</a><a class="nx" href="urok-09-razkloneni-algoritmi.html"><small>Урок 9 →</small>Разклонени алгоритми</a></div><p class="note" style="text-align:center;margin:18px auto 0;max-width:none">Изгледите на програмите и сайтовете са схематични – бутоните може леко да се различават.</p></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=9;</script>
+<script src="it.js?v=20261214b"></script>
+<script src="../../interaktivni/mk.js?v=20261230"></script>
+<script>
+/* „Покажи отговора“ в задачите */
+document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.parentElement.querySelector(".ans");a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+{
+IT.flow("flLin",{vb:"0 0 520 480",title:"Лице на правоъгълник",
+ nodes:{st:[260,40,'o','Начало'],a:[260,120,'p','Въведи дължина',200],b:[260,200,'p','Въведи ширина',200],c:[260,280,'r','Лице ← дължина × ширина',270],o:[260,360,'p','Изведи лице',200],en:[260,440,'o','Край']},
+ arrows:["M260 64v30","M260 144v30","M260 224v30","M260 304v30","M260 384v30"],
+ inputs:[["d","Дължина",5],["w","Ширина",4]],
+ build:({d,w})=>[["st","Начало."],["a",`Въвеждаме дължина = ${d}.`,{"дължина":d}],["b",`Въвеждаме ширина = ${w}.`,{"ширина":w}],["c",`Изчисляваме: ${d} × ${w} = ${d*w}.`,{"Лице":d*w}],["o","Извеждаме резултата.",{},`Лице = ${d*w}`],["en","Край. Всяка фигура се изпълни точно веднъж – алгоритъмът е линеен."]]});
+IT.trace("trArea",{title:"Проследи програмата",code:['length = int(input("Дължина: "))','width = int(input("Ширина: "))','area = length * width','print("Лице =", area)'],steps:[
+ {l:1,v:{length:5},o:"Дължина: 5",t:"вход – въвеждаме 5"},{l:2,v:{length:5,width:4},o:"Ширина: 4",t:"вход – въвеждаме 4"},
+ {l:3,v:{length:5,width:4,area:20},t:"обработка – 5 * 4 = 20"},{l:4,v:{length:5,width:4,area:20},o:"Лице = 20",t:"изход"}]});
+(()=>{const $=i=>document.getElementById(i);let k=-1;
+ const L=['price = float(input())','quantity = int(input())','total = price * quantity','print("Сума:", total)'];
+ const draw=()=>{const p=+$('pP').value||0,q=Math.trunc(+$('pQ').value||0),t0=Math.round(p*q*100)/100,t=Number.isInteger(t0)?t0+'.0':t0;
+  const box=(n,v,i)=>i<=k?`<span class="note">→ кутийка <b>${n}</b> = ${v}</span>`:'';
+  const det=[box('price',p,0),box('quantity',q,1),box('total',`${p} * ${q} = ${t}`,2),k>=3?'<span class="note">→ на екрана</span>':''];
+  $('mem').innerHTML=L.map((l,i)=>`<div class="stp ${i==k?'on':i<k?'done':''}"><b class="n">${i+1}</b><span><code>${IT.esc(l)}</code> ${det[i]}</span></div>`).join('');
+  $('memO').textContent=k>=3?`Сума: ${t}`:'';$('memN').disabled=k>=3};
+ $('memN').onclick=()=>{k++;draw()};$('memR').onclick=()=>{k=-1;draw()};['pP','pQ'].forEach(i=>$(i).oninput=()=>{k=-1;draw()});draw()})();
+IT.order("ordLin",{items:["Начало","Вход","Изчисление","Изход","Край"],ok:"Линейният алгоритъм минава през всеки етап точно веднъж."});
+IT.trace("trAb",{title:"Проследяване",code:["a = 8","b = 5","result = a + b","print(result)"],steps:[{l:1,v:{a:8}},{l:2,v:{a:8,b:5}},{l:3,v:{a:8,b:5,result:13},t:"8 + 5 = 13"},{l:4,v:{a:8,b:5,result:13},o:"13"}]});
+IT.classify("clsIO",{cats:["Входни данни","Обработка","Изходни данни"],items:[["Дължината (5)",0,""],["Ширината (4)",0,""],["Умножаване: length * width",1,""],["Лицето – „Лице = 20“ на екрана",2,""]]});
+IT.init();MK.init();
+}
+</script>
+<script>
+const QUIZ=[["Кое е вярно за линейния алгоритъм?", ["Действията се изпълняват едно след друго", "Има проверка на условие", "Действията се повтарят", "Изпълнява се само част от стъпките"], 0, ""], ["Коя функция въвежда данни от клавиатурата?", ["print()", "input()", "int()", "len()"], 1, ""], ["Коя функция показва резултат на екрана?", ["input()", "show()", "print()", "float()"], 2, ""], ["Какъв тип данни връща input()?", ["Цяло число", "Дробно число", "Текст", "Логическа стойност"], 2, "Затова за изчисления използваме int() или float()."], ["Какво ще изведе програмата: a = 8, b = 5, result = a + b, print(result)?", ["85", "13", "a + b", "3"], 1, ""], ["Какво е променлива?", ["Именувано място в паметта, в което се съхранява стойност", "Вид цикъл", "Функция за извеждане", "Грешка в програмата"], 0, ""], ["Какво означава знакът = в length = 5?", ["Сравнение", "Присвояване на стойност", "Край на програмата", "Умножение"], 1, ""], ["Коя е правилната последователност?", ["Изход → Обработка → Вход", "Вход → Обработка → Изход", "Обработка → Вход → Изход", "Вход → Изход → Обработка"], 1, ""], ["Кое е изходни данни в програмата за лице на правоъгълник?", ["Дължината", "Ширината", "Лицето, показано на екрана", "Функцията input()"], 2, ""], ["Какво ще изведе print(\"Здравей,\", \"Иван\")?", ["Здравей,Иван", "Здравей, Иван", "\"Здравей,\" \"Иван\"", "Грешка"], 1, "Запетаята в print поставя интервал между частите."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

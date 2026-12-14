@@ -5,10 +5,10 @@
 const G=[
  {n:"Начало",ic:"🧭",full:"Преговор",r:[0]},
  {n:"Информация",ic:"🟣",full:"Тема 1: Обработка на информацията и комуникация",r:[1,2,3,4,5,6]},
- {n:"Програмиране и ИИ",ic:"🔵",full:"Тема 2: Програмиране и изкуствен интелект",r:[7,8,9,10,11,12,13,14,15]},
- {n:"Проблеми и безопасност",ic:"🟢",full:"Решаване на проблеми и безопасност",r:[16,17,18,19,20]},
- {n:"Макроси в Excel",ic:"📗",full:"Макроси в Excel – автоматизация с VBA",r:[23,24,25]},
- {n:"Обобщение",ic:"🏁",full:"Какво научихте в 10. клас",r:[21,22]}];
+ {n:"Програмиране и ИИ",ic:"🔵",full:"Тема 2: Програмиране и изкуствен интелект",r:[7,8,9,10,11,12,13,14,15,16,17,18]},
+ {n:"Проблеми и безопасност",ic:"🟢",full:"Решаване на проблеми и безопасност",r:[19,20,21,22,23]},
+ {n:"Макроси в Excel",ic:"📗",full:"Макроси в Excel – автоматизация с VBA",r:[26,27,28]},
+ {n:"Обобщение",ic:"🏁",full:"Какво научихте в 10. клас",r:[24,25]}];
 /* [файл, заглавие, етикет в менюто] */
 const P=[
  ["preg.html","Преговор и входно ниво","П"],
@@ -19,18 +19,21 @@ const P=[
  ["urok-05-spodelyane-v-oblaka.html","Споделяне на дигитално съдържание чрез облачни технологии (упражнение)","5"],
  ["test-1-informaciya.html","Тест: Обработка на информацията и комуникация","Т"],
  ["urok-06-algoritmi-i-svoystva.html","Алгоритми и свойства на алгоритмите","6"],
- ["urok-05-psevdokod-i-python.html","Представяне на алгоритми чрез псевдокод и език за програмиране","7"],
- ["urok-06-danni-v-python.html","Първи стъпки с данни в Python","8"],
- ["urok-07-nabori-ot-danni.html","Набори от данни: откриване и зареждане","9"],
- ["urok-08-obrabotka-i-vizualizacia.html","Обработка и визуализация на данни (упражнение)","10"],
- ["urok-09-obuchenie-na-ii.html","Как се обучава изкуственият интелект","11"],
- ["urok-10-dannite-okolo-nas.html","Данните около нас и работата с ИИ","12"],
- ["urok-11-proekt-analiz-na-danni.html","Проект: „Анализ на реален набор от данни“","13"],
+ ["urok-07-predstavyane-na-algoritmi.html","Представяне на алгоритми","7"],
+ ["urok-08-lineyni-algoritmi.html","Линейни алгоритми","8"],
+ ["urok-09-razkloneni-algoritmi.html","Разклонени алгоритми","9"],
+ ["urok-10-ciklichni-algoritmi.html","Циклични алгоритми","10"],
+ ["urok-11-danni-v-programa.html","Работа с данни в програма","11"],
+ ["urok-12-nabori-ot-danni-dataset.html","Набори от данни (Dataset)","12"],
+ ["urok-13-obrabotka-i-analiz-na-danni.html","Обработка и анализ на данни със скриптов език","13"],
+ ["urok-09-obuchenie-na-ii.html","Как се обучава изкуственият интелект","14"],
+ ["urok-10-dannite-okolo-nas.html","Данните около нас и работата с ИИ","15"],
+ ["urok-11-proekt-analiz-na-danni.html","Проект: „Анализ на реален набор от данни“","16"],
  ["test-2-programirane-i-ii.html","Тест: Програмиране и изкуствен интелект","Т"],
- ["urok-12-reshavane-na-problemi.html","Решаване на проблеми, възникнали при използване на дигитални технологии","14"],
- ["urok-13-reshavane-na-problemi-uprazhnenie.html","Решаване на проблеми (упражнение)","15"],
- ["urok-14-chatbot-pomoshtnik.html","Чатбот с изкуствен интелект като помощник при решаване на проблеми","16"],
- ["urok-15-zdrave-i-okolna-sreda.html","Дигиталните технологии, здравето и околната среда","17"],
+ ["urok-12-reshavane-na-problemi.html","Решаване на проблеми, възникнали при използване на дигитални технологии","17"],
+ ["urok-13-reshavane-na-problemi-uprazhnenie.html","Решаване на проблеми (упражнение)","18"],
+ ["urok-14-chatbot-pomoshtnik.html","Чатбот с изкуствен интелект като помощник при решаване на проблеми","19"],
+ ["urok-15-zdrave-i-okolna-sreda.html","Дигиталните технологии, здравето и околната среда","20"],
  ["test-3-problemi-i-bezopasnost.html","Тест: Решаване на проблеми и безопасност","Т"],
  ["obobshtenie.html","Какво научихте в 10. клас (обобщение)","О"],
  ["test-godishen.html","Какво научихте в 10. клас (тест)","Т"],
@@ -76,7 +79,7 @@ function navLesson(){
     /* горна част: предметът и класът (както на началната страница, но без рисунките) */
     if(!window.ITZ_HDR){window.ITZ_HDR={title:"Информационни технологии",sub:"10. клас",home:"../index.html",type:"data",base:"../../"};const hs=document.createElement("script");hs.src="../../lesson-hdr.js?v=20261201";document.head.appendChild(hs)}
     /* плаващи думи във фона според темата на урока */
-    {const LB={"23": ["Sub", "End Sub", "Range(\"A1\")", "Macro", "Ctrl+Shift+F", ".xlsm", "VBA"], "24": ["For i = 2", "Next", "If", "Then", "Cells(i, 3)", "Dim", "MsgBox", "VBA"]};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["</>", "01", "if", "for", "while", "print()", "AI", "www", "{ }", "%", "Python", "True", "False"];const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261212t";document.head.appendChild(bs)}
+    {const LB={"26": ["Sub", "End Sub", "Range(\"A1\")", "Macro", "Ctrl+Shift+F", ".xlsm", "VBA"], "27": ["For i = 2", "Next", "If", "Then", "Cells(i, 3)", "Dim", "MsgBox", "VBA"]};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["</>", "01", "if", "for", "while", "print()", "AI", "www", "{ }", "%", "Python", "True", "False"];const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261212t";document.head.appendChild(bs)}
   }
   bar.innerHTML='<div class="itzb-in"><a class="itzb-g" href="https://itzona.github.io/"><svg class="ln" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></a><a class="itzb-g" href="../index.html">10. клас</a>'+G.map((g,gi)=>
     `<div class="itzb-dd"><button class="itzb-g ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("")+'</div>';
@@ -168,12 +171,40 @@ function trace(id,o){const el=document.getElementById(id);if(!el)return;let k=-1
   $('[data-a=r]',el).onclick=()=>{clearInterval(tm);tm=setInterval(()=>{if(k>=o.steps.length-1)return clearInterval(tm);k++;draw()},350)};
   draw()}
 
+/* ---------- блок-схема стъпка по стъпка ----------
+   o.nodes={k:[x,y,'o'|'p'|'r'|'d',текст,ширина?]}, o.arrows=["M… path"], o.labels=[[x,y,текст,цвят]],
+   o.inputs=[[име,етикет,стойност,'number'|'text']], o.build(vals) → [[възел,обяснение,{променливи},изход?]] */
+function flow(id,o){const el=document.getElementById(id);if(!el)return;let k=-1,seq=[];
+  const fill={o:['#dcfce7','#15803d'],p:['#e0f2fe','#0369a1'],r:['#fef9c3','#a16207'],d:['#fee2e2','#b91c1c']};
+  const shp=(n,[x,y,t,s,w])=>{w=w||(t=='d'?200:180);const h=t=='d'?100:48,[f,c]=fill[t];let g='';
+    if(t=='o')g=`<rect class="nd" data-n="${n}" x="${x-w/2}" y="${y-24}" width="${w}" height="48" rx="24" fill="${f}" stroke="${c}" stroke-width="2"/>`;
+    if(t=='r')g=`<rect class="nd" data-n="${n}" x="${x-w/2}" y="${y-24}" width="${w}" height="48" fill="${f}" stroke="${c}" stroke-width="2"/>`;
+    if(t=='p')g=`<path class="nd" data-n="${n}" d="M${x-w/2+12} ${y-24}h${w}l-24 48h-${w}z" fill="${f}" stroke="${c}" stroke-width="2"/>`;
+    if(t=='d')g=`<path class="nd" data-n="${n}" d="M${x} ${y-h/2}l${w/2} ${h/2}-${w/2} ${h/2}-${w/2}-${h/2}z" fill="${f}" stroke="${c}" stroke-width="2"/>`;
+    return g+`<text x="${x}" y="${y+6}" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="700">${esc(s)}</text>`};
+  const mid='ah'+id;
+  el.classList.add('sim');
+  el.innerHTML=`<div><svg class="flowsvg" viewBox="${o.vb||'0 0 520 560'}" role="img" aria-label="${esc(o.title||'Блок-схема')}"><defs><marker id="${mid}" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#475569"/></marker></defs>${(o.arrows||[]).map(d=>`<path d="${d}" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#${mid})"/>`).join('')}${(o.labels||[]).map(([x,y,t,c])=>`<text x="${x}" y="${y}" font-family="Inter,sans-serif" font-size="15" font-weight="800" fill="${c||'#334155'}">${esc(t)}</text>`).join('')}${Object.entries(o.nodes).map(([n,v])=>shp(n,v)).join('')}</svg></div>
+  <div>${(o.inputs||[]).length?`<div class="row lab">${o.inputs.map(([n,l,v,t])=>`<label>${esc(l)}<input type="${t||'number'}" data-i="${n}" value="${esc(v)}"></label>`).join('')}</div>`:''}
+  <div class="row" style="margin-top:12px"><button type="button" class="btn" data-a="n">Стъпка ▶</button><button type="button" class="btn ghost" data-a="z">↺ Отначало</button></div>
+  <div class="watch"></div><div class="cons"><div class="ch">Изход</div><pre></pre></div><p class="note sinfo" aria-live="polite"></p></div>`;
+  const W=$('.watch',el),C=$('.cons pre',el),I=$('.sinfo',el),B=$('[data-a=n]',el);
+  const vals=()=>{const r={};$$('[data-i]',el).forEach(i=>{r[i.dataset.i]=i.type=='number'?(i.value===''?0:+i.value):i.value});return r};
+  const draw=()=>{$$('.nd',el).forEach(e=>e.classList.toggle('on',!!seq[k]&&e.dataset.n==seq[k][0]));
+    let v={};seq.slice(0,k+1).forEach(s=>Object.assign(v,s[2]||{}));
+    W.innerHTML=Object.keys(v).length?Object.entries(v).map(([a,b])=>`<div>${esc(a)} = <b>${esc(b)}</b></div>`).join(''):'<div class="muted">Още няма данни</div>';
+    C.textContent=seq.slice(0,k+1).map(s=>s[3]).filter(x=>x!=null).join('\n');
+    I.textContent=k<0?'Натисни „Стъпка ▶“ – текущата фигура свети.':seq[k][1];B.disabled=seq.length>0&&k>=seq.length-1};
+  B.onclick=()=>{if(k<0)seq=o.build(vals());k++;draw()};
+  $('[data-a=z]',el).onclick=()=>{k=-1;seq=[];draw()};
+  $$('[data-i]',el).forEach(i=>i.oninput=()=>{k=-1;seq=[];draw()});draw()}
+
 /* ---------- Python в браузъра ---------- */
 let pyP=null;
 function loadPy(status){if(pyP)return pyP;
   pyP=new Promise((res,rej)=>{status('⏳ Зареждам Python в браузъра (само първия път, до ~20 секунди)…');
     const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
-    s.onload=async()=>{try{const py=await loadPyodide();await py.runPythonAsync("import builtins, js\ndef _inp(p=''):\n    r = js.prompt(str(p))\n    return '' if r is None else str(r)\nbuiltins.input = _inp");res(py)}catch(e){rej(e)}};
+    s.onload=async()=>{try{const py=await loadPyodide();await py.runPythonAsync("import builtins, js\ndef _inp(p=''):\n    r = js.prompt(str(p))\n    r = '' if r is None else str(r)\n    print(str(p) + r)\n    return r\nbuiltins.input = _inp");res(py)}catch(e){rej(e)}};
     s.onerror=()=>rej(new Error('няма връзка с cdn.jsdelivr.net'));document.head.append(s)});
   pyP.catch(()=>{pyP=null});return pyP}
 function pyRunners(){
@@ -222,6 +253,6 @@ function chat(id,o){const el=document.getElementById(id);if(!el)return;el.classL
   step()}
 
 const init=()=>{codes();pyRunners()};
-return{hl,hlp,codes,classify,order,trace,pyRunners,chat,init,esc,shuffle};
+return{hl,hlp,codes,classify,order,trace,flow,pyRunners,chat,init,esc,shuffle};
 })();
 

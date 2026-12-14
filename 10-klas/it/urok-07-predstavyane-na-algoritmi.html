@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 7: Представяне на алгоритми – Информационни технологии, 10 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/10-klas.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261213p">
+<link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
+<link rel="stylesheet" href="it.css?v=20261214b">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body class="s2">
+<script src="../../site-top.js?v=20261203f"></script>
+
+<header class="hero s2">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 7 · Програмиране и изкуствен интелект · 10 клас</span>
+      <h1>Представяне на алгоритми</h1>
+      <p>Как един и същ алгоритъм може да бъде записан чрез словесно описание, блок-схема, псевдокод и програмен код – и как от алгоритъма се стига до програма, която компютърът изпълнява.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🧩</div><span class="w" style="left:8%;top:10%">Словесно описание</span><span class="w" style="left:66%;top:4%">Блок-схема</span><span class="w" style="left:2%;top:72%">Псевдокод</span><span class="w" style="left:70%;top:80%">Програмен код</span><span class="w" style="left:74%;top:40%">Python</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <a href="#ponyatia">Основни понятия</a><a href="#nachini">Начини за представяне</a><a href="#slovesno">Словесно описание</a><a href="#blokshema">Блок-схема</a><a href="#psevdokod">Псевдокод</a><a href="#kod">Програмен код</a><a href="#programa">От алгоритъм до програма</a><a href="#zadachi">Практически задачи</a><a href="#zapomnete">Запомнете</a><a href="#vaprosi">Въпроси и задачи</a><a href="#test">Тест</a><a href="#rechnik">Речник</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="ponyatia">
+  <div class="wrap">
+    <div class="learn"><h3>Тук ще научите</h3><ul><li>какви са начините за представяне на алгоритми;</li><li>как се чете и съставя блок-схема;</li><li>как се записва алгоритъм чрез псевдокод;</li><li>как алгоритъмът се превръща в програмен код;</li><li>да разпознавате различните начини за представяне на един и същ алгоритъм.</li></ul></div>
+    <h2>Основни понятия</h2>
+    <table class="defs" style="margin-top:12px"><tr><th>Понятие</th><th>Значение</th></tr>
+      <tr><td>Словесно описание</td><td>Представяне на алгоритъма чрез изречения на естествен език.</td></tr>
+      <tr><td>Блок-схема</td><td>Графично представяне на алгоритъма чрез геометрични фигури и стрелки.</td></tr>
+      <tr><td>Псевдокод</td><td>Запис на алгоритъма със структура, близка до програмен език, но без строги правила за синтаксис.</td></tr>
+      <tr><td>Програмен код</td><td>Запис на алгоритъма на език за програмиране, който компютърът може да изпълни.</td></tr>
+      <tr><td>Език за програмиране</td><td>Формален език с точни правила, чрез който се записват програми (например Python).</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="band alt" id="nachini">
+  <div class="wrap">
+    <h2>1. Начини за представяне на алгоритми</h2>
+    <p>Един и същ алгоритъм може да бъде записан по различни начини. Изборът зависи от това за кого е предназначен записът – за човек, който иска бързо да разбере идеята, или за компютър, който трябва да го изпълни.</p>
+    <div class="flow"><div class="fs"><b>Словесно описание</b><span>изречения</span></div><div class="fa">→</div><div class="fs"><b>Блок-схема</b><span>фигури и стрелки</span></div><div class="fa">→</div><div class="fs"><b>Псевдокод</b><span>структуриран текст</span></div><div class="fa">→</div><div class="fs"><b>Програмен код</b><span>Python</span></div></div>
+    <div class="card" style="margin-top:16px"><h3>Един алгоритъм – четири записа</h3><p class="note">Задача: изчисляване на лицето на правоъгълник. Избери начин за представяне.</p>
+      <div class="row" id="repBtns" style="margin:10px 0"></div><div id="repView"></div></div>
+  </div>
+</section>
+
+<section class="band" id="slovesno">
+  <div class="wrap">
+    <h2>2. Словесно описание</h2>
+    <div class="grid2" style="margin-top:12px">
+      <div><p>При <b>словесното описание</b> стъпките на алгоритъма се записват с изречения на естествен език. Това е най-лесният за разбиране начин, но изреченията понякога могат да бъдат тълкувани различно.</p>
+      <div class="card"><h3>Пример: лице на правоъгълник</h3><ol><li>Въведете дължината на правоъгълника.</li><li>Въведете ширината на правоъгълника.</li><li>Умножете дължината по ширината.</li><li>Изведете получения резултат.</li></ol></div>
+      <div class="tip"><b>Предимство:</b> разбира се от всеки. <b>Недостатък:</b> не е достатъчно точно за компютъра и при сложни алгоритми става дълго.</div></div>
+      <div><h3>Подреди стъпките на словесното описание</h3><div id="ordSl"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="blokshema">
+  <div class="wrap">
+    <h2>3. Блок-схема</h2>
+    <p><b>Блок-схемата</b> е графично представяне на алгоритъма. Всеки вид действие се изобразява с определена геометрична фигура, а стрелките показват реда на изпълнение.</p>
+    <table class="defs" style="margin-top:12px"><tr><th>Фигура</th><th>Значение</th></tr>
+      <tr><td><svg viewBox="0 0 160 56" style="width:130px"><rect x="10" y="6" width="140" height="44" rx="22" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="80" y="33" text-anchor="middle" font-size="15">Начало / Край</text></svg><br>Овал</td><td>Начало или край на алгоритъма.</td></tr>
+      <tr><td><svg viewBox="0 0 160 56" style="width:130px"><path d="M30 6h120l-20 44H10z" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="80" y="33" text-anchor="middle" font-size="15">Въведи / Изведи</text></svg><br>Успоредник</td><td>Въвеждане или извеждане на данни.</td></tr>
+      <tr><td><svg viewBox="0 0 160 56" style="width:130px"><rect x="15" y="6" width="130" height="44" fill="#fef9c3" stroke="#a16207" stroke-width="2"/><text x="80" y="33" text-anchor="middle" font-size="15">Лице ← a × b</text></svg><br>Правоъгълник</td><td>Действие (изчисление, присвояване на стойност).</td></tr>
+      <tr><td><svg viewBox="0 0 160 70" style="width:130px"><path d="M80 4l72 31-72 31-72-31z" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/><text x="80" y="40" text-anchor="middle" font-size="15">Число &gt; 0 ?</text></svg><br>Ромб</td><td>Условие – проверка с два изхода: „да“ и „не“.</td></tr>
+    </table>
+    <h3 style="margin-top:22px">Изпълни блок-схемата: положително ли е числото?</h3>
+    <p class="muted">Въведи число и натискай „Стъпка ▶“. Светва фигурата, която се изпълнява в момента. Опитай с положително число, с отрицателно и с 0.</p>
+    <div id="flPos" style="margin-top:12px"></div>
+    <h3 style="margin-top:22px">Коя фигура се използва?</h3>
+    <div id="clsShape"></div>
+  </div>
+</section>
+
+<section class="band" id="psevdokod">
+  <div class="wrap">
+    <h2>4. Псевдокод</h2>
+    <div class="grid2" style="margin-top:12px">
+      <div><p><b>Псевдокодът</b> е запис на алгоритъма със структура, близка до програмен език. Използват се думи като НАЧАЛО, ВЪВЕДИ, ИЗВЕДИ, АКО, ДОКАТО, КРАЙ, но няма строги правила за синтаксиса.</p>
+      <p>Псевдокодът е удобен „мост“ между словесното описание и програмата – чете се лесно от човек, а лесно се превежда на език за програмиране.</p>
+      <pre class="psc" data-title="Псевдокод: лице на правоъгълник">НАЧАЛО
+    Въведи дължина
+    Въведи ширина
+    Лице ← дължина × ширина
+    Изведи лице
+КРАЙ</pre>
+      <p class="note">Стрелката <b>←</b> означава „запиши стойността отдясно в променливата отляво“.</p></div>
+      <div id="trPs"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="kod">
+  <div class="wrap">
+    <h2>5. Програмен код</h2>
+    <p>За да бъде изпълнен от компютър, алгоритъмът трябва да бъде записан на <b>език за програмиране</b>. Езикът има точни правила – дори една грешна буква или липсваща скоба пречат на програмата да работи.</p>
+    <div class="grid2" style="margin-top:12px">
+      <div><div class="py" data-title="Лице на правоъгълник – натисни ▶ Изпълни" data-out="Лице = 20">
+length = 5
+width = 4
+area = length * width
+print("Лице =", area)
+</div><p class="note">Смени числата 5 и 4 и пусни програмата отново.</p></div>
+      <div><pre class="pyc" data-title="Същата програма с въвеждане от клавиатурата">length = float(input("Дължина: "))
+width = float(input("Ширина: "))
+area = length * width
+print("Лице =", area)</pre>
+      <div class="py" data-title="Опитай с въвеждане (ще се появи прозорче)" data-out="Дължина: 5
+Ширина: 4
+Лице = 20.0">
+length = float(input("Дължина: "))
+width = float(input("Ширина: "))
+area = length * width
+print("Лице =", area)
+</div></div>
+    </div>
+    <h3 style="margin-top:20px">Сравнение на начините за представяне</h3>
+    <table class="defs"><tr><th>Словесно описание</th><th>Псевдокод</th><th>Програмен код (Python)</th></tr>
+      <tr><td>Въведете дължината.</td><td>Въведи дължина</td><td><code>length = float(input())</code></td></tr>
+      <tr><td>Въведете ширината.</td><td>Въведи ширина</td><td><code>width = float(input())</code></td></tr>
+      <tr><td>Умножете дължината по ширината.</td><td>Лице ← дължина × ширина</td><td><code>area = length * width</code></td></tr>
+      <tr><td>Изведете резултата.</td><td>Изведи лице</td><td><code>print(area)</code></td></tr>
+    </table>
+    <h3 style="margin-top:20px">Свържи реда от псевдокода с реда от програмата</h3>
+    <div id="clsMap"></div>
+  </div>
+</section>
+
+<section class="band" id="programa">
+  <div class="wrap">
+    <h2>6. От алгоритъм до програма</h2>
+    <p>Създаването на програма преминава през няколко етапа. Първо се анализира задачата и се съставя алгоритъм, след това той се записва по удобен за човека начин и накрая – като програмен код, който компютърът изпълнява.</p>
+    <div class="flow"><div class="fs"><b>Задача</b><span>какво трябва да решим</span></div><div class="fa">→</div><div class="fs"><b>Алгоритъм</b><span>стъпките за решаване</span></div><div class="fa">→</div><div class="fs"><b>Словесно описание, блок-схема или псевдокод</b><span>запис за човека</span></div><div class="fa">→</div><div class="fs"><b>Програмен код</b><span>запис за компютъра</span></div><div class="fa">→</div><div class="fs"><b>Изпълнение от компютъра</b><span>стъпка по стъпка</span></div><div class="fa">→</div><div class="fs"><b>Резултат</b><span>решената задача</span></div></div>
+    <h3 style="margin-top:18px">Подреди етапите</h3>
+    <div id="ordProg"></div>
+  </div>
+</section>
+
+<section class="band alt" id="zadachi">
+  <div class="wrap">
+    <h2>Практически задачи</h2>
+    <div class="task"><div class="num">1</div><div class="b"><h3>Разпознайте начина на представяне</h3><p>Определете как е представен всеки алгоритъм.</p>
+      <div class="grid" style="margin:10px 0"><div class="card"><h3>А</h3><pre class="psc">НАЧАЛО
+    Въведи число
+    Изведи число × 2
+КРАЙ</pre></div><div class="card"><h3>Б</h3><pre class="pyc">number = int(input())
+print(number * 2)</pre></div><div class="card"><h3>В</h3><p>Въведете число. Умножете го по 2. Изведете резултата.</p></div></div>
+      <button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p><b>А</b> – псевдокод; <b>Б</b> – програмен код (Python); <b>В</b> – словесно описание. И трите записа описват един и същ алгоритъм.</p></div></div></div>
+    <div class="task"><div class="num">2</div><div class="b"><h3>Напишете псевдокод</h3><p>Запишете чрез псевдокод следния алгоритъм: <i>Въведете число. Умножете числото по 10. Изведете резултата.</i></p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="psc">НАЧАЛО
+    Въведи число
+    резултат ← число × 10
+    Изведи резултат
+КРАЙ</pre><p>Програмата на Python би била:</p><div class="py" data-title="Провери с Python" data-out="70">
+number = 7
+result = number * 10
+print(result)
+</div></div></div></div>
+  </div>
+</section>
+
+<section class="band" id="zapomnete">
+  <div class="wrap">
+    <div class="remember"><h3>Запомнете</h3><ul>
+      <li>Алгоритмите могат да бъдат представяни чрез словесно описание, блок-схема, псевдокод и програмен код.</li>
+      <li>Словесното описание използва изречения на естествен език.</li>
+      <li>Блок-схемата представя алгоритъма графично – овал (начало и край), успоредник (вход и изход), правоъгълник (действие), ромб (условие).</li>
+      <li>Псевдокодът има структура, близка до програмен език, но без строги правила.</li>
+      <li>Програмният код се записва на език за програмиране и може да бъде изпълнен от компютъра.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="band alt" id="vaprosi">
+  <div class="wrap">
+    <h2>Въпроси и задачи</h2>
+    <ol class="qs" style="margin-top:12px">
+      <li>Кои са основните начини за представяне на алгоритми?<details><summary>Покажи отговора</summary><p>Словесно описание, блок-схема, псевдокод и програмен код.</p></details></li>
+      <li>Какво е предимството на словесното описание?<details><summary>Покажи отговора</summary><p>Лесно се разбира от всеки човек, без специални знания.</p></details></li>
+      <li>Какво означават овалът, успоредникът, правоъгълникът и ромбът в блок-схемата?<details><summary>Покажи отговора</summary><p>Овал – начало или край; успоредник – въвеждане или извеждане на данни; правоъгълник – действие; ромб – условие.</p></details></li>
+      <li>По какво псевдокодът се различава от програмния код?<details><summary>Покажи отговора</summary><p>Псевдокодът е предназначен за човека и няма строги правила за синтаксис. Програмният код спазва точните правила на езика и може да бъде изпълнен от компютъра.</p></details></li>
+      <li>Защо компютърът не може да изпълни директно словесното описание?<details><summary>Покажи отговора</summary><p>Естественият език не е достатъчно точен и може да се тълкува различно. Компютърът изпълнява само инструкции, записани на език за програмиране.</p></details></li>
+      <li>Опишете етапите от задачата до резултата.<details><summary>Покажи отговора</summary><p>Задача → алгоритъм → словесно описание, блок-схема или псевдокод → програмен код → изпълнение от компютъра → резултат.</p></details></li>
+    </ol>
+  </div>
+</section>
+<section class="band" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">11 въпроса. Избери отговор на всеки и натисни „Провери“. Под всеки въпрос ще видиш обяснение.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+<section class="band alt" id="rechnik">
+  <div class="wrap">
+    <h2>Речник на урока</h2>
+    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
+    <details class="gl-dd"><summary><span class="gl-o">Покажи речника</span><span class="gl-c">Скрий речника</span></summary>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>float</b></td><td><i lang="en">floating point number</i><br>число с плаваща запетая – дробно число</td></tr><tr><td><b>int</b></td><td><i lang="en">integer</i><br>цяло число</td></tr></table></div></div><div class="card fn gr gl"><h3>Команди в Python</h3><p class="note">Думите в Python са на английски – ето какво значат.</p><div class="scroll"><table><tr><th>Дума</th><th>Какво значи</th></tr><tr><td lang="en"><b>print</b></td><td>отпечатай – изведи на екрана</td></tr><tr><td lang="en"><b>input</b></td><td>въведи – прочети от клавиатурата</td></tr><tr><td lang="en"><b>int</b></td><td>цяло число (integer)</td></tr><tr><td lang="en"><b>float</b></td><td>дробно число (floating point)</td></tr></table></div></div></div>
+    </details>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-06-algoritmi-i-svoystva.html"><small>← Урок 6</small>Алгоритми и свойства на алгоритмите</a><a class="nx" href="urok-08-lineyni-algoritmi.html"><small>Урок 8 →</small>Линейни алгоритми</a></div><p class="note" style="text-align:center;margin:18px auto 0;max-width:none">Изгледите на програмите и сайтовете са схематични – бутоните може леко да се различават.</p></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=8;</script>
+<script src="it.js?v=20261214b"></script>
+<script src="../../interaktivni/mk.js?v=20261230"></script>
+<script>
+/* „Покажи отговора“ в задачите */
+document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.parentElement.querySelector(".ans");a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+{
+/* един алгоритъм – четири записа */
+(()=>{const R={"Словесно описание":`<ol><li>Въведете дължината на правоъгълника.</li><li>Въведете ширината на правоъгълника.</li><li>Умножете дължината по ширината.</li><li>Изведете получения резултат.</li></ol>`,
+ "Блок-схема":`<svg class="flowsvg" viewBox="0 0 520 480" style="max-width:340px" role="img" aria-label="Блок-схема лице на правоъгълник"><defs><marker id="ahr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#475569"/></marker></defs>${[64,144,224,304,384].map(y=>`<path d="M260 ${y}v30" stroke="#475569" stroke-width="2.5" marker-end="url(#ahr)"/>`).join('')}<rect x="170" y="16" width="180" height="48" rx="24" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="260" y="46" text-anchor="middle" font-size="17" font-weight="700">Начало</text><path d="M182 96h200l-24 48H158z" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="260" y="126" text-anchor="middle" font-size="17" font-weight="700">Въведи дължина</text><path d="M182 176h200l-24 48H158z" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="260" y="206" text-anchor="middle" font-size="17" font-weight="700">Въведи ширина</text><rect x="130" y="256" width="260" height="48" fill="#fef9c3" stroke="#a16207" stroke-width="2"/><text x="260" y="286" text-anchor="middle" font-size="17" font-weight="700">Лице ← дължина × ширина</text><path d="M182 336h200l-24 48H158z" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="260" y="366" text-anchor="middle" font-size="17" font-weight="700">Изведи лице</text><rect x="170" y="416" width="180" height="48" rx="24" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="260" y="446" text-anchor="middle" font-size="17" font-weight="700">Край</text></svg>`,
+ "Псевдокод":`<pre class="psc">НАЧАЛО\n    Въведи дължина\n    Въведи ширина\n    Лице ← дължина × ширина\n    Изведи лице\nКРАЙ</pre>`,
+ "Програмен код":`<pre class="pyc">length = float(input("Дължина: "))\nwidth = float(input("Ширина: "))\narea = length * width\nprint("Лице =", area)</pre>`};
+ const B=document.getElementById('repBtns'),V=document.getElementById('repView');
+ const show=k=>{B.querySelectorAll('button').forEach(b=>b.className=b.textContent==k?'btn':'btn ghost');V.innerHTML=R[k];IT.codes()};
+ B.innerHTML=Object.keys(R).map(k=>`<button type="button" class="btn ghost">${k}</button>`).join('');B.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.textContent));show("Словесно описание")})();
+IT.order("ordSl",{items:["Въведете дължината на правоъгълника.","Въведете ширината на правоъгълника.","Умножете дължината по ширината.","Изведете получения резултат."],ok:"Първо данните, после изчислението, накрая резултатът."});
+IT.flow("flPos",{vb:"0 0 560 500",title:"Положително ли е числото",
+ nodes:{st:[280,40,'o','Начало'],in:[280,120,'p','Въведи число'],if:[280,225,'d','Число > 0 ?'],y:[135,345,'p','Изведи „Положително“',230],n:[425,345,'p','Изведи „Неположително“',240],en:[280,460,'o','Край']},
+ arrows:["M280 64v30","M280 144v27","M180 225H135v94","M380 225h45v94","M135 369v91h53","M425 369v91h-53"],
+ labels:[[146,215,'да','#15803d'],[392,215,'не','#b91c1c']],
+ inputs:[["x","Число",7]],
+ build:({x})=>{const p=x>0;return[["st","Начало на алгоритъма."],["in",`Въвеждаме числото ${x}.`,{"число":x}],["if",`Проверяваме: ${x} > 0? Условието е ${p?'вярно – тръгваме по „да“':'невярно – тръгваме по „не“'}.`,{"число > 0":p?'да':'не'}],[p?'y':'n','Извеждаме резултата.',{},p?'Положително':'Неположително'],["en","Край на алгоритъма."]]}});
+IT.classify("clsShape",{cats:["Овал","Успоредник","Правоъгълник","Ромб"],items:[
+ ["Начало",0,""],["Край",0,""],["Въведи две числа",1,"Въвеждане на данни."],["Изведи „Здравей!“",1,"Извеждане на данни."],["сума ← a + b",2,"Действие – изчисление."],["брояч ← брояч + 1",2,"Действие."],["Оценка ≥ 3 ?",3,"Условие с изходи „да“ и „не“."],["Паролата вярна ли е?",3,"Условие."]]});
+IT.trace("trPs",{pseudo:true,title:"Проследи псевдокода",code:["НАЧАЛО","    Въведи дължина","    Въведи ширина","    Лице ← дължина × ширина","    Изведи лице","КРАЙ"],steps:[
+ {l:1,t:"начало"},{l:2,v:{"дължина":5},t:"въвеждаме дължина = 5"},{l:3,v:{"дължина":5,"ширина":4},t:"въвеждаме ширина = 4"},
+ {l:4,v:{"дължина":5,"ширина":4,"Лице":20},t:"Лице = 5 × 4 = 20"},{l:5,v:{"дължина":5,"ширина":4,"Лице":20},o:"20",t:"извеждаме 20"},{l:6,v:{"дължина":5,"ширина":4,"Лице":20},t:"край"}]});
+IT.classify("clsMap",{cats:["length = float(input())","width = float(input())","area = length * width","print(area)"],items:[
+ ["Въведи дължина",0,""],["Въведи ширина",1,""],["Лице ← дължина × ширина",2,"В Python умножението се записва със *."],["Изведи лице",3,"print() извежда на екрана."]]});
+IT.order("ordProg",{items:["Задача","Алгоритъм","Словесно описание, блок-схема или псевдокод","Програмен код","Изпълнение от компютъра","Резултат"],ok:"Така от идеята се стига до работеща програма."});
+IT.init();MK.init();
+}
+</script>
+<script>
+const QUIZ=[["Кой начин за представяне използва геометрични фигури и стрелки?", ["Псевдокод", "Блок-схема", "Словесно описание", "Програмен код"], 1, ""], ["Коя фигура в блок-схемата означава условие?", ["Овал", "Правоъгълник", "Ромб", "Успоредник"], 2, "Ромбът има два изхода – „да“ и „не“."], ["Коя фигура означава въвеждане или извеждане на данни?", ["Успоредник", "Овал", "Ромб", "Правоъгълник"], 0, ""], ["С каква фигура се отбелязват началото и краят?", ["Ромб", "Овал", "Правоъгълник", "Успоредник"], 1, ""], ["Кое е вярно за псевдокода?", ["Изпълнява се директно от компютъра", "Има структура, близка до програмен език, но без строги правила", "Използва само фигури", "Пише се само на английски"], 1, ""], ["Кой запис е програмен код?", ["Въведи число", "number = int(input())", "Въведете число.", "Овал с надпис „Начало“"], 1, ""], ["Какво означава записът Лице ← дължина × ширина?", ["Сравнява лицето с произведението", "Записва произведението в променливата Лице", "Извежда лицето", "Въвежда лицето"], 1, "Стрелката означава присвояване на стойност."], ["Кой начин е най-лесен за разбиране от човек без подготовка?", ["Програмен код", "Псевдокод", "Словесно описание", "Машинен код"], 2, ""], ["Защо компютърът не изпълнява директно словесното описание?", ["Защото е твърде кратко", "Защото естественият език не е достатъчно точен", "Защото няма числа", "Защото е на български"], 1, ""], ["Коя е правилната последователност?", ["Програмен код → Задача → Алгоритъм → Резултат", "Задача → Алгоритъм → Програмен код → Изпълнение → Резултат", "Алгоритъм → Задача → Резултат → Програмен код", "Резултат → Програмен код → Алгоритъм"], 1, ""], ["Числото е −3. По кой изход на ромба „Число > 0?“ ще продължи алгоритъмът?", ["„да“", "„не“", "И по двата", "Алгоритъмът спира"], 1, "−3 > 0 е невярно."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

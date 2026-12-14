@@ -245,3 +245,12 @@ ol.qs details p{margin:6px 0 0;background:#f3faf5;border-radius:8px;padding:8px 
 .pw{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .lamp{display:inline-block;padding:6px 12px;border-radius:99px;font-weight:700;font-size:14px;background:#e2e8f0}
 .lamp.ok{background:#dcfce7;color:#14532d}.lamp.bad{background:#fee2e2;color:#7f1d1d}
+/* уроци 7–13: примери с CSV/JSON и стълбове в „Лаборатория за данни“ */
+pre.cv{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:13px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-x:auto;margin:8px 0 0}
+.bars{display:flex;align-items:flex-end;gap:8px;height:170px;margin:12px 0 4px;padding:0 4px;border-bottom:2px solid var(--line)}
+.bars .bar{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.bars .bar span{display:block;width:100%;max-width:56px;background:#cbd5e1;border-radius:6px 6px 0 0;transition:height .3s}
+.bars .bar.mx span{background:#16a34a}.bars .bar.mn span{background:#2563eb}
+.bars .bar b{font:600 12px Inter,sans-serif;margin-top:4px;white-space:nowrap}
+.bars .bar{padding-bottom:20px}.bars .bar b{position:absolute;bottom:0}
+.grid2 .sim{grid-template-columns:minmax(0,1fr)}.grid2 .sim .flowsvg{max-width:460px}
