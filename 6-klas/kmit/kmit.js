@@ -606,7 +606,15 @@ function pixart(id){const el=document.getElementById(id);if(!el)return;el.classL
     for(let y=0;y<n;y++)for(let x=0;x<n;x++){const P=v[y*n+x],A=y>0?v[(y-1)*n+x]:P,D=y<n-1?v[(y+1)*n+x]:P,C=x>0?v[y*n+x-1]:P,B=x<n-1?v[y*n+x+1]:P,m=2*n,i=2*y*m+2*x;
       o[i]=C==A&&C!=D&&A!=B?A:P;o[i+1]=A==B&&A!=C&&B!=D?B:P;o[i+m]=D==C&&D!=B&&C!=A?C:P;o[i+m+1]=B==D&&B!=A&&D!=C?D:P}return o};
   const down2=(v,n)=>{const m=n/2,o=Array(m*m).fill("");for(let y=0;y<m;y++)for(let x=0;x<m;x++)o[y*m+x]=v[2*y*n+2*x]||v[2*y*n+2*x+1]||v[(2*y+1)*n+2*x]||v[(2*y+1)*n+2*x+1];return o};
-  const fromTpl=k=>(N==32?TPL32[k]:TPL[k]).join("").split("").map(ch=>ch=="."?"":ch);
+  /* шаблонът е за оцветяване: остава тънък черен контур около областите, вътрешността е празна;
+     сенките се броят към основния цвят, а малките детайли (очи, копчета, играчки до 6 пиксела) остават цветни */
+  const GRP={d:"g",o:"y",s:"w",p:"r"};
+  const fromTpl=k=>{const v=(N==32?TPL32[k]:TPL[k]).join("").split("").map(ch=>ch=="."?"":ch),gp=v.map(c=>c&&(GRP[c]||c)),id=Array(N*N).fill(-1),sz=[];
+    for(let i=0;i<N*N;i++)if(gp[i]&&id[i]<0){const n=sz.length,st=[i];id[i]=n;let c=0;while(st.length){const j=st.pop();c++;const x=j%N,y=(j-x)/N;
+      [[x-1,y],[x+1,y],[x,y-1],[x,y+1]].forEach(([a,b])=>{if(a<0||b<0||a>=N||b>=N)return;const q=b*N+a;if(id[q]<0&&gp[q]==gp[j]){id[q]=n;st.push(q)}})}sz.push(c)}
+    const big=i=>gp[i]&&sz[id[i]]>6;
+    return v.map((ch,i)=>{if(!ch)return"";if(ch=="e")return"k";if(!big(i))return ch;const x=i%N,y=(i-x)/N;
+      return [[x-1,y],[x+1,y],[x,y-1],[x,y+1]].some(([a,b])=>{if(a<0||b<0||a>=N||b>=N)return true;const q=b*N+a;return !v[q]||(big(q)&&id[q]!=id[i]&&id[q]<id[i])})?"k":""})};
   let a=fromTpl("Елха"),col="r",tool="pen",down=false,hist=[];
   const sw=Object.entries(COL).map(([k,[c,n]])=>`<button type="button" data-c="${k}" title="${n}" aria-label="${n}" style="background:${c}"${k==col?' class="on"':''}></button>`).join("");
   el.innerHTML=`<div class="k6pa"><div><div class="k6pw"><div class="k6grid k6pg"></div></div>
