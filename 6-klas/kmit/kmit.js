@@ -638,7 +638,7 @@ function pixart(id){const el=document.getElementById(id);if(!el)return;el.classL
   const setTool=k=>{tool=k;$$(".tl button[data-k]",el).forEach(x=>x.classList.toggle("on",x.dataset.k==k));gr.style.touchAction=k=="mv"?"pan-x pan-y":"none";gr.style.cursor=k=="mv"?"grab":""};
   const paint=()=>{cells.forEach((c,i)=>c.style.background=a[i]?COL[a[i]][0]:"");
     const n=a.filter(Boolean).length,u=new Set(a.filter(Boolean)).size;$(".cnt",el).textContent=`${n} от ${N*N}`;$(".ncol",el).textContent=u?`${u} ${u==1?"цвят":"цвята"}`:"";
-    $(".dsz",el).innerHTML=`Файлът ще е <b>${N*K} × ${N*K} пиксела</b>`+(K==1?" – колкото е платното; на екрана изглежда мъничък.":SM?" – рисунката се уголемява и ръбовете се <b>изглаждат</b>, затова пикселите не личат.":` – всеки пиксел от платното става квадратче ${K} × ${K}.`);
+    $(".dsz",el).innerHTML=`Файлът ще е <b>${N*K} × ${N*K} пиксела</b>`+(K==1?" – колкото е платното; на екрана изглежда мъничък."+(SM?" В истински размер изглаждане няма – всеки пиксел от платното е един пиксел във файла.":""):SM?" – рисунката се уголемява и ръбовете се <b>изглаждат</b>, затова пикселите не личат.":` – всеки пиксел от платното става квадратче ${K} × ${K}.`);
     const pc=$(".k6prev canvas",el),d=draw(null);pc.width=d.width;pc.height=d.height;pc.getContext("2d").drawImage(d,0,0);$(".pvl",el).textContent=`${d.width} × ${d.height}`;sizes()};
   /* при изглаждане: Scale2x няколко пъти (стъпалата по наклонените ръбове стават гладки линии), после смаляване до размера на файла – ръбовете се омекотяват */
   const RGB=Object.fromEntries(Object.entries(COL).map(([k,[h]])=>[k,[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))]));
