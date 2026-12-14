@@ -5,7 +5,7 @@
 import html, json, sys, os, importlib, subprocess, re
 D = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(D, "../../6-klas/kmit/")
-V = dict(js="20261213x", css="20261213x", mk="20261230", mkjs="20261230", ip="20261213p", ipjs="20261127", foot="20261128", top="20261203f", totop="20261202c")
+V = dict(js="20261214k", css="20261213x", mk="20261230", mkjs="20261230", ip="20261213p", ipjs="20261127", foot="20261128", top="20261203f", totop="20261202c")
 E = lambda s: html.escape(s, quote=False)
 EQ = lambda s: html.escape(s, quote=True)
 
@@ -95,7 +95,7 @@ def xlsx(name, head, rows, title=None, widths=None):
     return f'<p><a class="btn" href="files/{name}" download>Изтегли файла {name}</a></p>'
 
 # ---------- страница ----------
-POS = [(0, "Операционна система и носители на информация"), (5, "Компютърна текстообработка"), (12, "Обработка на таблични данни"), (18, "Работа с графични изображения"), (23, "Компютърна презентация"), (29, "Интернет и интегриране на дейности"), (34, "Компютърно моделиране")]
+POS = [(0, "Операционна система и носители на информация"), (5, "Компютърна текстообработка"), (12, "Обработка на таблични данни"), (18, "Работа с графични изображения"), (24, "Компютърна презентация"), (30, "Интернет и интегриране на дейности"), (35, "Компютърно моделиране")]
 LEFT = ["left:6%;top:8%", "left:64%;top:2%", "left:74%;top:44%", "left:0;top:58%", "left:56%;top:84%", "left:4%;top:86%"]
 
 def P():
@@ -132,9 +132,9 @@ def qesc(s): return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&
 def build(m):
     plist = P(); cur = m.CUR; f, title, lab = plist[cur]
     sec_name = [n for i, n in POS if i <= cur][-1]
-    cls = "s16" if 18 <= cur <= 22 else "s6"
+    cls = "s16" if 18 <= cur <= 23 else "s6"
     isTest = lab == "Т"
-    num = "" if isTest else f"Урок {lab} · "
+    num = "" if isTest or not lab.isdigit() else f"Урок {lab} · "
     tag = getattr(m, "TAG", f"{num}{sec_name} · 6 клас")
     words = ''.join(f'<span class="w" style="{LEFT[i]}">{E(w)}</span>' for i, w in enumerate(m.WORDS[:6]))
     secs = m.SECTIONS  # [(id, label, html, alt?)]
@@ -177,7 +177,7 @@ def build(m):
     ready = [i for i, p in enumerate(plist) if p[0]]
     j = ready.index(cur)
     def pl(i, cls_, arrow):
-        p = plist[i]; lb = "Тест" if p[2] == "Т" else f"Урок {p[2]}"
+        p = plist[i]; lb = "Тест" if p[2] == "Т" else f"Урок {p[2]}" if p[2].isdigit() else "Празнична задача"
         return f'<a{cls_} href="{p[0]}"><small>{arrow[0]}{lb}{arrow[1]}</small>{E(p[1])}</a>'
     pager = (pl(ready[j - 1], '', ('← ', '')) if j > 0 else '<span></span>') + (pl(ready[j + 1], ' class="nx"', ('', ' →')) if j + 1 < len(ready) else '')
     qz = json.dumps([[qesc(q[0]), [qesc(a) for a in q[1]], q[2], qesc(q[3])] for q in quiz], ensure_ascii=False)
@@ -187,7 +187,7 @@ def build(m):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{"" if isTest else f"Урок {lab}: "}{E(title)} – КМИТ, 6 клас</title>
+<title>{"" if isTest or not lab.isdigit() else f"Урок {lab}: "}{E(title)} – КМИТ, 6 клас</title>
 <link rel="icon" type="image/svg+xml" href="../../icons/6-klas.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
