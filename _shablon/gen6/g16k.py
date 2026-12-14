@@ -17,6 +17,9 @@ SECTIONS = [
 {card("or", "Помисли", "<p>Рисунката е само 16 × 16 = 256 пиксела и има няколко цвята с големи еднакви области. Затова <b>PNG</b> я компресира много добре, без да губи нищо. <b>BMP</b> пази всеки пиксел поотделно, а <b>JPG</b> е направен за снимки – при рисунки с остри ръбове често е по-голям от PNG и около ръбовете се появяват петънца.</p>")}
 </div></div>'''),
  ("kartichka", "Коледна картичка в Paint", f'''<p>Направи картичка за някого от семейството или за съученик. Използвай фигури, запълване, спрей за снега и текст.</p>
+<div class="k6box obrazec" style="text-align:center"><div class="lb">Образец – така може да изглежда картичката</div>
+<canvas id="obrazec" width="800" height="600" style="width:100%;max-width:640px;height:auto;border-radius:10px;display:block;margin:0 auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none" aria-label="Образец на коледна картичка с воден знак"></canvas>
+<p class="note" style="margin-top:10px">Образецът е само за идея и има <b>воден знак</b> – не се приема като твоя работа. Направи своя картичка: с други цветове, своя украса и свой поздрав.</p></div>
 <div class="grid2" style="margin-top:14px"><div>
 {card("bl", "Стъпки", ol("Отвори <b>Paint</b>. С <b>Ctrl + E</b> (Свойства на изображението) задай размер <b>800 × 600 пиксела</b>.", "<b>Запълване с цвят</b> (кофичката) – оцвети небето в тъмносиньо.", "<b>Фигури</b> → Овал – бели снежни преспи; Триъгълник – елха. Запълни ги с цвят.", "<b>Четки</b> → Спрей (въздушна четка) в бяло – падащ сняг. Добави звезди и луна.", "Инструментът <b>А</b> (Текст) – напиши поздрав: „Весела Коледа!“ или „Честита Нова година!“.", "Сложи своя пиксел-арт: <b>Постави → Постави от…</b> (Paste from) → <code>koleda.png</code>. Включи <b>Избиране → Прозрачна селекция</b> (Transparent selection), за да не се вижда бял правоъгълник около него."))}
 </div><div>
@@ -35,4 +38,29 @@ SECTIONS = [
 ]
 JS = '''K6.pixart("pa");
 IT.classify("cls2",{cats:["JPG","PNG","GIF","SVG"],items:[["Снимка на семейството до елхата",0,"Снимка – JPG дава малък файл с добро качество."],["Шапка на Дядо Коледа, която ще се слага върху снимки (прозрачен фон)",1,"PNG пази прозрачния фон."],["Картичка с падащи снежинки, които се движат",2,"GIF поддържа анимация."],["Лого на коледния базар – за малка значка и за голям плакат",3,"Векторно – увеличава се без загуба на качество."],["Пиксел-арт елха с 5 цвята",1,"Малко цветове и големи еднакви области – PNG я пази без загуба и с малък размер."],["30 снимки от коледното тържество за сайта на училището",0,"JPG – малки файлове, зареждат се бързо."],["Мигаща звезда за бутон „Весели празници!“",2,"GIF – кратка анимация."],["Снежинка, отпечатана върху тениска с големи размери",3,"Векторна – остава гладка при всякакъв размер."]]});'''
-
+JS += '''
+/* образец на картичката: рисува се в браузъра, водният знак е част от самата картинка */
+(()=>{const cv=document.getElementById("obrazec");if(!cv)return;const c=cv.getContext("2d"),W=800,H=600;
+  let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0b1a4a");g.addColorStop(1,"#1e3a8a");c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle="#fef9c3";for(let i=0;i<60;i++){c.beginPath();c.arc(rnd()*W,rnd()*330,rnd()*1.8+.6,0,7);c.fill()}
+  c.fillStyle="#fef3c7";c.beginPath();c.arc(670,95,46,0,7);c.fill();c.fillStyle=g;c.beginPath();c.arc(690,82,42,0,7);c.fill();
+  c.fillStyle="#f8fafc";[[140,560,260,90],[470,585,330,100],[760,560,200,80]].forEach(([x,y,a,b])=>{c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fill()});
+  const tree=(x,y,s)=>{c.fillStyle="#78350f";c.fillRect(x-s*.08,y,s*.16,s*.22);c.fillStyle="#15803d";
+    for(let k=0;k<3;k++){const t=y-k*s*.28,w=s*(.6-k*.14);c.beginPath();c.moveTo(x-w,t);c.lineTo(x+w,t);c.lineTo(x,t-s*.45);c.closePath();c.fill()}
+    c.fillStyle="#facc15";c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?s*.04:s*.1;c.lineTo(x+Math.cos(a)*rr,y-s*1.0+Math.sin(a)*rr)}c.fill();
+    ["#ef4444","#3b82f6","#f59e0b","#ec4899","#f8fafc"].forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(x+(i%2?1:-1)*s*(.12+i*.05),y-s*(.12+i*.13),s*.035,0,7);c.fill()})};
+  tree(210,470,230);tree(90,500,120);
+  /* „пиксел-арт“ подарък, поставен с прозрачна селекция */
+  const P=["..yy..yy..",".y..yy..y.","rrrryyrrrr","rrrryyrrrr","rrrryyrrrr","yyyyyyyyyy","rrrryyrrrr","rrrryyrrrr","rrrryyrrrr","rrrryyrrrr"],col={r:"#dc2626",y:"#fde047"};
+  P.forEach((row,j)=>[...row].forEach((ch,i)=>{if(col[ch]){c.fillStyle=col[ch];c.fillRect(330+i*9,450+j*9,9,9)}}));
+  c.fillStyle="rgba(255,255,255,.85)";for(let i=0;i<900;i++){c.fillRect(rnd()*W,rnd()*H*.85,2,2)}
+  c.textAlign="center";c.fillStyle="#fde68a";c.font="bold 64px Georgia,serif";c.fillText("Весела Коледа!",540,250);
+  c.fillStyle="#f8fafc";c.font="28px Georgia,serif";c.fillText("и честита Нова година!",540,300);
+  /* воден знак */
+  c.save();c.translate(W/2,H/2);c.rotate(-Math.PI/7);c.font="bold 34px Inter,Arial,sans-serif";c.textAlign="center";
+  for(let y=-560;y<=560;y+=95)for(let x=-900;x<=900;x+=470){const t="ОБРАЗЕЦ · IT Зона";c.lineWidth=3;c.strokeStyle="rgba(0,0,0,.25)";c.strokeText(t,x+(y/95%2?235:0),y);c.fillStyle="rgba(255,255,255,.38)";c.fillText(t,x+(y/95%2?235:0),y)}
+  c.restore();
+  c.fillStyle="rgba(220,38,38,.85)";c.fillRect(0,H-46,W,46);c.fillStyle="#fff";c.font="bold 22px Inter,Arial,sans-serif";c.fillText("ОБРАЗЕЦ – не се предава като своя работа",W/2,H-16);
+  ["contextmenu","dragstart"].forEach(ev=>cv.addEventListener(ev,e=>e.preventDefault()));
+})();'''
