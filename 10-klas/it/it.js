@@ -4,31 +4,33 @@
    Python в браузъра (Pyodide, зарежда се при първото натискане на „Изпълни“) и симулатор на чатбот. */
 const G=[
  {n:"Начало",ic:"🧭",full:"Преговор",r:[0]},
- {n:"Информация",ic:"🟣",full:"Обработка на информацията и комуникация",r:[1,2,3,4]},
- {n:"Програмиране и ИИ",ic:"🔵",full:"Програмиране и изкуствен интелект",r:[5,6,7,8,9,10,11,12,13]},
- {n:"Проблеми и безопасност",ic:"🟢",full:"Решаване на проблеми и безопасност",r:[14,15,16,17,18]},
- {n:"Макроси в Excel",ic:"📗",full:"Макроси в Excel – автоматизация с VBA",r:[21,22,23]},
- {n:"Обобщение",ic:"🏁",full:"Какво научихте в 10. клас",r:[19,20]}];
+ {n:"Информация",ic:"🟣",full:"Тема 1: Обработка на информацията и комуникация",r:[1,2,3,4,5,6]},
+ {n:"Програмиране и ИИ",ic:"🔵",full:"Тема 2: Програмиране и изкуствен интелект",r:[7,8,9,10,11,12,13,14,15]},
+ {n:"Проблеми и безопасност",ic:"🟢",full:"Решаване на проблеми и безопасност",r:[16,17,18,19,20]},
+ {n:"Макроси в Excel",ic:"📗",full:"Макроси в Excel – автоматизация с VBA",r:[23,24,25]},
+ {n:"Обобщение",ic:"🏁",full:"Какво научихте в 10. клас",r:[21,22]}];
 /* [файл, заглавие, етикет в менюто] */
 const P=[
  ["preg.html","Преговор и входно ниво","П"],
- ["urok-01-validnost-na-informaciyata.html","Оценяване на валидността и надеждността на информацията","1"],
- ["urok-02-digitalno-satrudnichestvo.html","Съвременни технологични средства за дигитално сътрудничество","2"],
- ["urok-03-ii-i-informaciyata.html","Изкуственият интелект и информацията","3"],
+ ["urok-01-falshivi-novini.html","Фалшиви новини, дезинформация и кликбейт","1"],
+ ["urok-02-proverka-na-iztochnici.html","Проверка на информация от различни източници","2"],
+ ["urok-03-ii-i-diypfeyk.html","Изкуствен интелект, дийпфейк и манипулиране на информация","3"],
+ ["urok-04-oblachni-tehnologii.html","Облачни технологии – съхраняване, споделяне и синхронизиране","4"],
+ ["urok-05-spodelyane-v-oblaka.html","Споделяне на дигитално съдържание чрез облачни технологии (упражнение)","5"],
  ["test-1-informaciya.html","Тест: Обработка на информацията и комуникация","Т"],
- ["urok-04-algoritam.html","Алгоритъм","4"],
- ["urok-05-psevdokod-i-python.html","Представяне на алгоритми чрез псевдокод и език за програмиране","5"],
- ["urok-06-danni-v-python.html","Първи стъпки с данни в Python","6"],
- ["urok-07-nabori-ot-danni.html","Набори от данни: откриване и зареждане","7"],
- ["urok-08-obrabotka-i-vizualizacia.html","Обработка и визуализация на данни (упражнение)","8"],
- ["urok-09-obuchenie-na-ii.html","Как се обучава изкуственият интелект","9"],
- ["urok-10-dannite-okolo-nas.html","Данните около нас и работата с ИИ","10"],
- ["urok-11-proekt-analiz-na-danni.html","Проект: „Анализ на реален набор от данни“","11"],
+ ["urok-06-algoritmi-i-svoystva.html","Алгоритми и свойства на алгоритмите","6"],
+ ["urok-05-psevdokod-i-python.html","Представяне на алгоритми чрез псевдокод и език за програмиране","7"],
+ ["urok-06-danni-v-python.html","Първи стъпки с данни в Python","8"],
+ ["urok-07-nabori-ot-danni.html","Набори от данни: откриване и зареждане","9"],
+ ["urok-08-obrabotka-i-vizualizacia.html","Обработка и визуализация на данни (упражнение)","10"],
+ ["urok-09-obuchenie-na-ii.html","Как се обучава изкуственият интелект","11"],
+ ["urok-10-dannite-okolo-nas.html","Данните около нас и работата с ИИ","12"],
+ ["urok-11-proekt-analiz-na-danni.html","Проект: „Анализ на реален набор от данни“","13"],
  ["test-2-programirane-i-ii.html","Тест: Програмиране и изкуствен интелект","Т"],
- ["urok-12-reshavane-na-problemi.html","Решаване на проблеми, възникнали при използване на дигитални технологии","12"],
- ["urok-13-reshavane-na-problemi-uprazhnenie.html","Решаване на проблеми (упражнение)","13"],
- ["urok-14-chatbot-pomoshtnik.html","Чатбот с изкуствен интелект като помощник при решаване на проблеми","14"],
- ["urok-15-zdrave-i-okolna-sreda.html","Дигиталните технологии, здравето и околната среда","15"],
+ ["urok-12-reshavane-na-problemi.html","Решаване на проблеми, възникнали при използване на дигитални технологии","14"],
+ ["urok-13-reshavane-na-problemi-uprazhnenie.html","Решаване на проблеми (упражнение)","15"],
+ ["urok-14-chatbot-pomoshtnik.html","Чатбот с изкуствен интелект като помощник при решаване на проблеми","16"],
+ ["urok-15-zdrave-i-okolna-sreda.html","Дигиталните технологии, здравето и околната среда","17"],
  ["test-3-problemi-i-bezopasnost.html","Тест: Решаване на проблеми и безопасност","Т"],
  ["obobshtenie.html","Какво научихте в 10. клас (обобщение)","О"],
  ["test-godishen.html","Какво научихте в 10. клас (тест)","Т"],
@@ -74,7 +76,7 @@ function navLesson(){
     /* горна част: предметът и класът (както на началната страница, но без рисунките) */
     if(!window.ITZ_HDR){window.ITZ_HDR={title:"Информационни технологии",sub:"10. клас",home:"../index.html",type:"data",base:"../../"};const hs=document.createElement("script");hs.src="../../lesson-hdr.js?v=20261201";document.head.appendChild(hs)}
     /* плаващи думи във фона според темата на урока */
-    {const LB={"21": ["Sub", "End Sub", "Range(\"A1\")", "Macro", "Ctrl+Shift+F", ".xlsm", "VBA"], "22": ["For i = 2", "Next", "If", "Then", "Cells(i, 3)", "Dim", "MsgBox", "VBA"]};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["</>", "01", "if", "for", "while", "print()", "AI", "www", "{ }", "%", "Python", "True", "False"];const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261212t";document.head.appendChild(bs)}
+    {const LB={"23": ["Sub", "End Sub", "Range(\"A1\")", "Macro", "Ctrl+Shift+F", ".xlsm", "VBA"], "24": ["For i = 2", "Next", "If", "Then", "Cells(i, 3)", "Dim", "MsgBox", "VBA"]};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["</>", "01", "if", "for", "while", "print()", "AI", "www", "{ }", "%", "Python", "True", "False"];const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261212t";document.head.appendChild(bs)}
   }
   bar.innerHTML='<div class="itzb-in"><a class="itzb-g" href="https://itzona.github.io/"><svg class="ln" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></a><a class="itzb-g" href="../index.html">10. клас</a>'+G.map((g,gi)=>
     `<div class="itzb-dd"><button class="itzb-g ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("")+'</div>';
