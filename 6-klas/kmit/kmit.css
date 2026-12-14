@@ -237,3 +237,9 @@ main .band p{max-width:none}
 .k6pal button.on{outline:3px solid var(--acc);outline-offset:2px}
 .k6pa .k6btns{margin-top:4px}
 table.k6pt{margin-top:10px}
+.k6pw{max-width:420px;margin:0 auto;overflow:auto;max-height:440px;border-radius:6px}
+.k6pw .k6grid{max-width:none;margin:0}
+.k6prev{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:10px;border:1px dashed var(--line);border-radius:10px;
+  background-image:repeating-conic-gradient(#eceef2 0 25%,#fff 0 50%);background-size:12px 12px;overflow:auto}
+.k6prev canvas{display:block;max-width:100%;image-rendering:pixelated}
+.k6prev .pvl{font:600 13px Inter,sans-serif;color:var(--mute);background:#fff;padding:2px 8px;border-radius:6px}

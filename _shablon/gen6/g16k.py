@@ -9,12 +9,12 @@ WORDS = ["Пиксел", "PNG", "JPG", "BMP", "Paint", "Картичка"]
 SECTIONS = [
  ("pikseli", "Коледен пиксел-арт", f'''{goal("Празнична седмица на компютъра", "До ваканцията остава една седмица – време е за празнична работа! Ще нарисуваш коледна украса пиксел по пиксел, ще направиш картичка в <b>Paint</b> и ще провериш наученото за пикселите и файловите формати: кой файл е най-голям, къде изчезва прозрачният фон и защо снимките са JPG.", ("1–2 учебни часа", "индивидуално или по двама", "браузър и Paint"))}
 <div style="margin-top:26px"></div>
-<p>Всяко квадратче е <b>един пиксел</b>. Започни от шаблон (елха, снежен човек, подарък, звезда) и го промени – или нарисувай своя украса на празно платно: камбанка, шейна, ръкавица, свещ, джинджифилово човече. С <b>Запълване с цвят</b> оцветяваш наведнъж цяла област – като кофичката в Paint.</p>
+<p>Всяко квадратче е <b>един пиксел</b>. Започни от шаблон (елха, снежен човек, подарък, звезда) и го промени – или нарисувай своя украса на празно платно: камбанка, шейна, ръкавица, свещ, джинджифилово човече. С <b>Запълване с цвят</b> оцветяваш наведнъж цяла област – като кофичката в Paint. Платното <b>32 × 32</b> има четири пъти повече пиксели от <b>16 × 16</b> – рисунката е по-фина и пикселите личат по-малко. За точно рисуване увеличи с <b>лупата</b>.</p>
 {box("pa")}
 <div class="grid2" style="margin-top:14px"><div>
-{card("gr", "Изтегли и сравни", ol("Изтегли рисунката като <b>PNG</b>, <b>JPG</b> и <b>BMP</b>.", "Отвори трите файла. Какво стана с прозрачния фон в JPG и в BMP?", "Във File Explorer сравни размерите. Кой файл е най-голям? Кой е най-малък?"))}
+{card("gr", "Изтегли и сравни", ol("Избери размер на файла (<b>Увеличен ×4</b> е добър за картичката) и изтегли рисунката като <b>PNG</b>, <b>JPG</b> и <b>BMP</b>.", "Отвори трите файла. Какво стана с прозрачния фон в JPG и в BMP?", "Във File Explorer сравни размерите. Кой файл е най-голям? Кой е най-малък?", "Изтегли PNG и в размер <b>Голям ×10</b>. Колко пъти по-голям е файлът? Личат ли пикселите повече?"))}
 </div><div>
-{card("or", "Помисли", "<p>Рисунката е само 16 × 16 = 256 пиксела и има няколко цвята с големи еднакви области. Затова <b>PNG</b> я компресира много добре, без да губи нищо. <b>BMP</b> пази всеки пиксел поотделно, а <b>JPG</b> е направен за снимки – при рисунки с остри ръбове често е по-голям от PNG и около ръбовете се появяват петънца.</p>")}
+{card("or", "Помисли", "<p>Платното е само 32 × 32 = 1024 пиксела (или 16 × 16 = 256) и има няколко цвята с големи еднакви области. Затова <b>PNG</b> я компресира много добре, без да губи нищо. <b>BMP</b> пази всеки пиксел поотделно, а <b>JPG</b> е направен за снимки – при рисунки с остри ръбове често е по-голям от PNG и около ръбовете се появяват петънца. Лупата само увеличава рисунката на екрана – файлът остава същият.</p>")}
 </div></div>'''),
  ("kartichka", "Коледна картичка в Paint", f'''<p>Направи картичка за някого от семейството или за съученик. Използвай фигури, запълване, спрей за снега и текст.</p>
 <div class="k6box obrazec" style="text-align:center"><div class="lb">Образец – така може да изглежда картичката</div>
@@ -40,27 +40,72 @@ JS = '''K6.pixart("pa");
 IT.classify("cls2",{cats:["JPG","PNG","GIF","SVG"],items:[["Снимка на семейството до елхата",0,"Снимка – JPG дава малък файл с добро качество."],["Шапка на Дядо Коледа, която ще се слага върху снимки (прозрачен фон)",1,"PNG пази прозрачния фон."],["Картичка с падащи снежинки, които се движат",2,"GIF поддържа анимация."],["Лого на коледния базар – за малка значка и за голям плакат",3,"Векторно – увеличава се без загуба на качество."],["Пиксел-арт елха с 5 цвята",1,"Малко цветове и големи еднакви области – PNG я пази без загуба и с малък размер."],["30 снимки от коледното тържество за сайта на училището",0,"JPG – малки файлове, зареждат се бързо."],["Мигаща звезда за бутон „Весели празници!“",2,"GIF – кратка анимация."],["Снежинка, отпечатана върху тениска с големи размери",3,"Векторна – остава гладка при всякакъв размер."]]});'''
 JS += '''
 /* образец на картичката: рисува се в браузъра, водният знак е част от самата картинка */
-(()=>{const cv=document.getElementById("obrazec");if(!cv)return;const c=cv.getContext("2d"),W=800,H=600;
-  let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
-  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0b1a4a");g.addColorStop(1,"#1e3a8a");c.fillStyle=g;c.fillRect(0,0,W,H);
-  c.fillStyle="#fef9c3";for(let i=0;i<60;i++){c.beginPath();c.arc(rnd()*W,rnd()*330,rnd()*1.8+.6,0,7);c.fill()}
-  c.fillStyle="#fef3c7";c.beginPath();c.arc(670,95,46,0,7);c.fill();c.fillStyle=g;c.beginPath();c.arc(690,82,42,0,7);c.fill();
-  c.fillStyle="#f8fafc";[[140,560,260,90],[470,585,330,100],[760,560,200,80]].forEach(([x,y,a,b])=>{c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fill()});
-  const tree=(x,y,s)=>{c.fillStyle="#78350f";c.fillRect(x-s*.08,y,s*.16,s*.22);c.fillStyle="#15803d";
-    for(let k=0;k<3;k++){const t=y-k*s*.28,w=s*(.6-k*.14);c.beginPath();c.moveTo(x-w,t);c.lineTo(x+w,t);c.lineTo(x,t-s*.45);c.closePath();c.fill()}
-    c.fillStyle="#facc15";c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?s*.04:s*.1;c.lineTo(x+Math.cos(a)*rr,y-s*1.0+Math.sin(a)*rr)}c.fill();
-    ["#ef4444","#3b82f6","#f59e0b","#ec4899","#f8fafc"].forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(x+(i%2?1:-1)*s*(.12+i*.05),y-s*(.12+i*.13),s*.035,0,7);c.fill()})};
-  tree(210,470,230);tree(90,500,120);
-  /* „пиксел-арт“ подарък, поставен с прозрачна селекция */
-  const P=["..yy..yy..",".y..yy..y.","rrrryyrrrr","rrrryyrrrr","rrrryyrrrr","yyyyyyyyyy","rrrryyrrrr","rrrryyrrrr","rrrryyrrrr","rrrryyrrrr"],col={r:"#dc2626",y:"#fde047"};
-  P.forEach((row,j)=>[...row].forEach((ch,i)=>{if(col[ch]){c.fillStyle=col[ch];c.fillRect(330+i*9,450+j*9,9,9)}}));
-  c.fillStyle="rgba(255,255,255,.85)";for(let i=0;i<900;i++){c.fillRect(rnd()*W,rnd()*H*.85,2,2)}
-  c.textAlign="center";c.fillStyle="#fde68a";c.font="bold 64px Georgia,serif";c.fillText("Весела Коледа!",540,250);
-  c.fillStyle="#f8fafc";c.font="28px Georgia,serif";c.fillText("и честита Нова година!",540,300);
+(()=>{const cv=document.getElementById("obrazec");if(!cv)return;const c=cv.getContext("2d"),W=800,H=600,T=Math.PI*2;
+  let r=11;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+  const circ=(x,y,R,f)=>{c.beginPath();c.arc(x,y,R,0,T);c.fillStyle=f;c.fill()};
+  const glow=(x,y,R,col)=>{const g=c.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,col);g.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=g;c.fillRect(x-R,y-R,2*R,2*R)};
+  /* небе */
+  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#070f33");sky.addColorStop(.55,"#1e3a8a");sky.addColorStop(1,"#3b5bb5");c.fillStyle=sky;c.fillRect(0,0,W,H);
+  c.globalAlpha=.25;const au=c.createLinearGradient(0,60,W,200);au.addColorStop(0,"rgba(45,212,191,0)");au.addColorStop(.5,"rgba(45,212,191,.9)");au.addColorStop(1,"rgba(167,139,250,0)");
+  c.fillStyle=au;c.beginPath();c.moveTo(0,170);c.bezierCurveTo(200,60,420,230,800,90);c.lineTo(800,150);c.bezierCurveTo(420,280,200,120,0,230);c.fill();c.globalAlpha=1;
+  for(let i=0;i<110;i++){const x=rnd()*W,y=rnd()*360,R=rnd()*1.6+.4;if(R>1.6)glow(x,y,R*5,"rgba(254,249,195,.5)");circ(x,y,R,"#fef9c3")}
+  /* луна */
+  glow(680,92,110,"rgba(254,243,199,.35)");circ(680,92,44,"#fef3c7");[[665,80,8],[692,105,6],[695,74,4],[668,108,3]].forEach(([x,y,R])=>circ(x,y,R,"rgba(217,200,150,.5)"));
+  /* далечни хълмове с къщички */
+  c.fillStyle="#c7d7f0";c.beginPath();c.moveTo(0,400);c.bezierCurveTo(150,330,300,360,420,375);c.bezierCurveTo(560,390,680,330,800,360);c.lineTo(800,600);c.lineTo(0,600);c.fill();
+  const house=(x,y,s,wall)=>{c.fillStyle=wall;c.fillRect(x,y,s,s*.75);c.fillStyle="#7f1d1d";c.fillRect(x+s*.68,y-s*.45,s*.14,s*.3);
+    c.fillStyle="#f8fafc";c.beginPath();c.moveTo(x-s*.12,y+2);c.lineTo(x+s/2,y-s*.5);c.lineTo(x+s*1.12,y+2);c.fill();
+    c.fillStyle="#fde68a";glow(x+s*.3,y+s*.35,s*.5,"rgba(253,230,138,.5)");c.fillStyle="#fde68a";c.fillRect(x+s*.18,y+s*.22,s*.24,s*.22);c.fillRect(x+s*.58,y+s*.22,s*.24,s*.22);
+    c.strokeStyle="rgba(226,232,240,.6)";c.lineWidth=3;c.beginPath();c.moveTo(x+s*.75,y-s*.5);c.bezierCurveTo(x+s*.6,y-s*.8,x+s,y-s*.9,x+s*.85,y-s*1.2);c.stroke()};
+  house(415,360,40,"#b45309");house(482,352,34,"#9a3412");house(540,342,46,"#78350f");
+  /* преден сняг */
+  const sn=c.createLinearGradient(0,430,0,H);sn.addColorStop(0,"#ffffff");sn.addColorStop(1,"#dbe7fb");c.fillStyle=sn;
+  c.beginPath();c.moveTo(0,470);c.bezierCurveTo(180,420,330,480,470,455);c.bezierCurveTo(600,432,720,470,800,450);c.lineTo(800,600);c.lineTo(0,600);c.fill();
+  /* голяма елха с гирлянд */
+  const tree=(x,y,s,lights)=>{c.fillStyle="#5b2a0b";c.fillRect(x-s*.07,y,s*.14,s*.2);
+    for(let k=0;k<4;k++){const t=y-k*s*.24,w=s*(.62-k*.13);const g=c.createLinearGradient(x-w,0,x+w,0);g.addColorStop(0,"#14532d");g.addColorStop(.5,"#16a34a");g.addColorStop(1,"#14532d");
+      c.fillStyle=g;c.beginPath();c.moveTo(x-w,t);for(let j=0;j<=6;j++)c.lineTo(x-w+j*w/3,t+(j%2?8:0));c.lineTo(x,t-s*.42);c.closePath();c.fill();
+      c.fillStyle="#f8fafc";c.beginPath();c.moveTo(x-w*.55,t-s*.1);c.quadraticCurveTo(x,t-s*.16,x+w*.5,t-s*.12);c.quadraticCurveTo(x,t-s*.1,x-w*.55,t-s*.1);c.fill();
+      if(lights){c.strokeStyle="#fde68a";c.lineWidth=1.5;c.beginPath();c.moveTo(x-w*.85,t-4);c.quadraticCurveTo(x,t+14,x+w*.85,t-s*.08);c.stroke();
+        for(let j=0;j<7;j++){const u=j/6,px=(1-u)*(1-u)*(x-w*.85)+2*u*(1-u)*x+u*u*(x+w*.85),py=(1-u)*(1-u)*(t-4)+2*u*(1-u)*(t+14)+u*u*(t-s*.08),cl=["#f87171","#fde047","#60a5fa","#f472b6"][j%4];glow(px,py,10,cl+"aa");circ(px,py,3,cl)}}}
+    if(lights)[[-.3,.05,"#dc2626"],[.28,-.02,"#2563eb"],[-.12,-.3,"#f59e0b"],[.18,-.5,"#db2777"],[-.25,-.6,"#7c3aed"],[.05,-.12,"#e11d48"],[.3,-.33,"#facc15"],[-.05,-.72,"#2563eb"]].forEach(([dx,dy,cl])=>{
+      const bx=x+dx*s,by=y+dy*s;circ(bx,by,s*.04,cl);circ(bx-s*.012,by-s*.012,s*.012,"rgba(255,255,255,.8)")});
+    const sy=y-s*1.15;glow(x,sy,s*.3,"rgba(253,224,71,.55)");c.fillStyle="#facc15";c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?s*.045:s*.11;c.lineTo(x+Math.cos(a)*rr,sy+Math.sin(a)*rr)}c.fill()};
+  tree(205,470,260,true);tree(70,490,120,false);tree(372,470,90,false);
+  /* снежен човек */
+  const sm=(x,y)=>{circ(x,y,46,"#f8fafc");circ(x,y-62,34,"#f8fafc");circ(x,y-112,25,"#f8fafc");c.strokeStyle="#cbd5e1";c.lineWidth=2;[[x,y,46],[x,y-62,34],[x,y-112,25]].forEach(([a,b,R])=>{c.beginPath();c.arc(a,b,R,.3,2.8);c.stroke()});
+    c.fillStyle="#1f2937";c.fillRect(x-24,y-140,48,7);c.fillRect(x-16,y-176,32,38);c.fillStyle="#dc2626";c.fillRect(x-16,y-147,32,6);
+    circ(x-9,y-118,3,"#1f2937");circ(x+9,y-118,3,"#1f2937");c.fillStyle="#f97316";c.beginPath();c.moveTo(x,y-112);c.lineTo(x+22,y-108);c.lineTo(x,y-105);c.fill();
+    [-8,-3,2,7].forEach((d,i)=>circ(x-10+i*6.5,y-97+Math.abs(d)/3,1.8,"#1f2937"));
+    c.fillStyle="#dc2626";c.fillRect(x-28,y-90,56,11);c.fillRect(x+10,y-84,11,32);c.fillStyle="#fde047";c.fillRect(x+10,y-62,11,4);
+    [y-55,y-38,y-20].forEach(b=>circ(x,b,4,"#1f2937"));c.strokeStyle="#5b2a0b";c.lineWidth=4;c.beginPath();c.moveTo(x-32,y-66);c.lineTo(x-70,y-96);c.moveTo(x-58,y-86);c.lineTo(x-66,y-104);
+    c.moveTo(x+32,y-66);c.lineTo(x+72,y-88);c.moveTo(x+60,y-82);c.lineTo(x+72,y-100);c.stroke()};
+  sm(670,500);
+  /* подаръци */
+  const gift=(x,y,w,h,b,rb)=>{c.fillStyle=b;c.fillRect(x,y,w,h);c.fillStyle="rgba(0,0,0,.12)";c.fillRect(x+w*.6,y,w*.4,h);c.fillStyle=rb;c.fillRect(x+w/2-5,y,10,h);c.fillRect(x,y+h*.35,w,8);
+    c.beginPath();c.ellipse(x+w/2-10,y-6,11,7,-.5,0,T);c.ellipse(x+w/2+10,y-6,11,7,.5,0,T);c.fill()};
+  gift(280,500,60,48,"#dc2626","#fde047");gift(345,515,44,34,"#2563eb","#f8fafc");gift(250,528,34,26,"#16a34a","#f472b6");
+  /* снежинки */
+  const flake=(x,y,R)=>{c.strokeStyle="rgba(255,255,255,.9)";c.lineWidth=R>10?2:1.3;for(let k=0;k<6;k++){const a=k*Math.PI/3,ex=x+Math.cos(a)*R,ey=y+Math.sin(a)*R;c.beginPath();c.moveTo(x,y);c.lineTo(ex,ey);
+    const mx=x+Math.cos(a)*R*.6,my=y+Math.sin(a)*R*.6;c.moveTo(mx,my);c.lineTo(mx+Math.cos(a+.6)*R*.3,my+Math.sin(a+.6)*R*.3);c.moveTo(mx,my);c.lineTo(mx+Math.cos(a-.6)*R*.3,my+Math.sin(a-.6)*R*.3);c.stroke()}};
+  [[430,60,16],[560,170,10],[350,140,8],[760,230,12],[60,120,14],[300,300,9],[730,400,10],[470,420,7]].forEach(f=>flake(...f));
+  c.fillStyle="rgba(255,255,255,.8)";for(let i=0;i<700;i++){const R=rnd()*1.6+.6;c.fillRect(rnd()*W,rnd()*H*.8,R,R)}
+  /* гирлянд горе */
+  c.strokeStyle="#14532d";c.lineWidth=3;c.beginPath();for(let k=0;k<4;k++){c.moveTo(k*200+20,24);c.quadraticCurveTo(k*200+120,74,k*200+220,24)}c.stroke();
+  for(let k=0;k<4;k++)for(let j=1;j<6;j++){const u=j/6,px=(1-u)*(1-u)*(k*200+20)+2*u*(1-u)*(k*200+120)+u*u*(k*200+220),py=(1-u)*(1-u)*24+2*u*(1-u)*74+u*u*24,cl=["#ef4444","#facc15","#22d3ee","#f472b6","#a3e635"][(j+k)%5];
+    glow(px,py+8,16,cl+"88");c.fillStyle="#334155";c.fillRect(px-3,py,6,5);c.fillStyle=cl;c.beginPath();c.ellipse(px,py+11,5,8,0,0,T);c.fill()}
+  /* поздрав */
+  c.textAlign="center";c.save();c.shadowColor="rgba(250,204,21,.8)";c.shadowBlur=18;c.fillStyle="#fde68a";c.font="italic bold 66px Georgia,serif";c.fillText("Весела Коледа!",545,232);c.restore();
+  c.fillStyle="#f8fafc";c.font="italic 28px Georgia,serif";c.fillText("и щастлива Нова 2027 година!",545,278);
+  c.strokeStyle="rgba(253,230,138,.8)";c.lineWidth=2;c.beginPath();c.moveTo(400,298);c.lineTo(690,298);c.stroke();circ(545,298,5,"#dc2626");
+  /* рамка с имел */
+  c.strokeStyle="#facc15";c.lineWidth=6;c.strokeRect(10,10,W-20,H-20);c.strokeStyle="#b91c1c";c.lineWidth=2;c.strokeRect(20,20,W-40,H-40);
+  const holly=(x,y,f)=>{c.fillStyle="#15803d";[[-1,-.3],[1,-.3]].forEach(([d,a])=>{c.save();c.translate(x,y);c.rotate(a*d+(f||0));c.beginPath();c.ellipse(d*16,0,16,7,0,0,T);c.fill();c.restore()});[[-4,3],[4,3],[0,-4]].forEach(([dx,dy])=>circ(x+dx,y+dy,5,"#dc2626"))};
+  holly(34,34);holly(W-34,34);holly(34,H-34);holly(W-34,H-34);
   /* воден знак */
   c.save();c.translate(W/2,H/2);c.rotate(-Math.PI/7);c.font="bold 34px Inter,Arial,sans-serif";c.textAlign="center";
-  for(let y=-560;y<=560;y+=95)for(let x=-900;x<=900;x+=470){const t="ОБРАЗЕЦ · IT Зона";c.lineWidth=3;c.strokeStyle="rgba(0,0,0,.25)";c.strokeText(t,x+(y/95%2?235:0),y);c.fillStyle="rgba(255,255,255,.38)";c.fillText(t,x+(y/95%2?235:0),y)}
+  for(let y=-560;y<=560;y+=95)for(let x=-900;x<=900;x+=470){const t="ОБРАЗЕЦ · IT Зона",o=y/95%2?235:0;c.lineWidth=3;c.strokeStyle="rgba(0,0,0,.25)";c.strokeText(t,x+o,y);c.fillStyle="rgba(255,255,255,.38)";c.fillText(t,x+o,y)}
   c.restore();
-  c.fillStyle="rgba(220,38,38,.85)";c.fillRect(0,H-46,W,46);c.fillStyle="#fff";c.font="bold 22px Inter,Arial,sans-serif";c.fillText("ОБРАЗЕЦ – не се предава като своя работа",W/2,H-16);
+  c.fillStyle="rgba(220,38,38,.88)";c.fillRect(0,H-46,W,46);c.fillStyle="#fff";c.font="bold 22px Inter,Arial,sans-serif";c.fillText("ОБРАЗЕЦ – не се предава като своя работа",W/2,H-16);
   ["contextmenu","dragstart"].forEach(ev=>cv.addEventListener(ev,e=>e.preventDefault()));
 })();'''
