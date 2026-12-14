@@ -5,10 +5,10 @@
 const G=[
  {n:"Начало",ic:"🧭",full:"Преговор",r:[0]},
  {n:"Информация",ic:"🟣",full:"Тема 1: Обработка на информацията и комуникация",r:[1,2,3,4,5,6]},
- {n:"Програмиране и ИИ",ic:"🔵",full:"Тема 2: Програмиране и изкуствен интелект",r:[7,8,9,10,11,12,13,14,15,16,17,18]},
- {n:"Проблеми и безопасност",ic:"🟢",full:"Решаване на проблеми и безопасност",r:[19,20,21,22,23]},
- {n:"Макроси в Excel",ic:"📗",full:"Макроси в Excel – автоматизация с VBA",r:[26,27,28]},
- {n:"Обобщение",ic:"🏁",full:"Какво научихте в 10. клас",r:[24,25]}];
+ {n:"Програмиране и ИИ",ic:"🔵",full:"Тема 2: Програмиране и изкуствен интелект",r:[7,8,9,10,11,12,13,14,15,16,17]},
+ {n:"Проблеми и безопасност",ic:"🟢",full:"Тема 3: Решаване на проблеми и безопасност",r:[18,19,20,21]},
+ {n:"Макроси в Excel",ic:"📗",full:"Макроси в Excel – автоматизация с VBA",r:[23,24,25]},
+ {n:"Годишен тест",ic:"🏁",full:"Какво научихте в 10. клас",r:[22]}];
 /* [файл, заглавие, етикет в менюто] */
 const P=[
  ["preg.html","Преговор и входно ниво","П"],
@@ -26,17 +26,14 @@ const P=[
  ["urok-11-danni-v-programa.html","Работа с данни в програма","11"],
  ["urok-12-nabori-ot-danni-dataset.html","Набори от данни (Dataset)","12"],
  ["urok-13-obrabotka-i-analiz-na-danni.html","Обработка и анализ на данни със скриптов език","13"],
- ["urok-09-obuchenie-na-ii.html","Как се обучава изкуственият интелект","14"],
- ["urok-10-dannite-okolo-nas.html","Данните около нас и работата с ИИ","15"],
- ["urok-11-proekt-analiz-na-danni.html","Проект: „Анализ на реален набор от данни“","16"],
+ ["urok-14-kak-se-obuchava-ii.html","Как „се обучава“ изкуственият интелект","14"],
+ ["urok-15-reshavane-na-problemi-s-ii.html","Решаване на проблеми с помощта на изкуствен интелект","15"],
  ["test-2-programirane-i-ii.html","Тест: Програмиране и изкуствен интелект","Т"],
- ["urok-12-reshavane-na-problemi.html","Решаване на проблеми, възникнали при използване на дигитални технологии","17"],
- ["urok-13-reshavane-na-problemi-uprazhnenie.html","Решаване на проблеми (упражнение)","18"],
- ["urok-14-chatbot-pomoshtnik.html","Чатбот с изкуствен интелект като помощник при решаване на проблеми","19"],
- ["urok-15-zdrave-i-okolna-sreda.html","Дигиталните технологии, здравето и околната среда","20"],
+ ["urok-16-tehnologii-i-zdrave.html","Дигиталните технологии и човешкото здраве","16"],
+ ["urok-17-tehnologii-i-okolna-sreda.html","Дигиталните технологии и околната среда","17"],
+ ["urok-18-obobshtenie-i-proekt.html","Обобщение и практически проект","18"],
  ["test-3-problemi-i-bezopasnost.html","Тест: Решаване на проблеми и безопасност","Т"],
- ["obobshtenie.html","Какво научихте в 10. клас (обобщение)","О"],
- ["test-godishen.html","Какво научихте в 10. клас (тест)","Т"],
+ ["test-godishen.html","Какво научихте в 10. клас (годишен тест)","Т"],
  ["makrosi-1-zapisvane-na-makros.html","Макроси в Excel: записване на макрос","М1"],
  ["makrosi-2-vba-kletki-i-cikli.html","VBA: клетки, цикли и условия","М2"],
  ["makrosi-3-avtomatizacia.html","Събития, отчети и автоматичен дневник","М3"]];
@@ -79,7 +76,7 @@ function navLesson(){
     /* горна част: предметът и класът (както на началната страница, но без рисунките) */
     if(!window.ITZ_HDR){window.ITZ_HDR={title:"Информационни технологии",sub:"10. клас",home:"../index.html",type:"data",base:"../../"};const hs=document.createElement("script");hs.src="../../lesson-hdr.js?v=20261201";document.head.appendChild(hs)}
     /* плаващи думи във фона според темата на урока */
-    {const LB={"26": ["Sub", "End Sub", "Range(\"A1\")", "Macro", "Ctrl+Shift+F", ".xlsm", "VBA"], "27": ["For i = 2", "Next", "If", "Then", "Cells(i, 3)", "Dim", "MsgBox", "VBA"]};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["</>", "01", "if", "for", "while", "print()", "AI", "www", "{ }", "%", "Python", "True", "False"];const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261212t";document.head.appendChild(bs)}
+    {const LB={"23": ["Sub", "End Sub", "Range(\"A1\")", "Macro", "Ctrl+Shift+F", ".xlsm", "VBA"], "24": ["For i = 2", "Next", "If", "Then", "Cells(i, 3)", "Dim", "MsgBox", "VBA"]};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["</>", "01", "if", "for", "while", "print()", "AI", "www", "{ }", "%", "Python", "True", "False"];const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261212t";document.head.appendChild(bs)}
   }
   bar.innerHTML='<div class="itzb-in"><a class="itzb-g" href="https://itzona.github.io/"><svg class="ln" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></a><a class="itzb-g" href="../index.html">10. клас</a>'+G.map((g,gi)=>
     `<div class="itzb-dd"><button class="itzb-g ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("")+'</div>';

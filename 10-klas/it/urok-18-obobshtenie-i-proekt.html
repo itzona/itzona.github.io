@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 18: Обобщение и практически проект – Информационни технологии, 10 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/10-klas.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261213p">
+<link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
+<link rel="stylesheet" href="it.css?v=20261214d">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body class="s3">
+<script src="../../site-top.js?v=20261203f"></script>
+
+<header class="hero s3">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 18 · Решаване на проблеми и безопасност · 10 клас</span>
+      <h1>Обобщение и практически проект</h1>
+      <p>Проект, в който събирате наученото през годината: анализирате данни от анкета за дигиталните навици на един клас, описвате алгоритъм, пишете програма на Python, използвате чатбот и представяте изводите си.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🧭</div><span class="w" style="left:8%;top:10%">Анкета</span><span class="w" style="left:66%;top:4%">Алгоритъм</span><span class="w" style="left:2%;top:72%">Python</span><span class="w" style="left:70%;top:80%">Чатбот</span><span class="w" style="left:74%;top:40%">Изводи</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <a href="#pripomnyane">Да си припомним</a><a href="#zadacha">Комплексна задача</a><a href="#analiz">1. Анализ на данните</a><a href="#algoritam">2. Алгоритъм</a><a href="#programa">3. Програма</a><a href="#chatbot">4. Чатбот</a><a href="#predstavyane">5. Представяне</a><a href="#obobshtenie">Обобщение</a><a href="#vaprosi">Въпроси и задачи</a><a href="#test">Тест</a><a href="#rechnik">Речник</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="pripomnyane">
+  <div class="wrap">
+    <h2>Да си припомним</h2>
+    <p>В проекта ще използвате уменията от цялата година:</p>
+    <div class="flow" style="margin-top:12px"><div class="fs"><b>Анализ на информация</b><span>какво казват данните</span></div><div class="fa">→</div><div class="fs"><b>Алгоритъм</b><span>стъпките на решението</span></div><div class="fa">→</div><div class="fs"><b>Python</b><span>списъци, цикъл, условие</span></div><div class="fa">→</div><div class="fs"><b>Изкуствен интелект</b><span>като помощник</span></div><div class="fa">→</div><div class="fs"><b>Оценка на резултата</b><span>проверка</span></div><div class="fa">→</div><div class="fs"><b>Изводи и предложения</b><span>представяне</span></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="zadacha">
+  <div class="wrap">
+    <h2>Комплексна задача: Дигиталните навици на един клас</h2>
+    <div class="grid2" style="margin-top:12px">
+      <div><p>Класният ръководител е направил кратка анонимна анкета с десет ученици. Всеки е отговорил колко часа на ден прекарва пред екран извън ученето, дали прави почивки и дали използва телефона непосредствено преди сън.</p>
+      <p>Вашата задача е да анализирате данните и да предложите идеи за по-добри дигитални навици в класа.</p>
+      <div class="note-box">Данните са примерни и показват <b>самооценката</b> на учениците. Те не са медицинска оценка. Можете да смените стойностите в таблицата или да въведете данни от анонимна анкета във вашия клас.</div></div>
+      <div class="card"><h3>Резултати от анкетата</h3><p class="note">Щракни върху клетка, за да я промениш.</p><div class="scroll"><table class="dtable" id="sv"></table></div><div class="row" style="margin-top:8px"><button type="button" class="btn ghost" id="svR">Върни примерните данни</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="analiz">
+  <div class="wrap">
+    <h2>Практическа задача 1. Анализирайте данните</h2>
+    <div class="grid2" style="margin-top:12px">
+      <div><p>Разгледайте таблицата и определете:</p><ul><li>броя на учениците;</li><li>средното време пред екрана;</li><li>най-голямата и най-малката стойност;</li><li>колко ученици правят почивки;</li><li>колко ученици използват телефона преди сън.</li></ul>
+      <p>Първо пресметнете сами, после натиснете „Покажи резултатите“. Ще ви трябват и в следващите задачи.</p>
+      <button type="button" class="btn" id="anB">Покажи резултатите</button></div>
+      <div class="card"><h3>Резултати</h3><div class="kpi" id="anK"></div><div class="bars" id="anG"></div><p class="note">Стълбовете показват часовете на всеки ученик; зелено – най-много, синьо – най-малко.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="algoritam">
+  <div class="wrap">
+    <h2>Практическа задача 2. Опишете алгоритъма</h2>
+    <div class="grid2" style="margin-top:12px">
+      <div><p>Преди да напишете програмата, опишете с думи алгоритъм, който използва данните от таблицата, изчислява нужните стойности и показва резултатите. Подредете стъпките.</p><div id="ordAlg"></div></div>
+      <div><h3>Броене с условие – блок-схема</h3><p class="note">Как алгоритъмът брои учениците, които правят почивки.</p><div id="flCnt"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="programa">
+  <div class="wrap">
+    <h2>Практическа задача 3. Създайте програма</h2>
+    <p>Напишете програма на <b>Python</b>, която използва списъци, поне един цикъл и поне едно условие, изчислява резултатите от задача 1 и ги извежда. Сравнете изхода с вашите изчисления.</p>
+    <div class="py" data-title="Анализ на анкетата" data-out="Брой ученици: 10
+Средно време пред екрана: 3.7 ч.
+Най-много: 7 ч.
+Най-малко: 1 ч.
+Правят почивки: 7
+Телефон преди сън: 5
+Повече от 4 часа на ден: 3">
+hours = [4, 2, 6, 3, 5, 2, 7, 3, 4, 1]
+breaks = ["Да", "Да", "Не", "Да", "Не", "Да", "Не", "Да", "Да", "Да"]
+phone = ["Да", "Не", "Да", "Не", "Да", "Не", "Да", "Да", "Не", "Не"]
+
+count = len(hours)
+average = round(sum(hours) / count, 1)
+
+breaks_yes = 0
+for answer in breaks:
+    if answer == "Да":
+        breaks_yes = breaks_yes + 1
+
+phone_yes = 0
+for answer in phone:
+    if answer == "Да":
+        phone_yes = phone_yes + 1
+
+over_4 = 0
+for h in hours:
+    if h &gt; 4:
+        over_4 = over_4 + 1
+
+print("Брой ученици:", count)
+print("Средно време пред екрана:", average, "ч.")
+print("Най-много:", max(hours), "ч.")
+print("Най-малко:", min(hours), "ч.")
+print("Правят почивки:", breaks_yes)
+print("Телефон преди сън:", phone_yes)
+print("Повече от 4 часа на ден:", over_4)
+</div>
+    <p class="note">Ако сте сменили данните в таблицата, натиснете бутона по-долу – списъците в програмата ще се обновят.</p>
+    <button type="button" class="btn ghost" id="toPy">Сложи данните от таблицата в програмата</button>
+    <div class="task" style="margin-top:14px"><div class="num">+</div><div class="b"><h3>Допълнително</h3><p>Добавете в програмата: колко ученици правят почивки <b>и</b> не използват телефона преди сън (подсказка: цикъл <code>for i in range(count):</code> и условие с <code>and</code>).</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc">good = 0
+for i in range(count):
+    if breaks[i] == "Да" and phone[i] == "Не":
+        good = good + 1
+print("С добри навици:", good)</pre><p>При примерните данни резултатът е 4.</p></div></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="chatbot">
+  <div class="wrap">
+    <h2>Практическа задача 4. Използвайте чатбот</h2>
+    <div class="grid2" style="margin-top:12px">
+      <div><p>Съставете заявка към чатбот, в която използвате резултатите от анализа, и го помолете да предложи <b>три идеи за подобряване на дигиталните навици на класа</b>.</p>
+      <p>След това оценете отговора:</p><ul><li>Изпълнява ли поставената задача?</li><li>Има ли непроверени или неточни твърдения?</li><li>Подходящи ли са предложенията за вашия клас?</li><li>Какво бихте подобрили в заявката?</li></ul></div>
+      <div class="card"><h3>Вашата заявка</h3><p class="note">Резултатите се попълват автоматично от таблицата.</p><div class="src" id="prm" style="min-height:120px"></div><div class="row" style="margin-top:8px"><button type="button" class="btn ghost" id="prmC">Копирай заявката</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="predstavyane">
+  <div class="wrap">
+    <h2>Практическа задача 5. Представете резултатите</h2>
+    <div class="grid2" style="margin-top:12px">
+      <div><p>Напишете кратък текст (4–5 изречения), в който:</p><ul><li>обобщавате резултатите от анализа;</li><li>формулирате два извода;</li><li>предлагате две конкретни и изпълними препоръки за класа.</li></ul></div>
+      <div class="card"><h3>Пример</h3><p id="rep"></p><p class="note">Използвайте примера само като образец – напишете своя текст.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="obobshtenie">
+  <div class="wrap">
+    <div class="remember"><h3>Обобщение</h3><ul>
+      <li>Данните се анализират по план: какво търсим, как го изчисляваме, какво означава резултатът.</li>
+      <li>Алгоритъмът, описан преди програмата, прави програмирането по-лесно и с по-малко грешки.</li>
+      <li>С Python, списъци, цикли и условия можем бързо да обработим много данни.</li>
+      <li>Изкуственият интелект е полезен помощник, но предложенията му се оценяват критично.</li>
+      <li>Технологиите влияят на здравето и околната среда – с разумни навици ги използваме безопасно, ефективно и устойчиво.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="band" id="vaprosi">
+  <div class="wrap">
+    <h2>Въпроси и задачи</h2>
+    <ol class="qs" style="margin-top:12px">
+      <li>Какво представлява наборът от данни в проекта?<details><summary>Покажи отговора</summary><p>Таблица с отговорите на учениците: всеки ред е един ученик (запис), а всяка колона – един въпрос от анкетата (поле).</p></details></li>
+      <li>Защо е полезно първо да създадем алгоритъм, преди да напишем програма?<details><summary>Покажи отговора</summary><p>Така обмисляме стъпките и реда им, преди да мислим за правилата на езика – програмата се пише по-лесно и с по-малко грешки.</p></details></li>
+      <li>Защо е важно да проверяваме резултатите, получени чрез изкуствен интелект?<details><summary>Покажи отговора</summary><p>Защото може да съдържат грешки, непроверени твърдения или предложения, които не са подходящи за конкретната ситуация.</p></details></li>
+      <li>Какви здравословни дигитални навици могат да намалят риска за здравето?<details><summary>Покажи отговора</summary><p>Редовни почивки, правилото 20-20-20, правилна стойка, телефон извън леглото преди сън, достатъчно движение.</p></details></li>
+      <li>Как можем да използваме дигиталните технологии по по-устойчив начин?<details><summary>Покажи отговора</summary><p>Като използваме устройствата по-дълго, ремонтираме ги, пестим енергия и предаваме старата техника за повторна употреба или рециклиране.</p></details></li>
+    </ol>
+  </div>
+</section>
+<section class="band alt" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">10 въпроса. Избери отговор на всеки и натисни „Провери“. Под всеки въпрос ще видиш обяснение.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+<section class="band" id="rechnik">
+  <div class="wrap">
+    <h2>Речник на урока</h2>
+    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
+    <details class="gl-dd"><summary><span class="gl-o">Покажи речника</span><span class="gl-c">Скрий речника</span></summary>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>len</b></td><td><i lang="en">length</i><br>дължина</td></tr></table></div></div><div class="card fn gr gl"><h3>Команди в Python</h3><p class="note">Думите в Python са на английски – ето какво значат.</p><div class="scroll"><table><tr><th>Дума</th><th>Какво значи</th></tr><tr><td lang="en"><b>print</b></td><td>отпечатай – изведи на екрана</td></tr><tr><td lang="en"><b>if</b></td><td>ако</td></tr><tr><td lang="en"><b>for</b></td><td>за (всеки)</td></tr><tr><td lang="en"><b>in</b></td><td>в</td></tr><tr><td lang="en"><b>range</b></td><td>диапазон – поредица от числа</td></tr><tr><td lang="en"><b>and</b></td><td>и</td></tr><tr><td lang="en"><b>len</b></td><td>дължина (length)</td></tr><tr><td lang="en"><b>round</b></td><td>закръгли</td></tr><tr><td lang="en"><b>sum</b></td><td>сбор</td></tr><tr><td lang="en"><b>max</b></td><td>максимум</td></tr><tr><td lang="en"><b>min</b></td><td>минимум</td></tr><tr><td lang="en"><b>count</b></td><td>преброй</td></tr></table></div></div></div>
+    </details>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-17-tehnologii-i-okolna-sreda.html"><small>← Урок 17</small>Дигиталните технологии и околната среда</a><a class="nx" href="test-3-problemi-i-bezopasnost.html"><small>Тест →</small>Тест: Решаване на проблеми и безопасност</a></div><p class="note" style="text-align:center;margin:18px auto 0;max-width:none">Изгледите на програмите и сайтовете са схематични – бутоните може леко да се различават.</p></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=20;</script>
+<script src="it.js?v=20261214d"></script>
+<script src="../../interaktivni/mk.js?v=20261230"></script>
+<script>
+/* „Покажи отговора“ в задачите */
+document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.parentElement.querySelector(".ans");a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+{
+const SV0=[[4,"Да","Да"],[2,"Да","Не"],[6,"Не","Да"],[3,"Да","Не"],[5,"Не","Да"],[2,"Да","Не"],[7,"Не","Да"],[3,"Да","Да"],[4,"Да","Не"],[1,"Да","Не"]];
+let SV=SV0.map(r=>r.slice());
+const $=i=>document.getElementById(i);
+const st=()=>{const h=SV.map(r=>r[0]),n=h.length,s=h.reduce((a,b)=>a+b,0);return{n,avg:Math.round(s/n*10)/10,mx:Math.max(...h),mn:Math.min(...h),br:SV.filter(r=>r[1]=="Да").length,ph:SV.filter(r=>r[2]=="Да").length,o4:h.filter(x=>x>4).length,good:SV.filter(r=>r[1]=="Да"&&r[2]=="Не").length}};
+const fmt=v=>Number.isInteger(v)?v+'.0':String(v);
+let shown=false;
+function rend(){
+ $('sv').innerHTML='<thead><tr><th>Ученик</th><th>Часове пред екран на ден</th><th>Прави почивки</th><th>Телефон преди сън</th></tr></thead><tbody>'+SV.map((r,i)=>`<tr><td>${i+1}</td><td><input type="number" min="0" max="16" value="${r[0]}" data-r="${i}" style="width:70px"></td>${[1,2].map(c=>`<td><button type="button" class="btn ghost" data-r="${i}" data-c="${c}" style="padding:4px 12px">${r[c]}</button></td>`).join('')}</tr>`).join('')+'</tbody>';
+ $('sv').querySelectorAll('input').forEach(x=>x.oninput=()=>{SV[+x.dataset.r][0]=Math.max(0,Math.min(16,Math.round(+x.value||0)));upd()});
+ $('sv').querySelectorAll('button').forEach(b=>b.onclick=()=>{const r=+b.dataset.r,c=+b.dataset.c;SV[r][c]=SV[r][c]=="Да"?"Не":"Да";b.textContent=SV[r][c];upd()});upd()}
+function upd(){const s=st();
+ $('anK').innerHTML=shown?`<div><b>${s.n}</b>ученици</div><div><b>${s.avg}</b>ч. средно</div><div><b>${s.mx}</b>ч. най-много</div><div><b>${s.mn}</b>ч. най-малко</div><div><b>${s.br}</b>правят почивки</div><div><b>${s.ph}</b>телефон преди сън</div>`:'<div><b>?</b>натисни „Покажи резултатите“</div>';
+ const M=Math.max(s.mx,1);$('anG').innerHTML=SV.map(r=>`<div class="bar${shown&&r[0]==s.mx?' mx':shown&&r[0]==s.mn?' mn':''}"><span style="height:${Math.max(3,r[0]/M*100)}%"></span><b>${r[0]}</b></div>`).join('');
+ $('prm').textContent=`Анализирах анонимна анкета за дигиталните навици на ${s.n} ученици от 10. клас. Средното време пред екрана извън ученето е ${s.avg} часа на ден (най-много ${s.mx}, най-малко ${s.mn}). ${s.br} от ${s.n} правят почивки, а ${s.ph} използват телефона непосредствено преди сън. Предложи три конкретни и изпълними идеи как класът да подобри дигиталните си навици. За всяка идея напиши едно изречение защо би помогнала. Отговори кратко, на български.`;
+ $('rep').textContent=`Анкетата с ${s.n} ученици показва, че средно прекарваме по ${s.avg} часа на ден пред екран извън ученето, като при някои времето достига ${s.mx} часа. ${s.br} от ${s.n} ученици правят почивки, но ${s.ph} използват телефона точно преди сън. Изводът е, че почивките са навик за повечето, но сънят на част от класа вероятно е засегнат. Предлагаме „час без телефон“ преди лягане и кратка раздвижваща почивка между часовете с компютри.`}
+$('svR').onclick=()=>{SV=SV0.map(r=>r.slice());rend()};
+$('anB').onclick=()=>{shown=true;upd()};
+$('prmC').onclick=()=>{const t=$('prm').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{$('prmC').textContent='Копирано';setTimeout(()=>$('prmC').textContent='Копирай заявката',1500)},()=>{})};
+$('toPy').onclick=()=>{const ta=document.querySelector('#programa .py textarea');if(!ta)return;const q=a=>'['+a.map(x=>typeof x=='number'?x:`"${x}"`).join(', ')+']';
+ ta.value=ta.value.replace(/^hours = \[.*\]$/m,'hours = '+q(SV.map(r=>r[0]))).replace(/^breaks = \[.*\]$/m,'breaks = '+q(SV.map(r=>r[1]))).replace(/^phone = \[.*\]$/m,'phone = '+q(SV.map(r=>r[2])));ta.dispatchEvent(new Event('input'));ta.scrollIntoView({block:'center'})};
+rend();
+IT.order("ordAlg",{items:["Запиши данните от таблицата в списъци.","Преброй учениците.","Изчисли сумата на часовете и раздели на броя – това е средното време.","Намери най-голямата и най-малката стойност.","За всеки ученик провери дали прави почивки и ако е така – увеличи брояча.","По същия начин преброй кой използва телефона преди сън.","Изведи всички резултати."],ok:"Това е алгоритъмът, който програмата в задача 3 изпълнява."});
+IT.flow("flCnt",{vb:"0 0 640 590",title:"Броене на почивките",
+ nodes:{st:[300,40,'o','Начало'],i:[300,120,'r','брой ← 0, ученик ← 1',250],if:[300,225,'d','има ли ученик?',200],q:[300,345,'d','прави почивки?',200],inc:[300,460,'r','брой ← брой + 1',200],nx:[300,540,'r','следващ ученик',180],out:[555,300,'p','Изведи брой',130],end:[555,390,'o','Край',110]},
+ arrows:["M300 64v32","M300 144v31","M300 275v20","M300 395v41","M400 345H450V540H390","M300 484v32","M210 540H60V225H200","M400 225H555v51","M555 324v42"],
+ labels:[[312,290,'да','#15803d'],[440,215,'не','#b91c1c'],[312,412,'да','#15803d'],[420,335,'не','#b91c1c']],
+ build:()=>{const B=SV.map(r=>r[1]);const s=[["st","Начало."],["i","Броячът започва от 0.",{"брой":0}]];let c=0;
+  B.forEach((b,k)=>{s.push(["if",`Ученик ${k+1} – има.`,{"ученик":k+1}]);s.push(["q",`Прави почивки? ${b}.`]);if(b=="Да"){c++;s.push(["inc",`Броят става ${c}.`,{"брой":c}])}s.push(["nx","Минаваме към следващия."])});
+  s.push(["if","Няма повече ученици – цикълът спира."]);s.push(["out","Извеждаме резултата.",{},`Правят почивки: ${c}`]);s.push(["end","Край."]);return s}});
+IT.init();MK.init();
+}
+</script>
+<script>
+const QUIZ=[["Какво е един ред в таблицата с анкетата?", ["Запис – отговорите на един ученик", "Поле", "Формула", "Диаграма"], 0, ""], ["Часовете са [4, 2, 6, 3, 5]. Колко е средното?", ["3", "5", "20", "4"], 3, "20 / 5 = 4."], ["Коя функция дава най-голямата стойност?", ["min()", "len()", "sum()", "max()"], 3, ""], ["Какво прави кодът: if answer == \"Да\": breaks_yes = breaks_yes + 1", ["Изтрива отговорите", "Сортира списъка", "Извежда текст", "Брои отговорите „Да“"], 3, ""], ["Защо първо описваме алгоритъма?", ["За да е по-дълго", "Няма причина", "Защото Python го изисква", "За да обмислим стъпките преди кода"], 3, ""], ["Какво трябва да включва добрата заявка към чатбота в проекта?", ["Само „дай идеи“", "Имената на учениците", "Резултатите от анализа и точно какво искаме", "Пароли"], 2, "Анкетата е анонимна – имената не се споделят."], ["Кое е извод, а не изчисление?", ["Средното е 3,7 часа", "7 ученици правят почивки", "Максимумът е 7", "Сънят на част от класа вероятно е засегнат"], 3, ""], ["Защо отговорът на чатбота трябва да се оцени?", ["За да се изтрие", "Може да е неточен или неподходящ", "За да е по-дълъг", "Не трябва"], 1, ""], ["Кой навик НЕ е здравословен?", ["Почивка на всеки час", "Телефон в леглото до полунощ", "Правилото 20-20-20", "Разходка"], 1, ""], ["Кое е устойчиво използване на технологиите?", ["Нов телефон всяка година", "Изхвърляне в битовите отпадъци", "Ремонт и по-дълго използване", "Включен компютър цяла нощ"], 2, ""]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

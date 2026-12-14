@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261213p">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
-<link rel="stylesheet" href="it.css?v=20261214b">
+<link rel="stylesheet" href="it.css?v=20261214d">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="s2">
@@ -36,13 +36,12 @@
 <main>
 <section class="band" id="ponyatia">
   <div class="wrap">
-    <div class="learn"><h3>Тук ще научите</h3><ul><li>какво е променлива и как се променя стойността ѝ;</li><li>кои са основните типове данни;</li><li>как се обработват числа и текст;</li><li>кои са най-често използваните вградени функции;</li><li>защо въведеното с <code>input()</code> се превръща в число с <code>int()</code> или <code>float()</code>.</li></ul></div>
     <h2>Основни понятия</h2>
     <table class="defs" style="margin-top:12px"><tr><th>Понятие</th><th>Значение</th></tr>
-      <tr><td>Променлива</td><td>Именувано място в паметта, в което се съхранява стойност.</td></tr>
-      <tr><td>Стойност</td><td>Конкретните данни, записани в променливата – число, текст или логическа стойност.</td></tr>
-      <tr><td>Тип данни</td><td>Вид на стойността, който определя какви действия могат да се извършват с нея.</td></tr>
-      <tr><td>Вградена функция</td><td>Готова функция на езика, която може да се използва директно, например <code>print()</code>, <code>len()</code>, <code>round()</code>.</td></tr>
+      <tr><td>Променлива</td><td>„Кутийка“ с име в паметта, в която програмата държи стойност.</td></tr>
+      <tr><td>Стойност</td><td>Това, което е сложено в „кутийката“ – число, текст, True или False.</td></tr>
+      <tr><td>Тип данни</td><td>Видът на стойността – от него зависи какво може да правим с нея.</td></tr>
+      <tr><td>Вградена функция</td><td>Функция, която Python вече има – просто я викаме: <code>print()</code>, <code>len()</code>, <code>round()</code>.</td></tr>
     </table>
   </div>
 </section>
@@ -51,7 +50,7 @@
   <div class="wrap">
     <h2>1. Променливи и типове данни</h2>
     <div class="grid2" style="margin-top:12px">
-      <div><p>Програмите работят с данни – имена, възрасти, температури, цени. За да ги запомни, програмата ги записва в <b>променливи</b>.</p>
+      <div><p>Имена, възрасти, цени, температури – програмата трябва да ги помни. За това служат <b>променливите</b>.</p>
       <pre class="pyc">name = "Мария"
 age = 16
 temperature = 21.5
@@ -207,8 +206,8 @@ print(product, "– обща сума:", total, "лв.")
   <div class="wrap">
     <h2>Въпроси и задачи</h2>
     <ol class="qs" style="margin-top:12px">
-      <li>Какво е променлива?<details><summary>Покажи отговора</summary><p>Именувано място в паметта, в което програмата съхранява стойност.</p></details></li>
-      <li>Кои са основните типове данни в Python?<details><summary>Покажи отговора</summary><p><code>int</code> – цели числа, <code>float</code> – дробни числа, <code>str</code> – текст, <code>bool</code> – логически стойности (True/False).</p></details></li>
+      <li>Обяснете със свои думи какво е променлива.<details><summary>Покажи отговора</summary><p>Именувано място в паметта, в което програмата съхранява стойност.</p></details></li>
+      <li>Назовете четирите основни типа данни в Python.<details><summary>Покажи отговора</summary><p><code>int</code> – цели числа, <code>float</code> – дробни числа, <code>str</code> – текст, <code>bool</code> – логически стойности (True/False).</p></details></li>
       <li>Какъв е типът на стойностите 7, 7.0, "7" и True?<details><summary>Покажи отговора</summary><p>int <span class="abr">(от англ. <i lang="en">integer</i> – цяло число)</span>, float <span class="abr">(от англ. <i lang="en">floating point number</i> – число с плаваща запетая – дробно число)</span>, str <span class="abr">(от англ. <i lang="en">string</i> – низ – текст)</span>, bool <span class="abr">(от англ. <i lang="en">Boolean – по името на математика Джордж Бул</i> – булева стойност: True или False)</span>.</p></details></li>
       <li>Какво ще изведе print("5" + "3")?<details><summary>Покажи отговора</summary><p>53 – двата текста се свързват.</p></details></li>
       <li>Защо стойността, въведена с input(), се превръща с int() или float()?<details><summary>Покажи отговора</summary><p>Защото <code>input()</code> връща текст, а с текст не могат да се извършват аритметични изчисления.</p></details></li>
@@ -231,7 +230,7 @@ print(product, "– обща сума:", total, "лв.")
     <h2>Речник на урока</h2>
     <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
     <details class="gl-dd"><summary><span class="gl-o">Покажи речника</span><span class="gl-c">Скрий речника</span></summary>
-<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>int</b></td><td><i lang="en">integer</i><br>цяло число</td></tr><tr><td><b>float</b></td><td><i lang="en">floating point number</i><br>число с плаваща запетая – дробно число</td></tr><tr><td><b>len</b></td><td><i lang="en">length</i><br>дължина</td></tr><tr><td><b>str</b></td><td><i lang="en">string</i><br>низ – текст</td></tr><tr><td><b>bool</b></td><td><i lang="en">Boolean – по името на математика Джордж Бул</i><br>булева стойност: True или False</td></tr></table></div></div><div class="card fn gr gl"><h3>Команди в Python</h3><p class="note">Думите в Python са на английски – ето какво значат.</p><div class="scroll"><table><tr><th>Дума</th><th>Какво значи</th></tr><tr><td lang="en"><b>print</b></td><td>отпечатай – изведи на екрана</td></tr><tr><td lang="en"><b>input</b></td><td>въведи – прочети от клавиатурата</td></tr><tr><td lang="en"><b>while</b></td><td>докато</td></tr><tr><td lang="en"><b>for</b></td><td>за (всеки)</td></tr><tr><td lang="en"><b>in</b></td><td>в</td></tr><tr><td lang="en"><b>range</b></td><td>диапазон – поредица от числа</td></tr><tr><td lang="en"><b>True</b></td><td>истина</td></tr><tr><td lang="en"><b>False</b></td><td>лъжа</td></tr><tr><td lang="en"><b>len</b></td><td>дължина (length)</td></tr><tr><td lang="en"><b>int</b></td><td>цяло число (integer)</td></tr><tr><td lang="en"><b>float</b></td><td>дробно число (floating point)</td></tr><tr><td lang="en"><b>str</b></td><td>текст (string)</td></tr><tr><td lang="en"><b>bool</b></td><td>булева стойност (Boolean)</td></tr><tr><td lang="en"><b>round</b></td><td>закръгли</td></tr></table></div></div></div>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>len</b></td><td><i lang="en">length</i><br>дължина</td></tr><tr><td><b>int</b></td><td><i lang="en">integer</i><br>цяло число</td></tr><tr><td><b>float</b></td><td><i lang="en">floating point number</i><br>число с плаваща запетая – дробно число</td></tr><tr><td><b>str</b></td><td><i lang="en">string</i><br>низ – текст</td></tr><tr><td><b>bool</b></td><td><i lang="en">Boolean – по името на математика Джордж Бул</i><br>булева стойност: True или False</td></tr></table></div></div><div class="card fn gr gl"><h3>Команди в Python</h3><p class="note">Думите в Python са на английски – ето какво значат.</p><div class="scroll"><table><tr><th>Дума</th><th>Какво значи</th></tr><tr><td lang="en"><b>print</b></td><td>отпечатай – изведи на екрана</td></tr><tr><td lang="en"><b>input</b></td><td>въведи – прочети от клавиатурата</td></tr><tr><td lang="en"><b>while</b></td><td>докато</td></tr><tr><td lang="en"><b>for</b></td><td>за (всеки)</td></tr><tr><td lang="en"><b>in</b></td><td>в</td></tr><tr><td lang="en"><b>range</b></td><td>диапазон – поредица от числа</td></tr><tr><td lang="en"><b>True</b></td><td>истина</td></tr><tr><td lang="en"><b>False</b></td><td>лъжа</td></tr><tr><td lang="en"><b>len</b></td><td>дължина (length)</td></tr><tr><td lang="en"><b>int</b></td><td>цяло число (integer)</td></tr><tr><td lang="en"><b>float</b></td><td>дробно число (floating point)</td></tr><tr><td lang="en"><b>str</b></td><td>текст (string)</td></tr><tr><td lang="en"><b>bool</b></td><td>булева стойност (Boolean)</td></tr><tr><td lang="en"><b>round</b></td><td>закръгли</td></tr></table></div></div></div>
     </details>
   </div>
 </section>
@@ -264,7 +263,7 @@ print(product, "– обща сума:", total, "лв.")
 </footer>
 
 <script>const CUR=12;</script>
-<script src="it.js?v=20261214b"></script>
+<script src="it.js?v=20261214d"></script>
 <script src="../../interaktivni/mk.js?v=20261230"></script>
 <script>
 /* „Покажи отговора“ в задачите */
@@ -284,7 +283,7 @@ IT.init();MK.init();
 }
 </script>
 <script>
-const QUIZ=[["Какъв е типът на стойността 21.5?", ["int", "float", "str", "bool"], 1, ""], ["Какъв е типът на стойността \"16\"?", ["int", "float", "str", "bool"], 2, "Кавичките я правят текст."], ["Какво ще изведе: points = 10; points = points + 5; print(points)", ["10", "5", "15", "points + 5"], 2, ""], ["Какво ще изведе print(\"5\" + \"3\")?", ["8", "53", "5 3", "Грешка"], 1, ""], ["Какво връща функцията input()?", ["Винаги число", "Винаги текст", "Логическа стойност", "Нищо"], 1, ""], ["Коя функция превръща текст в цяло число?", ["float()", "str()", "int()", "len()"], 2, ""], ["Какво връща len(\"Мария\")?", ["4", "5", "6", "Мария"], 1, ""], ["Какво връща round(7.4712, 2)?", ["7", "7.4", "7.47", "7.48"], 2, ""], ["Коя стойност е от тип bool?", ["\"True\"", "1.0", "True", "\"да\""], 2, ""], ["Какво ще изведе: a = 8; b = 3; c = a + b; a = c - 2; print(a)", ["8", "9", "11", "6"], 1, ""]];
+const QUIZ=[["Какъв е типът на стойността 21.5?", ["int", "str", "float", "bool"], 2, ""], ["Какъв е типът на стойността \"16\"?", ["int", "float", "bool", "str"], 3, "Кавичките я правят текст."], ["Какво ще изведе: points = 10; points = points + 5; print(points)", ["10", "5", "15", "points + 5"], 2, ""], ["Какво ще изведе print(\"5\" + \"3\")?", ["8", "53", "5 3", "Грешка"], 1, ""], ["Какво връща функцията input()?", ["Винаги число", "Логическа стойност", "Винаги текст", "Нищо"], 2, ""], ["Коя функция превръща текст в цяло число?", ["float()", "str()", "len()", "int()"], 3, ""], ["Какво връща len(\"Мария\")?", ["4", "Мария", "6", "5"], 3, ""], ["Какво връща round(7.4712, 2)?", ["7", "7.4", "7.47", "7.48"], 2, ""], ["Коя стойност е от тип bool?", ["True", "1.0", "\"True\"", "\"да\""], 0, ""], ["Какво ще изведе: a = 8; b = 3; c = a + b; a = c - 2; print(a)", ["9", "8", "11", "6"], 0, ""]];
 </script>
 <script src="../../interaktivni/ip-urok.js?v=20261127"></script>
 <script src="../../totop.js?v=20261202c" defer></script>
