@@ -123,7 +123,7 @@
 </footer>
 
 <script>const CUR=19;</script>
-<script src="kmit.js?v=20261214p"></script>
+<script src="kmit.js?v=20261214t"></script>
 <script src="../../interaktivni/mk.js?v=20261230"></script>
 <script>
 {
@@ -193,8 +193,8 @@ IT.classify("cls2",{cats:["JPG","PNG","GIF","SVG"],items:[["Снимка на с
   const holly=(x,y,f)=>{c.fillStyle="#15803d";[[-1,-.3],[1,-.3]].forEach(([d,a])=>{c.save();c.translate(x,y);c.rotate(a*d+(f||0));c.beginPath();c.ellipse(d*16,0,16,7,0,0,T);c.fill();c.restore()});[[-4,3],[4,3],[0,-4]].forEach(([dx,dy])=>circ(x+dx,y+dy,5,"#dc2626"))};
   holly(34,34);holly(W-34,34);holly(34,H-34);holly(W-34,H-34);
   /* воден знак */
-  c.save();c.translate(W/2,H/2);c.rotate(-Math.PI/7);c.font="bold 34px Inter,Arial,sans-serif";c.textAlign="center";
-  for(let y=-560;y<=560;y+=95)for(let x=-900;x<=900;x+=470){const t="ОБРАЗЕЦ · IT Зона",o=y/95%2?235:0;c.lineWidth=3;c.strokeStyle="rgba(0,0,0,.25)";c.strokeText(t,x+o,y);c.fillStyle="rgba(255,255,255,.38)";c.fillText(t,x+o,y)}
+  c.save();c.translate(W/2,H/2);c.rotate(-Math.PI/7);c.font="bold 40px Inter,Arial,sans-serif";c.textAlign="center";
+  for(let y=-420;y<=420;y+=210)for(let x=-840;x<=840;x+=560){const t="ОБРАЗЕЦ · IT Зона",o=y/210%2?280:0;c.lineWidth=3;c.strokeStyle="rgba(0,0,0,.25)";c.strokeText(t,x+o,y);c.fillStyle="rgba(255,255,255,.38)";c.fillText(t,x+o,y)}
   c.restore();
   c.fillStyle="rgba(220,38,38,.88)";c.fillRect(0,H-46,W,46);c.fillStyle="#fff";c.font="bold 22px Inter,Arial,sans-serif";c.fillText("ОБРАЗЕЦ – не се предава като своя работа",W/2,H-16);
   ["contextmenu","dragstart"].forEach(ev=>cv.addEventListener(ev,e=>e.preventDefault()));
