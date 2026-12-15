@@ -303,31 +303,3 @@ button { font: inherit; }
 .card.soon:hover { transform: none; border-color: var(--cb); }
 .card.soon .card-go { color: var(--muted); }
 .card.soon:hover .tile { transform: none; }
-
-/* ---------- падащо меню „Курсове“ в горната лента (всички класове) ---------- */
-.header-inner { position: relative; }
-.main-nav .dd-btn { display: inline-flex; align-items: center; gap: 4px; }
-.dd-btn .ic { width: 16px; height: 16px; stroke-width: 2; transition: transform .2s; }
-.dd-btn[aria-expanded="true"] { color: var(--ink); background: rgba(0, 0, 0, .05); }
-.dd-btn[aria-expanded="true"] .ic { transform: rotate(180deg); }
-.dd-panel {
-  position: absolute; right: 0; top: calc(100% + 6px); z-index: 40;
-  width: 180px; max-height: calc(100vh - 90px); overflow: auto;
-  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
-  box-shadow: var(--shadow-lg); padding: 8px;
-}
-.dd-panel[hidden] { display: none; }
-.dd-panel .dd-item {
-  display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 10px;
-  text-decoration: none; color: var(--ink); font-size: 15px; font-weight: 500; line-height: 1.3;
-}
-.dd-item:hover, .dd-item:focus-visible { background: var(--cs, #F3F4F6); outline: none; }
-.dd-num {
-  flex: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 34px; height: 34px;
-  border-radius: 10px; background: var(--cs); color: var(--c); font-size: 15px; font-weight: 700; line-height: 1;
-}
-.dd-num i { font-style: normal; font-size: 10px; font-weight: 600; margin-top: 2px; }
-.dd-item small { display: block; color: var(--muted); font-size: 12.5px; font-weight: 400; }
-.dd-all { display: block; margin-top: 4px; padding: 10px; border-top: 1px solid var(--line); text-align: center; text-decoration: none; color: var(--acc-dark); font-size: 14px; font-weight: 600; }
-.dd-all:hover { text-decoration: underline; }
-
