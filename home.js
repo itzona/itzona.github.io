@@ -89,7 +89,7 @@
   var p = document.createElement('div');
   p.className = 'dd-panel'; p.id = 'ddPanel'; p.hidden = true;
   p.innerHTML = L.map(function (r) {
-    return '<a class="dd-item ' + r[2] + '" href="' + U + r[1] + '"><span class="dd-num">' + r[0] + '</span>' + r[0] + '. клас</a>';
+    return '<a class="dd-item ' + r[2] + '" href="' + U + r[1] + '">' + r[0] + '. клас</a>';
   }).join('') + '<a class="dd-all" href="#uroci">Всички курсове</a>';
   // панелът е спрямо цялата лента (вдясно), за да се събира и на телефон
   box.closest('.header-inner').appendChild(p);

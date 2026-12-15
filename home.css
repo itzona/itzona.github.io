@@ -312,7 +312,7 @@ button { font: inherit; }
 .dd-btn[aria-expanded="true"] .ic { transform: rotate(180deg); }
 .dd-panel {
   position: absolute; right: 0; top: calc(100% + 6px); z-index: 40;
-  width: 220px; max-height: calc(100vh - 90px); overflow: auto;
+  width: 180px; max-height: calc(100vh - 90px); overflow: auto;
   background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
   box-shadow: var(--shadow-lg); padding: 8px;
 }
