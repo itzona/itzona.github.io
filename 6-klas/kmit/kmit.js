@@ -375,6 +375,11 @@ return{sheet,formula,chart,climate,evalF};
    K6.formats(id)                    – един и същ образ, записан като BMP, JPG, PNG, GIF и WEBP: размер на файла, качество, прозрачност
    K6.scan(id)                       – сканиране: разделителна способност (dpi) → пиксели и размер на файла
    K6.pixart(id)                     – пиксел-арт 16 × 16 / 32 × 32 с лупа (коледна работилница): шаблони, молив, запълване, гума, изтегляне ×1/×4/×10 като PNG/JPG/BMP
+   K6.depth(id)                      – брой цветове (1, 4, 8, 16, 24 бита за пиксел) и размер без компресия
+   K6.rgbcmyk(id)                    – цветови модели RGB (светлина) и CMYK (мастила) с плъзгачи
+   K6.vec(id)                        – векторна линия: форма, дебелина, цвят, вид, запълване; кодът на SVG файла
+   K6.transp(id)                     – лого с прозрачен фон върху 4 фона според формата
+   K6.saveas(id)                     – прозорецът „Запиши като“ на Paint: истински файлове BMP (1/4/8/24 бита), JPG, GIF, TIFF, PNG и техните размери
    K6.editor(id,{src,tools,goals,title}) – редактор: завъртане, обръщане, изрязване, яркост, контраст, размер, запис;
         src: "scene" (снимка) или "bad" (тъмна, бледа и обърната настрани); goals – цели за упражнение (проверка с бутон);
         ученикът може да отвори и своя снимка. */
@@ -648,10 +653,7 @@ function pixart(id){const el=document.getElementById(id);if(!el)return;el.classL
     const big=cv(n,n),bx=big.getContext("2d"),im=bx.createImageData(n,n);
     v.forEach((ch,i)=>{if(ch){const q=RGB[ch];im.data.set([q[0],q[1],q[2],255],i*4)}});bx.putImageData(im,0,0);
     x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.drawImage(big,0,0,W,W);return c};
-  const bmp=()=>{const c=draw("#fff"),W=c.width,H=c.height,d=c.getContext("2d").getImageData(0,0,W,H).data,row=Math.ceil(W*3/4)*4,sz=54+row*H,b=new ArrayBuffer(sz),v=new DataView(b);
-    v.setUint16(0,0x4D42,true);v.setUint32(2,sz,true);v.setUint32(10,54,true);v.setUint32(14,40,true);v.setInt32(18,W,true);v.setInt32(22,H,true);v.setUint16(26,1,true);v.setUint16(28,24,true);v.setUint32(34,row*H,true);v.setInt32(38,2835,true);v.setInt32(42,2835,true);
-    const u=new Uint8Array(b);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const s=((H-1-y)*W+x)*4,o=54+y*row+x*3;u[o]=d[s+2];u[o+1]=d[s+1];u[o+2]=d[s]}
-    return new Blob([b],{type:"image/bmp"})};
+  const bmp=()=>{const c=draw("#fff");return bmpEnc(c.width,c.height,24,c.getContext("2d").getImageData(0,0,c.width,c.height).data)};
   const get=f=>f=="bmp"?Promise.resolve(bmp()):f=="jpg"?blob(draw("#fff"),"image/jpeg",.9):blob(draw(),"image/png");
   let tm;const sizes=()=>{clearTimeout(tm);tm=setTimeout(async()=>{for(const[f,k]of[["png","zp"],["jpg","zj"],["bmp","zb"]]){const b=await get(f);$("."+k,el).textContent=b?kb(b.size):"–"}},250)};
   const fill=(i,to)=>{const from=a[i];if(from===to)return;const st=[i];while(st.length){const j=st.pop();if(a[j]!==from)continue;a[j]=to;const x=j%N,y=(j-x)/N;
@@ -677,5 +679,156 @@ function pixart(id){const el=document.getElementById(id);if(!el)return;el.classL
     const l=document.createElement("a");l.href=URL.createObjectURL(bl);l.download="koleda."+f;document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(l.href);l.remove()},1500)};
   build()}
 
-return{scene,logo,pixels,zoom,formats,scan,editor,cmp,G6,stats,pixart};
+
+/* ---------- кодиране на файлове (истински BMP, GIF и TIFF, за да се види точният размер) ---------- */
+const WIN16=["000000","800000","008000","808000","000080","800080","008080","c0c0c0","808080","ff0000","00ff00","ffff00","0000ff","ff00ff","00ffff","ffffff"].map(h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)));
+const PAL8=(()=>{const p=[];for(let r=0;r<6;r++)for(let g=0;g<7;g++)for(let b=0;b<6;b++)p.push([r*51,Math.round(g*255/6),b*51]);return p})();
+/* reduce(c,bits) – картината с 1, 4, 8, 16 или 24 бита за пиксел: {c – новата картина, d – пикселите, idx – номерата в палитрата, pal} */
+function reduce(c,bits){const W=c.width,H=c.height,o=cv(W,H),x=o.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.drawImage(c,0,0);
+  const im=x.getImageData(0,0,W,H),d=im.data,n=W*H,idx=bits<=8?new Uint8Array(n):null;
+  for(let i=0;i<n;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2];let k=0,R=r,G=g,B=b;
+    if(bits==1){k=.299*r+.587*g+.114*b>=128?1:0;R=G=B=k*255}
+    else if(bits==4){let e0=1e9;for(let j=0;j<16;j++){const p=WIN16[j],e=(p[0]-r)**2+(p[1]-g)**2+(p[2]-b)**2;if(e<e0){e0=e;k=j}}[R,G,B]=WIN16[k]}
+    else if(bits==8){k=Math.round(r/51)*42+Math.round(g*6/255)*6+Math.round(b/51);[R,G,B]=PAL8[k]}
+    else if(bits==16){R=Math.round(Math.round(r/255*31)*255/31);G=Math.round(Math.round(g/255*63)*255/63);B=Math.round(Math.round(b/255*31)*255/31)}
+    if(idx)idx[i]=k;d[i*4]=R;d[i*4+1]=G;d[i*4+2]=B;d[i*4+3]=255}
+  x.putImageData(im,0,0);return{c:o,d,idx,pal:bits==1?[[0,0,0],[255,255,255]]:bits==4?WIN16:bits==8?PAL8:null}}
+function bmpEnc(W,H,bits,d,idx,pal){const row=Math.ceil(W*bits/32)*4,pn=bits<=8?1<<bits:0,off=54+pn*4,sz=off+row*H,b=new ArrayBuffer(sz),v=new DataView(b),u=new Uint8Array(b);
+  v.setUint16(0,0x4D42,true);v.setUint32(2,sz,true);v.setUint32(10,off,true);v.setUint32(14,40,true);v.setInt32(18,W,true);v.setInt32(22,H,true);v.setUint16(26,1,true);v.setUint16(28,bits,true);
+  v.setUint32(34,row*H,true);v.setInt32(38,2835,true);v.setInt32(42,2835,true);v.setUint32(46,pn,true);
+  for(let i=0;i<pn;i++){const p=pal[i]||[0,0,0];u[54+i*4]=p[2];u[55+i*4]=p[1];u[56+i*4]=p[0]}
+  for(let y=0;y<H;y++){const o=off+(H-1-y)*row;for(let x=0;x<W;x++){const i=y*W+x;
+    if(bits==24){u[o+x*3]=d[i*4+2];u[o+x*3+1]=d[i*4+1];u[o+x*3+2]=d[i*4]}
+    else if(bits==8)u[o+x]=idx[i];else if(bits==4)u[o+(x>>1)]|=x&1?idx[i]:idx[i]<<4;else if(idx[i])u[o+(x>>3)]|=0x80>>(x&7)}}
+  return new Blob([b],{type:"image/bmp"})}
+function gifEnc(W,H,idx,pal){const o=[],w8=b=>o.push(b&255),w16=v=>{w8(v);w8(v>>8)};
+  [..."GIF89a"].forEach(ch=>w8(ch.charCodeAt(0)));w16(W);w16(H);w8(0xF7);w8(0);w8(0);
+  for(let i=0;i<256;i++){const p=pal[i]||[0,0,0];w8(p[0]);w8(p[1]);w8(p[2])}
+  w8(0x2C);w16(0);w16(0);w16(W);w16(H);w8(0);w8(8);
+  const buf=[];let size=9,next=258,dict=new Map(),acc=0,bits=0;
+  const emit=c=>{acc|=c<<bits;bits+=size;while(bits>=8){buf.push(acc&255);acc>>>=8;bits-=8}};
+  emit(256);let pre=idx[0];
+  for(let i=1;i<idx.length;i++){const k=idx[i],key=pre<<8|k,v=dict.get(key);if(v!==undefined){pre=v;continue}
+    emit(pre);if(next>(1<<size)-1&&size<12)size++;
+    if(next<4096)dict.set(key,next++);else{emit(256);dict.clear();next=258;size=9}
+    pre=k}
+  emit(pre);if(next>(1<<size)-1&&size<12)size++;emit(257);if(bits>0)buf.push(acc&255);
+  for(let i=0;i<buf.length;i+=255){const s=buf.slice(i,i+255);w8(s.length);s.forEach(w8)}
+  w8(0);w8(0x3B);return new Blob([new Uint8Array(o)],{type:"image/gif"})}
+function tifEnc(W,H,d){const n=W*H*3,E0=12,ifd=8,bps=ifd+2+E0*12+4,xr=bps+6,yr=xr+8,dat=yr+8,b=new ArrayBuffer(dat+n),v=new DataView(b),u=new Uint8Array(b);
+  u[0]=u[1]=73;v.setUint16(2,42,true);v.setUint32(4,ifd,true);v.setUint16(ifd,E0,true);let p=ifd+2;
+  const E=(tag,type,cnt,val)=>{v.setUint16(p,tag,true);v.setUint16(p+2,type,true);v.setUint32(p+4,cnt,true);if(type==3&&cnt==1)v.setUint16(p+8,val,true);else v.setUint32(p+8,val,true);p+=12};
+  E(256,4,1,W);E(257,4,1,H);E(258,3,3,bps);E(259,3,1,1);E(262,3,1,2);E(273,4,1,dat);E(277,3,1,3);E(278,4,1,H);E(279,4,1,n);E(282,5,1,xr);E(283,5,1,yr);E(296,3,1,2);
+  [0,2,4].forEach(i=>v.setUint16(bps+i,8,true));v.setUint32(xr,96,true);v.setUint32(xr+4,1,true);v.setUint32(yr,96,true);v.setUint32(yr+4,1,true);
+  for(let i=0,j=dat;i<W*H;i++){u[j++]=d[i*4];u[j++]=d[i*4+1];u[j++]=d[i*4+2]}
+  return new Blob([b],{type:"image/tiff"})}
+const dl=(bl,name)=>{const l=document.createElement("a");l.href=URL.createObjectURL(bl);l.download=name;document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(l.href);l.remove()},1500)};
+const tabs=(el,sel,fn)=>$$(sel,el).forEach(b=>b.onclick=()=>{$$(sel,el).forEach(x=>x.classList.toggle("on",x==b));fn(b)});
+
+/* ---------- 9. брой цветове (дълбочина на цвета) ---------- */
+function depth(id){const el=document.getElementById(id);if(!el)return;el.classList.add("k6box");
+  const L=[[1,"2 цвята","Всеки пиксел е или <b>черен</b>, или <b>бял</b> – 1 бит е 0 или 1. Достатъчно за чертеж или текст, но не и за снимка."],
+    [4,"16 цвята","4 бита дават 2 × 2 × 2 × 2 = <b>16</b> цвята. Програмата избира най-близкия от 16-те – небето и тревата стават на петна."],
+    [8,"256 цвята","8 бита дават <b>256</b> цвята (като GIF). Отдалече изглежда добре, но плавните преливания в небето стават на <b>ивици</b>."],
+    [16,"65 536 цвята","16 бита дават <b>65 536</b> цвята. Почти не се различава от оригинала."],
+    [24,"около 16,7 милиона","24 бита (по 8 за червено, зелено и синьо) дават около <b>16,7 милиона</b> цвята – като естествените цветове в природата. Така се пазят снимките."]];
+  const W=480,H=360,src=scene(W,H);let b=24;
+  el.innerHTML=`<div class="k6fm"><div class="k6view"><div class="k6win"><canvas class="k6out"></canvas></div><div class="k6det"><span>Увеличено небе около слънцето</span><canvas class="det" width="160" height="80"></canvas></div></div>
+  <div class="k6ctl"><p class="lb">Битове за един пиксел</p><div class="k6tabs col">${L.map(([n,t])=>`<button type="button" data-b="${n}" class="${n==b?"on":""}">${n} ${n==1?"бит":"бита"} → ${t}</button>`).join("")}</div>
+  <div class="k6size"><span>Брой цветове</span><b class="nc"></b><span class="sz"></span></div><div class="k6pals"></div><p class="ft"></p></div></div>`;
+  const out=$(".k6out",el),det=$(".det",el);out.width=W;out.height=H;
+  const draw=()=>{const r=reduce(src,b),l=L.find(z=>z[0]==b);out.getContext("2d").drawImage(r.c,0,0);
+    const dx=det.getContext("2d");dx.imageSmoothingEnabled=false;dx.drawImage(r.c,300,20,80,40,0,0,160,80);
+    $(".nc",el).textContent=b==24?"16 777 216":(2**b).toLocaleString("bg-BG");
+    $(".sz",el).innerHTML=`${W} × ${H} пиксела × ${b} ${b==1?"бит":"бита"} = <b>${kb(W*H*b/8)}</b> без компресия`;
+    $(".k6pals",el).innerHTML=r.pal&&b<8?r.pal.map(p=>`<i style="background:rgb(${p})"></i>`).join(""):b==8?`<span class="k6grad g8"></span>`:`<span class="k6grad"></span>`;
+    $(".ft",el).innerHTML=l[2]};
+  tabs(el,"[data-b]",x=>{b=+x.dataset.b;draw()});draw()}
+
+/* ---------- 10. цветови модели RGB и CMYK ---------- */
+function rgbcmyk(id){const el=document.getElementById(id);if(!el)return;el.classList.add("k6box");
+  let m="rgb";const v={r:255,g:200,b:0,c:0,m:60,y:100,k:0};
+  const svgR=`<svg viewBox="0 0 300 260" class="k6mix"><rect width="300" height="260" rx="14" fill="#000"/><g style="isolation:isolate"><circle cx="150" cy="95" r="68" fill="#f00" style="mix-blend-mode:screen"/><circle cx="110" cy="160" r="68" fill="#0f0" style="mix-blend-mode:screen"/><circle cx="190" cy="160" r="68" fill="#00f" style="mix-blend-mode:screen"/></g>
+    <g font-family="Inter,Arial,sans-serif" font-weight="700" font-size="14" text-anchor="middle"><text x="150" y="62" fill="#fff">Red</text><text x="70" y="200" fill="#fff">Green</text><text x="232" y="200" fill="#fff">Blue</text><text x="150" y="146" fill="#000">бяло</text></g></svg>`;
+  const svgC=`<svg viewBox="0 0 300 260" class="k6mix"><rect width="300" height="260" rx="14" fill="#fff" stroke="#e5e7eb"/><g style="isolation:isolate"><circle cx="150" cy="95" r="68" fill="#0ff" style="mix-blend-mode:multiply"/><circle cx="110" cy="160" r="68" fill="#f0f" style="mix-blend-mode:multiply"/><circle cx="190" cy="160" r="68" fill="#ff0" style="mix-blend-mode:multiply"/></g>
+    <g font-family="Inter,Arial,sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#1f2937"><text x="150" y="62">Cyan</text><text x="66" y="200">Magenta</text><text x="234" y="200">Yellow</text><text x="150" y="146" fill="#fff">тъмно</text></g></svg>`;
+  const SL={rgb:[["r","R – Red (червено)","#dc2626",255],["g","G – Green (зелено)","#16a34a",255],["b","B – Blue (синьо)","#2563eb",255]],
+    cmyk:[["c","C – Cyan (синьозелено)","#06b6d4",100],["m","M – Magenta (пурпурно)","#c026d3",100],["y","Y – Yellow (жълто)","#ca8a04",100],["k","K – Black (черно)","#1f2937",100]]};
+  el.innerHTML=`<div class="k6fm"><div class="k6view"><div class="k6tabs"><button type="button" data-m="rgb" class="on">RGB – екран</button><button type="button" data-m="cmyk">CMYK – принтер</button></div><div class="mixw" style="margin-top:10px"></div><p class="note mt"></p></div>
+  <div class="k6ctl"><div class="sls"></div><div class="k6sw2"><i></i><span class="cv"></span></div></div></div>`;
+  const draw=()=>{let r,g,b;if(m=="rgb"){r=v.r;g=v.g;b=v.b;$(".cv",el).innerHTML=`R = ${r} · G = ${g} · B = ${b}<br><small>Светлина: 0 – изключено, 255 – най-ярко</small>`}
+    else{const f=x=>1-v[x]/100;r=Math.round(255*f("c")*f("k"));g=Math.round(255*f("m")*f("k"));b=Math.round(255*f("y")*f("k"));$(".cv",el).innerHTML=`C = ${v.c}% · M = ${v.m}% · Y = ${v.y}% · K = ${v.k}%<br><small>Колко мастило от всеки цвят пада върху белия лист</small>`}
+    $(".k6sw2 i",el).style.background=`rgb(${r},${g},${b})`};
+  const build=()=>{$(".mixw",el).innerHTML=m=="rgb"?svgR:svgC;
+    $(".mt",el).innerHTML=m=="rgb"?"<b>RGB</b> смесва <b>светлина</b>: екранът свети с червени, зелени и сини точици. Трите заедно, най-ярко – <b>бяло</b>. Ползват го мониторите, телефоните, скенерите и цифровите фотоапарати.":"<b>CMYK</b> смесва <b>мастила</b> върху бял лист: всяко мастило „поглъща“ част от светлината. Трите заедно дават почти черно, затова принтерът има и отделно <b>черно</b> (K). Ползват го принтерите и печатниците.";
+    $(".sls",el).innerHTML=SL[m].map(([k,t,c,mx])=>`<label class="k6sl">${t}: <b>${v[k]}${mx==100?"%":""}</b><input type="range" min="0" max="${mx}" value="${v[k]}" data-k="${k}" style="accent-color:${c}"></label>`).join("");
+    $$(".sls input",el).forEach(i=>i.oninput=()=>{v[i.dataset.k]=+i.value;i.previousElementSibling.textContent=i.value+(m=="cmyk"?"%":"");draw()});draw()};
+  tabs(el,"[data-m]",x=>{m=x.dataset.m;build()});build()}
+
+/* ---------- 11. векторна графика: линии (форма, дебелина, цвят, вид) и запълване ---------- */
+function vec(id){const el=document.getElementById(id);if(!el)return;el.classList.add("k6box");
+  const st=[];for(let i=0;i<10;i++){const r=i%2?55:130,t=i*Math.PI/5-Math.PI/2;st.push(`${Math.round(200+r*Math.cos(t))} ${Math.round(155+r*Math.sin(t))}`)}
+  const SH={line:["Права линия (отсечка)","M50 240 L350 60",0],curve:["Крива","M30 200 C110 20 230 300 370 70",0],leaf:["Лист (затворена)","M200 25 C300 85 320 200 200 285 C80 200 100 85 200 25 Z",1],star:["Звезда (затворена)","M"+st.join(" L")+" Z",1]};
+  const LC=["#166534","#1f2937","#dc2626","#2563eb","#c026d3","#ea580c"],DS={solid:"плътна",dash:"пунктир",dot:"точки"},FL={none:"без запълване",color:"цвят",grad:"преливане",pat:"шаблон (райета)",tex:"текстура (точки)"};
+  let s="leaf",w=4,lc=LC[0],ds="solid",fl="color",z=1;
+  el.innerHTML=`<div class="k6fm"><div class="k6view"><div class="k6win"><svg class="k6vec" viewBox="0 0 400 310"></svg></div>
+  <label class="k6sl" style="margin-top:10px">Увеличение: <b class="zv">1×</b><input type="range" min="1" max="10" value="1" class="zs"></label>
+  <p class="lb">Така изглежда файлът (SVG) – само „рецепта“, без пиксели:</p><pre class="k6code"></pre><p class="note bs"></p></div>
+  <div class="k6ctl"><p class="lb">Форма</p><div class="k6tabs col sh">${Object.entries(SH).map(([k,v])=>`<button type="button" data-s="${k}" class="${k==s?"on":""}">${v[0]}</button>`).join("")}</div>
+  <label class="k6sl">Дебелина: <b class="wv">${w}</b><input type="range" min="1" max="20" value="${w}" class="ws"></label>
+  <p class="lb">Цвят на линията</p><div class="k6pal lc">${LC.map(c=>`<button type="button" data-c="${c}" style="background:${c}" class="${c==lc?"on":""}" aria-label="${c}"></button>`).join("")}</div>
+  <p class="lb">Вид на линията</p><div class="k6tabs ds">${Object.entries(DS).map(([k,t])=>`<button type="button" data-d="${k}" class="${k==ds?"on":""}">${t}</button>`).join("")}</div>
+  <p class="lb">Запълване</p><div class="k6tabs fl">${Object.entries(FL).map(([k,t])=>`<button type="button" data-f="${k}" class="${k==fl?"on":""}">${t}</button>`).join("")}</div><p class="note fn"></p></div></div>`;
+  const svg=$(".k6vec",el);
+  const DEF=`<defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bef264"/><stop offset="1" stop-color="#15803d"/></linearGradient><pattern id="${id}p" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#dcfce7"/><rect width="6" height="12" fill="#22c55e"/></pattern><pattern id="${id}t" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fef9c3"/><circle cx="4" cy="4" r="2.5" fill="#ca8a04"/><circle cx="11" cy="10" r="1.8" fill="#a16207"/></pattern></defs>`;
+  const draw=()=>{const [nm,d,cl]=SH[s],f=cl?{none:"none",color:"#4ade80",grad:`url(#${id}g)`,pat:`url(#${id}p)`,tex:`url(#${id}t)`}[fl]:"none",
+      da=ds=="dash"?` stroke-dasharray="${w*3} ${w*2}"`:ds=="dot"?` stroke-dasharray="0 ${w*2}"`:"";
+    const shape=`<path d="${d}" fill="${f}" stroke="${lc}" stroke-width="${w}"${da} stroke-linecap="round" stroke-linejoin="round"/>`;
+    const vw=400/z,vh=310/z;svg.setAttribute("viewBox",`${200-vw/2} ${155-vh/2} ${vw} ${vh}`);svg.innerHTML=DEF+shape;
+    const code=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 310">\n  ${shape.replace(/url\(#\w+?(g|p|t)\)/,m=>({g:"преливане",p:"шаблон",t:"текстура"})[m.slice(-2,-1)])}\n</svg>`;
+    $(".k6code",el).textContent=code;$(".bs",el).innerHTML=`Размерът на този файл е около <b>${new Blob([code]).size} байта</b>. Същата картина като растерна (400 × 310 пиксела, BMP) – <b>${kb(54+1200*310)}</b>.`;
+    $$(".fl button",el).forEach(b=>b.disabled=!cl);$(".fn",el).innerHTML=cl?"Затворените линии могат да се <b>запълват</b> – с цвят, преливане, шаблон или текстура.":"Тази линия не е затворена – няма какво да се запълни. Избери <b>Лист</b> или <b>Звезда</b>.";
+    $(".zv",el).textContent=z+"×"};
+  tabs(el,".sh [data-s]",b=>{s=b.dataset.s;draw()});tabs(el,".lc [data-c]",b=>{lc=b.dataset.c;draw()});tabs(el,".ds [data-d]",b=>{ds=b.dataset.d;draw()});tabs(el,".fl [data-f]",b=>{fl=b.dataset.f;draw()});
+  $(".ws",el).oninput=e=>{w=+e.target.value;$(".wv",el).textContent=w;draw()};$(".zs",el).oninput=e=>{z=+e.target.value;draw()};draw()}
+
+/* ---------- 12. прозрачност: едно лого върху различни фонове ---------- */
+function transp(id){const el=document.getElementById(id);if(!el)return;el.classList.add("k6box");
+  const F={PNG:1,GIF:1,TIF:1,WEBP:1,JPG:0,BMP:0},BG=["#ffffff","#dbeafe","#fef9c3","#fca5a5"];let f="PNG";
+  el.innerHTML=`<p class="lb">Логото е записано като:</p><div class="k6tabs">${Object.keys(F).map(k=>`<button type="button" data-f="${k}" class="${k==f?"on":""}">${k}</button>`).join("")}</div>
+  <div class="k6bgs">${BG.map(c=>`<div style="background:${c}"><canvas width="150" height="150"></canvas></div>`).join("")}</div><p class="ft" style="margin-top:10px"></p>`;
+  const lg=logo(150);
+  const draw=()=>{$$(".k6bgs canvas",el).forEach(c=>{const x=c.getContext("2d");x.clearRect(0,0,150,150);if(!F[f]){x.fillStyle="#fff";x.fillRect(0,0,150,150)}x.drawImage(lg,0,0)});
+    $(".ft",el).innerHTML=F[f]?`<b>${f}</b> поддържа <b>прозрачност</b>: около кръга няма нищо и през него се вижда фонът. Логото стои добре върху всеки фон – без допълнителна обработка.`:`<b>${f}</b> не поддържа прозрачност: прозрачните места стават <b>бели</b> и около логото се вижда бял квадрат.`};
+  tabs(el,"[data-f]",b=>{f=b.dataset.f;draw()});draw()}
+
+/* ---------- 13. Paint: Запиши като – един файл в различни формати ---------- */
+function saveas(id){const el=document.getElementById(id);if(!el)return;el.classList.add("k6box");
+  const T=[["mono","Monochrome Bitmap (*.bmp)",".bmp","Черно-бяла картина (1 бит)"],["c16","16 Color Bitmap (*.bmp)",".bmp","16 цвята (4 бита)"],["c256","256 Color Bitmap (*.bmp)",".bmp","256 цвята (8 бита)"],["b24","24-bit Bitmap (*.bmp; *.dib)",".bmp","24 бита – около 16,7 млн. цвята"],
+    ["jpg","JPEG (*.jpg; *.jpeg; *.jpe; *.jfif)",".jpg","компресия със загуба"],["gif","GIF (*.gif)",".gif","до 256 цвята"],["tif","TIFF (*.tif; *.tiff)",".tif","високо качество, без компресия"],["png","PNG (*.png)",".png","компресия без загуба"]];
+  const W=480,H=360,src=scene(W,H);let t="png",name="ezeroto";const saved={},busy={n:0};
+  el.innerHTML=`<div class="k6fm"><div class="k6view"><div class="k6win"><canvas class="k6out" width="${W}" height="${H}"></canvas></div><div class="k6det"><span>Увеличен детайл (×4)</span><canvas class="det" width="160" height="80"></canvas></div></div>
+  <div class="k6dlg"><div class="hd">Запиши като (Save As)</div><div class="bd">
+  <label>Име на файла (File name):<input class="fnm" value="${name}.png" readonly></label>
+  <div class="lbl">Запиши като тип (Save as type):</div><div class="lst" role="listbox">${T.map(([k,n])=>`<button type="button" role="option" data-t="${k}" class="${k==t?"on":""}">${n}</button>`).join("")}</div>
+  <p class="warn" hidden></p><div class="k6size"><span class="tn"></span><b class="sz">…</b></div>
+  <div class="k6btns"><button type="button" class="btn sv">Запиши</button><button type="button" class="btn ghost dw">Изтегли файла</button></div></div></div></div>
+  <p class="lb" style="margin-top:14px">Записаните файлове (както в File Explorer → Подробности)</p><div class="scroll"><table class="k6fe"><thead><tr><th>Име</th><th>Тип</th><th>Размер</th></tr></thead><tbody><tr class="em"><td colspan="3">Избери тип и натисни „Запиши“ – пробвай всички формати.</td></tr></tbody></table></div>`;
+  const make=async k=>{if(k=="mono"||k=="c16"||k=="c256"){const b={mono:1,c16:4,c256:8}[k],r=reduce(src,b);return{c:r.c,bl:bmpEnc(W,H,b,r.d,r.idx,r.pal)}}
+    if(k=="gif"){const r=reduce(src,8);return{c:r.c,bl:gifEnc(W,H,r.idx,r.pal)}}
+    const r=reduce(src,24);if(k=="b24")return{c:r.c,bl:bmpEnc(W,H,24,r.d)};if(k=="tif")return{c:r.c,bl:tifEnc(W,H,r.d)};
+    const bl=await blob(r.c,k=="jpg"?"image/jpeg":"image/png",k=="jpg"?.75:undefined);return{c:k=="jpg"?await createImageBitmap(bl):r.c,bl}};
+  let cur=null;
+  const draw=async()=>{const my=++busy.n,info=T.find(x=>x[0]==t);$(".fnm",el).value=name+info[2];$(".tn",el).textContent=info[3];$(".sz",el).textContent="…";
+    const w=$(".warn",el);w.hidden=!["mono","c16","c256","gif"].includes(t);w.innerHTML="Paint ще предупреди, че <b>цветовете ще се променят</b> (качеството ще намалее) – файлът пази по-малко цветове.";
+    const r=await make(t);if(my!=busy.n)return;cur=r;$(".k6out",el).getContext("2d").drawImage(r.c,0,0);
+    const dx=$(".det",el).getContext("2d");dx.imageSmoothingEnabled=false;dx.drawImage(r.c,300,20,40,20,0,0,160,80);$(".sz",el).textContent=kb(r.bl.size)};
+  const table=()=>{const rows=T.filter(x=>saved[x[0]]),mx=Math.max(...rows.map(x=>saved[x[0]])),mn=Math.min(...rows.map(x=>saved[x[0]]));
+    $(".k6fe tbody",el).innerHTML=rows.map(([k,n,e])=>`<tr class="${rows.length>1&&saved[k]==mx?"mx":rows.length>1&&saved[k]==mn?"mn":""}"><td>${name}${e}</td><td>${n.replace(/ \(.*/,"")}</td><td>${kb(saved[k])}</td></tr>`).join("")+(rows.length>1?`<tr class="lg"><td colspan="3"><span class="mx">най-голям</span> <span class="mn">най-малък</span></td></tr>`:"")};
+  tabs(el,"[data-t]",b=>{t=b.dataset.t;draw()});
+  $(".sv",el).onclick=()=>{if(!cur)return;saved[t]=cur.bl.size;table()};
+  $(".dw",el).onclick=()=>{if(cur)dl(cur.bl,name+T.find(x=>x[0]==t)[2])};
+  draw()}
+
+return{scene,logo,pixels,zoom,formats,scan,editor,cmp,G6,stats,pixart,depth,rgbcmyk,vec,transp,saveas,reduce,bmpEnc,gifEnc,tifEnc};
 })();
