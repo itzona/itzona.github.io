@@ -76,28 +76,20 @@
   }
 })();
 
-/* Падащо меню „Курсове“ в горната лента – всички класове и модули, за да не се превърта до картите.
+/* Падащо меню „Курсове“ в горната лента – всички класове, за да не се превърта до картите.
    Списъкът е тук; при нов курс го добави и в site-top.js (хранилището uroci). */
 (function () {
   var btn = document.getElementById('ddBtn'), box = document.getElementById('navDd');
   if (!btn || !box) return;
   var U = 'https://itzona.github.io/uroci/';
   var L = [
-    ['6', 'КМИТ', 'Работа с графични изображения', '6-klas/', 'c-fuchsia'],
-    ['7', 'КМИТ', 'Таблици и Python', '7-klas/', 'c-indigo'],
-    ['9', 'Информационни технологии', 'Мрежи, Python, проект в екип', '9-klas/', 'c-blue'],
-    ['10', 'Информационни технологии', 'Информация, програмиране и ИИ', '10-klas/', 'c-green'],
-    ['11', 'Обработка и анализ на данни', 'Модул 1', '11-klas/danni/', 'c-teal'],
-    ['11', 'Мултимедия', 'Модул 2', '11-klas/multimedia/', 'c-orange'],
-    ['11', 'Интерактивни презентации', 'ИУЧ', 'interaktivni/11-klas.html', 'c-sky'],
-    ['12', 'Уеб дизайн', 'Модул 3', '12-klas/web/', 'c-purple'],
-    ['12', 'Решаване на проблеми с ИКТ', 'Модул 4', '12-klas/ikt/', 'c-rose'],
-    ['12', 'Интерактивни презентации', 'ИУЧ', 'interaktivni/', 'c-indigo']
+    ['6', '6-klas/', 'c-fuchsia'], ['7', '7-klas/', 'c-indigo'], ['9', '9-klas/', 'c-blue'],
+    ['10', '10-klas/', 'c-green'], ['11', '11-klas/', 'c-teal'], ['12', '12-klas/', 'c-purple']
   ];
   var p = document.createElement('div');
   p.className = 'dd-panel'; p.id = 'ddPanel'; p.hidden = true;
   p.innerHTML = L.map(function (r) {
-    return '<a class="dd-item ' + r[4] + '" href="' + U + r[3] + '"><span class="dd-num">' + r[0] + '<i>клас</i></span><span>' + r[1] + '<small>' + r[2] + '</small></span></a>';
+    return '<a class="dd-item ' + r[2] + '" href="' + U + r[1] + '"><span class="dd-num">' + r[0] + '</span>' + r[0] + '. клас</a>';
   }).join('') + '<a class="dd-all" href="#uroci">Всички курсове</a>';
   // панелът е спрямо цялата лента (вдясно), за да се събира и на телефон
   box.closest('.header-inner').appendChild(p);
