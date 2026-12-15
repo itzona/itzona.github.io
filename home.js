@@ -75,3 +75,27 @@
     vis.addEventListener('mouseleave', function () { mock.style.transform = ''; });
   }
 })();
+
+/* Падащо меню „Курсове“ в горната лента – всички класове, за да не се превърта до картите.
+   Списъкът е тук; при нов курс го добави и в site-top.js (хранилището uroci). */
+(function () {
+  var btn = document.getElementById('ddBtn'), box = document.getElementById('navDd');
+  if (!btn || !box) return;
+  var U = 'https://itzona.github.io/uroci/';
+  var L = [
+    ['6', '6-klas/', 'c-fuchsia'], ['7', '7-klas/', 'c-indigo'], ['9', '9-klas/', 'c-blue'],
+    ['10', '10-klas/', 'c-green'], ['11', '11-klas/', 'c-teal'], ['12', '12-klas/', 'c-purple']
+  ];
+  var p = document.createElement('div');
+  p.className = 'dd-panel'; p.id = 'ddPanel'; p.hidden = true;
+  p.innerHTML = L.map(function (r) {
+    return '<a class="dd-item ' + r[2] + '" href="' + U + r[1] + '">' + r[0] + '. клас</a>';
+  }).join('') + '<a class="dd-all" href="#uroci">Всички курсове</a>';
+  // панелът е спрямо цялата лента (вдясно), за да се събира и на телефон
+  box.closest('.header-inner').appendChild(p);
+  function set(o) { p.hidden = !o; btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  btn.addEventListener('click', function (e) { e.preventDefault(); set(p.hidden); });
+  p.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', function (e) { if (!p.hidden && !p.contains(e.target) && !btn.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) { set(false); btn.focus(); } });
+})();
