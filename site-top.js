@@ -1,7 +1,6 @@
 /* Горната лента на сайта „IT Зона“ – същата като на началната страница (itzona.github.io), на всички страници.
    Зарежда се с <script src="…/site-top.js?v=…"></script> веднага след <body> (в уроците от модулите – и от lesson-bg.js,
-   ако го няма в страницата). „Курсове“ е падащо меню с всички класове (списъкът е в L).
-   Видът ѝ е тук (CSS по-долу), за да е еднаква и на страници без общите стилове (игрите). */
+   ако го няма в страницата). Видът ѝ е тук (CSS по-долу), за да е еднаква и на страници без общите стилове (игрите). */
 (function(){
   const CSS=".itz-top{position:relative;z-index:50;background:rgba(250,249,246,.92);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #E5E7EB;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}"+
     ".itz-top-in{box-sizing:border-box;width:min(1180px,100% - 48px);margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}"+
@@ -12,43 +11,9 @@
     ".itz-top-nav{display:flex;gap:4px}"+
     ".itz-top-nav a{color:#5F6368!important;font:500 15px/1 Inter,system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:none;border:0}"+
     ".itz-top-nav a:hover{color:#1A1A1A!important;background:rgba(0,0,0,.05)}"+
-    ".itz-top-in{position:relative}"+
-    ".itz-dd-btn{display:inline-flex;align-items:center;gap:4px;cursor:pointer}"+
-    ".itz-dd-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}"+
-    ".itz-top-nav a.itz-dd-btn[aria-expanded=true]{color:#1A1A1A!important;background:rgba(0,0,0,.05)}"+
-    ".itz-dd-btn[aria-expanded=true] svg{transform:rotate(180deg)}"+
-    ".itz-dd{position:absolute;right:0;top:calc(100% + 6px);z-index:1000;box-sizing:border-box;width:180px;max-height:calc(100vh - 90px);overflow:auto;background:#fff;border:1px solid #E5E7EB;border-radius:14px;box-shadow:0 2px 4px rgba(26,26,26,.05),0 18px 40px -14px rgba(26,26,26,.22);padding:8px;text-align:left}"+
-    ".itz-dd[hidden]{display:none}"+
-    ".itz-dd a.itz-di{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;color:#1A1A1A!important;font:500 15px/1.3 Inter,system-ui,sans-serif;background:none;border:0;margin:0}"+
-    ".itz-dd a.itz-di:hover,.itz-dd a.itz-di:focus-visible{background:var(--cs);outline:none}"+
-    ".itz-dd a.itz-di[aria-current]{background:var(--cs)}"+
-    ".itz-dn{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--cs);color:var(--c);font:700 15px/1 Inter,system-ui,sans-serif}"+
-    ".itz-dn i{font-style:normal;font-size:10px;font-weight:600;margin-top:2px}"+
-    ".itz-dd small{display:block;color:#5F6368;font-size:12.5px;font-weight:400}"+
-    ".itz-dd a.itz-all{display:block;margin-top:4px;padding:10px;border-top:1px solid #E5E7EB;text-align:center;color:#C2410C!important;font:600 14px/1.3 Inter,system-ui,sans-serif;background:none}"+
-    
     "body.theme-9klas .itz-top{zoom:.8}"+
     "@media(max-width:640px){.itz-top-in{width:calc(100% - 32px);height:56px}.itz-top-nav a{padding:8px;font-size:14px}}"+
     "@media print{.itz-top{display:none}}";
-  // падащото меню „Курсове“ – всички класове (същото като на itzona.github.io, там е в home.js)
-  const U="https://itzona.github.io/uroci/";
-  const L=[["6","6-klas/","#C026D3","#FAE8FF"],["7","7-klas/","#4F46E5","#E0E7FF"],["9","9-klas/","#2563EB","#DBEAFE"],
-    ["10","10-klas/","#16A34A","#DCFCE7"],["11","11-klas/","#0D9488","#CCFBF1"],["12","12-klas/","#7C3AED","#EDE9FE"]];
-  // кой курс е отворен (по адреса): ip11-* са 11. клас, останалите в interaktivni/ – 12. клас
-  function cur(){const p=location.pathname.replace(/^.*?\/uroci\//,"");
-    if(/^interaktivni\//.test(p))return /11-klas\.html|ip11-/.test(p)?4:5;
-    return L.findIndex(r=>p.indexOf(r[1])===0)}
-  function dd(h){
-    const btn=h.querySelector(".itz-dd-btn"),c=cur();
-    const p=document.createElement("div");p.className="itz-dd";p.id="itz-dd";p.hidden=true;
-    p.innerHTML=L.map((r,i)=>'<a class="itz-di" style="--c:'+r[2]+';--cs:'+r[3]+'" href="'+U+r[1]+'"'+(i===c?' aria-current="page"':'')+'>'+r[0]+'. клас</a>').join("")+
-      '<a class="itz-all" href="https://itzona.github.io/#uroci">Всички курсове</a>';
-    h.querySelector(".itz-top-in").appendChild(p);
-    const set=o=>{p.hidden=!o;btn.setAttribute("aria-expanded",o?"true":"false")};
-    btn.addEventListener("click",e=>{e.preventDefault();set(p.hidden)});
-    document.addEventListener("click",e=>{if(!p.hidden&&!p.contains(e.target)&&!btn.contains(e.target))set(false)});
-    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!p.hidden){set(false);btn.focus()}});
-  }
   function put(){
     if(!document.getElementById("itz-top-css")){const st=document.createElement("style");st.id="itz-top-css";st.textContent=CSS;document.head.appendChild(st)}
     if(document.querySelector(".itz-top"))return;
@@ -59,10 +24,9 @@
         '<span class="itz-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>'+
         '<span class="itz-name">IT Зона</span></a>'+
       '<div class="itz-top-nav" role="navigation" aria-label="Основна навигация">'+
-        '<a class="itz-dd-btn" href="https://itzona.github.io/#uroci" aria-haspopup="true" aria-expanded="false" aria-controls="itz-dd">Курсове<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><a href="https://itzona.github.io/#za-portala">За портала</a></div>'+
+        '<a href="https://itzona.github.io/#uroci">Курсове</a><a href="https://itzona.github.io/#za-portala">За портала</a></div>'+
       '</div>';
     document.body.insertBefore(h,document.body.firstChild);
-    dd(h);
     // страници, в които body е flex/grid (някои игри) – лентата е отгоре, без да размества съдържанието
     const bd=getComputedStyle(document.body).display;
     if(/flex|grid/.test(bd)){h.style.cssText="position:absolute;top:0;left:0;right:0;width:100%";document.body.style.position=document.body.style.position||"relative"}
