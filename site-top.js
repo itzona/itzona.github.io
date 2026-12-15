@@ -17,7 +17,7 @@
     ".itz-dd-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}"+
     ".itz-top-nav a.itz-dd-btn[aria-expanded=true]{color:#1A1A1A!important;background:rgba(0,0,0,.05)}"+
     ".itz-dd-btn[aria-expanded=true] svg{transform:rotate(180deg)}"+
-    ".itz-dd{position:absolute;right:0;top:calc(100% + 6px);z-index:1000;box-sizing:border-box;width:220px;max-height:calc(100vh - 90px);overflow:auto;background:#fff;border:1px solid #E5E7EB;border-radius:14px;box-shadow:0 2px 4px rgba(26,26,26,.05),0 18px 40px -14px rgba(26,26,26,.22);padding:8px;text-align:left}"+
+    ".itz-dd{position:absolute;right:0;top:calc(100% + 6px);z-index:1000;box-sizing:border-box;width:180px;max-height:calc(100vh - 90px);overflow:auto;background:#fff;border:1px solid #E5E7EB;border-radius:14px;box-shadow:0 2px 4px rgba(26,26,26,.05),0 18px 40px -14px rgba(26,26,26,.22);padding:8px;text-align:left}"+
     ".itz-dd[hidden]{display:none}"+
     ".itz-dd a.itz-di{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;color:#1A1A1A!important;font:500 15px/1.3 Inter,system-ui,sans-serif;background:none;border:0;margin:0}"+
     ".itz-dd a.itz-di:hover,.itz-dd a.itz-di:focus-visible{background:var(--cs);outline:none}"+
@@ -41,7 +41,7 @@
   function dd(h){
     const btn=h.querySelector(".itz-dd-btn"),c=cur();
     const p=document.createElement("div");p.className="itz-dd";p.id="itz-dd";p.hidden=true;
-    p.innerHTML=L.map((r,i)=>'<a class="itz-di" style="--c:'+r[2]+';--cs:'+r[3]+'" href="'+U+r[1]+'"'+(i===c?' aria-current="page"':'')+'><span class="itz-dn">'+r[0]+'</span>'+r[0]+'. клас</a>').join("")+
+    p.innerHTML=L.map((r,i)=>'<a class="itz-di" style="--c:'+r[2]+';--cs:'+r[3]+'" href="'+U+r[1]+'"'+(i===c?' aria-current="page"':'')+'>'+r[0]+'. клас</a>').join("")+
       '<a class="itz-all" href="https://itzona.github.io/#uroci">Всички курсове</a>';
     h.querySelector(".itz-top-in").appendChild(p);
     const set=o=>{p.hidden=!o;btn.setAttribute("aria-expanded",o?"true":"false")};
