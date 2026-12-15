@@ -19,7 +19,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="{cls}">
-<script src="../../site-top.js?v=20261203f"></script>
+<script src="../../site-top.js?v=20261215a"></script>
 
 <header class="hero {cls}">
   <div class="wrap">
