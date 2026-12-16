@@ -22,9 +22,9 @@
     <div>
       <span class="tag">Урок 10 · Мултимедия · 11 клас</span>
       <h1>Упражнение: фотомонтаж в GIMP и плакат в Inkscape</h1>
-      <p>Двата вида редактори работят заедно: растерните части се подготвят в GIMP, а оформлението се прави във векторния Inkscape. Фотомонтаж „портал към морето“ и плакат за представяне на мултимедийна презентация.</p>
+      <p>Двата вида редактори работят заедно: растерните части се подготвят в GIMP, а оформлението се прави във векторния Inkscape. Фотомонтаж „Луна над града“ и плакат за училищен концерт.</p>
     </div>
-    <div class="hart" aria-hidden="true"><div class="big">🖼</div><span class="w" style="left:4%;top:8%">GIMP</span><span class="w" style="left:62%;top:2%">Inkscape</span><span class="w" style="left:74%;top:44%">Фотомонтаж</span><span class="w" style="left:0;top:56%">Плакат</span><span class="w" style="left:50%;top:86%">Маска</span><span class="w" style="left:30%;top:30%">Multiply</span></div>
+    <div class="hart" aria-hidden="true"><div class="big">🖼</div><span class="w" style="left:4%;top:8%">GIMP</span><span class="w" style="left:62%;top:2%">Inkscape</span><span class="w" style="left:74%;top:44%">Фотомонтаж</span><span class="w" style="left:0;top:56%">Плакат</span><span class="w" style="left:50%;top:86%">Маска</span><span class="w" style="left:30%;top:30%">Screen</span></div>
   </div>
 </header>
 
@@ -44,17 +44,17 @@
       <figure><figcaption><b>2. Оформлението – в Inkscape</b>Страница с точен размер, слоеве, фигури, текст и внесените снимки.</figcaption></figure>
       <figure><figcaption><b>3. Готовият материал</b>Запазване като SVG (работен файл) и PDF или PNG за печат и за интернет.</figcaption></figure>
     </div>
-    <div class="tip">Работете по двойки: така ще можете да се снимате един друг на подходящо място – в коридора или двора на училището. Ако нямате свои снимки, изтеглете готовите файлове към всяка задача.</div>
+    <div class="tip">Може да използвате свои снимки – от разходка, екскурзия или училищно събитие. Ако нямате подходящи, изтеглете готовите файлове към всяка задача.</div>
   </div>
 </section>
 
 <!-- ================= ЗАДАЧА 1 ================= -->
 <section class="band alt" id="z1">
   <div class="wrap" style="max-width:1000px">
-    <h2>Задача 1. Фотомонтаж „Портал“ в GIMP</h2>
-    <p class="muted">Създайте фотомонтаж, в който на обикновена алея се отваря кръгъл „портал“ към морето. Във втория вариант човекът минава <b>пред</b> портала. Разгледайте стъпките в схемата – отдолу е списъкът със слоевете на всяка стъпка.</p>
+    <h2>Задача 1. Фотомонтаж „Луна над града“ в GIMP</h2>
+    <p class="muted">Над нощния град изгрява огромна луна, която се отразява в реката. Във втория вариант телевизионната кула е <b>пред</b> луната. Разгледайте стъпките в схемата – отдолу е списъкът със слоевете на всяка стъпка.</p>
     <div class="vk-demo wide" id="po">
-      <div class="vk-stage"><svg viewBox="0 0 600 400" aria-label="Фотомонтаж: портал към морето" style="isolation:isolate"></svg></div>
+      <div class="vk-stage"><svg viewBox="0 0 600 400" aria-label="Фотомонтаж: луна над нощен град" style="isolation:isolate"></svg></div>
       <div>
         <div class="vk-btns" id="poStep"></div>
         <div class="vk-info" id="poInfo"></div>
@@ -63,31 +63,29 @@
     </div>
     <h3 class="vk-h3">Файлове за задачата</h3>
     <div class="vk-dl">
-      <figure><img id="dlPark" alt="Алея в парк"><figcaption><b>alea.jpg</b> – фон: алея</figcaption><a id="aPark" download="alea.jpg">Изтегли</a></figure>
-      <figure><img id="dlPortal" alt="Светещ кръг на черен фон"><figcaption><b>portal.jpg</b> – порталът на черен фон</figcaption><a id="aPortal" download="portal.jpg">Изтегли</a></figure>
-      <figure><img id="dlSea" alt="Морски бряг"><figcaption><b>seaside.jpg</b> – морето</figcaption><a id="aSea" download="seaside.jpg">Изтегли</a></figure>
+      <figure><img id="dlCity" alt="Нощен град с кула и река"><figcaption><b>grad.jpg</b> – нощен град</figcaption><a id="aCity" download="grad.jpg">Изтегли</a></figure>
+      <figure><img id="dlMoon" alt="Луна на черен фон"><figcaption><b>luna.jpg</b> – луната на черен фон</figcaption><a id="aMoon" download="luna.jpg">Изтегли</a></figure>
     </div>
     <h3 class="vk-h3">Стъпки в GIMP</h3>
     <ol class="vk-num">
-      <li><div>Отворете фона – <b>File → Open</b> (Файл → Отваряне), <kbd>Ctrl</kbd>+<kbd>O</kbd>. Може и ваша снимка на алея, коридор или двор.</div></li>
-      <li><div>Вмъкнете <b>portal.jpg</b> в нов слой – <b>File → Open as Layers</b> (Файл → Отваряне като слоеве), <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd>. Мащабирайте го (<b>Scale</b>, <kbd>Shift</kbd>+<kbd>S</kbd>) и го преместете (<b>Move</b>, <kbd>M</kbd>) на подходящо място.</div></li>
-      <li><div>В прозореца <b>Layers</b> сменете режима на слоя (<b>Mode</b>) от <b>Normal</b> на <b>Screen</b> (Екран). Черният фон изчезва, а светлият кръг остава.</div></li>
-      <li><div>Вмъкнете <b>seaside.jpg</b> като слой и го свалете <b>под</b> слоя на портала (стрелката надолу в Layers).</div></li>
-      <li><div>С <b>Ellipse Select</b> (<kbd>E</kbd>) изберете вътрешността на портала. В настройките включете <b>Feather edges</b> (Смекчаване на ръбовете) с <b>Radius 40</b>. На слоя с морето дайте <b>Layer → Mask → Add Layer Mask → Selection</b> (Слой → Маска → Добавяне на маска → Избраното).</div></li>
-      <li><div><b>Сянка.</b> Създайте нов прозрачен слой под портала и нарисувайте черни линии или елипса под него. Дайте <b>Filters → Blur → Gaussian Blur</b> (Филтри → Размиване → Гаусово размиване) и намалете <b>Opacity</b>.</div></li>
-      <li><div><b>Вариант б.</b> Дублирайте фона (<b>Layer → Duplicate Layer</b>, <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>D</kbd>) и го преместете най-отгоре. Изберете човека (<b>Free Select</b> или <b>Paths</b>) и добавете маска от избраното – човекът минава пред портала.</div></li>
-      <li><div>Опитайте и други ефекти и слоеве. Запазете като <b>.xcf</b> и експортирайте като JPG (<b>File → Export As</b>, <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>E</kbd>).</div></li>
+      <li><div>Отворете фона – <b>File → Open</b> (Файл → Отваряне), <kbd>Ctrl</kbd>+<kbd>O</kbd>. Може и ваша снимка на град, село или планина вечер.</div></li>
+      <li><div>Вмъкнете <b>luna.jpg</b> в нов слой – <b>File → Open as Layers</b> (Файл → Отваряне като слоеве), <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd>. Мащабирайте я (<b>Scale</b>, <kbd>Shift</kbd>+<kbd>S</kbd>) и я преместете (<b>Move</b>, <kbd>M</kbd>) над покривите.</div></li>
+      <li><div>В прозореца <b>Layers</b> сменете режима на слоя (<b>Mode</b>) от <b>Normal</b> на <b>Screen</b> (Екран). Черният фон изчезва, а светлата луна остава.</div></li>
+      <li><div><b>Сияние.</b> Създайте нов прозрачен слой под луната (<b>Layer → New Layer</b>). С <b>Ellipse Select</b> (<kbd>E</kbd>) и включено <b>Feather edges</b> (Смекчаване на ръбовете), <b>Radius 60</b>, изберете кръг малко по-голям от луната и го запълнете със светложълто (<b>Edit → Fill with FG Color</b>). Намалете <b>Opacity</b> на около 50.</div></li>
+      <li><div><b>Отражение.</b> Дублирайте слоя с луната (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>D</kbd>), обърнете го – <b>Layer → Transform → Flip Vertically</b> (Слой → Трансформиране → Вертикално обръщане) – и го преместете във водата. Добавете маска (<b>Layer → Mask → Add Layer Mask</b>, бяла) и с инструмента <b>Gradient</b> (<kbd>G</kbd>) изтеглете в маската преливане от бяло към черно – отражението избледнява надолу.</div></li>
+      <li><div><b>Вариант б.</b> Дублирайте фона и го преместете най-отгоре. Изберете кулата (<b>Free Select</b>, <kbd>F</kbd>) и добавете маска от избраното (<b>Add Layer Mask → Selection</b>) – кулата е пред луната.</div></li>
+      <li><div>Запазете като <b>.xcf</b> и експортирайте като JPG (<b>File → Export As</b>, <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>E</kbd>).</div></li>
     </ol>
     <div class="grid2" style="margin-top:20px">
       <div class="vk-check" data-k="mm10_z1"><b>Провери фотомонтажа</b>
-        <label><input type="checkbox"> Порталът е без черен фон (режим Screen)</label>
-        <label><input type="checkbox"> Морето се вижда само в портала, с меки ръбове</label>
-        <label><input type="checkbox"> Има сянка, която „стъпва“ порталът на земята</label>
-        <label><input type="checkbox"> (Вариант б) Човекът е пред портала</label>
+        <label><input type="checkbox"> Луната е без черен фон (режим Screen)</label>
+        <label><input type="checkbox"> Около луната има меко сияние</label>
+        <label><input type="checkbox"> Отражението във водата избледнява надолу (маска с градиент)</label>
+        <label><input type="checkbox"> (Вариант б) Кулата е пред луната</label>
         <label><input type="checkbox"> Запазен е .xcf и е експортиран JPG</label>
         <div class="vk-score"></div>
       </div>
-      <div class="task" style="margin:0"><div class="num">?</div><div class="b"><p>Защо при маската ползваме <b>Feather edges</b>, а не обикновена елипса?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>С остър ръб морето изглежда „залепено“. Смекчаването прави плавен преход – белите части на маската показват слоя, черните го скриват, а сивите по ръба го правят полупрозрачен. Така морето се слива със светлия кръг на портала.</p></div></div></div>
+      <div class="task" style="margin:0"><div class="num">?</div><div class="b"><p>Защо за отражението използваме маска с <b>градиент</b>, а не просто по-ниска Opacity?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Opacity прави целия слой еднакво прозрачен. С градиент в маската горната част на отражението е по-ясна, а долната постепенно изчезва – така изглежда истинско отражение във водата.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -95,16 +93,16 @@
 <!-- ================= ЗАДАЧА 2 ================= -->
 <section class="band" id="z2">
   <div class="wrap" style="max-width:1000px">
-    <h2>Задача 2. Плакат за представяне на мултимедийна презентация в Inkscape</h2>
-    <p class="muted">Добрият плакат изглежда прост, но зад него стоят много решения на дизайнера. Ние ще се съсредоточим върху работата в програмата, като следим за три неща:</p>
+    <h2>Задача 2. Плакат за училищен концерт в Inkscape</h2>
+    <p class="muted">Ученическият съвет организира пролетен концерт и иска плакат A4, който да се закачи по коридорите. Преди да започнете, запомнете три правила:</p>
     <div class="grid2" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
-      <div class="card fn or"><h3>Интригуващ и кратък</h3><p>Съдържанието трябва да е интересно, а дизайнът – едновременно закачлив и опростен.</p></div>
-      <div class="card fn rd"><h3>Малко текст</h3><p>Думите трябва веднага да привличат вниманието. Плакатът се чете за секунди, от разстояние.</p></div>
-      <div class="card fn bl"><h3>Ясно и контрастно изображение</h3><p>Основното изображение трябва да се вижда отдалеч и да се откроява от фона.</p></div>
+      <div class="card fn or"><h3>Едно главно послание</h3><p>Минувачът трябва за 3 секунди да разбере за какво е плакатът. Всичко останало е второстепенно.</p></div>
+      <div class="card fn rd"><h3>Ясна подредба</h3><p>Най-голямо е заглавието, после – датата и мястото, най-малко – подробностите. Окото ги чете в този ред.</p></div>
+      <div class="card fn bl"><h3>Контраст и четимост</h3><p>Тъмен текст на светъл фон или обратно. Ако не се чете от 3 метра, увеличете го.</p></div>
     </div>
     <div class="vk-gal" style="max-width:720px;margin:22px auto 0">
-      <figure class="bad"><svg viewBox="0 0 210 297" role="img" aria-label="Лош пример: много текст и слаб контраст"><rect width="210" height="297" fill="#fef9c3"/><text x="105" y="34" text-anchor="middle" font-size="13" fill="#fde68a" font-weight="700">ПРЕЗЕНТАЦИЯ</text><g font-size="6.5" fill="#a8a29e"><text x="14" y="60">Уважаеми ученици и учители, каним ви да</text><text x="14" y="70">присъствате на представянето на моята</text><text x="14" y="80">мултимедийна презентация, която подготвях</text><text x="14" y="90">в продължение на два месеца по темата за</text><text x="14" y="100">историята на град Сопот и неговите забеле-</text><text x="14" y="110">жителности, включително паметници, музеи,</text><text x="14" y="120">природни обекти, известни личности и др.</text><text x="14" y="130">Ще има и въпроси от публиката, награди и</text><text x="14" y="140">много други изненади. Очакваме ви!</text></g><rect x="60" y="160" width="90" height="60" fill="#fde68a"/><circle cx="105" cy="190" r="14" fill="#fcd34d"/><g font-size="6" fill="#d6d3d1"><text x="14" y="245">12 май, 10:30 часа, Зала 1, ПМГ, 11 клас</text><text x="14" y="257">Изготвил: ученик от 11 клас</text></g></svg><figcaption><b>Как не трябва</b>Много текст, бледи цветове – нищо не се вижда отдалеч.</figcaption></figure>
-      <figure class="good"><svg viewBox="0 0 210 297" role="img" aria-label="Добър пример: кратко заглавие, ясно изображение"><rect width="210" height="297" fill="#fff"/><text x="105" y="40" text-anchor="middle" font-size="22" font-weight="900" fill="#ea580c">Сопот</text><text x="105" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="#1f2937">градът под Балкана</text><rect x="30" y="76" width="150" height="100" fill="#0ea5e9"/><path d="M30 176 L80 110 L115 150 L140 120 L180 176Z" fill="#166534"/><circle cx="150" cy="100" r="12" fill="#fde047"/><rect x="0" y="196" width="210" height="18" fill="#ea580c"/><text x="105" y="240" text-anchor="middle" font-size="16" font-weight="900" fill="#1f2937">12 май · 10:30</text><text x="105" y="258" text-anchor="middle" font-size="11" fill="#57534e">Зала 1</text></svg><figcaption><b>Така е по-добре</b>Кратко заглавие, едно ясно изображение, дата и място с едър шрифт.</figcaption></figure>
+      <figure class="bad"><svg viewBox="0 0 210 297" role="img" aria-label="Лош пример: много еднакъв текст и слаб контраст"><rect width="210" height="297" fill="#e9d5ff"/><g font-size="9" fill="#c4b5fd" font-weight="700"><text x="14" y="40">Пролетен концерт</text><text x="14" y="56">на ученическия съвет</text><text x="14" y="72">с участието на хора,</text><text x="14" y="88">групата „Звънец“,</text><text x="14" y="104">солисти от всички класове</text><text x="14" y="120">и специални гости</text><text x="14" y="136">в актовата зала</text><text x="14" y="152">на 28 март от 18:00 часа</text><text x="14" y="168">вход свободен, заповядайте</text><text x="14" y="184">заедно с родителите си</text></g><circle cx="160" cy="240" r="22" fill="#ddd6fe"/></svg><figcaption><b>Как не трябва</b>Целият текст е еднакво голям и бледен – не е ясно кое е важното.</figcaption></figure>
+      <figure class="good"><svg viewBox="0 0 210 297" role="img" aria-label="Добър пример: голямо заглавие, ясна дата"><rect width="210" height="297" fill="#1e1b4b"/><text x="105" y="52" text-anchor="middle" font-size="24" font-weight="900" fill="#facc15">КОНЦЕРТ</text><text x="105" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#e0e7ff">пролет 2027</text><circle cx="105" cy="150" r="52" fill="#4338ca"/><path d="M92 125 v45 a10 8 0 1 1 -4 -6 v-32 l26 -6 v32 a10 8 0 1 1 -4 -6 v-23z" fill="#facc15"/><text x="105" y="240" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">28 март · 18:00</text><text x="105" y="258" text-anchor="middle" font-size="10" fill="#c7d2fe">Актовата зала · вход свободен</text></svg><figcaption><b>Така е по-добре</b>Едро заглавие, един ясен образ, дата и място отделно.</figcaption></figure>
     </div>
 
     <h3 class="vk-h3">Примерен плакат и частите му</h3>
@@ -113,36 +111,37 @@
       <div><ol class="vk-num" id="pstL" style="margin:0"></ol></div>
     </div>
 
-    <h3 class="vk-h3">Разделителната лента: Path → Division и Filters → Scatter → Cubes</h3>
+    <h3 class="vk-h3">Вълната отдолу: Path → Division и градиент</h3>
     <div class="vk-demo" id="rib">
       <div class="vk-stage"><svg viewBox="0 0 300 200" aria-label="Правоъгълник, разрязан с крива линия"></svg></div>
       <div><div class="vk-btns" id="ribStep"></div><div class="vk-info" id="ribInfo"></div></div>
     </div>
 
-    <h3 class="vk-h3">Файлове и материали</h3>
-    <p class="vk-p">Като основно изображение използвайте своя портретна снимка от предишните упражнения: отворете я в GIMP, изрежете фона и я запазете като PNG в работната папка. Нужна е и снимка на заглавната страница на вашата презентация. Други изображения със свободни права може да намерите в сайтове като <b>pexels.com</b> и <b>pixabay.com</b>.</p>
-    <div class="vk-dl" style="max-width:300px;margin:16px auto"><figure><img id="dlScr" alt="Екран на статив с прозрачен фон"><figcaption><b>ekran.png</b> – екран за прожекции, с прозрачен фон</figcaption><a id="aScr" download="ekran.png">Изтегли</a></figure></div>
+    <h3 class="vk-h3">Файл за задачата</h3>
+    <p class="vk-p">Може да използвате и своя снимка на музикален инструмент: изрежете фона в GIMP и я запазете като PNG. Други изображения със свободни права има в сайтове като <b>pexels.com</b> и <b>pixabay.com</b>.</p>
+    <div class="vk-dl" style="max-width:300px;margin:16px auto"><figure><img id="dlGit" alt="Китара с прозрачен фон"><figcaption><b>kitara.png</b> – китара с прозрачен фон</figcaption><a id="aGit" download="kitara.png">Изтегли</a></figure></div>
 
     <h3 class="vk-h3">Стъпки в Inkscape</h3>
     <ol class="vk-num">
-      <li><div>Създайте нов документ с размер <b>A4</b> (<b>File → Document Properties</b>, <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>D</kbd>). Добавете слоеве за екрана и за портретната снимка – например <b>presentation</b> и <b>student</b> (<b>Layer → Add Layer</b>).</div></li>
-      <li><div><b>Разделителната лента (4).</b> Начертайте правоъгълник с ширината на страницата. С перото на Безие начертайте права линия през него и с инструмента за възли издърпайте средата ѝ леко нагоре – като на схемата. Дублирайте линията и я преместете около 30 mm надолу. Изберете правоъгълника и долната линия и дайте <b>Path → Division</b>. После – горната част на правоъгълника и горната линия, и пак <b>Division</b>. Оцветете получената лента, изберете я и дайте <b>Filters → Scatter → Cubes</b> (Филтри → Разпръскване → Кубчета). Разгледайте и други филтри.</div></li>
-      <li><div><b>Портретната снимка (1).</b> Внесете своята изрязана снимка (<kbd>Ctrl</kbd>+<kbd>I</kbd>) и я преместете в слоя <b>student</b>: десен бутон → <b>Move to Layer</b> (Премести в слой) или <kbd>Shift</kbd>+<kbd>Page Up</kbd>. В същия слой преместете и лентата, така че да е над снимката. Ако трябва да изрежете снимката, начертайте многоъгълник с нужната форма, изберете го заедно със снимката и дайте <b>Object → Clip → Set</b>.</div></li>
-      <li><div><b>Екранът (2) и презентацията (3).</b> Внесете <b>ekran.png</b> в основния слой, а заглавната страница на презентацията – в слоя <b>presentation</b>. Мащабирайте и наместете. На слоя <b>presentation</b> изберете режим на наслагване <b>Multiply</b> (в прозореца Layers) – заглавната страница пада по-реалистично върху екрана.</div></li>
-      <li><div><b>Текстовете (5, 6, 7) и емблемата (8).</b> Добавете заглавието, датата, часа и залата, името на автора, класа и училището. Изберете подходящи шрифтове и цветове – не повече от два шрифта. Запазете като SVG и експортирайте като PDF и PNG.</div></li>
+      <li><div>Създайте документ с размер <b>A4</b> (<b>File → Document Properties</b>, <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>D</kbd>). Добавете два слоя – <b>fon</b> и <b>tekst</b> (<b>Layer → Add Layer</b>). Фонът е правоъгълник с размера на страницата в тъмен цвят; заключете слоя <b>fon</b>, когато е готов.</div></li>
+      <li><div><b>Вълната.</b> Начертайте правоъгълник в долната част и права линия през него с перото на Безие. С инструмента за възли огънете линията като вълна. Изберете двете и дайте <b>Path → Division</b>. Горната част изтрийте, а долната запълнете с <b>линеен градиент</b> (<kbd>G</kbd>).</div></li>
+      <li><div><b>Прожектор.</b> Нарисувайте голям кръг в средата и го запълнете с <b>радиален градиент</b> – светъл в средата, прозрачен по ръба (в Fill and Stroke сложете <b>A = 0</b> на крайния цвят).</div></li>
+      <li><div><b>Китарата.</b> Внесете <b>kitara.png</b> (<kbd>Ctrl</kbd>+<kbd>I</kbd>) и я сложете върху светлото петно. Ако е в грешния слой, преместете я: десен бутон → <b>Move to Layer</b> или <kbd>Shift</kbd>+<kbd>Page Up</kbd>.</div></li>
+      <li><div><b>Нотите.</b> Нарисувайте нота от елипса, тънък правоъгълник и знаменце (с перото), изберете ги и дайте <b>Path → Union</b>. Направете 2–3 копия с различна големина и наклон.</div></li>
+      <li><div><b>Текстовете</b> – в слоя <b>tekst</b>: заглавие, дата и час, място, кой организира. Не повече от два шрифта. Подравнете с <b>Align and Distribute</b>. Запазете като SVG и експортирайте като PDF и PNG.</div></li>
     </ol>
     <div class="grid2" style="margin-top:20px">
       <div class="vk-check" data-k="mm10_z2"><b>Провери плаката</b>
         <label><input type="checkbox"> Размерът е A4 и има поне два слоя с имена</label>
-        <label><input type="checkbox"> Лентата е направена с Path → Division и има филтър</label>
-        <label><input type="checkbox"> Снимката е без фон и е в слоя student</label>
-        <label><input type="checkbox"> Слоят presentation е в режим Multiply</label>
-        <label><input type="checkbox"> Има дата, час, място, автор и емблема</label>
-        <label><input type="checkbox"> Текстът е кратък и се чете отдалеч</label>
+        <label><input type="checkbox"> Вълната е направена с Path → Division и има градиент</label>
+        <label><input type="checkbox"> Има петно-прожектор с радиален градиент</label>
+        <label><input type="checkbox"> Нотите са направени с Path → Union</label>
+        <label><input type="checkbox"> Има заглавие, дата, час, място и организатор</label>
+        <label><input type="checkbox"> Заглавието е най-голямо и се чете отдалеч</label>
         <label><input type="checkbox"> Запазен е SVG и е експортиран PDF или PNG</label>
         <div class="vk-score"></div>
       </div>
-      <div class="task" style="margin:0"><div class="num">?</div><div class="b"><p>Внесли сте снимката, но тя се оказва <b>под</b> лентата, макар да искате обратното. Какво ще направите?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Ако са в един слой – изберете снимката и я свалете с <kbd>Page Down</kbd> или вдигнете лентата с <kbd>Page Up</kbd> / <kbd>Home</kbd>. Ако са в различни слоеве – редът зависи от слоевете: преместете обекта в друг слой (<kbd>Shift</kbd>+<kbd>Page Up</kbd> / <kbd>Shift</kbd>+<kbd>Page Down</kbd>) или разменете местата на слоевете в прозореца Layers.</p></div></div></div>
+      <div class="task" style="margin:0"><div class="num">?</div><div class="b"><p>Внесли сте китарата, но тя е <b>под</b> петното-прожектор. Какво ще направите?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Ако са в един слой – вдигнете китарата с <kbd>Page Up</kbd> или <kbd>Home</kbd>. Ако са в различни слоеве – преместете я в по-горния слой (<kbd>Shift</kbd>+<kbd>Page Up</kbd>) или разменете слоевете в прозореца Layers.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -154,11 +153,11 @@
     <div class="scroll" style="margin-top:16px"><table>
       <thead><tr><th>Критерий</th><th>Какво се гледа</th><th>Точки</th></tr></thead>
       <tbody>
-        <tr><td>Фотомонтаж: слоеве</td><td>Всяка част е в отделен слой; порталът е в режим Screen</td><td>2</td></tr>
-        <tr><td>Фотомонтаж: маска и сянка</td><td>Морето е с маска и меки ръбове; сянката е естествена</td><td>2</td></tr>
-        <tr><td>Плакат: правила</td><td>Кратък текст, ясно и контрастно основно изображение</td><td>2</td></tr>
-        <tr><td>Плакат: техника</td><td>Слоеве, Division, филтър, Clip, режим Multiply</td><td>3</td></tr>
-        <tr><td>Плакат: съдържание</td><td>Заглавие, дата, час, място, автор, емблема – без правописни грешки</td><td>2</td></tr>
+        <tr><td>Фотомонтаж: слоеве и режими</td><td>Всяка част е в отделен слой; луната е в режим Screen; има сияние</td><td>2</td></tr>
+        <tr><td>Фотомонтаж: маски</td><td>Отражението избледнява с маска с градиент; (вариант б) кулата е пред луната</td><td>2</td></tr>
+        <tr><td>Плакат: правила</td><td>Едно главно послание, ясна подредба, контрастен и четим текст</td><td>2</td></tr>
+        <tr><td>Плакат: техника</td><td>Слоеве, Division, линеен и радиален градиент, Union</td><td>3</td></tr>
+        <tr><td>Плакат: съдържание</td><td>Заглавие, дата, час, място, организатор – без правописни грешки</td><td>2</td></tr>
         <tr><td>Файлове</td><td>Запазени .xcf и .svg; експортирани JPG и PDF/PNG</td><td>1</td></tr>
       </tbody>
     </table></div>
@@ -176,7 +175,7 @@
 </main>
 
 <section class="band"><div class="wrap pager"><a href="urok-9-import-eksport-vektor.html"><small>← Урок 9</small>Импортиране, векторизиране и експортиране</a><a class="nx" href="index.html"><small>Модул 2 →</small>Към началната страница на модула</a></div></section>
-<p class="small note-band" style="text-align:center;max-width:820px;margin-left:auto;margin-right:auto">Източник: урокът следва темите и задачите от учебника „Информационни технологии – 11. клас, профилирана подготовка, Модул 2: Мултимедия“, издателство „Домино“. Текстът е преразказан със собствени думи. Всички илюстрации, схеми, образци и файлове за упражненията са нарисувани специално за урока – не са копирани от учебника.</p>
+<p class="small note-band" style="text-align:center">Всички текстове, илюстрации, образци и файлове за упражненията са създадени специално за този урок и могат свободно да се използват в час.</p>
 <footer class="site-footer">
   <div class="sf-inner">
     <div class="sf-top">
@@ -206,72 +205,71 @@
 <script>
 /* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
 const QUIZ=[
-["Как обикновено се изготвя информационен материал като плакат?",["Целият в растерен редактор","Целият в текстов редактор","Оформлението във векторен редактор, а снимките се подготвят в растерен","Само със снимка от телефона"],2,"Векторният редактор дава точно оформление и остър текст, а снимките се изрязват и коригират в растерен редактор като GIMP."],
+["Как обикновено се изготвя информационен материал като плакат?",["Целият в растерен редактор","Целият в текстов редактор","Оформлението във векторен редактор, а снимките се подготвят в растерен","Само със снимка от телефона"],2,"Векторният редактор дава точно оформление и остър текст, а снимките се почистват в растерен редактор като GIMP."],
 ["С коя команда в GIMP се вмъква снимка като нов слой в отворения файл?",["File → Open as Layers","File → New","Layer → New Layer","Image → Scale Image"],0,"File → Open as Layers (Ctrl+Alt+O) добавя файла като нов слой."],
-["Порталът е светъл кръг на черен фон. Кой режим на слоя маха черното?",["Normal","Multiply","Overlay","Screen"],3,"Screen (Екран) осветлява: черното не променя нищо под себе си, а светлото остава."],
-["Какво прави маска на слой, създадена от селекция с Feather edges?",["Изтрива слоя","Показва слоя само в селекцията, с плавен ръб","Сменя цвета на слоя","Дублира слоя"],1,"Бялото в маската показва, черното скрива, а смекченият ръб дава плавен преход."],
-["Кое от изброените НЕ е правило за добър плакат?",["Съдържанието е интригуващо и кратко","Колкото повече текст, толкова по-добре","Изображението е ясно и контрастно","Думите веднага привличат вниманието"],1,"Плакатът се чете за секунди и отдалеч – текстът трябва да е малко."],
+["Луната е светъл кръг на черен фон. Кой режим на слоя маха черното?",["Normal","Multiply","Overlay","Screen"],3,"Screen (Екран) осветлява: черното не променя нищо под себе си, а светлото остава."],
+["Защо за отражението във водата се използва маска с градиент?",["За да стане слоят черно-бял","За да избледнява отражението постепенно надолу","За да се изтрие слоят","За да се увеличи снимката"],1,"Белите части на маската показват слоя, черните го скриват, а преливането между тях дава постепенно избледняване."],
+["Кое от изброените НЕ е добро правило за плакат?",["Едно главно послание","Целият текст с еднакъв размер, за да е справедливо","Ясна подредба – заглавие, дата, подробности","Контрастен и четим текст"],1,"Ако всичко е еднакво голямо, окото не знае откъде да започне. Заглавието трябва да е най-едро."],
 ["Как в Inkscape се разрязва правоъгълник по крива линия на отделни затворени части?",["Path → Union","Object → Group","Filters → Blur","Path → Division"],3,"Division разрязва долния обект по горната пътека."],
-["Как избран обект се премества в слоя отгоре в Inkscape?",["Shift+Page Up","Ctrl+G","Ctrl+D","Home"],0,"Shift+Page Up / Shift+Page Down местят обекта в съседния слой; Home и End – най-отгоре и най-отдолу в същия слой."],
-["Защо слоят със заглавната страница на презентацията е в режим Multiply?",["За да изчезне","За да стане черно-бял","За да падне по-реалистично върху екрана – като прожектирано изображение","За да се групира"],2,"Multiply (Умножение) смесва слоя с белия екран отдолу, все едно изображението е прожектирано върху него."]
+["Нота е съставена от елипса, правоъгълник и знаменце. Как те стават един обект?",["Path → Union","Path → Difference","Object → Clip → Set","Ctrl+D"],0,"Union обединява избраните пътеки в една обща."],
+["Как в Inkscape се прави петно, светло в средата и прозрачно по ръба?",["С пунктирана линия","С радиален градиент, чийто краен цвят е с A = 0","С Path → Division","С Ctrl+G"],1,"Радиалният градиент прелива от центъра навън; алфа 0 на крайния цвят го прави прозрачен по ръба."]
 ];
 
 </script>
 <script src="../../interaktivni/ip-urok.js?v=20261127"></script>
 <script src="vek.js?v=20261216a"></script>
 <script>
-/* ---------- Снимки за задача 1 (рисуват се в браузъра) ---------- */
+/* ---------- Изображения за задачите (рисуват се в браузъра) ---------- */
 const IMG=(function(){
 const cv=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return[c,c.getContext("2d")]};
 let rs=11;const R=()=>{rs=(rs*1664525+1013904223)>>>0;return rs/4294967296};
-function park(){const[c,x]=cv(600,400);let g=x.createLinearGradient(0,0,0,220);g.addColorStop(0,"#9fd3f5");g.addColorStop(1,"#e8f4e0");x.fillStyle=g;x.fillRect(0,0,600,400);
-  x.fillStyle="#7fb069";x.beginPath();x.moveTo(0,200);x.quadraticCurveTo(150,150,300,190);x.quadraticCurveTo(450,160,600,195);x.lineTo(600,400);x.lineTo(0,400);x.fill();
-  g=x.createLinearGradient(0,200,0,400);g.addColorStop(0,"#6a9f4f");g.addColorStop(1,"#3f7a2e");x.fillStyle=g;x.fillRect(0,215,600,185);
-  for(let i=0;i<26;i++){const tx=i<13?R()*190:410+R()*190,ty=150+R()*80,r=26+R()*26;x.fillStyle="#5b4630";x.fillRect(tx-3,ty,6,60);x.fillStyle=["#3f7d32","#4e9a3a","#2f6b2a","#6aab45"][i%4];x.beginPath();x.arc(tx,ty,r,0,7);x.fill()}
-  g=x.createLinearGradient(0,210,0,400);g.addColorStop(0,"#d9c6a0");g.addColorStop(1,"#b99a6b");x.fillStyle=g;x.beginPath();x.moveTo(285,212);x.lineTo(315,212);x.lineTo(470,400);x.lineTo(130,400);x.fill();
-  /* човек на алеята */
-  x.fillStyle="#1f2937";x.beginPath();x.arc(300,268,11,0,7);x.fill();x.fillStyle="#7c2d12";x.beginPath();x.moveTo(287,280);x.lineTo(313,280);x.lineTo(318,335);x.lineTo(282,335);x.fill();
-  x.strokeStyle="#1e3a8a";x.lineWidth=9;x.lineCap="round";x.beginPath();x.moveTo(293,334);x.lineTo(289,372);x.moveTo(307,334);x.lineTo(313,372);x.stroke();
-  x.strokeStyle="#7c2d12";x.lineWidth=7;x.beginPath();x.moveTo(288,285);x.lineTo(280,318);x.moveTo(312,285);x.lineTo(320,318);x.stroke();return c}
-function portal(){const[c,x]=cv(400,400);x.fillStyle="#000";x.fillRect(0,0,400,400);
-  x.shadowColor="#ffb347";x.shadowBlur=40;x.lineWidth=20;let g=x.createLinearGradient(0,0,400,400);g.addColorStop(0,"#fff3c4");g.addColorStop(.5,"#ff9a2e");g.addColorStop(1,"#ffe08a");x.strokeStyle=g;
-  for(let k=0;k<2;k++){x.beginPath();x.arc(200,200,150,0,7);x.stroke()}x.shadowBlur=0;x.lineWidth=4;x.strokeStyle="#fffbe6";x.beginPath();x.arc(200,200,150,0,7);x.stroke();
-  for(let i=0;i<70;i++){const a=R()*6.28,r=140+R()*30;x.fillStyle=`rgba(255,${180+R()*70|0},80,${.4+R()*.6})`;x.beginPath();x.arc(200+r*Math.cos(a),200+r*Math.sin(a),1+R()*2.5,0,7);x.fill()}return c}
-function sea(){const[c,x]=cv(600,400);let g=x.createLinearGradient(0,0,0,200);g.addColorStop(0,"#38bdf8");g.addColorStop(1,"#e0f2fe");x.fillStyle=g;x.fillRect(0,0,600,200);
-  x.fillStyle="#fff7c2";x.beginPath();x.arc(420,90,30,0,7);x.fill();
-  g=x.createLinearGradient(0,190,0,300);g.addColorStop(0,"#0369a1");g.addColorStop(1,"#22d3ee");x.fillStyle=g;x.fillRect(0,190,600,120);
-  x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=2;for(let i=0;i<14;i++){const y=205+i*7,o=R()*60;x.beginPath();for(let X=-60+o;X<600;X+=60){x.moveTo(X,y);x.quadraticCurveTo(X+15,y-4,X+30,y)}x.stroke()}
-  g=x.createLinearGradient(0,290,0,400);g.addColorStop(0,"#fde68a");g.addColorStop(1,"#e7c27d");x.fillStyle=g;x.beginPath();x.moveTo(0,300);x.quadraticCurveTo(300,280,600,305);x.lineTo(600,400);x.lineTo(0,400);x.fill();return c}
-function screen(){const[c,x]=cv(400,440);x.strokeStyle="#374151";x.lineWidth=8;x.lineCap="round";x.beginPath();x.moveTo(200,300);x.lineTo(200,420);x.moveTo(200,330);x.lineTo(120,430);x.moveTo(200,330);x.lineTo(280,430);x.stroke();
-  x.fillStyle="#4b5563";x.fillRect(20,20,360,16);x.fillStyle="#f8fafc";x.fillRect(32,36,336,250);x.strokeStyle="#9ca3af";x.lineWidth=3;x.strokeRect(32,36,336,250);x.fillStyle="#374151";x.fillRect(190,286,20,14);return c}
-return{park:park(),portal:portal(),sea:sea(),screen:screen()};
+function city(){const[c,x]=cv(600,400);let g=x.createLinearGradient(0,0,0,250);g.addColorStop(0,"#070b1f");g.addColorStop(1,"#27306b");x.fillStyle=g;x.fillRect(0,0,600,250);
+  for(let i=0;i<90;i++){x.fillStyle=`rgba(255,255,255,${.3+R()*.6})`;x.fillRect(R()*600,R()*200,1.5,1.5)}
+  /* сгради */
+  let X=0;while(X<600){const w=34+R()*46,h=50+R()*110;x.fillStyle=["#0f172a","#111c36","#0b1226"][Math.floor(R()*3)];x.fillRect(X,250-h,w,h);
+    for(let yy=250-h+8;yy<244;yy+=13)for(let xx=X+6;xx<X+w-8;xx+=11)if(R()<.38){x.fillStyle=R()<.7?"#fcd34d":"#fde68a";x.fillRect(xx,yy,5,6)}X+=w+2}
+  /* кула */
+  x.fillStyle="#0a0f1e";x.fillRect(293,60,14,190);x.beginPath();x.arc(300,150,17,0,7);x.fill();x.fillRect(298,30,4,32);x.fillStyle="#ef4444";x.beginPath();x.arc(300,30,3,0,7);x.fill();
+  /* река */
+  g=x.createLinearGradient(0,250,0,400);g.addColorStop(0,"#1e2a5a");g.addColorStop(1,"#0b1026");x.fillStyle=g;x.fillRect(0,250,600,150);
+  for(let i=0;i<60;i++){x.fillStyle=`rgba(253,211,77,${.15+R()*.35})`;x.fillRect(R()*600,256+R()*130,8+R()*24,1.5)}return c}
+function moon(){const[c,x]=cv(300,300);x.fillStyle="#000";x.fillRect(0,0,300,300);
+  x.shadowColor="#fff7d6";x.shadowBlur=30;let g=x.createRadialGradient(130,130,10,150,150,110);g.addColorStop(0,"#fffbea");g.addColorStop(1,"#d6cfb4");x.fillStyle=g;x.beginPath();x.arc(150,150,100,0,7);x.fill();x.shadowBlur=0;
+  [[120,115,18],[185,140,13],[150,195,22],[105,175,9],[190,95,8]].forEach(([a,b,r])=>{x.fillStyle="rgba(150,140,110,.45)";x.beginPath();x.arc(a,b,r,0,7);x.fill()});return c}
+function guitar(){const[c,x]=cv(300,420);x.save();x.translate(150,210);x.rotate(-.35);x.translate(-150,-210);
+  x.fillStyle="#7c2d12";x.fillRect(141,40,18,190);x.fillStyle="#451a03";x.fillRect(134,10,32,40);
+  x.fillStyle="#d97706";x.beginPath();x.arc(150,250,62,0,7);x.arc(150,335,78,0,7);x.fill();
+  x.fillStyle="#92400e";x.beginPath();x.arc(150,262,22,0,7);x.fill();x.fillStyle="#451a03";x.fillRect(120,345,60,10);
+  x.strokeStyle="#f5f5f4";x.lineWidth=1;for(let i=0;i<6;i++){x.beginPath();x.moveTo(144+i*2.4,20);x.lineTo(144+i*2.4,350);x.stroke()}x.restore();return c}
+return{city:city(),moon:moon(),guitar:guitar()};
 })();
-VK.file(document.getElementById("dlPark"),document.getElementById("aPark"),IMG.park,"image/jpeg",.9);
-VK.file(document.getElementById("dlPortal"),document.getElementById("aPortal"),IMG.portal,"image/jpeg",.9);
-VK.file(document.getElementById("dlSea"),document.getElementById("aSea"),IMG.sea,"image/jpeg",.9);
-VK.file(document.getElementById("dlScr"),document.getElementById("aScr"),IMG.screen,"image/png");
+VK.file(document.getElementById("dlCity"),document.getElementById("aCity"),IMG.city,"image/jpeg",.9);
+VK.file(document.getElementById("dlMoon"),document.getElementById("aMoon"),IMG.moon,"image/jpeg",.9);
+VK.file(document.getElementById("dlGit"),document.getElementById("aGit"),IMG.guitar,"image/png");
 
 /* ---------- Фотомонтаж стъпка по стъпка ---------- */
 (function(){
 const svg=document.querySelector("#po svg"),inf=document.getElementById("poInfo"),lay=document.getElementById("poLay");
-const U={park:IMG.park.toDataURL("image/jpeg",.9),portal:IMG.portal.toDataURL("image/jpeg",.9),sea:IMG.sea.toDataURL("image/jpeg",.9)};
-const ST=[["1. Фон","Отворен е фонът – алея в парк. На алеята върви човек."],
- ["2. Портал (Normal)","Вмъкнат е <b>portal.jpg</b> като нов слой, мащабиран и преместен. В режим <b>Normal</b> черният фон закрива алеята."],
- ["3. Режим Screen","Режимът на слоя е <b>Screen</b> (Екран): черното изчезва, светлото остава – като две светлини, прожектирани една върху друга."],
- ["4. Морето отдолу","<b>seaside.jpg</b> е вмъкнат и свален под портала. Засега закрива голяма част от алеята."],
- ["5. Маска с елипса","На слоя с морето е добавена <b>маска</b> от елипсовидна селекция с <b>Feather edges 40</b>. Морето се вижда само в портала, с меки ръбове."],
- ["6. Сянка","Под портала има нов слой с размита черна елипса (<b>Gaussian Blur</b>) – порталът „стъпва“ на алеята."],
- ["7. Вариант б","Фонът е дублиран и сложен най-отгоре, с маска само върху човека. Сега човекът минава <b>пред</b> портала."]];
-const LY=[["Фон"],["portal.jpg · Normal","Фон"],["portal.jpg · Screen","Фон"],["portal.jpg · Screen","seaside.jpg","Фон"],["portal.jpg · Screen","seaside.jpg + маска","Фон"],["portal.jpg · Screen","seaside.jpg + маска","сянка","Фон"],["Фон копие + маска (човекът)","portal.jpg · Screen","seaside.jpg + маска","сянка","Фон"]];
+const U={city:IMG.city.toDataURL("image/jpeg",.9),moon:IMG.moon.toDataURL("image/jpeg",.9)};
+const ST=[["1. Фон","Отворен е фонът – нощен град с телевизионна кула и река."],
+ ["2. Луна (Normal)","Вмъкнат е <b>luna.jpg</b> като нов слой, мащабиран и преместен. В режим <b>Normal</b> черният квадрат закрива небето."],
+ ["3. Режим Screen","Режимът на слоя е <b>Screen</b> (Екран): черното изчезва, светлото остава. Слоят с луната е над фона, затова луната закрива и част от кулата."],
+ ["4. Сияние","Под луната има нов слой – светложълт кръг, избран с <b>Feather edges 60</b> и с Opacity 50. Около луната свети."],
+ ["5. Отражение","Копие на луната е обърнато вертикално и сложено във водата. Маската с градиент от бяло към черно го кара да избледнява надолу."],
+ ["6. Вариант б","Фонът е дублиран и сложен най-отгоре, с маска само върху кулата. Сега кулата е <b>пред</b> луната."]];
+const LY=[["Фон"],["luna.jpg · Normal","Фон"],["luna.jpg · Screen","Фон"],["luna.jpg · Screen","сияние · 50%","Фон"],["отражение + маска","luna.jpg · Screen","сияние · 50%","Фон"],["Фон копие + маска (кулата)","отражение + маска","luna.jpg · Screen","сияние · 50%","Фон"]];
 let s=0;
 const sb=document.getElementById("poStep");sb.innerHTML=ST.map((t,i)=>`<button type="button" data-v="${i}">${t[0]}</button>`).join("");
-function draw(){let h=`<defs><radialGradient id="poG"><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="poM" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="400"><ellipse cx="300" cy="190" rx="112" ry="112" fill="url(#poG)"/></mask>
-  <mask id="poP" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="400"><path d="M286 279 L314 279 L320 337 L317 377 L283 377 L280 337Z" fill="#fff"/><circle cx="300" cy="268" r="11.5" fill="#fff"/></mask><filter id="poB" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="7"/></filter></defs>
-  <image href="${U.park}" width="600" height="400"/>`;
-  if(s>=3)h+=s>=4?`<g mask="url(#poM)"><image href="${U.sea}" x="120" y="40" width="360" height="240" preserveAspectRatio="none"/></g>`:`<image href="${U.sea}" x="120" y="40" width="360" height="240" preserveAspectRatio="none"/>`;
-  if(s>=5)h+=`<ellipse cx="300" cy="318" rx="120" ry="12" fill="#000" opacity=".55" filter="url(#poB)"/>`;
-  if(s>=1)h+=`<image href="${U.portal}" x="135" y="25" width="330" height="330" style="mix-blend-mode:${s>=2?"screen":"normal"}"/>`;
-  if(s>=6)h+=`<g mask="url(#poP)"><image href="${U.park}" width="600" height="400"/></g>`;
+const MOON=`<image href="${U.moon}" x="225" y="55" width="150" height="150"/>`;
+function draw(){let h=`<defs><radialGradient id="poG"><stop offset=".35" stop-color="#fef3c7"/><stop offset="1" stop-color="#fef3c7" stop-opacity="0"/></radialGradient>
+  <linearGradient id="poR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+  <mask id="poM" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="400"><rect x="0" y="250" width="600" height="130" fill="url(#poR)"/></mask>
+  <mask id="poT" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="400"><rect x="293" y="60" width="14" height="190" fill="#fff"/><circle cx="300" cy="150" r="17" fill="#fff"/><rect x="298" y="26" width="4" height="36" fill="#fff"/></mask></defs>
+  <image href="${U.city}" width="600" height="400"/>`;
+  if(s>=3)h+=`<circle cx="300" cy="130" r="120" fill="url(#poG)" opacity=".5"/>`;
+  if(s>=4)h+=`<g mask="url(#poM)" opacity=".75" style="mix-blend-mode:screen"><g transform="translate(0 500) scale(1 -1)">${MOON}</g></g>`;
+  if(s>=1)h+=`<g style="mix-blend-mode:${s>=2?"screen":"normal"}">${MOON}</g>`;
+  if(s>=5)h+=`<g mask="url(#poT)"><image href="${U.city}" width="600" height="400"/></g>`;
   svg.innerHTML=h;inf.innerHTML=ST[s][1];
   lay.innerHTML=`<div class="hd">Layers (Слоеве)</div>`+LY[s].map((n,i)=>`<div class="ly${i==0?" on":""}"><span>${n}</span></div>`).join("")}
 VK.btns(sb,v=>{s=+v;draw()},"0");
@@ -280,46 +278,37 @@ VK.btns(sb,v=>{s=+v;draw()},"0");
 /* ---------- Примерният плакат ---------- */
 (function(){
 const svg=document.querySelector("#pst svg"),L=document.getElementById("pstL");
-let rs=5;const R=()=>{rs=(rs*1664525+1013904223)>>>0;return rs/4294967296};
-let cubes="";const cols=["#ef4444","#f97316","#fb923c","#dc2626","#fdba74","#ea580c"];
-for(let i=0;i<70;i++){const x=R()*210,y=212+(x/210)*-10+R()*26,s=5+R()*9;cubes+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" fill="${cols[i%6]}" opacity="${(.7+R()*.3).toFixed(2)}"/>`}
-const scr=IMG.screen.toDataURL("image/png");
-svg.innerHTML=`<rect width="210" height="297" fill="#fff"/>
-<text x="12" y="30" font-size="15" font-weight="900" fill="#ea580c" font-family="Inter,sans-serif">Моята презентация</text>
-<image href="${scr}" x="6" y="40" width="130" height="143"/>
-<g style="mix-blend-mode:multiply"><rect x="17" y="52" width="109" height="81" fill="#bae6fd"/><path d="M17 133 L50 95 L70 115 L90 92 L126 133Z" fill="#15803d"/><rect x="40" y="64" width="63" height="14" fill="#fff" opacity=".8"/><text x="71.5" y="74" text-anchor="middle" font-size="9" font-weight="900" fill="#1f2937" font-family="Inter,sans-serif">СОПОТ</text></g>
-<g transform="translate(128,58)"><ellipse cx="38" cy="160" rx="40" ry="8" fill="#e7e5e4"/><path d="M4 160 Q8 98 38 92 Q68 98 72 160Z" fill="#1e3a8a"/><circle cx="38" cy="66" r="24" fill="#f5d0b5"/><path d="M12 66 Q12 34 38 34 Q66 34 64 70 Q60 52 40 50 Q22 52 16 80Z" fill="#7c2d12"/><rect x="22" y="104" width="34" height="40" rx="3" fill="#f97316"/></g>
-<path d="M0 214 Q105 196 210 206 L210 236 Q105 226 0 244Z" fill="#fdba74"/>${cubes}
-<text x="12" y="262" font-size="13" font-weight="900" fill="#ea580c" font-family="Inter,sans-serif">12 май</text>
-<text x="12" y="276" font-size="9" font-weight="700" fill="#1f2937" font-family="Inter,sans-serif">10:30 часа, Зала 1</text>
-<text x="12" y="287" font-size="5" fill="#57534e" font-family="Inter,sans-serif">Презентация · Иван Петров, 11 клас</text>
-<rect x="176" y="256" width="24" height="24" rx="5" fill="#ea580c"/><path d="M182 274 L188 262 L194 274Z" fill="#fff"/>
-<g font-size="8" font-weight="800" font-family="Inter,sans-serif" text-anchor="middle">${[[150,95,1],[60,160,2],[71,120,3],[22,222,4],[176,25,5],[72,258,6],[120,285,7],[188,252,8]].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="6" fill="#16a34a" stroke="#fff" stroke-width="1.2"/><text x="${x}" y="${y+2.8}" fill="#fff">${n}</text>`).join("")}</g>`;
-L.innerHTML=["Портретна снимка без фон – слой <b>student</b>","Екран за прожекции – <b>ekran.png</b>","Заглавната страница на презентацията – слой <b>presentation</b>, режим <b>Multiply</b>","Разделителна лента – <b>Path → Division</b> и <b>Filters → Scatter → Cubes</b>","Заглавие","Дата, час и място","Вид на събитието, автор и клас","Емблема на училището"].map(t=>`<li><div>${t}</div></li>`).join("");
+const git=IMG.guitar.toDataURL("image/png");
+const note=(x,y,k,r)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${k})" d="M0 0 v-34 l14 -6 v8 l-11 5 v27 a7 5.5 0 1 1 -3 -0.1z" fill="#facc15"/>`;
+svg.innerHTML=`<defs><radialGradient id="psS"><stop offset="0" stop-color="#fde68a" stop-opacity=".9"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient><linearGradient id="psW" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs>
+<rect width="210" height="297" fill="#1e1b4b"/>
+<text x="105" y="36" text-anchor="middle" font-size="22" font-weight="900" fill="#facc15" font-family="Inter,sans-serif">ПРОЛЕТЕН</text>
+<text x="105" y="58" text-anchor="middle" font-size="22" font-weight="900" fill="#facc15" font-family="Inter,sans-serif">КОНЦЕРТ</text>
+<circle cx="105" cy="140" r="70" fill="url(#psS)"/>
+<image href="${git}" x="62" y="76" width="86" height="120"/>
+${note(160,110,1,12)}${note(40,130,.8,-10)}${note(170,170,.6,5)}
+<path d="M0 215 C60 195 140 235 210 205 L210 297 L0 297Z" fill="url(#psW)"/>
+<text x="105" y="248" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="Inter,sans-serif">28 март · 18:00</text>
+<text x="105" y="264" text-anchor="middle" font-size="8.5" font-weight="700" fill="#f5f3ff" font-family="Inter,sans-serif">Актовата зала · вход свободен</text>
+<text x="105" y="284" text-anchor="middle" font-size="6" fill="#ede9fe" font-family="Inter,sans-serif">Организира: Ученическият съвет</text>
+<g font-size="8" font-weight="800" font-family="Inter,sans-serif" text-anchor="middle">${[[188,28,1],[120,100,2],[60,80,3],[18,222,4],[178,98,5],[176,244,6],[172,281,7]].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="6" fill="#16a34a" stroke="#fff" stroke-width="1.2"/><text x="${x}" y="${y+2.8}" fill="#fff">${n}</text>`).join("")}</g>`;
+L.innerHTML=["Заглавие – най-едрият текст","Китара – внесен <b>kitara.png</b>","Прожектор – кръг с <b>радиален градиент</b>","Вълна – <b>Path → Division</b> и <b>линеен градиент</b>","Ноти – елипса, правоъгълник и знаменце, събрани с <b>Path → Union</b>","Дата, час и място","Организатор"].map(t=>`<li><div>${t}</div></li>`).join("");
 })();
 
-/* ---------- Лента: Division и Cubes ---------- */
+/* ---------- Вълна: Division и градиент ---------- */
 (function(){
 const svg=document.querySelector("#rib svg"),inf=document.getElementById("ribInfo");
-const w1="M0 80 C90 50 200 115 300 70",w1r="C200 115 90 50 0 80",w2="M0 120 C90 90 200 155 300 110",w2r="C200 155 90 90 0 120";
-const top=`M0 0 L0 80 C90 50 200 115 300 70 L300 0Z`,mid=`M0 80 C90 50 200 115 300 70 L300 110 ${w2r}Z`,bot=`M0 120 C90 90 200 155 300 110 L300 200 L0 200Z`;
-const ST=[["1. Правоъгълник и линия","Правоъгълник с ширината на страницата и права линия, начертана с перото на Безие."],
- ["2. Огъване","С инструмента за възли средата на линията е издърпана – линията става плавна крива."],
- ["3. Дублиране","Линията е дублирана (<kbd>Ctrl</kbd>+<kbd>D</kbd>) и преместена около 30 mm надолу."],
- ["4. Path → Division","Два пъти <b>Division</b>: първо правоъгълникът с долната линия, после горната му част с горната линия. Правоъгълникът е разрязан на <b>3 части</b> (тук са раздалечени)."],
- ["5. Цвят","Средната част – лентата – е оцветена. Горната и долната могат да се изтрият или да станат фон."],
- ["6. Filters → Scatter → Cubes","Филтърът <b>Cubes</b> (Кубчета) разпръсква лентата на цветни квадратчета. Филтрите се сменят и махат по всяко време."]];
+const w="M0 110 C80 70 190 150 300 95",top="M0 0 L0 110 C80 70 190 150 300 95 L300 0Z",bot="M0 110 C80 70 190 150 300 95 L300 200 L0 200Z";
+const ST=[["1. Правоъгълник и линия","Правоъгълник в долната част на страницата и права линия през него, начертана с перото на Безие."],
+ ["2. Огъване","С инструмента за възли линията е огъната – става вълна."],
+ ["3. Path → Division","Правоъгълникът е разрязан по линията на <b>2 затворени части</b> (тук са раздалечени). Линията изчезва."],
+ ["4. Градиент","Горната част е изтрита, а долната е запълнена с линеен градиент от лилаво към розово."]];
 let s=0;const sb=document.getElementById("ribStep");sb.innerHTML=ST.map((t,i)=>`<button type="button" data-v="${i}">${t[0]}</button>`).join("");
-let rs=3;const R=()=>{rs=(rs*1664525+1013904223)>>>0;return rs/4294967296};
-let cub="";for(let i=0;i<110;i++){const x=20+R()*260,t=(x)/300,u=1-t,yc=u*u*u*80+3*u*u*t*50+3*u*t*t*115+t*t*t*70+20+R()*30-15-4,sz=4+R()*8;cub+=`<rect x="${x.toFixed(1)}" y="${yc.toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" fill="${["#ef4444","#f97316","#fb923c","#ea580c","#fdba74"][i%5]}" opacity=".9"/>`}
-function draw(){const rect='<rect x="20" y="30" width="260" height="140"/>';let h=`<defs><clipPath id="rbC">${rect}</clipPath></defs>`;
-  if(s<4){h+=`<rect x="20" y="30" width="260" height="140" fill="#e0f2fe" stroke="#0c4a6e" stroke-width="2"/>`;
-    const line=s==0?"M0 90 L300 90":w1;h+=`<path d="${line}" fill="none" stroke="#c2410c" stroke-width="2.5"/>`;
-    if(s==1)h+=`<rect x="144" y="78" width="10" height="10" fill="#fde68a" stroke="#1f2937" transform="rotate(45 149 83)"/>`;
-    if(s>=2)h+=`<path d="${w2}" fill="none" stroke="#c2410c" stroke-width="2.5"/>`;
-    if(s==3)h=`<defs><clipPath id="rbC">${rect}</clipPath></defs><g clip-path="url(#rbC)"><path d="${top}" fill="#e0f2fe" stroke="#0c4a6e" stroke-width="2" transform="translate(0,-12)"/><path d="${mid}" fill="#e0f2fe" stroke="#0c4a6e" stroke-width="2"/><path d="${bot}" fill="#e0f2fe" stroke="#0c4a6e" stroke-width="2" transform="translate(0,12)"/></g>`}
-  else{h+=`<g clip-path="url(#rbC)"><path d="${top}" fill="#f8fafc" stroke="#e5e7eb"/><path d="${bot}" fill="#f8fafc" stroke="#e5e7eb"/>`;
-    h+=s==4?`<path d="${mid}" fill="#f97316"/>`:`<g clip-path="url(#rbC)">${cub}</g>`;h+="</g>"}
+function draw(){const rect='<rect x="20" y="40" width="260" height="140"/>';let h=`<defs><clipPath id="rbC">${rect}</clipPath><linearGradient id="rbG" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs>`;
+  if(s<2){h+=`<rect x="20" y="40" width="260" height="140" fill="#e0e7ff" stroke="#312e81" stroke-width="2"/><path d="${s==0?"M0 110 L300 110":w}" fill="none" stroke="#c2410c" stroke-width="2.5"/>`;
+    if(s==1)h+=`<rect x="144" y="105" width="10" height="10" fill="#fde68a" stroke="#1f2937" transform="rotate(45 149 110)"/>`}
+  else if(s==2)h+=`<g clip-path="url(#rbC)"><path d="${top}" fill="#e0e7ff" stroke="#312e81" stroke-width="2" transform="translate(0,-14)"/><path d="${bot}" fill="#e0e7ff" stroke="#312e81" stroke-width="2"/></g>`;
+  else h+=`<g clip-path="url(#rbC)"><path d="${bot}" fill="url(#rbG)"/></g><rect x="20" y="40" width="260" height="140" fill="none" stroke="#e5e7eb" stroke-dasharray="4 3"/>`;
   svg.innerHTML=h;inf.innerHTML=ST[s][1]}
 VK.btns(sb,v=>{s=+v;draw()},"0");
 })();

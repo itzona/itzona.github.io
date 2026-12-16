@@ -69,7 +69,7 @@
     <div class="vk-demo wide" id="tr">
       <div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          <figure style="margin:0;text-align:center"><div class="vk-stage" style="aspect-ratio:1"><canvas id="trSrc" width="360" height="360" style="width:100%;height:100%;display:block;image-rendering:pixelated"></canvas></div><figcaption class="vk-hint"><b>Растер</b> recycle.jpg</figcaption></figure>
+          <figure style="margin:0;text-align:center"><div class="vk-stage" style="aspect-ratio:1"><canvas id="trSrc" width="360" height="360" style="width:100%;height:100%;display:block;image-rendering:pixelated"></canvas></div><figcaption class="vk-hint"><b>Растер</b> logo.jpg</figcaption></figure>
           <figure style="margin:0;text-align:center"><div class="vk-stage chk" style="aspect-ratio:1"><canvas id="trOut" width="360" height="360" style="width:100%;height:100%;display:block"></canvas></div><figcaption class="vk-hint"><b>Вектор</b> след Trace Bitmap</figcaption></figure>
         </div>
         <label class="rg" style="margin-top:10px">Увеличение <input type="range" id="trZ" min="1" max="4" value="1"><output>100%</output></label>
@@ -132,7 +132,7 @@
     <h2>Ръчно векторизиране с перото на Безие</h2>
     <p class="muted">Ръчното векторизиране се използва, когато е нужна по-голяма точност. Най-бързият начин е първо да очертаем формата <b>само с прави линии</b>: по една точка на всеки ъгъл, а където има заобляне – няколко точки, разпределени по кривата. После правите части, които трябва да са криви, се огъват.</p>
     <div class="vk-demo" id="man">
-      <div class="vk-stage"><svg viewBox="0 0 360 260" aria-label="Растерна стрелка, върху която се поставят точки" style="cursor:crosshair"></svg></div>
+      <div class="vk-stage"><svg viewBox="0 0 360 260" aria-label="Растерна рибка, върху която се поставят точки" style="cursor:crosshair"></svg></div>
       <div>
         <div class="vk-btns"><button type="button" id="manCurve">Направи сегментите криви</button><button type="button" id="manUndo">Backspace (последната точка)</button><button type="button" id="manClr">Изчисти</button><button type="button" id="manEx">Покажи пример</button></div>
         <label class="ck"><input type="checkbox" id="manHide"> Скрий растерното изображение</label>
@@ -184,7 +184,7 @@
         <b style="display:block;margin:8px 0 4px">Image size (Размер на изображението)</b>
         <label class="rg">dpi <input type="range" id="exDpi" min="24" max="600" step="6" value="96"><output></output></label>
         <div class="vk-code" id="exSize"></div>
-        <label style="display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;font-weight:700;margin:8px 0">Filename <input type="text" id="exName" value="recycle.png" style="width:100%;box-sizing:border-box;font:600 15px Inter,sans-serif;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;min-width:0"></label>
+        <label style="display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;font-weight:700;margin:8px 0">Filename <input type="text" id="exName" value="logo.png" style="width:100%;box-sizing:border-box;font:600 15px Inter,sans-serif;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;min-width:0"></label>
         <div class="vk-btns"><button type="button" id="exGo" class="on">Export</button></div>
         <div id="exRes" class="vk-hint"></div>
       </div>
@@ -197,9 +197,9 @@
   <div class="wrap" style="max-width:1000px">
     <h2>Задачи за часа</h2>
     <p class="muted">Изтеглете картинката и работете в Inkscape. Запазете работата си като SVG.</p>
-    <div class="vk-dl" style="max-width:300px;margin:16px auto"><figure><img id="dlImg" alt="Растерна картинка за векторизиране"><figcaption><b>recycle.jpg</b> – растерна картинка, 240 × 240 px</figcaption><a id="dlA" download="recycle.jpg">Изтегли recycle.jpg</a></figure></div>
+    <div class="vk-dl" style="max-width:300px;margin:16px auto"><figure><img id="dlImg" alt="Растерна картинка за векторизиране"><figcaption><b>logo.jpg</b> – растерна картинка, 240 × 240 px</figcaption><a id="dlA" download="logo.jpg">Изтегли logo.jpg</a></figure></div>
     <h3 class="vk-h3">Задача 1. Импортирайте растерно изображение</h3>
-    <ol class="vk-num"><li><div>Създайте нов документ. Дайте <b>File → Import</b> (<kbd>Ctrl</kbd>+<kbd>I</kbd>) и изберете <b>recycle.jpg</b>. В прозореца изберете <b>Embed</b> и натиснете OK.</div></li><li><div>Отворете падащото меню <b>Files of type</b> в прозореца за импортиране и разгледайте кои формати поддържа Inkscape.</div></li></ol>
+    <ol class="vk-num"><li><div>Създайте нов документ. Дайте <b>File → Import</b> (<kbd>Ctrl</kbd>+<kbd>I</kbd>) и изберете <b>logo.jpg</b>. В прозореца изберете <b>Embed</b> и натиснете OK.</div></li><li><div>Отворете падащото меню <b>Files of type</b> в прозореца за импортиране и разгледайте кои формати поддържа Inkscape.</div></li></ol>
     <h3 class="vk-h3">Задача 2. Векторизирайте автоматично</h3>
     <ol class="vk-num">
       <li><div>Изберете картинката и дайте <b>Path → Trace Bitmap</b> (<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>).</div></li>
@@ -210,14 +210,14 @@
     <h3 class="vk-h3">Задача 3. Векторизирайте ръчно</h3>
     <ol class="vk-num">
       <li><div>Внесете картинката отново и я увеличете (<kbd>+</kbd>). Заключете слоя ѝ, за да не я преместите по погрешка, и създайте нов слой отгоре.</div></li>
-      <li><div>С перото на Безие (<kbd>B</kbd>) очертайте една от стрелките <b>само с прави линии</b>: точка на всеки ъгъл и няколко точки по заоблените места. Затворете кривата в първата точка.</div></li>
+      <li><div>С перото на Безие (<kbd>B</kbd>) очертайте листото <b>само с прави линии</b>: точка на всеки ъгъл и няколко точки по заоблените места. Затворете кривата в първата точка.</div></li>
       <li><div>С инструмента за възли (<kbd>N</kbd>) превърнете отсечките по заоблените места в криви – чрез изтриване на точки или чрез влачене на сегмента.</div></li>
       <li><div>Очертайте по същия начин останалите части, задайте цвят на запълване и на контура. Скрийте слоя с картинката и сравнете с автоматичния резултат.</div></li>
     </ol>
     <h3 class="vk-h3">Задача 4. Експортирайте като растер</h3>
     <ol class="vk-num">
       <li><div>Изберете ръчно векторизираното изображение. Отворете <b>File → Export PNG Image</b> (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>E</kbd>).</div></li>
-      <li><div>Изберете <b>Selection</b> (само избраното), задайте ширина <b>350 px</b>, напишете име на файла и натиснете <b>Export</b>.</div></li>
+      <li><div>Изберете <b>Selection</b> (само избраното), задайте ширина <b>500 px</b>, напишете име на файла и натиснете <b>Export</b>.</div></li>
       <li><div>Отворете PNG файла и го увеличете силно. Сравнете с увеличаване на SVG файла в Inkscape – кое остава остро?</div></li>
     </ol>
     <div class="grid2" style="margin-top:22px">
@@ -226,7 +226,7 @@
         <label><input type="checkbox"> Автоматичният резултат е група от 3 обекта и е разгрупиран</label>
         <label><input type="checkbox"> Поне една част е векторизирана ръчно с перото на Безие</label>
         <label><input type="checkbox"> Заоблените места са криви, а не начупени линии</label>
-        <label><input type="checkbox"> Изображението е експортирано като PNG, 350 px</label>
+        <label><input type="checkbox"> Изображението е експортирано като PNG, 500 px</label>
         <label><input type="checkbox"> Работата е запазена като SVG</label>
         <div class="vk-score"></div>
       </div>
@@ -246,7 +246,7 @@
 </main>
 
 <section class="band"><div class="wrap pager"><a href="urok-8-operacii-s-pateki.html"><small>← Урок 8</small>Упражнение: операции с пътеки</a><a class="nx" href="urok-10-grafichni-redaktori.html"><small>Урок 10 →</small>Упражнение: фотомонтаж в GIMP и плакат в Inkscape</a></div></section>
-<p class="small note-band" style="text-align:center;max-width:820px;margin-left:auto;margin-right:auto">Източник: урокът следва темите и задачите от учебника „Информационни технологии – 11. клас, профилирана подготовка, Модул 2: Мултимедия“, издателство „Домино“. Текстът е преразказан със собствени думи. Всички илюстрации, схеми, образци и файлове за упражненията са нарисувани специално за урока – не са копирани от учебника.</p>
+<p class="small note-band" style="text-align:center">Всички текстове, илюстрации, образци и файлове за упражненията са създадени специално за този урок и могат свободно да се използват в час.</p>
 <footer class="site-footer">
   <div class="sf-inner">
     <div class="sf-top">
@@ -296,21 +296,17 @@ const QUIZ=[
 <script src="../../interaktivni/ip-urok.js?v=20261127"></script>
 <script src="vek.js?v=20261216a"></script>
 <script>
-/* ---------- Знак „рециклиране“: обща геометрия (единици 0..1) ---------- */
+/* ---------- Лого „листо с капка“: обща геометрия (единици 0..1) ---------- */
 const RC=(function(){
-const V=[0,1,2].map(k=>{const a=(-90+k*120)*Math.PI/180;return[.5+.36*Math.cos(a),.53+.36*Math.sin(a)]});
-const L=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
-/* стрелка k: от V[k-1]→V[k] (78%) през ъгъла V[k] до 60% към V[k+1], после връх */
-const arrows=[0,1,2].map(k=>{const p=V[(k+2)%3],c=V[k],n=V[(k+1)%3],a=L(p,c,.72),b=L(c,n,.56),dx=n[0]-c[0],dy=n[1]-c[1],d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d;
-  const tip=[b[0]+ux*.13,b[1]+uy*.13],h1=[b[0]-uy*.1,b[1]+ux*.1],h2=[b[0]+uy*.1,b[1]-ux*.1];return{line:[a,c,b],head:[h1,tip,h2]}});
-const W=.085,COL="#2db35d",LEAF="#0f6b34";
-function canvas(S){const c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,S,S);
-  x.strokeStyle=COL;x.fillStyle=COL;x.lineWidth=W*S;x.lineJoin="round";
-  arrows.forEach(a=>{x.beginPath();a.line.forEach((p,i)=>x[i?"lineTo":"moveTo"](p[0]*S,p[1]*S));x.stroke();x.beginPath();a.head.forEach((p,i)=>x[i?"lineTo":"moveTo"](p[0]*S,p[1]*S));x.fill()});
-  x.fillStyle=LEAF;x.beginPath();x.ellipse(.5*S,.56*S,.075*S,.12*S,.5,0,7);x.fill();return c}
-function svg(S,cls){const f=v=>(v*S).toFixed(1);
-  return arrows.map((a,i)=>`<g ${cls?cls(i):""}><path d="M${a.line.map(p=>f(p[0])+" "+f(p[1])).join(" L")}" fill="none" stroke="${COL}" stroke-width="${(W*S).toFixed(1)}" stroke-linejoin="round"/><path d="M${a.head.map(p=>f(p[0])+" "+f(p[1])).join(" L")}Z" fill="${COL}"/></g>`).join("")+
-  `<g ${cls?cls(3):""}><ellipse cx="${f(.5)}" cy="${f(.56)}" rx="${f(.075)}" ry="${f(.12)}" transform="rotate(28.6 ${f(.5)} ${f(.56)})" fill="${LEAF}"/></g>`}
+const COL="#3fb15c",DARK="#155e2b";
+/* части: [d, запълване, контур, дебелина] */
+const P=[["M.5 .14 C.82 .2 .86 .56 .55 .8 C.24 .7 .14 .36 .5 .14Z",COL,null,0],
+ ["M.545 .79 Q.44 .5 .5 .2",null,DARK,.05],
+ ["M.545 .79 Q.57 .88 .66 .93",null,DARK,.06],
+ ["M.24 .56 C.19 .65 .18 .73 .24 .75 C.3 .73 .29 .65 .24 .56Z",DARK,null,0]];
+function canvas(S){const c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,S,S);x.scale(S,S);x.lineCap="round";
+  P.forEach(([d,f,st,w])=>{const p=new Path2D(d);if(f){x.fillStyle=f;x.fill(p)}if(st){x.strokeStyle=st;x.lineWidth=w;x.stroke(p)}});return c}
+function svg(S,cls){return P.map((q,i)=>`<g ${cls?cls(i):""}><path transform="scale(${S})" d="${q[0]}" fill="${q[1]||"none"}"${q[2]?` stroke="${q[2]}" stroke-width="${q[3]}" stroke-linecap="round"`:""}/></g>`).join("")}
 return{canvas,svg};
 })();
 
@@ -327,7 +323,8 @@ for(let i=0;i<N*N;i++){const r=D[i*4],g=D[i*4+1],b=D[i*4+2];RGB.push([r,g,b]);LU
 const src=document.getElementById("trSrc"),out=document.getElementById("trOut"),sc=src.getContext("2d"),oc=out.getContext("2d");
 const thr=document.getElementById("trThr"),scn=document.getElementById("trSc"),sm=document.getElementById("trSm"),st=document.getElementById("trSt"),bg=document.getElementById("trBg"),zm=document.getElementById("trZ"),inf=document.getElementById("trInfo");
 let mode="colors";
-function kmeans(k){let C=[];const idx=[...Array(N*N).keys()].sort((a,b)=>LUM[a]-LUM[b]);for(let i=0;i<k;i++)C.push(RGB[idx[Math.floor((i+.5)/k*(N*N-1))]].slice());
+function kmeans(k){let C=[];let b0=0;for(let i=0;i<N*N;i++)if(LUM[i]>LUM[b0])b0=i;C.push(RGB[b0].slice());
+  while(C.length<k){let bi=0,bd=-1;for(let i=0;i<N*N;i+=3){const p=RGB[i];let m=1e9;for(const c of C)m=Math.min(m,(p[0]-c[0])**2+(p[1]-c[1])**2+(p[2]-c[2])**2);if(m>bd){bd=m;bi=i}}C.push(RGB[bi].slice())}
   const lab=new Uint8Array(N*N);
   for(let it=0;it<10;it++){const S=C.map(()=>[0,0,0,0]);
     for(let i=0;i<N*N;i++){let bi=0,bd=1e9;const p=RGB[i];for(let j=0;j<k;j++){const c=C[j],d=(p[0]-c[0])**2+(p[1]-c[1])**2+(p[2]-c[2])**2;if(d<bd){bd=d;bi=j}}lab[i]=bi;const q=S[bi];q[0]+=p[0];q[1]+=p[1];q[2]+=p[2];q[3]++}
@@ -373,7 +370,7 @@ VK.btns(document.getElementById("trMode2"),v=>{mode=v;document.querySelectorAll(
 (function(){
 const svg=document.querySelector("#grp svg"),inf=document.getElementById("grpInfo");
 const off=[[0,0],[0,0],[0,0],[0,0],[0,0]];let grouped=true,gOff=[0,0],sel=-1;
-const names=["Стрелка 1","Стрелка 2","Стрелка 3","Листо","Бял фон"];
+const names=["Листо","Жилка","Дръжка","Капка","Бял фон"];
 function draw(){const S=200;
   let h=`<g transform="translate(${80+gOff[0]},${30+gOff[1]})"><g data-i="4" transform="translate(${off[4]})"><rect width="${S}" height="${S}" fill="#fff" stroke="#e7e5e4"/></g>${RC.svg(S,i=>`data-i="${i}" transform="translate(${off[i]})"`)}</g>`;
   svg.innerHTML=h;
@@ -396,10 +393,10 @@ draw();
 /* ---------- Ръчно векторизиране ---------- */
 (function(){
 const svg=document.querySelector("#man svg"),inf=document.getElementById("manInfo"),hide=document.getElementById("manHide");
-const SHAPE="M40 70 L170 70 Q255 72 290 140 L320 112 L332 222 L226 206 L258 182 Q232 140 170 138 L40 138 Z";
-const c=document.createElement("canvas");c.width=90;c.height=65;const x=c.getContext("2d");x.scale(.25,.25);x.fillStyle="#2db35d";x.fill(new Path2D(SHAPE));
+const SHAPE="M50 130 C100 58 205 58 255 122 L318 78 L302 130 L318 182 L255 138 C205 202 100 202 50 130Z";
+const c=document.createElement("canvas");c.width=90;c.height=65;const x=c.getContext("2d");x.scale(.25,.25);x.fillStyle="#f97316";x.fill(new Path2D(SHAPE));
 const RAS=c.toDataURL();
-const EX=[[40,70],[170,70],[215,78],[255,100],[282,128],[290,140],[320,112],[332,222],[226,206],[258,182],[240,160],[210,144],[170,138],[40,138]];
+const EX=[[50,130],[80,96],[125,76],[175,72],[222,88],[255,122],[318,78],[302,130],[318,182],[255,138],[222,172],[175,188],[125,184],[80,164]];
 let P=[],closed=false,curved=false;
 function dCurve(){const n=P.length,T=P.map((p,i)=>{const a=P[(i-1+n)%n],b=P[(i+1)%n],v1=[p[0]-a[0],p[1]-a[1]],v2=[b[0]-p[0],b[1]-p[1]];
     const ang=Math.abs(Math.atan2(v1[0]*v2[1]-v1[1]*v2[0],v1[0]*v2[0]+v1[1]*v2[1]));
@@ -407,10 +404,10 @@ function dCurve(){const n=P.length,T=P.map((p,i)=>{const a=P[(i-1+n)%n],b=P[(i+1
   let s=`M${P[0]}`;for(let i=1;i<=n;i++){const a=P[i-1],b=P[i%n],ta=T[i-1],tb=T[i%n];s+=` C${a[0]+ta[0]},${a[1]+ta[1]} ${b[0]-tb[0]},${b[1]-tb[1]} ${b}`}return s+"Z"}
 function draw(){let h=`<rect width="360" height="260" fill="#fff"/>`;if(!hide.checked)h+=`<image href="${RAS}" width="360" height="260" opacity=".55" style="image-rendering:pixelated"/>`;
   if(P.length){const d=closed&&curved?dCurve():`M${P.join(" L")}${closed?"Z":""}`;
-    h+=`<path d="${d}" fill="${closed?"rgba(45,179,93,.55)":"none"}" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round"/>`;
+    h+=`<path d="${d}" fill="${closed?"rgba(249,115,22,.5)":"none"}" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round"/>`;
     h+=P.map((p,i)=>`<rect x="${p[0]-5}" y="${p[1]-5}" width="10" height="10" fill="${i==0&&!closed?"#fde68a":"#fff"}" stroke="#1f2937" stroke-width="1.5"/>`).join("")}
   svg.innerHTML=h;
-  inf.innerHTML=!P.length?"Щракнете по ръба на зелената стрелка, за да поставите точки – като с перото на Безие. Започнете от някой ъгъл.":
+  inf.innerHTML=!P.length?"Щракнете по ръба на оранжевата рибка, за да поставите точки – като с перото на Безие. Започнете от някой ъгъл.":
     !closed?`Точки: <b>${P.length}</b>. Щракнете отново върху <b>първата</b> (жълтата) точка, за да затворите кривата.`:
     curved?`Затворена крива с <b>${P.length}</b> възела. Сегментите около заоблените места станаха криви на Безие, а острите ъгли останаха ъгли. Сравнете с растера!`:
     `Затворена фигура от <b>${P.length}</b> отсечки. Заоблените места са начупени – натиснете „Направи сегментите криви“.`;
@@ -427,13 +424,13 @@ hide.addEventListener("change",draw);draw();
 /* ---------- Експортиране като PNG ---------- */
 (function(){
 const doc=document.getElementById("exDoc"),dpi=document.getElementById("exDpi"),sz=document.getElementById("exSize"),res=document.getElementById("exRes"),ai=document.getElementById("exAreaInfo");
-const S=92.6,X0=58.7,Y0=80;
+const S=80,X0=65,Y0=90;
 const ART=`<g transform="translate(${X0},${Y0})">${RC.svg(S,i=>i==0?'id="exSel"':"")}</g>`;
 doc.innerHTML=`<rect width="210" height="297" fill="#fff"/>${ART}<g id="exHl"></g>`;
 const sb=doc.querySelector("#exSel").getBBox(),ab=doc.querySelector("g").getBBox();
 const A={page:[0,0,210,297,"<b>Page</b> – цялата страница (A4, 210 × 297 mm), заедно с празните места."],
  drawing:[ab.x+X0,ab.y+Y0,ab.width,ab.height,"<b>Drawing</b> – всички обекти в документа, без празното място около тях."],
- sel:[sb.x+X0,sb.y+Y0,sb.width,sb.height,"<b>Selection</b> – само избраните обекти (тук – горната стрелка)."]};
+ sel:[sb.x+X0,sb.y+Y0,sb.width,sb.height,"<b>Selection</b> – само избраните обекти (тук – листото)."]};
 let area="drawing";
 const px=mm=>Math.round(mm/25.4*dpi.value),r1=v=>v.toFixed(1).replace(".",",");
 function upd(){const a=A[area];dpi.nextElementSibling.textContent=dpi.value;
