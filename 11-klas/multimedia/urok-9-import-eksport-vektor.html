@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 9: Импортиране и експортиране – Мултимедия, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/multimedia.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261213p">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="mm.css?v=20261213p">
+<link rel="stylesheet" href="vek.css?v=20261216a">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+
+</head>
+<body>
+<script src="../../site-top.js?v=20261215f"></script>
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 9 · Мултимедия · 11 клас</span>
+      <h1>Импортиране, векторизиране и експортиране</h1>
+      <p>Как растерна картинка се превръща във векторна – автоматично с Trace Bitmap и ръчно с перото на Безие. Групиране на обекти, запазване като SVG и експортиране като PNG с точен размер.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">⇄</div><span class="w" style="left:4%;top:8%">Import</span><span class="w" style="left:62%;top:2%">Trace Bitmap</span><span class="w" style="left:74%;top:44%">Група</span><span class="w" style="left:0;top:56%">SVG</span><span class="w" style="left:50%;top:86%">PNG</span><span class="w" style="left:30%;top:30%">dpi</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Векторизиране</summary><div class="menu"><a href="#vektorizirane">Ръчно и автоматично</a><a href="#import">Импортиране</a><a href="#trace">Trace Bitmap</a><a href="#grupi">Групи</a><a href="#ruchno">Ръчно векторизиране</a></div></details><details><summary>Експортиране</summary><div class="menu"><a href="#zapis">Запазване като SVG</a><a href="#export">Експортиране като PNG</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<!-- ================= ВЕКТОРИЗИРАНЕ ================= -->
+<section class="band" id="vektorizirane">
+  <div class="wrap">
+    <h2>От растер към вектор</h2>
+    <p class="muted">Най-голямото предимство на векторното изображение е, че може да се увеличава без загуба на качество. Затова често се налага малко растерно изображение – лого, икона, рисунка – да се превърне във векторно. Това се нарича <b>векторизиране</b> (на английски <i>tracing</i> – „прерисуване“).</p>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card fn or"><h3>1. Ръчно векторизиране</h3><p>Растерното изображение се внася в редактора и по контурите му се чертае наново – с перото на Безие и инструмента за възли. Работи се при голямо увеличение, за да се хванат всички детайли. Отнема време, но <b>качеството е най-добро</b> и затова е най-използваният начин.</p></div>
+      <div class="card fn gr"><h3>2. Автоматично векторизиране</h3><p>Повечето графични редактори имат вградена функция, която анализира картинката и сама създава пътеки. Справя се добре с <b>прости изображения</b> – лога, рисунки с малко цветове, текст. При снимки резултатът е тромав, затова се използва по-рядко.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ИМПОРТИРАНЕ ================= -->
+<section class="band alt" id="import">
+  <div class="wrap">
+    <h2>Импортиране на растерно изображение</h2>
+    <p class="muted">Добавянето на файл в отворен документ се нарича <b>импортиране</b> (внасяне). Съвременните редактори внасят много формати и Inkscape не е изключение.</p>
+    <ol class="vk-num" style="max-width:820px;margin:16px auto 0">
+      <li><div><b>File → Import</b> (Файл → Внасяне), <kbd>Ctrl</kbd>+<kbd>I</kbd>. Отваря се прозорец за избор на файл. Пълният списък с формати се вижда в падащото меню <b>Files of type</b> (Тип на файловете): PNG, JPG, BMP, GIF, TIFF, WEBP, SVG, PDF, EPS, AI и др.</div></li>
+      <li><div>При растерен файл Inkscape пита как да го внесе: <b>Embed</b> (Вграждане) – картинката се записва вътре в SVG файла, или <b>Link</b> (Връзка) – SVG файлът само помни пътя до нея. При <b>Link</b> не местете и не преименувайте снимката, иначе ще изчезне от документа.</div></li>
+      <li><div>Картинката се появява като един обект – <b>Image</b>. Може да се мести и мащабира, но <b>не</b> може да се редактира с инструмента за възли – тя е растер.</div></li>
+    </ol>
+    <div class="tip">Можете и просто да <b>провлачите</b> файла от папката в прозореца на Inkscape – резултатът е същият.</div>
+  </div>
+</section>
+
+<!-- ================= TRACE BITMAP ================= -->
+<section class="band" id="trace">
+  <div class="wrap">
+    <h2>Автоматично векторизиране: Trace Bitmap</h2>
+    <p class="muted">Изберете внесената картинка и дайте <b>Path → Trace Bitmap</b> (Пътека → Векторизиране на растерно изображение), <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>. Може и с десен бутон върху картинката. Отваря се прозорец с параметрите. Опитайте ги тук – вляво е растерната картинка, вдясно – резултатът.</p>
+    <div class="vk-demo wide" id="tr">
+      <div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <figure style="margin:0;text-align:center"><div class="vk-stage" style="aspect-ratio:1"><canvas id="trSrc" width="360" height="360" style="width:100%;height:100%;display:block;image-rendering:pixelated"></canvas></div><figcaption class="vk-hint"><b>Растер</b> recycle.jpg</figcaption></figure>
+          <figure style="margin:0;text-align:center"><div class="vk-stage chk" style="aspect-ratio:1"><canvas id="trOut" width="360" height="360" style="width:100%;height:100%;display:block"></canvas></div><figcaption class="vk-hint"><b>Вектор</b> след Trace Bitmap</figcaption></figure>
+        </div>
+        <label class="rg" style="margin-top:10px">Увеличение <input type="range" id="trZ" min="1" max="4" value="1"><output>100%</output></label>
+        <div class="vk-info" id="trInfo"></div>
+      </div>
+      <div>
+        <b style="display:block;margin-bottom:4px">Single scan (Едно сканиране) – един обект</b>
+        <div class="vk-btns" id="trMode1"><button type="button" data-v="bright">Brightness cutoff</button><button type="button" data-v="edge">Edge detection</button></div>
+        <b style="display:block;margin:8px 0 4px">Multiple scans (Няколко сканирания) – група обекти</b>
+        <div class="vk-btns" id="trMode2"><button type="button" data-v="steps">Brightness steps</button><button type="button" data-v="colors">Colors</button><button type="button" data-v="grays">Grays</button></div>
+        <label class="rg" id="trThrL">Threshold (Праг) <input type="range" id="trThr" min="5" max="95" value="45"><output></output></label>
+        <label class="rg" id="trScL">Scans (Сканирания) <input type="range" id="trSc" min="2" max="8" value="3"><output></output></label>
+        <label class="ck"><input type="checkbox" id="trSm" checked> Smooth (Изглаждане)</label>
+        <label class="ck"><input type="checkbox" id="trSt" checked> Stack scans (Наслагване)</label>
+        <label class="ck"><input type="checkbox" id="trBg"> Remove background (Без фона)</label>
+      </div>
+    </div>
+    <div class="scroll" style="margin-top:22px"><table>
+      <thead><tr><th>Режим</th><th>Какво прави</th><th>Подходящ за</th></tr></thead>
+      <tbody>
+        <tr><td><b>Brightness cutoff</b> (Праг на яркостта)</td><td>Всичко по-тъмно от прага става черен обект, останалото изчезва.</td><td>черно-бели рисунки, текст, подпис</td></tr>
+        <tr><td><b>Edge detection</b> (Откриване на ръбовете)</td><td>Търси местата, където яркостта рязко се сменя – получават се контурите.</td><td>очертания за оцветяване</td></tr>
+        <tr><td><b>Brightness steps</b> (Стъпки на яркостта)</td><td>Няколко сканирания с различен праг – тъмни, средни, светли части.</td><td>изображения в сиви тонове</td></tr>
+        <tr><td><b>Colors</b> (Цветове)</td><td>Програмата избира броя цветове от <b>Scans</b> и прави по един обект за всеки.</td><td>лога и рисунки с малко цветове</td></tr>
+        <tr><td><b>Grays</b> (Сиви тонове)</td><td>Като Colors, но резултатът е в сиво.</td><td>черно-бял печат</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="vk-ul" style="max-width:820px;margin:16px auto 0">
+      <li><b>Smooth</b> изглажда картинката преди векторизирането – ръбовете стават по-плавни.</li>
+      <li><b>Stack scans</b> наслагва обектите един върху друг. Без него те са един до друг и между тях може да се появят тънки празни линии.</li>
+      <li><b>Remove background</b> маха най-светлия обект – обикновено белия фон.</li>
+      <li>Векторизираният резултат се появява <b>върху</b> картинката. Преместете го встрани, за да сравните, или изтрийте растера.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= ГРУПИ ================= -->
+<section class="band alt" id="grupi">
+  <div class="wrap">
+    <h2>Групи</h2>
+    <p class="muted">При няколко сканирания Trace Bitmap създава <b>група</b> – например от три обекта: бял фон и два цвята. Когато искаме да местим, мащабираме или оцветяваме няколко обекта заедно, ги <b>групираме</b>.</p>
+    <div class="vk-demo" id="grp">
+      <div class="vk-stage"><svg viewBox="0 0 360 260" aria-label="Група от обекти"></svg></div>
+      <div>
+        <div class="vk-btns"><button type="button" id="grpG">Object → Group (Ctrl+G)</button><button type="button" id="grpU">Object → Ungroup (Shift+Ctrl+G)</button></div>
+        <div class="vk-info" id="grpInfo"></div>
+        <p class="vk-hint">Влачете обектите. Докато са в група, щракването избира цялата група.</p>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:22px">
+      <div class="card fn or"><h3>Групиране</h3><p>Изберете обектите и натиснете <kbd>Ctrl</kbd>+<kbd>G</kbd> или <b>Object → Group</b> (Обект → Групиране). Групата се държи като един обект.</p></div>
+      <div class="card fn gr"><h3>Разгрупиране</h3><p><kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>G</kbd> или <b>Object → Ungroup</b> (Обект → Разгрупиране). Обектите отново са самостоятелни. Без разгрупиране отделен обект се избира с <kbd>Ctrl</kbd>+щракване или с двойно щракване (влизане в групата).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= РЪЧНО ================= -->
+<section class="band" id="ruchno">
+  <div class="wrap">
+    <h2>Ръчно векторизиране с перото на Безие</h2>
+    <p class="muted">Ръчното векторизиране се използва, когато е нужна по-голяма точност. Най-бързият начин е първо да очертаем формата <b>само с прави линии</b>: по една точка на всеки ъгъл, а където има заобляне – няколко точки, разпределени по кривата. После правите части, които трябва да са криви, се огъват.</p>
+    <div class="vk-demo" id="man">
+      <div class="vk-stage"><svg viewBox="0 0 360 260" aria-label="Растерна стрелка, върху която се поставят точки" style="cursor:crosshair"></svg></div>
+      <div>
+        <div class="vk-btns"><button type="button" id="manCurve">Направи сегментите криви</button><button type="button" id="manUndo">Backspace (последната точка)</button><button type="button" id="manClr">Изчисти</button><button type="button" id="manEx">Покажи пример</button></div>
+        <label class="ck"><input type="checkbox" id="manHide"> Скрий растерното изображение</label>
+        <div class="vk-info" id="manInfo"></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:22px">
+      <div class="card fn or"><h3>Отсечка → крива: начин 1</h3><p>С инструмента за възли (<kbd>N</kbd>) изтрийте една или няколко съседни точки по заоблената част (<kbd>Delete</kbd>). Inkscape автоматично свързва съседите с <b>крива на Безие</b>, която следва старата форма.</p></div>
+      <div class="card fn gr"><h3>Отсечка → крива: начин 2</h3><p>С инструмента за възли щракнете върху отсечката и я <b>влачете</b> – тя се огъва. Може и да я изберете и да натиснете бутона <b>Make selected segments curves</b> (Направи избраните сегменти криви) в лентата отгоре.</p></div>
+    </div>
+    <p class="vk-p" style="margin-top:16px">Така по ред се очертават и останалите части. На всяка затворена крива се задава цвят на запълване и на контура. Накрая сравнете ръчно и автоматично векторизираното изображение.</p>
+  </div>
+</section>
+
+<!-- ================= ЗАПАЗВАНЕ ================= -->
+<section class="band alt" id="zapis">
+  <div class="wrap">
+    <h2>Запазване на векторното изображение</h2>
+    <p class="muted"><b>File → Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) записва изображението на компютъра във формата на Inkscape – <b>SVG</b>. Макар SVG да е популярен формат, за други програми често е по-добре да се използва по-разпространен формат – през <b>File → Save As</b> (Файл → Запазване като), <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>S</kbd>, и избор на тип.</p>
+    <div class="scroll" style="margin-top:16px"><table>
+      <thead><tr><th>Тип файл</th><th>Кога се използва</th></tr></thead>
+      <tbody>
+        <tr><td><b>Inkscape SVG</b> (.svg)</td><td>Работен файл – пази всичко, включително имената на слоевете и настройките на Inkscape.</td></tr>
+        <tr><td><b>Plain SVG</b> (.svg)</td><td>„Чист“ SVG без данните на Inkscape – за уеб страници и други програми.</td></tr>
+        <tr><td><b>PDF</b> (.pdf)</td><td>За печат и изпращане – отваря се навсякъде и остава векторен.</td></tr>
+        <tr><td><b>EPS</b> (.eps)</td><td>Стар, но широко поддържан формат за печатници и за Adobe Illustrator и CorelDRAW.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ================= ЕКСПОРТИРАНЕ ================= -->
+<section class="band" id="export">
+  <div class="wrap">
+    <h2>Експортиране като растерно изображение (PNG)</h2>
+    <p class="muted">За да сложите рисунката в документ, презентация или социална мрежа, я превърнете в растерно изображение. Това е <b>експортиране</b>. В по-старите версии Inkscape експортира в растер само като <b>PNG</b>; от версия 1.2 може и JPG, TIFF и WEBP.</p>
+    <div class="vk-two">
+      <div class="card fn or" style="margin:0"><h3>Основни понятия: PNG</h3><p><b>PNG</b> (от англ. <i>Portable Network Graphics</i> – преносима мрежова графика) е свободен формат за изображения в уеб, създаден от независими експерти, за да замести GIF. Поддържа 24- и 48-битови изображения и <b>канал за прозрачност</b>. Компресията е <b>без загуба на качество</b>, затова файловете обикновено са по-големи от JPEG. Отваря се от всички браузъри и повечето графични редактори.</p></div>
+      <div class="card fn gr" style="margin:0"><h3>Как се експортира</h3><p><b>File → Export PNG Image</b> (във версии 1.x – <b>File → Export</b>), <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>E</kbd>. Вдясно се отваря прозорец: изберете <b>каква част</b> да се експортира, <b>размера в пиксели</b> (или dpi), <b>пътя и името</b> на файла и натиснете <b>Export</b>.</p></div>
+    </div>
+    <h3 class="vk-h3">Опитайте: експортирайте рисунката</h3>
+    <p class="vk-p">Това е истински експорт – след бутона „Export“ ще получите PNG файл с избрания размер.</p>
+    <div class="vk-demo" id="ex">
+      <div class="vk-stage"><svg viewBox="0 0 210 297" id="exDoc" aria-label="Страница A4 с рисунка" style="max-height:440px;background:#e7e5e4"></svg></div>
+      <div>
+        <b style="display:block;margin-bottom:4px">Export area (Област за експортиране)</b>
+        <div class="vk-btns" id="exArea"><button type="button" data-v="page">Page</button><button type="button" data-v="drawing">Drawing</button><button type="button" data-v="sel">Selection</button></div>
+        <div class="vk-info" id="exAreaInfo"></div>
+        <b style="display:block;margin:8px 0 4px">Image size (Размер на изображението)</b>
+        <label class="rg">dpi <input type="range" id="exDpi" min="24" max="600" step="6" value="96"><output></output></label>
+        <div class="vk-code" id="exSize"></div>
+        <label style="display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;font-weight:700;margin:8px 0">Filename <input type="text" id="exName" value="recycle.png" style="width:100%;box-sizing:border-box;font:600 15px Inter,sans-serif;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;min-width:0"></label>
+        <div class="vk-btns"><button type="button" id="exGo" class="on">Export</button></div>
+        <div id="exRes" class="vk-hint"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ЗАДАЧИ ================= -->
+<section class="band alt" id="zadachi">
+  <div class="wrap" style="max-width:1000px">
+    <h2>Задачи за часа</h2>
+    <p class="muted">Изтеглете картинката и работете в Inkscape. Запазете работата си като SVG.</p>
+    <div class="vk-dl" style="max-width:300px;margin:16px auto"><figure><img id="dlImg" alt="Растерна картинка за векторизиране"><figcaption><b>recycle.jpg</b> – растерна картинка, 240 × 240 px</figcaption><a id="dlA" download="recycle.jpg">Изтегли recycle.jpg</a></figure></div>
+    <h3 class="vk-h3">Задача 1. Импортирайте растерно изображение</h3>
+    <ol class="vk-num"><li><div>Създайте нов документ. Дайте <b>File → Import</b> (<kbd>Ctrl</kbd>+<kbd>I</kbd>) и изберете <b>recycle.jpg</b>. В прозореца изберете <b>Embed</b> и натиснете OK.</div></li><li><div>Отворете падащото меню <b>Files of type</b> в прозореца за импортиране и разгледайте кои формати поддържа Inkscape.</div></li></ol>
+    <h3 class="vk-h3">Задача 2. Векторизирайте автоматично</h3>
+    <ol class="vk-num">
+      <li><div>Изберете картинката и дайте <b>Path → Trace Bitmap</b> (<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>).</div></li>
+      <li><div>Изберете <b>Multiple scans</b> → <b>Colors</b>, <b>Scans: 3</b>, включете <b>Smooth</b> и <b>Stack scans</b>. Натиснете <b>Update</b> (Обновяване), за да видите резултата, после <b>OK</b> (в Inkscape 1.x – <b>Apply</b>).</div></li>
+      <li><div>Резултатът е над картинката – преместете го встрани. В лентата на състоянието пише <i>Group of 3 objects</i>: бял фон и два цвята.</div></li>
+      <li><div>Разгрупирайте (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>G</kbd>) и преместете частите една от друга. Всяка част вече може да се разглежда и оцветява поотделно.</div></li>
+    </ol>
+    <h3 class="vk-h3">Задача 3. Векторизирайте ръчно</h3>
+    <ol class="vk-num">
+      <li><div>Внесете картинката отново и я увеличете (<kbd>+</kbd>). Заключете слоя ѝ, за да не я преместите по погрешка, и създайте нов слой отгоре.</div></li>
+      <li><div>С перото на Безие (<kbd>B</kbd>) очертайте една от стрелките <b>само с прави линии</b>: точка на всеки ъгъл и няколко точки по заоблените места. Затворете кривата в първата точка.</div></li>
+      <li><div>С инструмента за възли (<kbd>N</kbd>) превърнете отсечките по заоблените места в криви – чрез изтриване на точки или чрез влачене на сегмента.</div></li>
+      <li><div>Очертайте по същия начин останалите части, задайте цвят на запълване и на контура. Скрийте слоя с картинката и сравнете с автоматичния резултат.</div></li>
+    </ol>
+    <h3 class="vk-h3">Задача 4. Експортирайте като растер</h3>
+    <ol class="vk-num">
+      <li><div>Изберете ръчно векторизираното изображение. Отворете <b>File → Export PNG Image</b> (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>E</kbd>).</div></li>
+      <li><div>Изберете <b>Selection</b> (само избраното), задайте ширина <b>350 px</b>, напишете име на файла и натиснете <b>Export</b>.</div></li>
+      <li><div>Отворете PNG файла и го увеличете силно. Сравнете с увеличаване на SVG файла в Inkscape – кое остава остро?</div></li>
+    </ol>
+    <div class="grid2" style="margin-top:22px">
+      <div class="vk-check" data-k="mm9_check"><b>Провери своята работа</b>
+        <label><input type="checkbox"> Картинката е импортирана (Embed)</label>
+        <label><input type="checkbox"> Автоматичният резултат е група от 3 обекта и е разгрупиран</label>
+        <label><input type="checkbox"> Поне една част е векторизирана ръчно с перото на Безие</label>
+        <label><input type="checkbox"> Заоблените места са криви, а не начупени линии</label>
+        <label><input type="checkbox"> Изображението е експортирано като PNG, 350 px</label>
+        <label><input type="checkbox"> Работата е запазена като SVG</label>
+        <div class="vk-score"></div>
+      </div>
+      <div class="task" style="margin:0"><div class="num">?</div><div class="b"><p>Трябва да изпратите лого на печатница за голям банер 3 × 1 m. Имате го като PNG 200 × 70 px. Какво ще направите?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>200 px са твърде малко – при такъв размер логото ще е размазано и „на квадратчета“. Векторизирайте го (за просто лого – Trace Bitmap, за по-добро качество – ръчно), почистете го и изпратете като PDF или SVG. Векторното лого се отпечатва остро при всякакъв размер.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ex" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-8-operacii-s-pateki.html"><small>← Урок 8</small>Упражнение: операции с пътеки</a><a class="nx" href="urok-10-grafichni-redaktori.html"><small>Урок 10 →</small>Упражнение: фотомонтаж в GIMP и плакат в Inkscape</a></div></section>
+<p class="small note-band" style="text-align:center">Всички изображения в урока са нарисувани за него и могат свободно да се използват в час.</p>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=8; /* номер на урока в P на mm.js, броен от 0 */</script>
+<script src="mm.js?v=20261216a"></script>
+<script>
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[
+["Как се нарича превръщането на растерно изображение във векторно?",["Експортиране","Растеризиране","Векторизиране","Групиране"],2,"Векторизирането (tracing) превръща растерната картинка в пътеки. Обратното – вектор към растер – е експортиране като PNG."],
+["Кой начин на векторизиране дава най-добро качество?",["Ръчният – с перото на Безие и инструмента за възли","Автоматичният – Trace Bitmap","Двата дават еднакъв резултат","Запазването като SVG"],0,"Ръчното прерисуване по контурите е бавно, но най-точно, затова се използва най-често."],
+["С коя команда се добавя файл в отворен документ на Inkscape?",["File → Save (Ctrl+S)","File → Export (Shift+Ctrl+E)","Path → Union","File → Import (Ctrl+I)"],3,"File → Import внася картинка или друг файл в текущия документ."],
+["Какво означава Embed при импортиране на картинка?",["SVG файлът помни само пътя до картинката","Картинката се записва вътре в SVG файла","Картинката се векторизира автоматично","Картинката се изтрива"],1,"При Embed картинката е вградена във файла. При Link файлът пази само връзка към нея."],
+["Как се стартира автоматичното векторизиране в Inkscape?",["Object → Group (Ctrl+G)","Path → Trace Bitmap (Shift+Alt+B)","Text → Put on Path","Edit → Duplicate"],1,"Trace Bitmap е в менюто Path. Отваря прозорец с режимите и настройките."],
+["Кой режим на Trace Bitmap дава един черен обект от всичко, по-тъмно от прага?",["Colors","Grays","Edge detection","Brightness cutoff"],3,"Brightness cutoff (праг на яркостта) е подходящ за черно-бели рисунки и текст."],
+["Векторизирате картинка с режим Colors и Scans: 3. Какво се получава?",["Група от 3 обекта – по един за всеки цвят","Един обект","3 отделни файла","Растерна картинка с 3 цвята"],0,"При няколко сканирания резултатът е група. С 3 цвята – например бял фон и два цвята."],
+["Какво прави Stack scans?",["Изтрива фона","Изглажда ръбовете","Наслагва получените обекти един върху друг, без празни линии между тях","Обединява обектите в един"],2,"Без Stack scans обектите са един до друг и между тях може да се появят тънки празни линии."],
+["Как се разгрупират обекти?",["Ctrl+G","Ctrl+D","Ctrl+K","Shift+Ctrl+G"],3,"Ctrl+G групира, а Shift+Ctrl+G (Object → Ungroup) разгрупира."],
+["Как при ръчното векторизиране отсечката става крива?",["С инструмента Text","С инструмента за възли – изтриване на точка или влачене на сегмента","С File → Export","С Ctrl+G"],1,"Изтриването на точка свързва съседите с крива на Безие, а влаченето на сегмента го огъва."],
+["В кой формат Inkscape записва файловете си при File → Save?",["PNG","JPG","SVG","XCF"],2,"Форматът на Inkscape е SVG. За други програми може да се използва Save As – PDF, EPS и др."],
+["Рисунка е широка 50,8 mm. Колко пиксела ще е PNG файлът при 300 dpi?",["600 px","150 px","300 px","1524 px"],0,"50,8 mm = 2 инча (50,8 ÷ 25,4). 2 × 300 = 600 px."],
+["Коя област при експортиране съдържа само избраните обекти?",["Page","Drawing","Selection","Custom"],2,"Selection – избраното, Drawing – всички обекти, Page – цялата страница, Custom – зададени координати."],
+["Кое НЕ е вярно за формата PNG?",["Файловете обикновено са по-малки от JPEG","Поддържа прозрачност","Компресира без загуба на качество","Отваря се от всички браузъри"],0,"PNG файловете обикновено са по-големи от JPEG, защото компресията е без загуба."]
+];
+
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script src="vek.js?v=20261216a"></script>
+<script>
+/* ---------- Знак „рециклиране“: обща геометрия (единици 0..1) ---------- */
+const RC=(function(){
+const V=[0,1,2].map(k=>{const a=(-90+k*120)*Math.PI/180;return[.5+.36*Math.cos(a),.53+.36*Math.sin(a)]});
+const L=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+/* стрелка k: от V[k-1]→V[k] (78%) през ъгъла V[k] до 60% към V[k+1], после връх */
+const arrows=[0,1,2].map(k=>{const p=V[(k+2)%3],c=V[k],n=V[(k+1)%3],a=L(p,c,.72),b=L(c,n,.56),dx=n[0]-c[0],dy=n[1]-c[1],d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d;
+  const tip=[b[0]+ux*.13,b[1]+uy*.13],h1=[b[0]-uy*.1,b[1]+ux*.1],h2=[b[0]+uy*.1,b[1]-ux*.1];return{line:[a,c,b],head:[h1,tip,h2]}});
+const W=.085,COL="#2db35d",LEAF="#0f6b34";
+function canvas(S){const c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,S,S);
+  x.strokeStyle=COL;x.fillStyle=COL;x.lineWidth=W*S;x.lineJoin="round";
+  arrows.forEach(a=>{x.beginPath();a.line.forEach((p,i)=>x[i?"lineTo":"moveTo"](p[0]*S,p[1]*S));x.stroke();x.beginPath();a.head.forEach((p,i)=>x[i?"lineTo":"moveTo"](p[0]*S,p[1]*S));x.fill()});
+  x.fillStyle=LEAF;x.beginPath();x.ellipse(.5*S,.56*S,.075*S,.12*S,.5,0,7);x.fill();return c}
+function svg(S,cls){const f=v=>(v*S).toFixed(1);
+  return arrows.map((a,i)=>`<g ${cls?cls(i):""}><path d="M${a.line.map(p=>f(p[0])+" "+f(p[1])).join(" L")}" fill="none" stroke="${COL}" stroke-width="${(W*S).toFixed(1)}" stroke-linejoin="round"/><path d="M${a.head.map(p=>f(p[0])+" "+f(p[1])).join(" L")}Z" fill="${COL}"/></g>`).join("")+
+  `<g ${cls?cls(3):""}><ellipse cx="${f(.5)}" cy="${f(.56)}" rx="${f(.075)}" ry="${f(.12)}" transform="rotate(28.6 ${f(.5)} ${f(.56)})" fill="${LEAF}"/></g>`}
+return{canvas,svg};
+})();
+
+/* растерният файл за задачите – JPG, 240 px */
+VK.file(document.getElementById("dlImg"),document.getElementById("dlA"),RC.canvas(240),"image/jpeg",.8);
+
+/* ---------- Trace Bitmap ---------- */
+(function(){
+const N=120;
+/* източник: малка JPG картинка с леко размазване */
+const big=RC.canvas(N);const s=document.createElement("canvas");s.width=s.height=N;const sx=s.getContext("2d");sx.filter="blur(.6px)";sx.drawImage(big,0,0);sx.filter="none";
+const D=sx.getImageData(0,0,N,N).data,RGB=[],LUM=new Float32Array(N*N);
+for(let i=0;i<N*N;i++){const r=D[i*4],g=D[i*4+1],b=D[i*4+2];RGB.push([r,g,b]);LUM[i]=(.299*r+.587*g+.114*b)/255}
+const src=document.getElementById("trSrc"),out=document.getElementById("trOut"),sc=src.getContext("2d"),oc=out.getContext("2d");
+const thr=document.getElementById("trThr"),scn=document.getElementById("trSc"),sm=document.getElementById("trSm"),st=document.getElementById("trSt"),bg=document.getElementById("trBg"),zm=document.getElementById("trZ"),inf=document.getElementById("trInfo");
+let mode="colors";
+function kmeans(k){let C=[];const idx=[...Array(N*N).keys()].sort((a,b)=>LUM[a]-LUM[b]);for(let i=0;i<k;i++)C.push(RGB[idx[Math.floor((i+.5)/k*(N*N-1))]].slice());
+  const lab=new Uint8Array(N*N);
+  for(let it=0;it<10;it++){const S=C.map(()=>[0,0,0,0]);
+    for(let i=0;i<N*N;i++){let bi=0,bd=1e9;const p=RGB[i];for(let j=0;j<k;j++){const c=C[j],d=(p[0]-c[0])**2+(p[1]-c[1])**2+(p[2]-c[2])**2;if(d<bd){bd=d;bi=j}}lab[i]=bi;const q=S[bi];q[0]+=p[0];q[1]+=p[1];q[2]+=p[2];q[3]++}
+    C=C.map((c,j)=>S[j][3]?[S[j][0]/S[j][3],S[j][1]/S[j][3],S[j][2]/S[j][3]]:c)}
+  /* подредба от най-светлия към най-тъмния */
+  const ord=C.map((c,j)=>[j,.299*c[0]+.587*c[1]+.114*c[2]]).sort((a,b)=>b[1]-a[1]).map(a=>a[0]),rank=new Uint8Array(k);ord.forEach((j,r)=>rank[j]=r);
+  return{C:ord.map(j=>C[j]),R:lab.map(l=>rank[l])}}
+function layers(){const Ls=[];
+  if(mode=="bright"){const t=thr.value/100;Ls.push({c:[0,0,0],m:LUM.map(v=>v<t?1:0)})}
+  else if(mode=="edge"){const m=new Float32Array(N*N),t=thr.value/100*1.2;
+    for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const g=(dx,dy)=>LUM[(y+dy)*N+x+dx];
+      const gx=g(1,-1)+2*g(1,0)+g(1,1)-g(-1,-1)-2*g(-1,0)-g(-1,1),gy=g(-1,1)+2*g(0,1)+g(1,1)-g(-1,-1)-2*g(0,-1)-g(1,-1);m[y*N+x]=Math.hypot(gx,gy)>t?1:0}
+    Ls.push({c:[0,0,0],m})}
+  else if(mode=="steps"){const k=+scn.value;for(let i=k;i>=1;i--){const lo=(i-1)/k,hi=i/k,gv=Math.round(255*(i-1)/(k-1||1)*.9);
+      Ls.push({c:[gv,gv,gv],m:LUM.map(v=>st.checked?(v<hi||i==k?1:0):(v>=lo&&(v<hi||i==k)?1:0))})}}
+  else{const k=+scn.value,{C,R}=kmeans(k);for(let r=0;r<k;r++){let c=C[r].map(Math.round);if(mode=="grays"){const g=Math.round(.299*c[0]+.587*c[1]+.114*c[2]);c=[g,g,g]}
+      Ls.push({c,m:R.map(v=>st.checked?(v>=r?1:0):(v==r?1:0))})}}
+  if(bg.checked&&Ls.length>1)Ls.shift();
+  return Ls}
+const tmp=document.createElement("canvas");tmp.width=tmp.height=N;const tx=tmp.getContext("2d");
+const up=document.createElement("canvas");up.width=up.height=360;const ux=up.getContext("2d");
+function blur(m){const r=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let s=0,n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<N&&Y<N){s+=m[Y*N+X];n++}}r[y*N+x]=s/n}return r}
+function draw(){const z=+zm.value,w=N/z,o=(N-w)/2;zm.nextElementSibling.textContent=z*100+"%";
+  sc.imageSmoothingEnabled=false;sc.clearRect(0,0,360,360);sc.drawImage(s,o,o,w,w,0,0,360,360);
+  const Ls=layers(),img=oc.createImageData(360,360),OD=img.data;
+  Ls.forEach(L=>{const m=sm.checked?blur(blur(L.m)):L.m,id=tx.createImageData(N,N);for(let i=0;i<N*N;i++){id.data[i*4+3]=Math.round(m[i]*255)}tx.putImageData(id,0,0);
+    ux.clearRect(0,0,360,360);ux.imageSmoothingEnabled=true;ux.imageSmoothingQuality="high";ux.drawImage(tmp,o,o,w,w,0,0,360,360);
+    const U=ux.getImageData(0,0,360,360).data;for(let i=0;i<360*360;i++)if(U[i*4+3]>=128){OD[i*4]=L.c[0];OD[i*4+1]=L.c[1];OD[i*4+2]=L.c[2];OD[i*4+3]=255}});
+  oc.putImageData(img,0,0);
+  const multi=mode!="bright"&&mode!="edge";
+  document.getElementById("trThrL").style.display=multi?"none":"";document.getElementById("trScL").style.display=multi?"":"none";
+  thr.nextElementSibling.textContent=(thr.value/100).toFixed(2);scn.nextElementSibling.textContent=scn.value;
+  inf.innerHTML=(multi?`Резултат: <b>група от ${Ls.length} обекта</b> (пътеки).`:`Резултат: <b>1 обект</b> (пътека) в черно.`)+
+   (mode=="colors"&&+scn.value==3&&!bg.checked?" Точно като в задача 2: бял фон, светлозелено и тъмнозелено.":"")+
+   (multi&&!st.checked?" Без <b>Stack scans</b> обектите са един до друг – при увеличение се виждат празни линии между тях.":"")+
+   (z>1?` При увеличение растерът е „на квадратчета“, а векторът – с гладки ръбове.`:"")}
+VK.btns(document.getElementById("trMode1"),v=>{mode=v;document.querySelectorAll("#trMode2 button").forEach(b=>b.classList.remove("on"));draw()});
+VK.btns(document.getElementById("trMode2"),v=>{mode=v;document.querySelectorAll("#trMode1 button").forEach(b=>b.classList.remove("on"));draw()},"colors");
+[thr,scn,zm].forEach(i=>i.addEventListener("input",draw));[sm,st,bg].forEach(i=>i.addEventListener("change",draw));
+})();
+
+/* ---------- Групи ---------- */
+(function(){
+const svg=document.querySelector("#grp svg"),inf=document.getElementById("grpInfo");
+const off=[[0,0],[0,0],[0,0],[0,0],[0,0]];let grouped=true,gOff=[0,0],sel=-1;
+const names=["Стрелка 1","Стрелка 2","Стрелка 3","Листо","Бял фон"];
+function draw(){const S=200;
+  let h=`<g transform="translate(${80+gOff[0]},${30+gOff[1]})"><g data-i="4" transform="translate(${off[4]})"><rect width="${S}" height="${S}" fill="#fff" stroke="#e7e5e4"/></g>${RC.svg(S,i=>`data-i="${i}" transform="translate(${off[i]})"`)}</g>`;
+  svg.innerHTML=h;
+  const g=svg.firstElementChild;let bb=null;
+  if(grouped&&sel>=0)bb=g.getBBox();else if(!grouped&&sel>=0){const e=g.querySelector(`[data-i="${sel}"]`),b=e.getBBox();bb={x:b.x+off[sel][0],y:b.y+off[sel][1],width:b.width,height:b.height}}
+  if(bb){const ox=grouped?0:80+gOff[0],oy=grouped?0:30+gOff[1];svg.insertAdjacentHTML("beforeend",`<rect x="${bb.x+(grouped?80+gOff[0]:ox)-4}" y="${bb.y+(grouped?30+gOff[1]:oy)-4}" width="${bb.width+8}" height="${bb.height+8}" fill="none" stroke="#1f2937" stroke-dasharray="4 3" pointer-events="none"/>`)}
+  inf.innerHTML=grouped?(sel>=0?"Избрана е <b>Group of 5 objects</b> (група от 5 обекта). Всички се местят заедно.":"Обектите са в група. Щракнете върху някой от тях."):
+    (sel>=0?`Избран е само обектът <b>${names[sel]}</b>. Останалите не се местят.`:"Групата е разпусната – всеки обект е самостоятелен.");
+  document.getElementById("grpG").disabled=grouped;document.getElementById("grpU").disabled=!grouped}
+svg.addEventListener("pointerdown",e=>{const t=e.target.closest("[data-i]");if(!t){sel=-1;draw();return}e.preventDefault();svg.setPointerCapture(e.pointerId);
+  sel=+t.dataset.i;let p0=VK.pt(svg,e);draw();
+  const mv=ev=>{const p=VK.pt(svg,ev),dx=p.x-p0.x,dy=p.y-p0.y;p0=p;if(grouped){gOff[0]+=dx;gOff[1]+=dy}else{off[sel][0]+=dx;off[sel][1]+=dy}draw()};
+  const up=()=>{svg.removeEventListener("pointermove",mv);svg.removeEventListener("pointerup",up)};
+  svg.addEventListener("pointermove",mv);svg.addEventListener("pointerup",up)});
+document.getElementById("grpG").addEventListener("click",()=>{grouped=true;sel=0;draw()});
+document.getElementById("grpU").addEventListener("click",()=>{grouped=false;sel=-1;draw()});
+draw();
+})();
+
+/* ---------- Ръчно векторизиране ---------- */
+(function(){
+const svg=document.querySelector("#man svg"),inf=document.getElementById("manInfo"),hide=document.getElementById("manHide");
+const SHAPE="M40 70 L170 70 Q255 72 290 140 L320 112 L332 222 L226 206 L258 182 Q232 140 170 138 L40 138 Z";
+const c=document.createElement("canvas");c.width=90;c.height=65;const x=c.getContext("2d");x.scale(.25,.25);x.fillStyle="#2db35d";x.fill(new Path2D(SHAPE));
+const RAS=c.toDataURL();
+const EX=[[40,70],[170,70],[215,78],[255,100],[282,128],[290,140],[320,112],[332,222],[226,206],[258,182],[240,160],[210,144],[170,138],[40,138]];
+let P=[],closed=false,curved=false;
+function dCurve(){const n=P.length,T=P.map((p,i)=>{const a=P[(i-1+n)%n],b=P[(i+1)%n],v1=[p[0]-a[0],p[1]-a[1]],v2=[b[0]-p[0],b[1]-p[1]];
+    const ang=Math.abs(Math.atan2(v1[0]*v2[1]-v1[1]*v2[0],v1[0]*v2[0]+v1[1]*v2[1]));
+    return ang>.9?[0,0]:[(b[0]-a[0])/6,(b[1]-a[1])/6]});
+  let s=`M${P[0]}`;for(let i=1;i<=n;i++){const a=P[i-1],b=P[i%n],ta=T[i-1],tb=T[i%n];s+=` C${a[0]+ta[0]},${a[1]+ta[1]} ${b[0]-tb[0]},${b[1]-tb[1]} ${b}`}return s+"Z"}
+function draw(){let h=`<rect width="360" height="260" fill="#fff"/>`;if(!hide.checked)h+=`<image href="${RAS}" width="360" height="260" opacity=".55" style="image-rendering:pixelated"/>`;
+  if(P.length){const d=closed&&curved?dCurve():`M${P.join(" L")}${closed?"Z":""}`;
+    h+=`<path d="${d}" fill="${closed?"rgba(45,179,93,.55)":"none"}" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round"/>`;
+    h+=P.map((p,i)=>`<rect x="${p[0]-5}" y="${p[1]-5}" width="10" height="10" fill="${i==0&&!closed?"#fde68a":"#fff"}" stroke="#1f2937" stroke-width="1.5"/>`).join("")}
+  svg.innerHTML=h;
+  inf.innerHTML=!P.length?"Щракнете по ръба на зелената стрелка, за да поставите точки – като с перото на Безие. Започнете от някой ъгъл.":
+    !closed?`Точки: <b>${P.length}</b>. Щракнете отново върху <b>първата</b> (жълтата) точка, за да затворите кривата.`:
+    curved?`Затворена крива с <b>${P.length}</b> възела. Сегментите около заоблените места станаха криви на Безие, а острите ъгли останаха ъгли. Сравнете с растера!`:
+    `Затворена фигура от <b>${P.length}</b> отсечки. Заоблените места са начупени – натиснете „Направи сегментите криви“.`;
+  document.getElementById("manCurve").disabled=!closed||curved}
+svg.addEventListener("click",e=>{if(closed)return;const p=VK.pt(svg,e),q=[Math.round(p.x),Math.round(p.y)];
+  if(P.length>2&&Math.hypot(q[0]-P[0][0],q[1]-P[0][1])<12)closed=true;else P.push(q);draw()});
+document.getElementById("manCurve").addEventListener("click",()=>{curved=true;draw()});
+document.getElementById("manUndo").addEventListener("click",()=>{if(closed){closed=false;curved=false}else P.pop();draw()});
+document.getElementById("manClr").addEventListener("click",()=>{P=[];closed=curved=false;draw()});
+document.getElementById("manEx").addEventListener("click",()=>{P=EX.map(p=>p.slice());closed=true;curved=false;draw()});
+hide.addEventListener("change",draw);draw();
+})();
+
+/* ---------- Експортиране като PNG ---------- */
+(function(){
+const doc=document.getElementById("exDoc"),dpi=document.getElementById("exDpi"),sz=document.getElementById("exSize"),res=document.getElementById("exRes"),ai=document.getElementById("exAreaInfo");
+const S=92.6,X0=58.7,Y0=80;
+const ART=`<g transform="translate(${X0},${Y0})">${RC.svg(S,i=>i==0?'id="exSel"':"")}</g>`;
+doc.innerHTML=`<rect width="210" height="297" fill="#fff"/>${ART}<g id="exHl"></g>`;
+const sb=doc.querySelector("#exSel").getBBox(),ab=doc.querySelector("g").getBBox();
+const A={page:[0,0,210,297,"<b>Page</b> – цялата страница (A4, 210 × 297 mm), заедно с празните места."],
+ drawing:[ab.x+X0,ab.y+Y0,ab.width,ab.height,"<b>Drawing</b> – всички обекти в документа, без празното място около тях."],
+ sel:[sb.x+X0,sb.y+Y0,sb.width,sb.height,"<b>Selection</b> – само избраните обекти (тук – горната стрелка)."]};
+let area="drawing";
+const px=mm=>Math.round(mm/25.4*dpi.value),r1=v=>v.toFixed(1).replace(".",",");
+function upd(){const a=A[area];dpi.nextElementSibling.textContent=dpi.value;
+  doc.querySelector("#exHl").innerHTML=`<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" fill="rgba(234,88,12,.08)" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="4 2"/>`;
+  ai.innerHTML=a[4];
+  const w=px(a[2]),h=px(a[3]);
+  sz.textContent=`Width:  ${r1(a[2])} mm → ${w} px\nHeight: ${r1(a[3])} mm → ${h} px\nпри ${dpi.value} dpi  (px = mm ÷ 25,4 × dpi)`;res.textContent=""}
+VK.btns(document.getElementById("exArea"),v=>{area=v;upd()},"drawing");dpi.addEventListener("input",upd);
+document.getElementById("exGo").addEventListener("click",()=>{const a=A[area];let w=px(a[2]),h=px(a[3]);
+  if(Math.max(w,h)>4000){res.innerHTML="Изображението е над 4000 px – намалете dpi (браузърът ще се забави).";return}
+  const s=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${a[0]} ${a[1]} ${a[2]} ${a[3]}">${ART}</svg>`;
+  const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);
+    c.toBlob(b=>{const u=URL.createObjectURL(b),n=(document.getElementById("exName").value||"risunka.png").replace(/[^\w.\-]/g,"_").replace(/(\.png)?$/i,".png");
+      res.innerHTML=`Готово: <b>${n}</b>, ${w} × ${h} px, ${(b.size/1024).toFixed(1).replace(".",",")} KB. Фонът е прозрачен. <a href="${u}" download="${n}">Изтегли файла</a>`},"image/png")};
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)});
+upd();
+})();
+
+</script>
+<script src="../../totop.js?v=20261129" defer></script>
+</body>
+</html>
