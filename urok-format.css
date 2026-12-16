@@ -36,7 +36,7 @@
 .task .ans[hidden]{display:none}
 /* центриране: заглавия и уводи на лентите, карти с ограничена ширина, таблици */
 main .band>.wrap>h2,main .band>.wrap>.muted{text-align:center;margin-left:auto;margin-right:auto}
-main .band>.wrap>.muted{max-width:72ch}
+main .band>.wrap>.muted{max-width:none}
 .mid{max-width:900px;margin:20px auto 0}
 .fn .scroll{display:flex;justify-content:center}
 .fn .lbl{text-align:center}

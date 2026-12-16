@@ -35,13 +35,13 @@ body.theme-12klas.clean nav .menu{background:#fff;border:1px solid var(--line);b
 
 /* заглавия на разделите */
 body.theme-12klas.clean main h3,body.theme-12klas.clean .sec-title,body.theme-12klas.clean main>h2{display:block;font:700 clamp(20px,2.4vw,24px)/1.3 Inter,system-ui,sans-serif;letter-spacing:-.015em;color:#1A1A1A;margin:64px 0 8px;padding:0 0 16px;border-bottom:1px solid var(--line);text-align:left}
-body.theme-12klas.clean .sec-sub,body.theme-12klas.clean main>p,body.theme-12klas.clean main>.sub{color:var(--muted);text-align:left;margin:16px 0 0;max-width:70ch}
+body.theme-12klas.clean .sec-sub,body.theme-12klas.clean main>p,body.theme-12klas.clean main>.sub{color:var(--muted);text-align:left;margin:16px 0 0;max-width:none}
 
 /* въвеждаща кутия на модула / класа */
 body.theme-12klas.clean .hero,body.theme-12klas.clean .intro,body.theme-12klas.clean .khero{display:block;background:#fff!important;color:#1A1A1A;border:1px solid var(--line);border-radius:12px;box-shadow:none;padding:clamp(28px,4vw,44px);text-align:left;overflow:visible}
 body.theme-12klas.clean .hero::before,body.theme-12klas.clean .hero::after,body.theme-12klas.clean .intro::before,body.theme-12klas.clean .intro::after,body.theme-12klas.clean .khero::before,body.theme-12klas.clean .khero::after{display:none}
 body.theme-12klas.clean .hero h2,body.theme-12klas.clean .intro h2,body.theme-12klas.clean .khero h2{font:700 clamp(22px,3vw,30px)/1.2 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#1A1A1A;margin:0 0 12px;text-align:left}
-body.theme-12klas.clean .hero p,body.theme-12klas.clean .intro p,body.theme-12klas.clean .khero p{color:var(--muted);font-size:16px;max-width:68ch;margin:0;text-align:left}
+body.theme-12klas.clean .hero p,body.theme-12klas.clean .intro p,body.theme-12klas.clean .khero p{color:var(--muted);font-size:16px;max-width:none;margin:0;text-align:left}
 body.theme-12klas.clean .khero .hart{display:none}
 body.theme-12klas.clean .khero .ktag{display:inline-block;background:none;color:var(--acc);padding:0;border-radius:0;margin:0 0 14px;font:600 12px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
 body.theme-12klas.clean .hero button,body.theme-12klas.clean .kbtn{display:inline-flex;align-items:center;gap:8px;margin-top:24px;background:#1A1A1A;color:#fff;border:0;border-radius:10px;box-shadow:none;padding:12px 20px;font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s}
@@ -68,7 +68,7 @@ body.theme-12klas.clean .course .tags span{background:none;border:1px solid var(
 /* за предмета / профилите */
 body.theme-12klas.clean .profiles,body.theme-12klas.clean .kabout,body.theme-12klas.clean .box{background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:24px 0 0;margin-top:64px}
 body.theme-12klas.clean .profiles h3,body.theme-12klas.clean .kabout h3{border:0;padding:0;margin:0 0 12px}
-body.theme-12klas.clean .profiles p,body.theme-12klas.clean .kabout p{color:var(--muted);max-width:72ch}
+body.theme-12klas.clean .profiles p,body.theme-12klas.clean .kabout p{color:var(--muted);max-width:none}
 
 /* интересни факти */
 body.theme-12klas.clean .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;margin:24px 0}

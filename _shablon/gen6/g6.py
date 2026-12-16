@@ -193,7 +193,7 @@ def build(m):
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v={V["ip"]}">
-<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="../../urok-format.css?v=20261216w">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v={V["mk"]}">
 <link rel="stylesheet" href="kmit.css?v={V["css"]}">
 <link rel="stylesheet" href="../../footer.css?v={V["foot"]}">
