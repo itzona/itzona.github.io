@@ -34,7 +34,7 @@
     if (hd && !document.querySelector('.ig-klas')) {
       var s = document.createElement('span');
       s.className = 'ig-klas';
-      s.textContent = (b.classList.contains('ig-usb') ? '11' : '12') + ' клас · Игра';
+      s.textContent = (b.dataset.klas || (b.classList.contains('ig-usb') ? '11' : '12')) + ' клас · Игра'; // data-klas на body – за игри за няколко класа
       if (b.classList.contains('ig-usb')) { var st = t.querySelector('.stamp'); (st || hd).insertAdjacentElement(st ? 'afterend' : 'beforebegin', s); }
       else hd.insertBefore(s, hd.firstChild);
     }
