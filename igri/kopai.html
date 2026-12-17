@@ -165,6 +165,8 @@ details.own{margin-top:12px}details.own summary{cursor:pointer;font-weight:700;c
  </div>
  <div class="card">
   <h2>Нова игра – изберете въпросите</h2>
+  <span class="lbl">За кой клас</span>
+  <div class="seg" id="klas" style="margin-bottom:14px"></div>
   <div class="sets" id="sets"></div>
   <details class="own" id="ownBox"><summary>Свои въпроси</summary>
    <p class="mut">По един въпрос на ред: въпросът, после <b>верният</b> отговор и 1–3 грешни, разделени с чертичка <code>|</code>. Играта разбърква отговорите. Пазят се на този компютър.</p>
@@ -251,7 +253,7 @@ details.own{margin-top:12px}details.own summary{cursor:pointer;font-weight:700;c
 </div>
 <button class="mute" id="mute" hidden>Звук: вкл.</button>
 <script src="qrcode.min.js?v=20261217a"></script>
-<script src="kopai-vaprosi.js?v=20261217a"></script>
+<script src="kopai-vaprosi.js?v=20261218a"></script>
 <script>
 (function(){
 'use strict';
@@ -598,18 +600,36 @@ document.addEventListener('keydown',function(e){if(!P||!P.st||$('sPlay').hidden)
 
 /* ===== УЧИТЕЛ: настройки ===== */
 (function(){
-  var h='';KOPAI_SETS.forEach(function(s,i){h+='<label><input type="radio" name="set" value="'+s.k+'"'+(i===0?' checked':'')+'><b>'+esc(s.t)+'</b><small>'+esc(s.d)+' · '+s.q.length+' въпроса</small></label>'});
-  h+='<label><input type="radio" name="set" value="own"><b>Свои въпроси</b><small id="ownCnt">напишете ги отдолу</small></label>';
-  $('sets').innerHTML=h;
+  var kl={};KOPAI_SETS.forEach(function(s){if(s.kl!=='all')s.kl.forEach(function(k){kl[k]=1})});
+  var KL=Object.keys(kl).map(Number).sort(function(a,b){return a-b}),cur=localStorage.getItem('kopai-klas')||'all';
+  if(cur!=='all'&&!kl[cur])cur='all';
+  $('klas').innerHTML='<label><input type="radio" name="klas" value="all"'+(cur==='all'?' checked':'')+'>Всички класове</label>'+
+    KL.map(function(k){return '<label><input type="radio" name="klas" value="'+k+'"'+(String(k)===cur?' checked':'')+'>'+k+' клас</label>'}).join('');
+  [].forEach.call(document.querySelectorAll('input[name=klas]'),function(r){r.onchange=function(){localStorage.setItem('kopai-klas',r.value);renderSets(false)}});
+  renderSets();
   $('own').value=localStorage.getItem('kopai-own')||'';
   $('own').oninput=function(){localStorage.setItem('kopai-own',this.value);ownInfo();document.querySelector('input[name=set][value=own]').checked=true};
-  document.querySelector('input[name=set][value=own]').onchange=function(){$('ownBox').open=true};
   function modeInfo(){var m=document.querySelector('input[name=mode]:checked').value;
     $('optTeam').hidden=m!=='team';$('optFree').hidden=m!=='free';
     $('modeInfo').textContent=m==='team'?'Всички виждат един и същ въпрос; вие пускате следващия. Добре е да прожектирате екрана.'
       :'Всеки отговаря със своето темпо, докато свърши времето. Грешен отговор = 3 секунди изчакване. На вашия екран се вижда кой колко е изкопал.'}
   [].forEach.call(document.querySelectorAll('input[name=mode]'),function(r){r.onchange=modeInfo});modeInfo();ownInfo();
 })();
+/* групите за избрания клас: неговите + общите ('all'); „Смесени“ събира всички тях в една игра */
+function setsFor(k){var L=KOPAI_SETS.filter(function(s){return k==='all'||s.kl==='all'||s.kl.indexOf(+k)>=0});
+  return k==='all'?L:L.filter(function(s){return s.kl!=='all'}).concat(L.filter(function(s){return s.kl==='all'}))}
+function renderSets(keep){
+  var k=val('klas'),L=setsFor(k),old=keep&&document.querySelector('input[name=set]:checked'),ov=old&&old.value,n=0;
+  L.forEach(function(s){n+=s.q.length});
+  var h='<label><input type="radio" name="set" value="mix"><b>'+(k==='all'?'Смесени въпроси':'Всички въпроси за '+k+' клас')+'</b><small>'+
+    (k==='all'?'от всички групи':'от групите отдолу')+' · '+n+' въпроса</small></label>';
+  L.forEach(function(s){h+='<label><input type="radio" name="set" value="'+s.k+'"><b>'+esc(s.t)+'</b><small>'+esc(s.d)+' · '+s.q.length+' въпроса</small></label>'});
+  h+='<label><input type="radio" name="set" value="own"><b>Свои въпроси</b><small id="ownCnt">напишете ги отдолу</small></label>';
+  $('sets').innerHTML=h;
+  var pick=document.querySelector('input[name=set][value="'+ov+'"]')||document.querySelector('input[name=set][value="'+(k==='all'?(L[0]&&L[0].k):'mix')+'"]');pick.checked=true;
+  document.querySelector('input[name=set][value=own]').onchange=function(){$('ownBox').open=true};
+  ownInfo();
+}
 function parseOwn(){var out=[],bad=0;$('own').value.split('\n').forEach(function(l){l=l.trim();if(!l)return;var p=l.split('|').map(function(s){return s.trim()}).filter(Boolean);
   if(p.length<3||p.length>5){bad++;return}out.push(p)});return {q:out,bad:bad}}
 function ownInfo(){var r=parseOwn();$('ownInfo').textContent=r.q.length+' въпроса'+(r.bad?' · '+r.bad+' реда не са наред (трябват въпрос и 2–4 отговора)':'');var c=$('ownCnt');if(c)c.textContent=r.q.length?r.q.length+' въпроса':'напишете ги отдолу'}
@@ -617,6 +637,7 @@ function val(n){return document.querySelector('input[name='+n+']:checked').value
 $('sGo').onclick=function(){
   var sk=val('set'),set,src;
   if(sk==='own'){var r=parseOwn();if(r.q.length<2){$('sErr').textContent='Напишете поне 2 въпроса (въпрос | верен | грешен …).';$('ownBox').open=true;return}set={t:'Свои въпроси'};src=r.q}
+  else if(sk==='mix'){var kk=val('klas');set={t:kk==='all'?'Смесени въпроси':'Въпроси за '+kk+' клас'};src=[];setsFor(kk).forEach(function(s){src=src.concat(s.q)})}
   else{set=KOPAI_SETS.filter(function(s){return s.k===sk})[0];src=set.q}
   var nq=+val('nq'),list=shuffle(src.slice());if(nq)list=list.slice(0,nq);
   var qs=list.map(function(a){var right=a[1],o=shuffle(a.slice(1));return [a[0],o,o.indexOf(right)]});
