@@ -29,7 +29,10 @@
     document.body.insertBefore(h,document.body.firstChild);
     // страници, в които body е flex/grid (някои игри) – лентата е отгоре, без да размества съдържанието
     const bd=getComputedStyle(document.body).display;
-    if(/flex|grid/.test(bd)){h.style.cssText="position:absolute;top:0;left:0;right:0;width:100%";document.body.style.position=document.body.style.position||"relative"}
+    // (body като колона – flex-direction:column – подрежда лентата нормално най-горе, затова там не се пипа)
+    const col=/flex/.test(bd)&&/column/.test(getComputedStyle(document.body).flexDirection);
+    if(col)h.style.flexShrink="0";
+    else if(/flex|grid/.test(bd)){h.style.cssText="position:absolute;top:0;left:0;right:0;width:100%";document.body.style.position=document.body.style.position||"relative"}
     // заглавието на урока (lesson-hdr.js) и други скриптове се добавят по-късно в началото на страницата –
     // лентата на сайта остава винаги най-горе
     const keep=()=>{if(document.body.firstElementChild!==h)document.body.insertBefore(h,document.body.firstChild)};
