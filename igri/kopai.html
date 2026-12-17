@@ -318,7 +318,7 @@ var SHAPES=['<svg viewBox="0 0 24 24"><path d="M12 3 22 20H2z" fill="#fff"/></sv
   '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/></svg>','<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="#fff"/></svg>'];
 /* точки (метри) за верен отговор: 3 + бързина (до 2) + серия (до 2) */
 function gain(ok,frac,streak){if(!ok)return 0;return 3+(frac<1/3?2:frac<2/3?1:0)+(streak>=5?2:streak>=3?1:0)}
-var FREE_T=15000;
+var FREE_T=15000,REV_T=6000; // REV_T – колко дълго се вижда верният отговор, преди да дойде следващият въпрос
 
 /* ===== звук ===== */
 var AC=null,muted=localStorage.getItem('kopai-mute')==='1';
@@ -485,7 +485,7 @@ function render(full){
   if(!P.qs||P.qsId!==st.g){M.innerHTML='<div class="msg"><p>Зареждане на въпросите…</p></div>';return}
   if(st.mode==='team'){
     if(P.shown!==st.qi){P.shown=st.qi;P.picked=null;P.t0=Date.now()}
-    if(st.ph==='q'){var nd=P.rcv+st.rem;if(!P.deadline||Math.abs(nd-P.deadline)>900||P.dqi!==st.qi){P.deadline=nd;P.dqi=st.qi}}else P.deadline=0;
+    if((st.ph==='q'||st.ph==='rev')&&st.rem>0){var nd=P.rcv+st.rem;if(!P.deadline||Math.abs(nd-P.deadline)>900||P.dqi!==st.ph+st.qi){P.deadline=nd;P.dqi=st.ph+st.qi}}else P.deadline=0;
     var q=P.qs[st.qi],h='<div class="ptop" style="margin:0"><span>Въпрос '+(st.qi+1)+' от '+st.nq+'</span></div>';
     if(st.ph==='q'){
       if(P.picked===null||P.picked===undefined){h+='<div class="tbar"><i id="pBar"></i></div><p class="pq">'+esc(q[0])+'</p>'+optsHtml(q[1],-1,-1);M.innerHTML=h;bindOpts(answerTeam)}
@@ -496,7 +496,7 @@ function render(full){
         :r===0?'<div class="msg no"><div class="big">Грешно</div><p>Верният отговор е <b>'+esc(q[1][k])+'</b>.</p></div>'
         :'<div class="msg no"><div class="big">Не отговори навреме</div><p>Верният отговор е <b>'+esc(q[1][k])+'</b>.</p></div>';
       if(full&&P.revFx!==st.qi){P.revFx=st.qi;(r===1?sOk:sNo)()}
-      M.innerHTML=h+'<p class="pq">'+esc(q[0])+'</p>'+optsHtml(q[1],P.picked,k,true)+txt+'<p class="mut" style="text-align:center">Изчакай следващия въпрос.</p>';
+      M.innerHTML=h+'<p class="pq">'+esc(q[0])+'</p>'+optsHtml(q[1],P.picked,k,true)+txt+'<p class="mut" style="text-align:center">'+(st.qi+1>=st.nq?'Следват резултатите.':'Следващият въпрос идва сам след малко.')+'</p>';
     }
   }else{
     if(st.ph==='run'){var nd2=P.rcv+st.rem;if(!P.deadline||Math.abs(nd2-P.deadline)>1500)P.deadline=nd2;
@@ -689,14 +689,17 @@ function pubSt(){if(!H||!HM)return;
   enc(HR.key,m).then(function(u){HM.pub(HR.topic+'/st',u,true)})}
 function hostTick(){if(!H)return;var now=Date.now();
   if(H.ph==='q'&&now>=H.endAt)reveal();
+  else if(H.ph==='rev'&&H.endAt&&now>=H.endAt)nextQ();
   if(H.ph==='run'&&now>=H.endAt)finish();
   if(H.endAt&&(H.ph==='q'||H.ph==='run'))$('hTime').textContent=mmss(H.endAt-now);else $('hTime').textContent='';
+  if(H.ph==='rev'&&H.endAt)$('hNext').textContent=(H.qi+1>=H.qs.length?'Към резултатите':'Следващ въпрос')+' ('+Math.max(0,Math.ceil((H.endAt-now)/1000))+')';
   if(now-(hostTick._last||0)>3000){hostTick._last=now;pubSt();hostView()}
 }
 $('hStart').onclick=function(){
   if(H.mode==='team'){H.ph='q';H.qi=0;H.ans={};H.endAt=Date.now()+H.tq*1000}else{H.ph='run';H.endAt=Date.now()+H.dur*1000}
   pubQs();pubSt();hostView();save()};
-$('hNext').onclick=function(){if(H.ph!=='rev')return;
+$('hNext').onclick=function(){nextQ()};
+function nextQ(){if(H.ph!=='rev')return;
   Object.keys(H.pl).forEach(function(k){H.pl[k].r=-1;H.pl[k].g=0});
   if(H.qi+1>=H.qs.length){finish();return}
   H.qi++;H.ans={};H.ph='q';H.endAt=Date.now()+H.tq*1000;pubSt();hostView();save()};
@@ -708,7 +711,7 @@ function reveal(){if(H.ph!=='q')return;var k=H.qs[H.qi][2];H.dist=[0,0,0,0];
   Object.keys(H.pl).forEach(function(id){var p=H.pl[id],a=H.ans[id];
     if(a){H.dist[a.c]++;p.a++}
     if(a&&a.c===k){p.s++;p.c++;p.g=gain(true,a.ms/(H.tq*1000),p.s);p.d+=p.g;p.r=1}else{p.s=0;p.g=0;p.r=a?0:-1}});
-  H.ph='rev';H.endAt=0;sOk();pubSt();hostView();save()}
+  H.ph='rev';H.endAt=Date.now()+REV_T;sOk();pubSt();hostView();save()}
 function finish(){H.ph='end';H.endAt=0;pubSt();hostView();save()}
 function kick(id){if(!confirm('Да махна ли '+H.pl[id].n+' от играта?'))return;H.x.push(id);delete H.pl[id];delete H.ans[id];dirty()}
 function sorted(){return Object.keys(H.pl).map(function(k){return H.pl[k]}).sort(function(a,b){return b.d-a.d||b.c-a.c||a.j-b.j})}
