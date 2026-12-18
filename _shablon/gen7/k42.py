@@ -69,10 +69,16 @@ def demo(i, pane=False, cap=""):
         return f'<div class="xc" id="{i}">{bar}<div style="max-width:720px;margin:0 auto">{box}</div>{cap}<div style="margin-top:16px">{PANE_HTML}</div></div>'
     return f'<div class="xc" id="{i}">{bar}{box}{cap}</div>'
 
+import kartichka_pptx
+os.makedirs(os.path.join(OUT, "files"), exist_ok=True)
+kartichka_pptx.make(os.path.join(OUT, "files", "koledna-kartichka.pptx"), LIGHTS, SNOW, GREET)
+PPTX = ('<p style="text-align:center;margin-top:16px"><a class="btn" href="files/koledna-kartichka.pptx" download>Изтегли примерното решение (.pptx)</a></p>'
+        '<p class="note" style="text-align:center">Отвори файла в PowerPoint и натисни <kbd>F5</kbd>. После разгледай <b>Анимации → Прозорец на анимациите</b> – там са всички ефекти с техните настройки.</p>')
 SECTIONS = [
  ("kartichka", "Готовата картичка", CSS + f'''{goal("Анимирана коледна картичка", "Направи в PowerPoint картичка от <b>един слайд</b>, която оживява сама, щом я пуснеш като презентация: лампичките на елхата мигат, вали сняг, а накрая се появява поздрав. Запази я и като видео, за да я изпратиш на близките си.", ("1–2 учебни часа", "индивидуално", "файл .pptx и .mp4"))}
 <p style="margin-top:20px">Така изглежда <b>примерното решение</b>. Натисни „Пусни като презентация“ – всичко тръгва само, без щракване. С бутона „Изглед при редактиране“ ще видиш същия слайд, какъвто е в PowerPoint, преди да го пуснеш: снежинките чакат <b>над</b> слайда, а пунктирните линии са пътищата им на движение (зелената стрелка е началото, червената – краят).</p>
 {demo("xc1", cap="Примерно решение: 1 слайд, 28 анимации, всички започват „С предишния“")}
+{PPTX}
 {tip("Твоята картичка не трябва да е същата! Подреди елхата другаде, избери свои цветове, напиши свой поздрав – важното е да има всички части от заданието и картичката да тръгва сама.")}'''),
  ("fon", "Фон и елха", f'''<div class="grid2" style="margin-top:14px"><div>
 <h3>Стъпка 1. Празен слайд с тъмносин фон</h3>
