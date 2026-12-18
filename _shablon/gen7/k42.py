@@ -19,20 +19,26 @@ SL = [0, 1.5, 0.5, 2.5, 1, 3, 0.5, 2, 1.5, 0, 2.5, 1, 3, 2]
 SR = [6, 8, 5, 7, 9, 6, 7, 5, 8, 6, 9, 5, 7, 6]
 SNOW = [dict(x=x, r=SR[i], dur=SD[i], dl=SL[i]) for i, x in enumerate(SX)]
 GREET = dict(dur=2, dl=3)
+# мелодията (собствено изпълнение на „Jingle Bells“ – обществено достояние) – в .pptx и в примера на страницата
+import melodia
+os.makedirs(os.path.join(OUT, "files"), exist_ok=True)
+MP3 = os.path.join(OUT, "files", "koledna-melodia.mp3")
+MDUR = round(melodia.make(MP3), 2)
 
 # Прозорецът на анимациите: [обект, вид (в – влизане, п – подчертаване, д – път), ефект, начало, времетраене, закъснение, повторение]
 PANE = [["Звезда", "п", "Пулсиране", "С предишния", 1.5, 0, "До края на слайда"]]
 PANE += [[f"Лампичка {i + 1}", "п", "Пулсиране", "С предишния", l["dur"], l["dl"], "До края на слайда"] for i, l in enumerate(LIGHTS)]
 PANE += [[f"Снежинка {i + 1}", "д", "Път на движение: Линии, надолу", "С предишния", s["dur"], s["dl"], "До края на слайда"] for i, s in enumerate(SNOW)]
 PANE += [["Поздрав (WordArt)", "в", "Избледняване", "С предишния", GREET["dur"], GREET["dl"], "няма"]]
+PANE += [["Коледна мелодия", "м", "Възпроизвеждане", "С предишния", MDUR, 0, "Повтаряне до спиране"]]
 c = lambda x: (f"{x:g}").replace(".", ",") + " s"
-KIND = {"в": ("in", "влизане"), "п": ("em", "подчертаване"), "д": ("mp", "път на движение")}
+KIND = {"в": ("in", "влизане"), "п": ("em", "подчертаване"), "д": ("mp", "път на движение"), "м": ("me", "звук")}
 
 pane_rows = ''.join(f'<tr data-i="{i}"><td>{i + 1}</td><td><span class="xk {KIND[r[1]][0]}" title="{KIND[r[1]][1]}"></span>{r[0]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{c(r[4])}</td><td>{c(r[5])}</td><td>{r[6]}</td></tr>'
                     for i, r in enumerate(PANE))
 PANE_HTML = ('<div class="xpane"><div class="xph">Прозорец на анимациите · <span class="xt">0,0 s</span></div><div class="xps"><table><thead><tr><th>№</th><th>Обект</th><th>Ефект</th>'
              '<th>Начало</th><th>Време&shy;траене</th><th>Закъс&shy;нение</th><th>Повторение</th></tr></thead><tbody>' + pane_rows + '</tbody></table></div>'
-             '<p class="xleg"><span class="xk em"></span>подчертаване <span class="xk mp"></span>път на движение <span class="xk in"></span>влизане · редът светва, докато ефектът се изпълнява</p></div>')
+             '<p class="xleg"><span class="xk em"></span>подчертаване <span class="xk mp"></span>път на движение <span class="xk in"></span>влизане <span class="xk me"></span>звук · редът светва, докато ефектът се изпълнява</p></div>')
 
 CSS = '''<style>
 .xc{margin-top:18px}.xc .xbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 12px}
@@ -51,7 +57,7 @@ CSS = '''<style>
 .xpane th{position:sticky;top:0;background:#fff;z-index:1;font-size:12px}
 .xpane tr.on td{background:#fef3c7}.xpane tr.on td:first-child{box-shadow:inset 4px 0 0 #b91c1c}
 .xk{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.xk.em{background:#eab308}.xk.mp{background:#6366f1}.xk.in{background:#16a34a}
+.xk.em{background:#eab308}.xk.mp{background:#6366f1}.xk.in{background:#16a34a}.xk.me{background:#0ea5e9}
 .xleg{font-size:12.5px;color:#4b5563;margin:0;padding:8px 12px;border-top:1px solid #eef0f3}
 .xleg .xk{margin-left:8px}
 .shot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:16px}
@@ -61,6 +67,7 @@ CSS = '''<style>
 def demo(i, pane=False, cap=""):
     bar = ('<div class="xbar"><button class="btn xplay" type="button">Пусни като презентация (F5)</button>'
            '<button class="btn ghost xpause" type="button">Пауза</button>'
+           '<button class="btn ghost xsnd on" type="button" aria-pressed="true">Звук: вкл.</button>'
            '<button class="btn ghost xedit" type="button" aria-pressed="false">Изглед при редактиране</button>'
            '<button class="btn ghost xfs" type="button">На цял екран</button></div>')
     box = f'<div class="xbox"><svg class="xs" role="img" aria-label="Примерна анимирана коледна картичка: елха с лампички, падащ сняг и поздрав"></svg></div>'
@@ -70,14 +77,13 @@ def demo(i, pane=False, cap=""):
     return f'<div class="xc" id="{i}">{bar}{box}{cap}</div>'
 
 import kartichka_pptx
-os.makedirs(os.path.join(OUT, "files"), exist_ok=True)
-kartichka_pptx.make(os.path.join(OUT, "files", "koledna-kartichka.pptx"), LIGHTS, SNOW, GREET)
+kartichka_pptx.make(os.path.join(OUT, "files", "koledna-kartichka.pptx"), LIGHTS, SNOW, GREET, (MP3, MDUR))
 PPTX = ('<p style="text-align:center;margin-top:16px"><a class="btn" href="files/koledna-kartichka.pptx" download>Изтегли примерното решение (.pptx)</a></p>'
-        '<p class="note" style="text-align:center">Отвори файла в PowerPoint и натисни <kbd>F5</kbd>. После разгледай <b>Анимации → Прозорец на анимациите</b> – там са всички ефекти с техните настройки.</p>')
+        '<p class="note" style="text-align:center">Отвори файла в PowerPoint и натисни <kbd>F5</kbd> – картичката тръгва с коледна мелодия. После разгледай <b>Анимации → Прозорец на анимациите</b> – там са всички ефекти с техните настройки.</p>')
 SECTIONS = [
  ("kartichka", "Готовата картичка", CSS + f'''{goal("Анимирана коледна картичка", "Направи в PowerPoint картичка от <b>един слайд</b>, която оживява сама, щом я пуснеш като презентация: лампичките на елхата мигат, вали сняг, а накрая се появява поздрав. Запази я и като видео, за да я изпратиш на близките си.", ("1–2 учебни часа", "индивидуално", "файл .pptx и .mp4"))}
 <p style="margin-top:20px">Така изглежда <b>примерното решение</b>. Натисни „Пусни като презентация“ – всичко тръгва само, без щракване. С бутона „Изглед при редактиране“ ще видиш същия слайд, какъвто е в PowerPoint, преди да го пуснеш: снежинките чакат <b>над</b> слайда, а пунктирните линии са пътищата им на движение (зелената стрелка е началото, червената – краят).</p>
-{demo("xc1", cap="Примерно решение: 1 слайд, 28 анимации, всички започват „С предишния“")}
+{demo("xc1", cap="Примерно решение: 1 слайд, 28 анимации и мелодия – всичко започва „С предишния“")}
 {PPTX}
 {tip("Твоята картичка не трябва да е същата! Подреди елхата другаде, избери свои цветове, напиши свой поздрав – важното е да има всички части от заданието и картичката да тръгва сама.")}'''),
  ("fon", "Фон и елха", f'''<div class="grid2" style="margin-top:14px"><div>
@@ -120,13 +126,15 @@ SECTIONS = [
  ("muzika", "Музика и видео", f'''<div class="grid2" style="margin-top:14px"><div>
 <h3>Стъпка 7 (по желание). Коледна мелодия</h3>
 {ol("<b>Вмъкване → Аудио (Audio) → Аудио на моя компютър</b> и избери файла с мелодията.", "В раздела <b>Възпроизвеждане (Playback)</b>: старт <b>Автоматично (Automatically)</b>, отметки <b>Повтаряне до спиране</b> и <b>Скриване по време на показване</b> – иконката с високоговорителя няма да се вижда.")}
+<p><a class="btn" href="files/koledna-melodia.mp3" download>Изтегли мелодията (.mp3)</a></p>
+<p class="note">Това е припевът на „Jingle Bells“ (музиката е от 1857 г. и е свободна за ползване), изсвирен специално за урока. Той е и в примерното решение.</p>
 {tip("Използвай свободна музика (с разрешение за използване) или мелодия, която сам си записал или изсвирил. Не всяка песен от интернет може да се ползва свободно.")}
 </div><div>
 <h3>Стъпка 8. Запазване и като видео</h3>
 {ol("<b>Файл → Запиши като</b> – файл <b>.pptx</b> (за да можеш да го променяш).", "<b>Файл → Експортиране (Export) → Създаване на видеоклип</b>.", "Качество: „Full HD“ или „HD“; време за всеки слайд: например 15 s (толкова ще трае видеото).", "<b>Създаване на видеоклип</b> → получаваш файл <b>.mp4</b>.")}
 <p>Видеото се отваря на всеки телефон и компютър, дори без PowerPoint, и може да се изпрати по имейл или в чат.</p>
 </div></div>'''),
- ("panel", "Прозорец на анимациите", f'''<p>Ето всички 28 анимации на примерното решение, подредени, както са в <b>Прозореца на анимациите</b>. Пусни картичката и гледай кои ефекти се изпълняват в момента. Сравни със своя прозорец: има ли ефект с „При щракване“?</p>
+ ("panel", "Прозорец на анимациите", f'''<p>Ето всички 28 анимации и мелодията на примерното решение, подредени, както са в <b>Прозореца на анимациите</b>. Пусни картичката и гледай кои ефекти се изпълняват в момента. Сравни със своя прозорец: има ли ефект с „При щракване“?</p>
 {demo("xc2", pane=True)}'''),
  ("ocenka", "Критерии за оценка", table(["Критерий", "Точки"], [["Един празен слайд с тъмносин фон (стъпка 1)", "2"], ["Елха от 3 триъгълника, ствол и звезда (стъпка 2)", "3"],
    ["Поне 8 лампички с „Пулсиране“, повторение до края на слайда (стъпка 3)", "4"], ["10–15 снежинки с път надолу, различни времена, повторение (стъпка 4)", "5"],
@@ -186,20 +194,24 @@ function XC(id){
  const rows=[...R.querySelectorAll(".xpane tbody tr")],tl=R.querySelector(".xt");
  let A=[],t0=0,paused=0,pt=0,raf=0,edit=false;
  const pulse=[{transform:"scale(1)"},{transform:"scale(1.45)",offset:.5},{transform:"scale(1)"}];
- const stop=()=>{A.forEach(a=>a.cancel());A=[];cancelAnimationFrame(raf);rows.forEach(r=>r.classList.remove("on"))};
+ const au=new Audio("files/koledna-melodia.mp3");au.loop=true;au.preload="none";let snd=true;
+ const stop=()=>{au.pause();au.currentTime=0;A.forEach(a=>a.cancel());A=[];cancelAnimationFrame(raf);rows.forEach(r=>r.classList.remove("on"))};
  function tick(){const t=paused?pt:(performance.now()-t0)/1000;if(tl)tl.textContent=t.toFixed(1).replace(".",",")+" s";
   rows.forEach((r,i)=>{const[d,dl,rep]=XD.pane[i];r.classList.toggle("on",t>=dl&&(rep||t<dl+d))});raf=requestAnimationFrame(tick)}
- function play(){stop();setEdit(false);paused=0;
+ function play(){document.dispatchEvent(new CustomEvent("xc-play",{detail:id}));stop();setEdit(false);paused=0;
   A.push(star.animate(pulse,{duration:1500,iterations:Infinity}));
   lt.forEach((e,i)=>A.push(e.animate(pulse,{duration:XD.lights[i].dur*1000,delay:XD.lights[i].dl*1000,iterations:Infinity})));
   sn.forEach((e,i)=>A.push(e.animate([{transform:"translateY(0)"},{transform:"translateY(630px)"}],{duration:XD.snow[i].dur*1000,delay:XD.snow[i].dl*1000,iterations:Infinity,easing:"linear"})));
   A.push(gr.animate([{opacity:0},{opacity:1}],{duration:XD.greet.dur*1000,delay:XD.greet.dl*1000,fill:"both"}));
-  t0=performance.now();R.querySelector(".xpause").textContent="Пауза";tick()}
+  t0=performance.now();if(snd)au.play().catch(()=>{});R.querySelector(".xpause").textContent="Пауза";tick()}
  function setEdit(on){edit=on;R.classList.toggle("edit",on);S.setAttribute("viewBox",on?"-60 -120 1080 780":"0 0 960 540");
   const b=R.querySelector(".xedit");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}
  R.querySelector(".xplay").onclick=play;
+ R.querySelector(".xsnd").onclick=e=>{snd=!snd;const b=e.currentTarget;b.textContent=snd?"Звук: вкл.":"Звук: изкл.";b.classList.toggle("on",snd);b.setAttribute("aria-pressed",snd);
+  if(!snd)au.pause();else if(A.length&&!paused)au.play().catch(()=>{})};
+ document.addEventListener("xc-play",e=>{if(e.detail!==id&&A.length)stop()});
  R.querySelector(".xpause").onclick=e=>{if(!A.length)return;paused=!paused;
-  if(paused){pt=(performance.now()-t0)/1000;A.forEach(a=>a.pause())}else{t0=performance.now()-pt*1000;A.forEach(a=>a.play())}
+  if(paused){pt=(performance.now()-t0)/1000;A.forEach(a=>a.pause());au.pause()}else{t0=performance.now()-pt*1000;A.forEach(a=>a.play());if(snd)au.play().catch(()=>{})}
   e.target.textContent=paused?"Продължи":"Пауза"};
  R.querySelector(".xedit").onclick=()=>{stop();if(tl)tl.textContent="0,0 s";setEdit(!edit)};
  R.querySelector(".xfs").onclick=()=>{const b=R.querySelector(".xbox");if(b.requestFullscreen){b.requestFullscreen();play()}};

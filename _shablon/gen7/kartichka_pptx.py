@@ -7,7 +7,7 @@ from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from lxml import etree
-import math
+import math, io
 
 U = 12700  # 1 единица от картинката 960×540 = 12700 EMU (слайд 16:9 = 12192000 × 6858000)
 NSP = "http://schemas.openxmlformats.org/presentationml/2006/main"
@@ -44,9 +44,39 @@ def wave(x0, x1, y, amp, n=40, k=3):
     return [(x0 + (x1 - x0) * i / n, y + amp * math.sin(i / n * k * 2 * math.pi)) for i in range(n + 1)]
 
 
+def speaker_png():
+    """иконката на звука (по време на показване е скрита)"""
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (128, 128), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(18, 48), (44, 48), (74, 20), (74, 108), (44, 80), (18, 80)], fill=(255, 255, 255, 255))
+    for r in (22, 40): d.arc((74 - r, 64 - r, 74 + r, 64 + r), -50, 50, fill=(255, 255, 255, 255), width=8)
+    b = io.BytesIO(); im.save(b, "PNG"); b.seek(0); return b
+
+
+def add_audio(sl, mp3, dur):
+    """вгражда .mp3 в слайда като звук (както „Вмъкване → Аудио → Аудио на моя компютър“); връща id на фигурата"""
+    from pptx.opc.package import Part
+    from pptx.opc.packuri import PackURI
+    part = sl.part
+    media = Part(PackURI("/ppt/media/media1.mp3"), "audio/mpeg", part.package, open(mp3, "rb").read())
+    r_link = part.relate_to(media, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/audio")
+    r_emb = part.relate_to(media, "http://schemas.microsoft.com/office/2007/relationships/media")
+    _, r_img = part.get_or_add_image_part(speaker_png())
+    sid = max(int(e.get("id")) for e in sl._element.iter("{%s}cNvPr" % NSP)) + 1
+    NSR = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    pic = etree.fromstring(f'''<p:pic xmlns:p="{NSP}" xmlns:a="{NSA}" xmlns:r="{NSR}"><p:nvPicPr>
+<p:cNvPr id="{sid}" name="Коледна мелодия"><a:hlinkClick r:id="" action="ppaction://media"/></p:cNvPr>
+<p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr>
+<p:nvPr><a:audioFile r:link="{r_link}"/><p:extLst><p:ext uri="{{DAA4B4D4-6D71-4841-9C94-3DA2B3DF9D8B}}"><p14:media xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" r:embed="{r_emb}"/></p:ext></p:extLst></p:nvPr>
+</p:nvPicPr><p:blipFill><a:blip r:embed="{r_img}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>
+<p:spPr><a:xfrm><a:off x="{904 * U}" y="{14 * U}"/><a:ext cx="{40 * U}" cy="{40 * U}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>''')
+    sl.shapes._spTree.append(pic)
+    return sid
+
+
 # ---------- анимации ----------
 class T:
-    def __init__(s): s.n = 4; s.items = []; s.bld = []
+    def __init__(s): s.n = 4; s.items = []; s.bld = []; s.extra = ''
     def id(s): s.n += 1; return s.n
     def tgt(s, sp): return f'<p:tgtEl><p:spTgt spid="{sp}"/></p:tgtEl>'
 
@@ -81,6 +111,17 @@ class T:
             '</p:childTnLst></p:cTn></p:par>')
         s.bld.append(f'<p:bldP spid="{sp}" grpId="0"{"" if text else " animBg=\"1\""}/>')
 
+    def media(s, sp, dur):
+        """звук: пуска се „С предишния“ (автоматично), повтаря се до спиране, скрит по време на показване"""
+        a, b, c = s.id(), s.id(), s.id()
+        s.items.append(f'<p:par><p:cTn id="{a}" presetID="1" presetClass="mediacall" presetSubtype="0" fill="hold" nodeType="withEffect">'
+            '<p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>'
+            f'<p:cmd type="call" cmd="playFrom(0.0)"><p:cBhvr><p:cTn id="{b}" dur="{round(dur * 1000)}" fill="hold"/>{s.tgt(sp)}</p:cBhvr></p:cmd>'
+            '</p:childTnLst></p:cTn></p:par>')
+        s.extra += (f'<p:audio><p:cMediaNode vol="80000" showWhenStopped="0"><p:cTn id="{c}" repeatCount="indefinite" fill="hold" display="0">'
+            '<p:stCondLst><p:cond delay="indefinite"/></p:stCondLst><p:endCondLst><p:cond evt="onStopAudio" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:endCondLst>'
+            f'</p:cTn>{s.tgt(sp)}</p:cMediaNode></p:audio>')
+
     def xml(s):
         return (f'<p:timing xmlns:p="{NSP}"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>'
                 '<p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>'
@@ -88,11 +129,11 @@ class T:
                 '<p:par><p:cTn id="4" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>' + ''.join(s.items) +
                 '</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn>'
                 '<p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst>'
-                '<p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>'
+                '<p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>' + s.extra +
                 '</p:childTnLst></p:cTn></p:par></p:tnLst><p:bldLst>' + ''.join(s.bld) + '</p:bldLst></p:timing>')
 
 
-def make(path, lights, snow, greet):
+def make(path, lights, snow, greet, audio=None):
     pr = Presentation(); pr.slide_width = Emu(960 * U); pr.slide_height = Emu(540 * U)
     sl = pr.slides.add_slide(pr.slide_layouts[6])  # празен слайд
     sl.background.fill.solid(); sl.background.fill.fore_color.rgb = rgb("#0B1D4A")
@@ -124,6 +165,7 @@ def make(path, lights, snow, greet):
         ln = '<a:ln w="15875"><a:solidFill><a:srgbClr val="7F1D1D"/></a:solidFill></a:ln>' if k == 0 else ''
         for e in etree.fromstring(f'<x xmlns:a="{NSA}">{ln}{fill}<a:latin typeface="Georgia"/></x>'): rp.append(e)
     T_.fade(tb.shape_id, greet["dur"], greet["dl"])
+    if audio: T_.media(add_audio(sl, *audio), audio[1])
     # анимациите: <p:timing> след <p:clrMapOvr>
     sld = sl._element
     sld.append(etree.fromstring(T_.xml()))
