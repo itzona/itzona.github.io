@@ -228,6 +228,8 @@ BGEN = {
  "Поверителност и защита": "Privacy & security", "Мениджър на разрешенията": "Permission manager", "Диспечер на задачите": "Task Manager",
  "Край на задачата": "End task", "Отстраняване на неизправности": "Troubleshoot", "Защита на Windows": "Windows Security", "Команден ред": "Command Prompt",
  "Google Формуляри": "Google Forms", "Google Таблици": "Google Sheets",
+ # PowerPoint (анимации)
+ "Форматиране на фона": "Format Background", "Плътно запълване": "Solid fill", "Добавяне на анимация": "Add Animation", "Прозорец на анимациите": "Animation Pane", "Пътища на движение": "Motion Paths", "Път на движение": "Motion Path", "Опции за ефекти": "Effect Options", "С предишния": "With Previous", "След предишния": "After Previous", "При щракване": "On Click", "До края на слайда": "Until End of Slide", "Копиране на анимация": "Animation Painter", "Плавно начало": "Smooth start", "Плавен край": "Smooth end", "Аудио на моя компютър": "Audio on My PC", "Скриване по време на показване": "Hide During Show", "Повтаряне до спиране": "Loop until Stopped", "Създаване на видеоклип": "Create a Video", "От началото": "From Beginning", "Равнобедрен триъгълник": "Isosceles Triangle", "Звезда: 5 лъча": "Star: 5 Points", "Запълване на фигура": "Shape Fill", "Контур на фигура": "Shape Outline", "Без контур": "No Outline", "Стилове на WordArt": "WordArt Styles",
 }
 _BALT = "|".join(re.escape(k) for k in sorted(BGEN, key=len, reverse=True))
 _RXB = re.compile(r"(?<![\wА-Яа-я„])(" + _BALT + r")(?![\wА-Яа-я])")

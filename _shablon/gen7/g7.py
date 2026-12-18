@@ -1,10 +1,10 @@
 # Генератор на уроците за 7. клас (КМИТ) – 7-klas/kmit/. Пускане: cd _shablon/gen7 && python3 g7.py [t08 p16 …]
-# Без аргументи генерира всички уроци. Съдържанието е във файловете tNN.py (таблични данни) и pNN.py (Python).
+# Без аргументи генерира всички уроци. Съдържанието е във файловете tNN.py (таблични данни), pNN.py (Python) и kNN.py (компютърна презентация).
 # Изходът на примерите с Python (data-out) се изчислява, като кодът се изпълни тук (освен ако има input()).
 import html, json, sys, os, importlib, subprocess, re
 D = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(D, "../../7-klas/kmit/")
-V = dict(js="20261212t", css="20261213p", mk="20261230", mkjs="20261230", ip="20261213p", ipjs="20261127", foot="20261128", top="20261218c", totop="20261202c")
+V = dict(js="20261218k", css="20261218k", mk="20261230", mkjs="20261230", ip="20261213p", ipjs="20261127", foot="20261128", top="20261218c", totop="20261202c")
 E = lambda s: html.escape(s, quote=False)
 sys.path.insert(0, os.path.join(D, "../gen")); import bg as BG  # превод на командите, съкращения, речник (общо с 11. клас)
 EQ = lambda s: html.escape(s, quote=True)
@@ -106,7 +106,8 @@ def xlsx_book(name, sheets, label=None):
 
 # ---------- страница ----------
 SEC = {8: ("Обработка на таблични данни", "s8"), 15: ("Компютърно моделиране с Python", "s15")}
-POS = [(0, "Преговор и входно ниво"), (2, "Компютърна система"), (6, "Текстообработка"), (11, "Обработка на таблични данни"), (19, "Компютърно моделиране с Python"), (28, "Компютърно моделиране с JavaScript")]
+POS = [(0, "Преговор и входно ниво"), (2, "Компютърна система"), (6, "Текстообработка"), (11, "Обработка на таблични данни"), (19, "Компютърно моделиране с Python"), (28, "Компютърно моделиране с JavaScript"),
+       (37, "Работа по проект"), (40, "Звукова и видеоинформация"), (42, "Компютърна презентация"), (47, "Интернет"), (48, "Обобщение")]
 LEFT = ["left:6%;top:8%", "left:64%;top:2%", "left:74%;top:44%", "left:0;top:58%", "left:56%;top:84%", "left:4%;top:86%"]
 
 def P():
@@ -143,9 +144,9 @@ def qesc(s): return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&
 def build(m):
     plist = P(); cur = m.CUR; f, title, lab = plist[cur]
     sec_name = [n for i, n in POS if i <= cur][-1]
-    cls = "s8" if 11 <= cur <= 18 else "s15"
+    cls = "s8" if 11 <= cur <= 18 else "s42" if 42 <= cur <= 46 else "s15"  # цвят по раздела
     isTest = lab == "Т"
-    num = "" if isTest else f"Урок {lab} · "
+    num = "" if isTest or not lab.isdigit() else f"Урок {lab} · "
     tag = getattr(m, "TAG", f"{num}{sec_name} · 7 клас")
     words = ''.join(f'<span class="w" style="{LEFT[i]}">{E(w)}</span>' for i, w in enumerate(m.WORDS[:6]))
     secs = m.SECTIONS  # [(id, label, html, alt?)]
@@ -182,7 +183,7 @@ def build(m):
     ready = [i for i, p in enumerate(plist) if p[0]]
     j = ready.index(cur)
     def pl(i, cls_, arrow):
-        p = plist[i]; lb = "Тест" if p[2] == "Т" else f"Урок {p[2]}"
+        p = plist[i]; lb = "Тест" if p[2] == "Т" else f"Урок {p[2]}" if p[2].isdigit() else "Празнична задача"
         return f'<a{cls_} href="{p[0]}"><small>{arrow[0]}{lb}{arrow[1]}</small>{E(p[1])}</a>'
     pager = (pl(ready[j - 1], '', ('← ', '')) if j > 0 else '<span></span>') + (pl(ready[j + 1], ' class="nx"', ('', ' →')) if j + 1 < len(ready) else '')
     quiz = [(BG.plain(q[0]), [BG.plain(a) for a in q[1]], q[2], BG.plain(q[3])) for q in quiz]
@@ -193,7 +194,7 @@ def build(m):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{"" if isTest else f"Урок {lab}: "}{E(title)} – КМИТ, 7 клас</title>
+<title>{"" if isTest or not lab.isdigit() else f"Урок {lab}: "}{E(title)} – КМИТ, 7 клас</title>
 <link rel="icon" type="image/svg+xml" href="../../icons/7-klas.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -256,5 +257,5 @@ const QUIZ={qz};
 
 if __name__ == "__main__":
     sys.path.insert(0, D)
-    names = sys.argv[1:] or sorted(n[:-3] for n in os.listdir(D) if re.fullmatch(r'[tp]\d\d\w*\.py', n))
+    names = sys.argv[1:] or sorted(n[:-3] for n in os.listdir(D) if re.fullmatch(r'[tpk]\d\d\w*\.py', n))
     for n in names: build(importlib.import_module(n))

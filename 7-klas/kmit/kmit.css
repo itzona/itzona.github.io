@@ -1,7 +1,7 @@
 /* Модул „КМИТ – 7. клас“. Зарежда се след ../../interaktivni/ip-urok.css и mk.css (вид като в 10. клас + таблица и диаграми K7) */
-.hero{background:#4338CA}.hero.s8{background:#15803d}.hero.s15{background:#1e40af}
-.hero .tag{background:#e0e7ff}.hero.s8 .tag{background:#dcfce7}.hero.s15 .tag{background:#dbeafe}
-body{--acc:#4F46E5}body.s8{--acc:#15803d}body.s15{--acc:#1e40af}
+.hero{background:#4338CA}.hero.s8{background:#15803d}.hero.s15{background:#1e40af}.hero.s42{background:#b91c1c}
+.hero .tag{background:#e0e7ff}.hero.s8 .tag{background:#dcfce7}.hero.s15 .tag{background:#dbeafe}.hero.s42 .tag{background:#fee2e2}
+body{--acc:#4F46E5}body.s8{--acc:#15803d}body.s15{--acc:#1e40af}body.s42{--acc:#b91c1c}
 /* картина в хедъра: голям емоджи и думи около него */
 .hart{position:relative;aspect-ratio:47/32;width:100%;max-width:470px;justify-self:center}
 .hart .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58%;aspect-ratio:1;border-radius:32px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:clamp(70px,11vw,130px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
