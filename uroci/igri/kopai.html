@@ -271,7 +271,7 @@ details.own{margin-top:12px}details.own summary{cursor:pointer;font-weight:700;c
 </div>
 <button class="mute" id="mute" hidden>Звук: вкл.</button>
 <script src="qrcode.min.js?v=20261217a"></script>
-<script src="kopai-vaprosi.js?v=20261221b"></script>
+<script src="kopai-vaprosi.js?v=20261221c"></script>
 <script>
 (function(){
 'use strict';
@@ -338,13 +338,20 @@ var SHAPES=['A','B','C','D'].map(function(l){return '<span class="ltr">'+l+'</sp
 /* точки (метри) за верен отговор: 3 + бързина (до 2) + серия (до 2) */
 function gain(ok,frac,streak){if(!ok)return 0;return 3+(frac<1/3?2:frac<2/3?1:0)+(streak>=5?2:streak>=3?1:0)}
 var FREE_T=15000,REV_T=6000,EXP_T=15000; // REV_T – колко дълго се вижда верният отговор, преди да дойде следващият въпрос; EXP_T – същото, когато има обяснение
-/* писане: сравнява написаното с приеманите отговори – без значение главни/малки букви, препинателни знаци и член (-ът, -та…);
+/* писане: сравнява написаното с приеманите отговори – без значение главни/малки букви, кирилица/латиница, препинателни знаци и член (-ът, -та…);
    прощава 1 грешна буква при думи от 5–7 букви и 2 при по-дълги; = отпред (напр. '=https') и числата – само точно */
 function kNorm(s){s=String(s||'').toLowerCase().replace(/ё/g,'е').replace(/(\d),(\d)/g,'$1.$2');
   var o='';for(var i=0;i<s.length;i++){var c=s[i];if(c==='.'&&/\d/.test(s[i-1]||'')&&/\d/.test(s[i+1]||''))o+=c;else o+=/[\p{L}\p{N}]/u.test(c)?c:' '}
   return o.replace(/\s+/g,' ').trim()}
-function kStem(w){var E=['ът','ят','та','то','те','а','я'];for(var i=0;i<E.length;i++)if(w.length-E[i].length>=3&&w.slice(-E[i].length)===E[i])return w.slice(0,-E[i].length);return w}
-function kKey(s){return kNorm(s).split(' ').map(kStem).join(' ')}
+function kStem(w){var E=['iat','at','ta','to','te','ia','a'];for(var i=0;i<E.length;i++)if(w.length-E[i].length>=3&&w.slice(-E[i].length)===E[i])return w.slice(0,-E[i].length);return w}
+/* кирилица и латиница се сравняват еднакво: всичко се превежда в „звуков“ запис на латиница
+   (сум = SUM, каунтиф = COUNTIF, аверидж = AVERAGE, procesor = процесор, ruter = рутер) */
+var KCY={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ж:'zh',з:'z',и:'i',й:'i',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',ш:'sh',щ:'sht',ъ:'a',ь:'i',ю:'iu',я:'ia',э:'e',ы:'i'};
+function kLat(w){var o='';for(var i=0;i<w.length;i++)o+=KCY[w[i]]!==undefined?KCY[w[i]]:w[i];
+  o=o.replace(/dzh|dj|dge\b|ge\b/g,'j').replace(/tz|ts/g,'c').replace(/c(?=[^eiy]|$)/g,'k').replace(/ck/g,'k').replace(/q/g,'k').replace(/x/g,'ks')
+     .replace(/w/g,'v').replace(/ph/g,'f').replace(/y/g,'i').replace(/ee|ea|ei/g,'e').replace(/oo|ou|au/g,'u').replace(/(.)\1+/g,'$1');
+  return o}
+function kKey(s){return kNorm(s).split(' ').map(function(w){return kStem(kLat(w))}).join(' ')}
 function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i];for(j=1;j<=n;j++)d[i][j]=i?0:j}
   for(i=1;i<=m;i++)for(j=1;j<=n;j++){var c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
     if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
