@@ -112,6 +112,16 @@ details.own{margin-top:12px}details.own summary{cursor:pointer;font-weight:700;c
 .expl{background:#EEF2FF;border-left:4px solid var(--m);border-radius:10px;padding:10px 14px;margin:10px 0;text-align:left;font-size:.98rem;line-height:1.5;color:#1F2937}
 .expl b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--m);margin-bottom:2px}
 .hq .expl{font-size:1.08rem}
+.wform{display:flex;gap:8px;margin:4px 0 6px}.wform input{flex:1;font-size:1.25rem;padding:13px 14px}
+.wskip{display:block;margin:6px auto 0;background:none;color:#6B7280;font-weight:600;font-size:.92rem;text-decoration:underline}
+.wmine{text-align:center;margin:4px 0;color:#374151}.wmine b{font-size:1.15rem}
+.wbox{grid-column:1/-1;text-align:center}
+.wright{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:#15803D;margin:2px 0}
+.wwait{grid-column:1/-1;text-align:center;color:#6B7280;font-weight:600;padding:18px;border:2px dashed #E5E7EB;border-radius:12px}
+.wlist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.wchip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 8px 6px 14px;font-weight:700;font-size:1rem;cursor:default}
+.wchip span{background:rgba(255,255,255,.75);border-radius:999px;padding:1px 8px;font-size:.85rem}
+.wchip.ok{background:#DCFCE7;color:#166534}.wchip.no{background:#FEE2E2;color:#991B1B;cursor:pointer}.wchip.no:hover{outline:2px solid #991B1B}
 .finds{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
 .finds span{background:#F5F5F4;border-radius:999px;padding:3px 10px;font-weight:600;font-size:.88rem}
 .finds i{display:inline-block;width:10px;height:10px;transform:rotate(45deg);margin-right:6px;border:1px solid rgba(0,0,0,.35)}
@@ -169,11 +179,14 @@ details.own{margin-top:12px}details.own summary{cursor:pointer;font-weight:700;c
  </div>
  <div class="card">
   <h2>Нова игра – изберете въпросите</h2>
+  <span class="lbl">Как отговарят учениците</span>
+  <div class="seg" id="atSeg" style="margin-bottom:6px"><label><input type="radio" name="at" value="abcd" checked>С избор – 4 отговора (A–D)</label><label><input type="radio" name="at" value="text">Пишат отговора – с една дума</label></div>
+  <p class="mut" id="atInfo" style="margin-top:0"></p>
   <span class="lbl">За кой клас</span>
   <div class="seg" id="klas" style="margin-bottom:14px"></div>
   <div class="sets" id="sets"></div>
   <details class="own" id="ownBox"><summary>Свои въпроси</summary>
-   <p class="mut">По един въпрос на ред: въпросът, после <b>верният</b> отговор и 1–3 грешни, разделени с чертичка <code>|</code>. Накрая може да добавите обяснение след две чертички <code>||</code> – то се показва след отговора. Играта разбърква отговорите. Пазят се на този компютър.</p>
+   <p class="mut">По един въпрос на ред: въпросът, после <b>верният</b> отговор и 1–3 грешни, разделени с чертичка <code>|</code>. Накрая може да добавите обяснение след две чертички <code>||</code> – то се показва след отговора. Играта разбърква отговорите. <span id="ownTxt">При „Пишат отговора“ се ползва само верният отговор; други приемливи думи пишете с наклонена черта, напр. <code>Как се нарича грешка в програма? | бъг / bug</code>.</span> Пазят се на този компютър.</p>
    <textarea id="own" placeholder="Колко бита има в един байт? | 8 | 4 | 16 | 2&#10;Кой таг прави връзка в HTML? | &lt;a&gt; | &lt;p&gt; | &lt;img&gt;"></textarea>
    <p class="mut" id="ownInfo"></p>
   </details>
@@ -258,7 +271,7 @@ details.own{margin-top:12px}details.own summary{cursor:pointer;font-weight:700;c
 </div>
 <button class="mute" id="mute" hidden>Звук: вкл.</button>
 <script src="qrcode.min.js?v=20261217a"></script>
-<script src="kopai-vaprosi.js?v=20261221a"></script>
+<script src="kopai-vaprosi.js?v=20261221b"></script>
 <script>
 (function(){
 'use strict';
@@ -325,6 +338,20 @@ var SHAPES=['A','B','C','D'].map(function(l){return '<span class="ltr">'+l+'</sp
 /* точки (метри) за верен отговор: 3 + бързина (до 2) + серия (до 2) */
 function gain(ok,frac,streak){if(!ok)return 0;return 3+(frac<1/3?2:frac<2/3?1:0)+(streak>=5?2:streak>=3?1:0)}
 var FREE_T=15000,REV_T=6000,EXP_T=15000; // REV_T – колко дълго се вижда верният отговор, преди да дойде следващият въпрос; EXP_T – същото, когато има обяснение
+/* писане: сравнява написаното с приеманите отговори – без значение главни/малки букви, препинателни знаци и член (-ът, -та…);
+   прощава 1 грешна буква при думи от 5–7 букви и 2 при по-дълги; = отпред (напр. '=https') и числата – само точно */
+function kNorm(s){s=String(s||'').toLowerCase().replace(/ё/g,'е').replace(/(\d),(\d)/g,'$1.$2');
+  var o='';for(var i=0;i<s.length;i++){var c=s[i];if(c==='.'&&/\d/.test(s[i-1]||'')&&/\d/.test(s[i+1]||''))o+=c;else o+=/[\p{L}\p{N}]/u.test(c)?c:' '}
+  return o.replace(/\s+/g,' ').trim()}
+function kStem(w){var E=['ът','ят','та','то','те','а','я'];for(var i=0;i<E.length;i++)if(w.length-E[i].length>=3&&w.slice(-E[i].length)===E[i])return w.slice(0,-E[i].length);return w}
+function kKey(s){return kNorm(s).split(' ').map(kStem).join(' ')}
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i];for(j=1;j<=n;j++)d[i][j]=i?0:j}
+  for(i=1;i<=m;i++)for(j=1;j<=n;j++){var c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
+function kMatch(inp,acc){var a=kKey(inp);if(!a)return false;
+  return acc.some(function(x){var ex=x.charAt(0)==='=',b=kKey(ex?x.slice(1):x);if(!b)return false;if(a===b)return true;
+    if(ex||/^[\d. ]+$/.test(b)||/^[\d. ]+$/.test(a))return false;var L=b.length,t=L<=4?0:L<=7?1:2;return Math.abs(a.length-L)<=t&&lev(a,b)<=t})}
+function kShow(acc){return String(acc[0]).replace(/^=/,'')}
 function explHtml(q){return q&&q[3]?'<div class="expl"><b>Знаете ли, че…</b>'+esc(q[3])+'</div>':''}
 
 /* ===== звук ===== */
@@ -481,7 +508,7 @@ function join(){
 }
 function upMsg(m,keep){if(!P)return;m.id=P.id;enc(P.R.key,m).then(function(u){P.mq.pub(P.R.topic+'/up',u,false,keep)})}
 function hello(){if(P)upMsg({t:'hi',n:P.n,av:P.av})}
-function onQs(m){P.qs=m.qs;P.qsMode=m.mode;P.qsId=m.g;if(m.mode==='free'){P.order=shuffle(P.qs.map(function(_,i){return i}));P.oi=0}if(P.st)render(true)}
+function onQs(m){P.qs=m.qs;P.qsMode=m.mode;P.at=m.at||'abcd';P.qsId=m.g;if(m.mode==='free'){P.order=shuffle(P.qs.map(function(_,i){return i}));P.oi=0}if(P.st)render(true)}
 function onSt(m){
   if(m.sq<=P.sq&&m.g===P.g)return;
   if(m.g!==P.g){P.g=m.g;P.sq=-1}
@@ -511,15 +538,16 @@ function render(full){
     if((st.ph==='q'||st.ph==='rev')&&st.rem>0){var nd=P.rcv+st.rem;if(!P.deadline||Math.abs(nd-P.deadline)>900||P.dqi!==st.ph+st.qi){P.deadline=nd;P.dqi=st.ph+st.qi}}else P.deadline=0;
     var q=P.qs[st.qi],h='<div class="ptop" style="margin:0"><span>Въпрос '+(st.qi+1)+' от '+st.nq+'</span></div>';
     if(st.ph==='q'){
-      if(P.picked===null||P.picked===undefined){h+='<div class="tbar"><i id="pBar"></i></div><p class="pq">'+esc(q[0])+'</p>'+optsHtml(q[1],-1,-1);M.innerHTML=h;bindOpts(answerTeam)}
+      if(P.picked===null||P.picked===undefined){h+='<div class="tbar"><i id="pBar"></i></div><p class="pq">'+esc(q[0])+'</p>'+(P.at==='text'?wformHtml(false):optsHtml(q[1],-1,-1));M.innerHTML=h;if(P.at==='text')bindW(answerTeam);else bindOpts(answerTeam)}
+      else if(P.at==='text'){M.innerHTML=h+'<p class="pq">'+esc(q[0])+'</p><p class="wmine">Твоят отговор: <b>'+esc(P.picked)+'</b></p><div class="msg"><p>Изпратен е. Чакаме останалите…</p></div>'}
       else{M.innerHTML=h+'<p class="pq">'+esc(q[0])+'</p>'+optsHtml(q[1],P.picked,-1,true)+'<div class="msg"><p>Отговорът е изпратен. Чакаме останалите…</p></div>'}
     }else if(st.ph==='rev'){
-      var me2=P.mine||[],r=me2[7],g=me2[8],k=st.k;
-      var txt=r===1?'<div class="msg ok"><div class="big">Вярно · +'+g+' м</div>'+(me2[6]>=3?'<p>Серия: '+me2[6]+' верни поред</p>':'')+'</div>'
-        :r===0?'<div class="msg no"><div class="big">Грешно</div><p>Верният отговор е <b>'+esc(q[1][k])+'</b>.</p></div>'
-        :'<div class="msg no"><div class="big">Не отговори навреме</div><p>Верният отговор е <b>'+esc(q[1][k])+'</b>.</p></div>';
+      var me2=P.mine||[],r=me2[7],g=me2[8],k=st.k,TX=P.at==='text',ra=TX?String(st.ka||''):q[1][k];
+      var txt=r===1?'<div class="msg ok"><div class="big">Вярно · +'+g+' м</div>'+(me2[6]>=3?'<p>Серия: '+me2[6]+' верни поред</p>':'')+(TX&&kNorm(P.picked)!==kNorm(ra)?'<p>Правилно се пише: <b>'+esc(ra)+'</b></p>':'')+'</div>'
+        :r===0?'<div class="msg no"><div class="big">Грешно</div><p>Верният отговор е <b>'+esc(ra)+'</b>.</p></div>'
+        :'<div class="msg no"><div class="big">Не отговори навреме</div><p>Верният отговор е <b>'+esc(ra)+'</b>.</p></div>';
       if(full&&P.revFx!==st.qi){P.revFx=st.qi;(r===1?sOk:sNo)()}
-      M.innerHTML=h+'<p class="pq">'+esc(q[0])+'</p>'+optsHtml(q[1],P.picked,k,true)+txt+explHtml([0,0,0,st.e])+'<p class="mut" style="text-align:center">'+(st.qi+1>=st.nq?'Следват резултатите.':'Следващият въпрос идва сам след малко.')+'</p>';
+      M.innerHTML=h+'<p class="pq">'+esc(q[0])+'</p>'+(TX?(P.picked!=null?'<p class="wmine">Твоят отговор: <b>'+esc(P.picked)+'</b></p>':''):optsHtml(q[1],P.picked,k,true))+txt+explHtml([0,0,0,st.e])+'<p class="mut" style="text-align:center">'+(st.qi+1>=st.nq?'Следват резултатите.':'Следващият въпрос идва сам след малко.')+'</p>';
     }
   }else{
     if(st.ph==='run'){var nd2=P.rcv+st.rem;if(!P.deadline||Math.abs(nd2-P.deadline)>1500)P.deadline=nd2;
@@ -530,8 +558,11 @@ function optsHtml(o,picked,right,dis){var h='<div class="opts" id="pOpts">';
   o.forEach(function(t,i){var c='opt'+(picked===i?' pick':'')+(right>=0?(i===right?' right':' dim'):picked!==null&&picked!==undefined&&picked>=0&&picked!==i?' dim':'');
     h+='<button class="'+c+'" data-i="'+i+'"'+(dis?' disabled':'')+'>'+SHAPES[i]+'<span>'+esc(t)+'</span></button>'});return h+'</div>'}
 function bindOpts(fn){[].forEach.call(document.querySelectorAll('#pOpts .opt'),function(b){b.onclick=function(){fn(+b.dataset.i)}})}
+function wformHtml(skip){return '<form class="wform" id="pForm" autocomplete="off"><input type="text" id="pIn" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="Напиши една дума…"><button class="btn">Изпрати</button></form>'+(skip?'<button class="wskip" id="pSkip">Не знам – следващ въпрос</button>':'')}
+function bindW(fn){var f=$('pForm'),i=$('pIn');f.onsubmit=function(e){e.preventDefault();var v=i.value.trim().replace(/\s+/g,' ');if(v)fn(v);else i.focus()};
+  if($('pSkip'))$('pSkip').onclick=function(){fn('')};setTimeout(function(){try{i.focus({preventScroll:true})}catch(e){}},50)}
 function answerTeam(i){var st=P.st;if(st.ph!=='q'||P.picked!==null&&P.picked!==undefined)return;P.picked=i;
-  upMsg({t:'a',qi:st.qi,c:i,ms:Date.now()-P.t0},true);snd(520,.06,'triangle',.06);render(false)}
+  upMsg(P.at==='text'?{t:'a',qi:st.qi,w:String(i).slice(0,40),ms:Date.now()-P.t0}:{t:'a',qi:st.qi,c:i,ms:Date.now()-P.t0},true);snd(520,.06,'triangle',.06);render(false)}
 /* свободна игра: въпросите идват един след друг, проверката е веднага */
 function freeShow(fb){
   var M=$('pMain');P.lastH=null;if(!P.qs||!P.order.length)return;
@@ -541,16 +572,17 @@ function freeShow(fb){
   if(wait>0){M.innerHTML=(fb||'')+'<div class="msg"><p>Изчакване след грешен отговор: <b id="pPen">'+Math.ceil(wait/1000)+'</b> с</p></div>';
     clearTimeout(P.pt);P.pt=setTimeout(function(){if(P&&P.st&&P.st.ph==='run')freeShow(fb)},wait);return}
   P.cur=qi;P.t0=Date.now();
+  if(P.at==='text'){M.innerHTML=(fb||'')+'<p class="pq">'+esc(q[0])+'</p>'+wformHtml(true);bindW(answerFree);return}
   M.innerHTML=(fb||'')+'<p class="pq">'+esc(q[0])+'</p>'+optsHtml(q[1],-1,-1);bindOpts(answerFree);
 }
 function answerFree(i){
-  var st=P.st;if(!st||st.ph!=='run'||P.cur==null)return;var qi=P.cur,q=P.qs[qi],ok=i===q[2],ms=Date.now()-P.t0;P.cur=null;
-  P.seq++;upMsg({t:'a',q:qi,c:i,ms:ms,sq:P.seq},true);
+  var st=P.st;if(!st||st.ph!=='run'||P.cur==null)return;var TX=P.at==='text',qi=P.cur,q=P.qs[qi],ok=TX?kMatch(i,q[1]):i===q[2],ms=Date.now()-P.t0,ra=TX?kShow(q[1]):q[1][q[2]];P.cur=null;
+  P.seq++;upMsg(TX?{t:'a',q:qi,w:String(i).slice(0,40),ms:ms,sq:P.seq}:{t:'a',q:qi,c:i,ms:ms,sq:P.seq},true);
   P.streak=ok?P.streak+1:0;var g=gain(ok,ms/FREE_T,P.streak);
   D.target+=g;P.oi++;
   var fb;
-  if(ok){sOk();fb='<div class="msg ok" style="padding:4px"><div class="big" style="font-size:1.4rem">Вярно · +'+g+' м'+(P.streak>=3?' · серия '+P.streak:'')+'</div></div>'+explHtml(q)}
-  else{sNo();P.penalty=Date.now()+3000;fb='<div class="msg no" style="padding:4px"><div class="big" style="font-size:1.4rem">Грешно</div><p style="margin:2px">Верният отговор: <b>'+esc(q[1][q[2]])+'</b></p></div>'+explHtml(q)}
+  if(ok){sOk();fb='<div class="msg ok" style="padding:4px"><div class="big" style="font-size:1.4rem">Вярно · +'+g+' м'+(P.streak>=3?' · серия '+P.streak:'')+'</div>'+(TX&&kNorm(i)!==kNorm(ra)?'<p style="margin:2px">Правилно се пише: <b>'+esc(ra)+'</b></p>':'')+'</div>'+explHtml(q)}
+  else{sNo();P.penalty=Date.now()+3000;fb='<div class="msg no" style="padding:4px"><div class="big" style="font-size:1.4rem">Грешно</div><p style="margin:2px">Верният отговор: <b>'+esc(ra)+'</b></p></div>'+explHtml(q)}
   freeShow(fb);
 }
 function findsHtml(){var k=Object.keys(P.finds);if(!k.length)return '';
@@ -610,16 +642,21 @@ document.addEventListener('keydown',function(e){if(!P||!P.st||$('sPlay').hidden)
     $('modeInfo').textContent=m==='team'?'Всички виждат един и същ въпрос; вие пускате следващия. Добре е да прожектирате екрана.'
       :'Всеки отговаря със своето темпо, докато свърши времето. Грешен отговор = 3 секунди изчакване. На вашия екран се вижда кой колко е изкопал.'}
   [].forEach.call(document.querySelectorAll('input[name=mode]'),function(r){r.onchange=modeInfo});modeInfo();ownInfo();
+  var at0=localStorage.getItem('kopai-at');if(at0==='text')document.querySelector('input[name=at][value=text]').checked=true;
+  function atInfo(){var t=val('at')==='text';$('atInfo').textContent=t?'Учениците пишат отговора. Приема се само вярната дума (без значение главни/малки букви и члена; прощава се 1–2 сгрешени букви в по-дългите думи). Въпросите са различни – за отговор с една дума.'
+    :'Учениците избират един от четири отговора.';$('ownTxt').hidden=!t;renderSets(true)}
+  [].forEach.call(document.querySelectorAll('input[name=at]'),function(r){r.onchange=function(){localStorage.setItem('kopai-at',r.value);atInfo()}});atInfo();
 })();
 /* групите за избрания клас: неговите + общите ('all'); „Смесени“ събира всички тях в една игра */
-function setsFor(k){var L=KOPAI_SETS.filter(function(s){return k==='all'||s.kl==='all'||s.kl.indexOf(+k)>=0});
+function qOf(s){return (val('at')==='text'?s.w:s.q)||[]}
+function setsFor(k){var L=KOPAI_SETS.filter(function(s){return (k==='all'||s.kl==='all'||s.kl.indexOf(+k)>=0)&&qOf(s).length});
   return k==='all'?L:L.filter(function(s){return s.kl!=='all'}).concat(L.filter(function(s){return s.kl==='all'}))}
 function renderSets(keep){
   var k=val('klas'),L=setsFor(k),old=keep&&document.querySelector('input[name=set]:checked'),ov=old&&old.value,n=0;
-  L.forEach(function(s){n+=s.q.length});
+  L.forEach(function(s){n+=qOf(s).length});
   var h='<label><input type="radio" name="set" value="mix"><b>'+(k==='all'?'Смесени въпроси':'Всички въпроси за '+k+' клас')+'</b><small>'+
     (k==='all'?'от всички групи':'от групите отдолу')+' · '+n+' въпроса</small></label>';
-  L.forEach(function(s){h+='<label><input type="radio" name="set" value="'+s.k+'"><b>'+esc(s.t)+'</b><small>'+esc(s.d)+' · '+s.q.length+' въпроса</small></label>'});
+  L.forEach(function(s){h+='<label><input type="radio" name="set" value="'+s.k+'"><b>'+esc(s.t)+'</b><small>'+esc(s.d)+' · '+qOf(s).length+' въпроса</small></label>'});
   h+='<label><input type="radio" name="set" value="own"><b>Свои въпроси</b><small id="ownCnt">напишете ги отдолу</small></label>';
   $('sets').innerHTML=h;
   var pick=document.querySelector('input[name=set][value="'+ov+'"]')||document.querySelector('input[name=set][value="'+(k==='all'?(L[0]&&L[0].k):'mix')+'"]');pick.checked=true;
@@ -627,17 +664,19 @@ function renderSets(keep){
   ownInfo();
 }
 function parseOwn(){var out=[],bad=0;$('own').value.split('\n').forEach(function(l){l=l.trim();if(!l)return;var ex='',i2=l.indexOf('||');if(i2>=0){ex=l.slice(i2+2).trim();l=l.slice(0,i2)}var p=l.split('|').map(function(s){return s.trim()}).filter(Boolean);
-  if(p.length<3||p.length>5){bad++;return}while(p.length<5)p.push('');p.push(ex);out.push(p)});return {q:out,bad:bad}}
-function ownInfo(){var r=parseOwn();$('ownInfo').textContent=r.q.length+' въпроса'+(r.bad?' · '+r.bad+' реда не са наред (трябват въпрос и 2–4 отговора)':'');var c=$('ownCnt');if(c)c.textContent=r.q.length?r.q.length+' въпроса':'напишете ги отдолу'}
+  if(p.length<(val('at')==='text'?2:3)||p.length>5){bad++;return}while(p.length<5)p.push('');p.push(ex);out.push(p)});return {q:out,bad:bad}}
+function ownInfo(){var r=parseOwn();$('ownInfo').textContent=r.q.length+' въпроса'+(r.bad?' · '+r.bad+' реда не са наред ('+(val('at')==='text'?'трябват въпрос и верен отговор':'трябват въпрос и 2–4 отговора')+')':'');var c=$('ownCnt');if(c)c.textContent=r.q.length?r.q.length+' въпроса':'напишете ги отдолу'}
 function val(n){return document.querySelector('input[name='+n+']:checked').value}
 $('sGo').onclick=function(){
   var sk=val('set'),set,src;
-  if(sk==='own'){var r=parseOwn();if(r.q.length<2){$('sErr').textContent='Напишете поне 2 въпроса (въпрос | верен | грешен …).';$('ownBox').open=true;return}set={t:'Свои въпроси'};src=r.q}
-  else if(sk==='mix'){var kk=val('klas');set={t:kk==='all'?'Смесени въпроси':'Въпроси за '+kk+' клас'};src=[];setsFor(kk).forEach(function(s){src=src.concat(s.q)})}
-  else{set=KOPAI_SETS.filter(function(s){return s.k===sk})[0];src=set.q}
+  if(sk==='own'){var r=parseOwn();if(r.q.length<2){$('sErr').textContent=val('at')==='text'?'Напишете поне 2 въпроса (въпрос | верен отговор).':'Напишете поне 2 въпроса (въпрос | верен | грешен …).';$('ownBox').open=true;return}set={t:'Свои въпроси'};src=r.q}
+  else if(sk==='mix'){var kk=val('klas');set={t:kk==='all'?'Смесени въпроси':'Въпроси за '+kk+' клас'};src=[];setsFor(kk).forEach(function(s){src=src.concat(qOf(s))})}
+  else{set=KOPAI_SETS.filter(function(s){return s.k===sk})[0];src=qOf(set)}
+  var AT=val('at');
   var nq=+val('nq'),list=shuffle(src.slice());if(nq)list=list.slice(0,nq);
-  var qs=list.map(function(a){var right=a[1],o=shuffle(a.slice(1,5).filter(Boolean));return a[5]?[a[0],o,o.indexOf(right),a[5]]:[a[0],o,o.indexOf(right)]});
-  hostCreate({set:set.t,qs:qs,mode:val('mode'),dir:val('dir'),tq:+val('tq'),dur:+val('dur')});
+  var qs=AT==='text'?list.map(function(a){var own=sk==='own',acc=(own?a[1].split('/'):a[1].split('|')).map(function(x){return x.trim()}).filter(Boolean),ex=own?a[5]:a[2];return ex?[a[0],acc,0,ex]:[a[0],acc,0]})
+    :list.map(function(a){var right=a[1],o=shuffle(a.slice(1,5).filter(Boolean));return a[5]?[a[0],o,o.indexOf(right),a[5]]:[a[0],o,o.indexOf(right)]});
+  hostCreate({set:set.t,at:AT,qs:qs,mode:val('mode'),dir:val('dir'),tq:+val('tq'),dur:+val('dur')});
 };
 
 /* ===== УЧИТЕЛ: стаята ===== */
@@ -650,7 +689,7 @@ function hostCreate(cfg){
     var bi=i++,code=String(bi)+String(1000+Math.random()*9000|0),ok=false;
     roomOf(code).then(function(R){
       var mq=new MQ(brokerUrl(bi),hostMsg,function(up){if(up&&!ok){ok=true;clearTimeout(to);
-          H={code:code,set:cfg.set,qs:cfg.qs,mode:cfg.mode,dir:cfg.dir,tq:cfg.tq,dur:cfg.dur,ph:'lobby',qi:-1,endAt:0,pl:{},n:0,ans:{},x:[],sq:0,g:Math.random().toString(36).slice(2,8),t:Date.now()};
+          H={code:code,set:cfg.set,at:cfg.at||'abcd',qs:cfg.qs,mode:cfg.mode,dir:cfg.dir,tq:cfg.tq,dur:cfg.dur,ph:'lobby',qi:-1,endAt:0,pl:{},n:0,ans:{},x:[],sq:0,g:Math.random().toString(36).slice(2,8),t:Date.now()};
           HM=mq;HR=R;hostStart()}else if(up&&H&&HM===mq){if(H.ph!=='lobby')pubQs();pubSt()}
         hostNet(up)});
       var to=setTimeout(function(){if(!ok){mq.close();tryB()}},TEST_B?3000:6000);
@@ -669,7 +708,7 @@ function hostStart(){
   $('hUrl').textContent=url.replace(/^https?:\/\//,'').replace(/\?.*$/,'');
   try{var q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createImgTag(6,0)}catch(e){$('qr').hidden=true}
   var UPH=H.dir==='up';$('hBoardT').textContent=UPH?'Най-високо':'Най-дълбоко';
-  $('hInfo').textContent=H.set+' · '+(UPH?'нагоре':'надолу')+' · '+(H.mode==='team'?'заедно, '+H.tq+' с на въпрос':'свободно, '+H.dur/60+' мин');
+  $('hInfo').textContent=H.set+' · '+(UPH?'нагоре':'надолу')+' · '+(H.mode==='team'?'заедно, '+H.tq+' с на въпрос':'свободно, '+H.dur/60+' мин')+(H.at==='text'?' · пишат отговора':'');
   if(H.ph!=='lobby')pubQs();
   hostView();pubSt();
   if(!hostStart.iv)hostStart.iv=setInterval(hostTick,250);
@@ -688,9 +727,11 @@ function onUp(m){
   }
   p.seen=now;
   if(m.t==='a'){
-    if(H.mode==='team'){if(H.ph==='q'&&m.qi===H.qi&&!H.ans[m.id]&&m.c>=0&&m.c<4){H.ans[m.id]={c:m.c,ms:Math.max(0,+m.ms||0)};
+    var TX=H.at==='text';
+    if(H.mode==='team'){if(H.ph==='q'&&m.qi===H.qi&&!H.ans[m.id]&&(TX?typeof m.w==='string':m.c>=0&&m.c<4)){
+        H.ans[m.id]=TX?{w:m.w.slice(0,40),ok:kMatch(m.w,H.qs[H.qi][1]),ms:Math.max(0,+m.ms||0)}:{c:m.c,ms:Math.max(0,+m.ms||0)};
         if(allAnswered())reveal()}}
-    else if(H.ph==='run'&&m.sq>p.seq&&H.qs[m.q]){p.seq=m.sq;var ok=m.c===H.qs[m.q][2];p.a++;
+    else if(H.ph==='run'&&m.sq>p.seq&&H.qs[m.q]){p.seq=m.sq;var ok=TX?kMatch(String(m.w||''),H.qs[m.q][1]):m.c===H.qs[m.q][2];p.a++;
       if(ok){p.s++;p.c++;p.g=gain(true,(+m.ms||0)/FREE_T,p.s);p.d+=p.g}else{p.s=0;p.g=0}}
   }
   dirty();
@@ -698,11 +739,11 @@ function onUp(m){
 function online(){var now=Date.now();return Object.keys(H.pl).filter(function(k){return now-H.pl[k].seen<20000})}
 function allAnswered(){var on=online();return on.length>0&&on.every(function(k){return H.ans[k]})}
 var dirtyT=0;function dirty(){if(dirtyT)return;dirtyT=setTimeout(function(){dirtyT=0;pubSt();hostView();save()},300)}
-function pubQs(){var qs=H.qs.map(function(q){return H.mode==='free'?q:[q[0],q[1]]});enc(HR.key,{g:H.g,mode:H.mode,qs:qs}).then(function(u){HM.pub(HR.topic+'/qs',u,true)})}
+function pubQs(){var TX=H.at==='text',qs=H.qs.map(function(q){return H.mode==='free'?q:TX?[q[0]]:[q[0],q[1]]});enc(HR.key,{g:H.g,mode:H.mode,at:H.at||'abcd',qs:qs}).then(function(u){HM.pub(HR.topic+'/qs',u,true)})}
 function pubSt(){if(!H||!HM)return;
   var pl=Object.keys(H.pl).map(function(k){var p=H.pl[k];return [k,p.n,p.av,p.d,p.c,p.a,p.s,p.r,p.g,p.seq,p.j]});
   var m={g:H.g,sq:++H.sq,ph:H.ph,mode:H.mode,dir:H.dir||'down',qi:H.qi,nq:H.qs.length,tq:H.tq,rem:H.endAt?H.endAt-Date.now():0,pl:pl,x:H.x,cnt:Object.keys(H.ans).length};
-  if(H.ph==='rev'){m.k=H.qs[H.qi][2];if(H.qs[H.qi][3])m.e=H.qs[H.qi][3]}
+  if(H.ph==='rev'){m.k=H.qs[H.qi][2];if(H.at==='text')m.ka=kShow(H.qs[H.qi][1]);if(H.qs[H.qi][3])m.e=H.qs[H.qi][3]}
   enc(HR.key,m).then(function(u){HM.pub(HR.topic+'/st',u,true)})}
 function hostTick(){if(!H)return;var now=Date.now();
   if(H.ph==='q'&&now>=H.endAt)reveal();
@@ -724,11 +765,20 @@ $('hShow').onclick=function(){if(H.ph==='q')reveal()};
 $('hEnd').onclick=function(){if(H.ph==='end'||confirm('Да приключи ли играта сега?'))finish()};
 document.addEventListener('keydown',function(e){if(!H||$('sHost').hidden||e.target.tagName==='INPUT')return;
   if(e.key===' '||e.key==='Enter'){if(H.ph==='rev'){e.preventDefault();$('hNext').click()}else if(H.ph==='q'){e.preventDefault();reveal()}}});
-function reveal(){if(H.ph!=='q')return;var k=H.qs[H.qi][2];H.dist=[0,0,0,0];
+function reveal(){if(H.ph!=='q')return;var k=H.qs[H.qi][2],TX=H.at==='text';H.dist=[0,0,0,0];
   Object.keys(H.pl).forEach(function(id){var p=H.pl[id],a=H.ans[id];
-    if(a){H.dist[a.c]++;p.a++}
-    if(a&&a.c===k){p.s++;p.c++;p.g=gain(true,a.ms/(H.tq*1000),p.s);p.d+=p.g;p.r=1}else{p.s=0;p.g=0;p.r=a?0:-1}});
+    if(a){if(!TX)H.dist[a.c]++;p.a++;a.ps=p.s}
+    if(a&&(TX?a.ok:a.c===k)){p.s++;p.c++;p.g=gain(true,a.ms/(H.tq*1000),p.s);p.d+=p.g;p.r=1}else{p.s=0;p.g=0;p.r=a?0:-1}});
   H.ph='rev';H.endAt=Date.now()+(H.qs[H.qi][3]?EXP_T:REV_T);sOk();pubSt();hostView();save()}
+/* при писане учителят може да приеме отговор, който проверката е отхвърлила (щраква върху него) */
+function wGroups(){var G={},L=[];Object.keys(H.ans).forEach(function(id){var a=H.ans[id],key=kNorm(a.w)||'—';
+  if(!G[key]){G[key]={k:key,w:a.w||'—',n:0,ok:a.ok};L.push(G[key])}G[key].n++});
+  return L.sort(function(a,b){return (b.ok-a.ok)||(b.n-a.n)})}
+function acceptW(key){if(!H||H.ph!=='rev')return;var ch=0;
+  Object.keys(H.ans).forEach(function(id){var a=H.ans[id],p=H.pl[id];if(a.ok||kNorm(a.w)!==key||!key)return;a.ok=true;ch=1;
+    if(p){p.s=(a.ps||0)+1;p.c++;p.g=gain(true,a.ms/(H.tq*1000),p.s);p.d+=p.g;p.r=1}});
+  if(ch){var q=H.qs[H.qi];q[1].push(key);pubSt();hostView();save()}}
+$('hOpts').onclick=function(e){var b=e.target.closest&&e.target.closest('.wchip.no');if(b&&H&&H.at==='text')acceptW(b.dataset.k)};
 function finish(){H.ph='end';H.endAt=0;pubSt();hostView();save()}
 function kick(id){if(!confirm('Да махна ли '+H.pl[id].n+' от играта?'))return;H.x.push(id);delete H.pl[id];delete H.ans[id];dirty()}
 function sorted(){return Object.keys(H.pl).map(function(k){return H.pl[k]}).sort(function(a,b){return b.d-a.d||b.c-a.c||a.j-b.j})}
@@ -746,6 +796,14 @@ function hostView(){
   if(H.mode==='team'){$('hQ').hidden=false;var q=H.qs[H.qi],rev=H.ph==='rev',tot=online().length;
     $('hQn').textContent='Въпрос '+(H.qi+1)+' от '+H.qs.length;$('hQt').textContent=q[0];
     var n=Object.keys(H.ans).length;
+    if(H.at==='text'){var gs=rev?wGroups():[],okn=gs.filter(function(x){return x.ok}).reduce(function(s,x){return s+x.n},0);
+      setH($('hOpts'),!rev?'<div class="wwait">Учениците пишат отговора си…</div>'
+        :'<div class="wbox"><div class="mut">Верен отговор</div><div class="wright">'+esc(kShow(q[1]))+'</div>'+
+          (gs.length?'<div class="wlist">'+gs.map(function(x){return '<button class="wchip '+(x.ok?'ok':'no')+'" data-k="'+esc(x.k)+'"'+(x.ok?'':' title="Щракнете, за да приемете този отговор"')+'>'+esc(x.w)+'<span>'+x.n+'</span></button>'}).join('')+'</div>'+
+           (gs.some(function(x){return !x.ok&&x.k!=='—'})?'<p class="mut" style="margin:8px 0 0;font-size:.85rem">Щракнете върху червен отговор, ако искате да го приемете.</p>':''):'<p class="mut">Никой не отговори.</p>')+'</div>');
+      var he0=$('hExp');he0.hidden=!(rev&&q[3]);if(rev&&q[3])he0.innerHTML='<b>Знаете ли, че…</b>'+esc(q[3]);
+      $('hAns').textContent=rev?'Верни: '+okn+' от '+n+' отговорили':'Отговорили: '+n+' от '+tot;
+      $('hShow').hidden=rev;$('hNext').hidden=!rev;$('hNext').textContent=H.qi+1>=H.qs.length?'Към резултатите':'Следващ въпрос';return}
     setH($('hOpts'),q[1].map(function(t,i){var c=rev?(i===q[2]?' right':' dim'):'';var cnt=rev?H.dist[i]:0;
       return '<div class="opt'+c+'">'+SHAPES[i]+'<span>'+esc(t)+'</span>'+(rev?'<span class="cnt">'+cnt+'</span><i class="bar" style="width:'+(n?cnt/n*100:0)+'%"></i>':'')+'</div>'}).join(''));
     var he=$('hExp');he.hidden=!(rev&&q[3]);if(rev&&q[3])he.innerHTML='<b>Знаете ли, че…</b>'+esc(q[3]);
