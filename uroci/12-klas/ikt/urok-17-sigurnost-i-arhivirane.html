@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef1fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Част от съдържанието е адаптирано по презентации на проект „Отворено учебно съдържание по програмиране и ИТ“, СофтУни Фондация, лиценз CC BY-NC-SA (https://github.com/BG-IT-Edu) -->
+<title>Урок 17: Сигурност и архивиране на данни – Решаване на проблеми с ИКТ</title>
+<link rel="stylesheet" href="../../style.css?v=20261213p">
+<link rel="icon" type="image/svg+xml" href="../../icons/ikt.svg">
+</head>
+<body class="theme-12klas page-ikt">
+<script src="../../site-top.js?v=20261218c"></script>
+<header>
+  <div class="ht">
+        <h1 align="center" onclick="go(-1)" title="Към началната страница">Модул 4: Решаване на проблеми с ИКТ</h1>
+    <p align="center">Профилираната подготовка по информационни технологии (ИТ) за 12. клас</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main">
+<h2>Урок 17: Сигурност и архивиране на данни</h2><p>Данните са най-ценното в една компютърна система. Сигурността ги <b>защитава от неправомерен достъп</b>, а архивирането ги <b>връща</b>, ако се повредят или изчезнат.</p>
+ <h3>Мерки за сигурност</h3>
+ <ul class="tg"><li><code>Технически</code><span>антивирусна, защитна стена, актуализации, криптиране, силни пароли и двуфакторно удостоверяване</span></li>
+ <li><code>Организационни</code><span>правила, права за достъп, обучение на потребителите, план при инцидент</span></li>
+ <li><code>Физически</code><span>заключени помещения, UPS, предпазване от пожар и наводнение</span></li></ul>
+ <h3>Автентикация и криптиране</h3>
+ <p>Автентикацията проверява <b>кой си</b> (парола, ключ, биометрия, втори фактор), а правата определят <b>какво ти е позволено</b>. Криптирането прави данните нечетими без ключ – важно е за преносими устройства и за пренос през мрежа (HTTPS).</p>
+ <h3>Архивиране (резервни копия)</h3><div class="fig"><svg viewBox="0 0 440 88" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="11">
+<rect x="8" y="8" width="130" height="72" rx="10" fill="#c7d2fe" stroke="#3a5a8c"/><text x="73" y="40" font-size="26" font-weight="bold">3</text><text x="73" y="57">копия на</text><text x="73" y="70">данните</text>
+<rect x="155" y="8" width="130" height="72" rx="10" fill="#a5f3fc" stroke="#3a5a8c"/><text x="220" y="40" font-size="26" font-weight="bold">2</text><text x="220" y="57">различни</text><text x="220" y="70">носителя</text>
+<rect x="302" y="8" width="130" height="72" rx="10" fill="#d1fae5" stroke="#3a5a8c"/><text x="367" y="40" font-size="26" font-weight="bold">1</text><text x="367" y="57">копие на</text><text x="367" y="70">друго място</text>
+</svg><small>Правило за резервни копия 3-2-1</small></div>
+ <table class="t"><tr><th>Вид</th><th>Какво се копира</th><th>При възстановяване</th></tr>
+ <tr><td>Пълно</td><td>всички избрани данни</td><td>достатъчно е последното пълно копие</td></tr>
+ <tr><td>Диференциално</td><td>промените след последното пълно копие</td><td>пълното + последното диференциално</td></tr>
+ <tr><td>Инкрементално</td><td>промените след последното копие (от всякакъв вид)</td><td>пълното + всички инкрементални</td></tr></table>
+ <div class="fig"><svg viewBox="0 0 440 196" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="11"><text x="6" y="44" text-anchor="start" font-weight="bold">Пълно</text><rect x="140" y="18" width="40" height="40" rx="3" fill="#c7d2fe" stroke="#3a5a8c"/><rect x="204" y="18" width="40" height="40" rx="3" fill="#c7d2fe" stroke="#3a5a8c"/><rect x="268" y="18" width="40" height="40" rx="3" fill="#c7d2fe" stroke="#3a5a8c"/><rect x="332" y="18" width="40" height="40" rx="3" fill="#c7d2fe" stroke="#3a5a8c"/><rect x="396" y="18" width="40" height="40" rx="3" fill="#c7d2fe" stroke="#3a5a8c"/><text x="6" y="100" text-anchor="start" font-weight="bold">Диференциално</text><rect x="140" y="74" width="40" height="40" rx="3" fill="#c7d2fe" stroke="#3a5a8c"/><rect x="204" y="104" width="40" height="10" rx="3" fill="#a5f3fc" stroke="#3a5a8c"/><rect x="268" y="96" width="40" height="18" rx="3" fill="#a5f3fc" stroke="#3a5a8c"/><rect x="332" y="88" width="40" height="26" rx="3" fill="#a5f3fc" stroke="#3a5a8c"/><rect x="396" y="80" width="40" height="34" rx="3" fill="#a5f3fc" stroke="#3a5a8c"/><text x="6" y="156" text-anchor="start" font-weight="bold">Инкрементално</text><rect x="140" y="130" width="40" height="40" rx="3" fill="#c7d2fe" stroke="#3a5a8c"/><rect x="204" y="160" width="40" height="10" rx="3" fill="#a5f3fc" stroke="#3a5a8c"/><rect x="268" y="160" width="40" height="10" rx="3" fill="#a5f3fc" stroke="#3a5a8c"/><rect x="332" y="160" width="40" height="10" rx="3" fill="#a5f3fc" stroke="#3a5a8c"/><rect x="396" y="160" width="40" height="10" rx="3" fill="#a5f3fc" stroke="#3a5a8c"/><text x="160" y="190" fill="#475569">Пн</text><text x="224" y="190" fill="#475569">Вт</text><text x="288" y="190" fill="#475569">Ср</text><text x="352" y="190" fill="#475569">Чт</text><text x="416" y="190" fill="#475569">Пт</text></svg><small>Размер на архива всеки ден: тъмносиньо – пълно копие, светлосиньо – само промените</small></div>
+ <div class="box"><b>Най-важното правило:</b> резервно копие, което никога не е проверявано за възстановяване, не е сигурно. Прави редовно <b>тест за възстановяване</b>.</div>
+ <h3>План за възстановяване</h3>
+ <p>Определи колко данни можеш да си позволиш да загубиш (колко често се архивира) и колко време може да е недостъпна системата. Запиши кой какво прави при инцидент и къде са копията.</p>
+ <h3>Методи за защита на информацията</h3><div class="fig"><svg viewBox="0 0 440 178" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="10.5"><defs><marker id="mz" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3a5a8c"/></marker></defs>
+<path d="M22 70 Q10 70 12 58 Q14 44 30 46 Q36 30 54 36 Q68 28 78 42 Q94 42 92 58 Q96 70 82 70Z" fill="#e0f2fe" stroke="#3a5a8c"/><text x="52" y="60" font-weight="bold">Интернет</text>
+<line x1="96" y1="52" x2="140" y2="52" stroke="#b91c1c" stroke-width="2"/><text x="118" y="46" fill="#b91c1c" font-size="14">✕</text>
+<line x1="96" y1="84" x2="206" y2="84" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#mz)"/>
+<rect x="146" y="20" width="26" height="100" fill="#fca5a5" stroke="#991b1b"/><g stroke="#991b1b"><line x1="146" y1="45" x2="172" y2="45"/><line x1="146" y1="70" x2="172" y2="70"/><line x1="146" y1="95" x2="172" y2="95"/><line x1="159" y1="20" x2="159" y2="45"/><line x1="152" y1="45" x2="152" y2="70"/><line x1="165" y1="70" x2="165" y2="95"/></g>
+<text x="159" y="138" font-weight="bold">Защитна стена</text>
+<rect x="214" y="8" width="218" height="130" rx="10" fill="#f8fafc" stroke="#3a5a8c" stroke-width="1.6"/><text x="323" y="26" font-weight="bold">Компютър с данни</text>
+<path d="M252 38 L278 46 L278 70 Q278 88 252 98 Q226 88 226 70 L226 46Z" fill="#bbf7d0" stroke="#166534"/><text x="252" y="116" font-weight="bold" font-size="9.5">Антивирус</text>
+<g transform="translate(305 44)"><rect x="0" y="16" width="34" height="28" rx="4" fill="#fde68a" stroke="#92400e"/><path d="M6 16 L6 10 Q6 -2 17 -2 Q28 -2 28 10 L28 16" fill="none" stroke="#92400e" stroke-width="3"/><circle cx="17" cy="30" r="3.5" fill="#92400e"/></g><text x="322" y="116" font-weight="bold" font-size="9.5">Шифроване</text>
+<g transform="translate(374 50)"><circle cx="9" cy="9" r="8" fill="none" stroke="#6366f1" stroke-width="3"/><line x1="16" y1="14" x2="34" y2="32" stroke="#6366f1" stroke-width="3"/><line x1="26" y1="24" x2="32" y2="18" stroke="#6366f1" stroke-width="3"/></g><text x="392" y="116" font-weight="bold" font-size="9.5">Пароли и права</text>
+<text x="220" y="164" font-size="9.5" fill="#475569"><tspan fill="#b91c1c">✕ вредният трафик се блокира</tspan> • <tspan fill="#15803d">зеленият път е разрешеният трафик</tspan></text>
+</svg><small>Слоеве на защита</small></div>
+ <table class="t"><tr><th>Метод</th><th>Какво прави</th></tr>
+ <tr><td>Антивирусни програми</td><td>откриват и премахват зловреден софтуер</td></tr>
+ <tr><td>Защитна стена (Firewall)</td><td>филтрира входящия и изходящия трафик</td></tr>
+ <tr><td>Шифроване</td><td>прави данните нечетими без специален ключ</td></tr>
+ <tr><td>Силни пароли и права</td><td>контролират кой и до какво има достъп</td></tr></table>
+ <h3>Методи за архивиране</h3><div class="fig"><svg viewBox="0 0 440 98" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="11.0"><rect x="0" y="3" width="141.33333333333334" height="92" rx="12" fill="#fde68a" stroke="#3a5a8c"/><text x="70.66666666666667" y="39" font-size="26">💾</text><text x="70.66666666666667" y="58" font-weight="bold" font-size="11.0">Външен носител</text><text x="70.66666666666667" y="73" font-size="9" fill="#334155">флаш памет,</text><text x="70.66666666666667" y="84" font-size="9" fill="#334155">външен диск</text><rect x="149.33333333333334" y="3" width="141.33333333333334" height="92" rx="12" fill="#a5f3fc" stroke="#3a5a8c"/><text x="220" y="39" font-size="26">☁️</text><text x="220" y="58" font-weight="bold" font-size="11.0">Облак</text><text x="220" y="73" font-size="9" fill="#334155">Drive, Dropbox,</text><text x="220" y="84" font-size="9" fill="#334155">OneDrive</text><rect x="298.6666666666667" y="3" width="141.33333333333334" height="92" rx="12" fill="#d1fae5" stroke="#3a5a8c"/><text x="369.33333333333337" y="39" font-size="26">⏱️</text><text x="369.33333333333337" y="58" font-weight="bold" font-size="11.0">Автоматично</text><text x="369.33333333333337" y="73" font-size="9" fill="#334155">копие по график</text><text x="369.33333333333337" y="84" font-size="9" fill="#334155">със специален софтуер</text></svg></div>
+ <p>Архивирането е копиране и съхраняване на данни на друго място, откъдето могат да бъдат възстановени.</p>
+ <ul class="tg"><li><code>Външен носител</code><span>флаш памет, външен твърд диск</span></li>
+ <li><code>Облак</code><span>Google Drive, Dropbox, OneDrive</span></li>
+ <li><code>Автоматично архивиране</code><span>специален софтуер, който прави копие по график</span></li></ul><p><b>Задача:</b> В калкулатора отдясно сравни необходимото място за трите стратегии. Коя би избрал за училищен сървър и защо?</p>
+<h3>🧮 Пробвай сам – променяй числата и стойностите</h3><div class="lab one"><div class="pane"><small>Промени числата или избери стойности и виж резултата</small><iframe id="pv" sandbox="allow-scripts allow-modals" title="Упражнение" srcdoc="<meta charset=&quot;UTF-8&quot;><body style=&quot;font-family:Arial;margin:10px&quot;><style>body{font:13px Arial}input{width:70px}table{border-collapse:collapse;margin-top:8px;width:100%}td,th{border:1px solid #cbd5e1;padding:4px 8px;text-align:center}p{margin:4px 0}</style>
+<p>Данни: <input id=&quot;s&quot; type=&quot;number&quot; value=&quot;100&quot;> GB &amp;nbsp; Дневна промяна: <input id=&quot;c&quot; type=&quot;number&quot; value=&quot;5&quot;> % &amp;nbsp; Дни: <input id=&quot;d&quot; type=&quot;number&quot; value=&quot;7&quot;></p>
+<table id=&quot;t&quot;></table>
+<p style=&quot;color:#64748b;font-size:12px&quot;>Опростен модел: промените се натрупват равномерно и не се припокриват.</p>
+<script>
+function g(i){ return +document.getElementById(i).value||0; }
+function calc(){
+  const S=g('s'), c=g('c')/100, D=Math.max(1,g('d'));
+  const ch=S*c;
+  const full=S*D;
+  let diff=S; for(let k=1;k<D;k++) diff+=Math.min(S,ch*k);
+  const inc=S+(D-1)*ch;
+  const r=x=>Math.round(x*10)/10;
+  document.getElementById('t').innerHTML='<tr><th>Стратегия</th><th>Нужно място (GB)</th><th>При възстановяване</th></tr>'
+   +'<tr><td>Пълно всеки ден</td><td>'+r(full)+'</td><td>последното копие</td></tr>'
+   +'<tr><td>Диференциално</td><td>'+r(diff)+'</td><td>пълното + последното диференциално</td></tr>'
+   +'<tr><td>Инкрементално</td><td>'+r(inc)+'</td><td>пълното + всички инкрементални ('+(D-1)+')</td></tr>';
+}
+document.body.addEventListener('input',calc);
+calc();
+</script>"></iframe></div></div><div class="grip" title="Дръпни за височина">⋯⋯ дръпни нагоре/надолу, за да промениш височината ⋯⋯</div>
+<h3>📝 Задача за изпълнение</h3><div class="task"><p class="tt">Направи план за сигурност и архивиране на домашен компютър и тествай възстановяване.</p><p class="tw">Изпълни в: <b>Word и File Explorer</b></p><ol><li>Направи таблица с поне 8 мерки за сигурност (технически, организационни и физически) и отбележи кои вече имаш.</li><li>Определи кои данни са най-важни, колко често ще ги архивираш и колко данни можеш да си позволиш да загубиш.</li><li>Избери стратегия (пълно, диференциално или инкрементално) и кажи къде ще пазиш копията.</li><li>Направи реален тест: копирай една папка на друго място, изтрий файл от оригинала и го върни от копието. Запиши колко време ти трябваше.</li></ol><p class="tb">⭐ <b>Бонус:</b> Състави парола-фраза от 4 думи и обясни защо е по-силна от кратка парола с цифри.</p><p class="tf">📁 Запази като: <code>plan-arhiv.docx</code></p></div>
+<h3>📝 Кратък тест</h3><div id="quiz"></div><div class="score" id="sc"></div>
+<div class="pager"><a href="urok-16-upravlenie-na-sistemi.html">← Назад</a><a href="urok-18-intelektualna-sobstvenost.html">Напред →</a></div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+
+<script>const CUR=16,QUIZ=[{"q":"Какво означава правилото 3-2-1?","o":["3 копия, на 2 носителя, 1 на друго място","3 пароли, 2 антивируса, 1 защитна стена","3 диска, 2 мрежи, 1 принтер"],"a":0,"w":"Така данните оцеляват при повреда, кражба или пожар."},{"q":"Кое копие изисква най-малко място, но най-много части при възстановяване?","o":["Инкременталното","Пълното","Нито едно"],"a":0,"w":"Нужни са пълното копие и всички инкрементални."},{"q":"Кое е най-важно за надеждността на архива?","o":["Редовен тест за възстановяване","Красиво име на файла","Голям размер"],"a":0,"w":"Само проверено копие е сигурно."},{"q":"Какво прави криптирането?","o":["Прави данните нечетими без ключ","Увеличава паметта","Ускорява интернета"],"a":0,"w":"Защитава данните при кражба на носителя или при пренос."},{"q":"За какво служи защитната стена (Firewall)?","o":["Филтрира входящия и изходящия трафик","Прави данните нечетими","Лекува всички вируси"],"a":0,"w":"Шифроването прави данните нечетими, а антивирусът премахва зловредния софтуер."},{"q":"Кое е метод за архивиране?","o":["Облак (например Google Drive, Dropbox, OneDrive)","Изтриване на оригинала","Преименуване на файла"],"a":0,"w":"Облакът, външните носители и автоматичният бекъп са методи за архивиране."}];</script>
+<script src="ikt.js?v=20261212t"></script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

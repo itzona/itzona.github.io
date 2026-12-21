@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Урок 1: Растерна графика, цветове и формати – Мултимедия, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/multimedia.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;700&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ясен учебник за 11 клас – обяснява с опити, не с дефиниции
+   IDEA: лупа над пикселите – всяка тема се „увеличава“ на живо
+   PICTURE: интерактивно увеличение на снимка до отделни пиксели срещу векторен кръг
+   COLOUR and TYPE: бял лист, графитено мастило, тъмен панел #2b2b2e, охра за акцент (като урок 2); Manrope + PT Mono за числа
+   LAYOUT: заглавие и лупа, лепкав ред с темите, всяка тема: обяснение вляво, опит вдясно */
+:root{color-scheme:light; /* винаги светла тема, както в другите уроци */ --bg:light-dark(#fbfaf7,#141416);--card:light-dark(#fff,#1e1e21);--ink:light-dark(#1c1d21,#ecebe6);--mute:light-dark(#5b5d66,#a6a7ad);--line:light-dark(#e3e1da,#333338);--acc:light-dark(#e8690c,#f08a3c);--scr:#2b2b2e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .45em;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(32px,5.5vw,50px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:20px;margin-top:1.3em}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1140px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.lead{color:var(--mute);max-width:56ch}
+.num{font:700 14px "PT Mono",monospace;color:var(--acc)}
+.lessons{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.lessons a,.lessons span{font-weight:700;font-size:14px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);color:var(--ink);text-decoration:none}.lessons span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scr{background:var(--scr);border-radius:12px;padding:12px;color:#ddd;box-shadow:0 18px 40px -20px rgba(0,0,0,.5)}
+.scr canvas,.scr img{width:100%;display:block;border-radius:6px;background:#000}
+.scr b{color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-block:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1140px;margin:0 auto;padding:6px max(5vw,16px);overflow-x:auto}
+nav .scroll>a:first-child{margin-left:auto}nav .scroll>a:last-child{margin-right:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:8px}nav a:hover{background:var(--line)}
+.ex{border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.why{border-left:4px solid var(--acc);padding:10px 16px;background:var(--card);border-radius:0 10px 10px 0;margin:14px 0}
+.term{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}.term b{color:var(--acc)}
+.sticky{position:sticky;top:70px}
+.ctl{display:grid;gap:8px;margin-top:10px;font-size:14px}.ctl label{display:grid;grid-template-columns:7.5em 1fr 4.5em;gap:8px;align-items:center}
+.ctl output,.mono{font-family:"PT Mono",monospace}.ctl output{text-align:right}
+input[type=range]{accent-color:var(--acc);min-height:32px}
+input[type=number],select{font:16px Manrope,sans-serif;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.duo p{margin:4px 0 0;font-size:13px;color:#aaa;text-align:center}
+.swatch{height:90px;border-radius:8px;margin-top:10px;display:grid;place-items:center;font:700 20px "PT Mono",monospace}
+.big{font:800 clamp(26px,4vw,34px) Manrope,sans-serif;color:#fff}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:10px}.calc label{font-size:14px;color:#ccc}
+.res{margin-top:12px;display:grid;gap:4px;font-size:15px}.res span{font-family:"PT Mono",monospace;color:#fff}
+.diag{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.diag svg{width:100%;border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--line)}td:first-child{font-weight:800;white-space:nowrap}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0;color:var(--mute)}
+ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
+kbd{font:14px "PT Mono",monospace;background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.next{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;text-decoration:none}
+.small{font-size:14px;color:var(--mute)}
+footer{color:var(--mute);font-size:14px}
+.how{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}.how>b:first-child{color:var(--acc)}
+.how ol{margin:6px 0 0;padding-left:22px}.how li{margin:6px 0}.how .eq,.steps2 .eq{font-family:"PT Mono",monospace;background:var(--bg);border-radius:5px;padding:1px 6px}
+.how p{margin:6px 0}.steps2{margin-top:10px;display:grid;gap:4px;font-size:14px;color:#ccc}.steps2 .eq{background:#1c1c1f;color:#fff}
+@media(max-width:820px){header .wrap,.cols{grid-template-columns:1fr}.sticky{position:static}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}.stack td:empty{display:none}}
+
+/* Плаващи думи на фона, свързани с темата на урока */
+body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:-1;will-change:transform}
+body::before{inset:-320px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Ctext x='14' y='38' font-size='16' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%25238a8d99' fill-opacity='0.13' transform='rotate%28-6 14 38%29'%3Epx%3C/text%3E%3Ctext x='140' y='30' font-size='15' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%2523b07a4a' fill-opacity='0.13' transform='rotate%285 140 30%29'%3ERGB%3C/text%3E%3Ctext x='226' y='44' font-size='17' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%25238a8d99' fill-opacity='0.13' transform='rotate%28-4 226 44%29'%3ECMYK%3C/text%3E%3Ctext x='20' y='104' font-size='17' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%2523b07a4a' fill-opacity='0.13' transform='rotate%286 20 104%29'%3Edpi%3C/text%3E%3Ctext x='128' y='98' font-size='17' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%25238a8d99' fill-opacity='0.13' transform='rotate%284 128 98%29'%3EPNG%3C/text%3E%3Ctext x='214' y='106' font-size='16' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%2523b07a4a' fill-opacity='0.13' transform='rotate%28-5 214 106%29'%3E%23FF8000%3C/text%3E%3Ctext x='24' y='170' font-size='16' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%25238a8d99' fill-opacity='0.13' transform='rotate%286 24 170%29'%3EJPG%3C/text%3E%3Ctext x='122' y='164' font-size='22' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%2523b07a4a' fill-opacity='0.13' transform='rotate%28-8 122 164%29'%3ESVG%3C/text%3E%3Ctext x='226' y='172' font-size='15' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%25238a8d99' fill-opacity='0.13' transform='rotate%284 226 172%29'%3Eppi%3C/text%3E%3Ctext x='16' y='236' font-size='16' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%2523b07a4a' fill-opacity='0.13' transform='rotate%28-4 16 236%29'%3EHSV%3C/text%3E%3Ctext x='118' y='232' font-size='16' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%25238a8d99' fill-opacity='0.13' transform='rotate%285 118 232%29'%3E24 bit%3C/text%3E%3Ctext x='226' y='238' font-size='16' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%2523b07a4a' fill-opacity='0.13' transform='rotate%28-6 226 238%29'%3EMP%3C/text%3E%3Ctext x='22' y='298' font-size='17' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%25238a8d99' fill-opacity='0.13' transform='rotate%285 22 298%29'%3EGIF%3C/text%3E%3Ctext x='140' y='292' font-size='16' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%2523b07a4a' fill-opacity='0.13' transform='rotate%28-5 140 292%29'%3Ealpha%3C/text%3E%3Ctext x='222' y='300' font-size='16' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%25238a8d99' fill-opacity='0.13' transform='rotate%284 222 300%29'%3EWebP%3C/text%3E%3C/svg%3E");animation:bgA 90s linear infinite}
+body::after{inset:-560px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560'%3E%3Ctext x='40' y='110' font-size='44' font-family='Arial%2CHelvetica%2Csans-serif' font-weight='800' fill='%25238a8d99' fill-opacity='0.07' transform='rotate%28-8 40 110%29'%3E%D0%9F%D0%B8%D0%BA%D1%81%D0%B5%D0%BB%3C/text%3E%3Ctext x='270' y='70' font-size='40' font-family='Arial%2CHelvetica%2Csans-serif' font-weight='800' fill='%2523b07a4a' fill-opacity='0.07' transform='rotate%285 270 70%29'%3ERGB%3C/text%3E%3Ctext x='400' y='240' font-size='44' font-family='Arial%2CHelvetica%2Csans-serif' font-weight='800' fill='%25238a8d99' fill-opacity='0.07' transform='rotate%28-6 400 240%29'%3E%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80%3C/text%3E%3Ctext x='30' y='330' font-size='40' font-family='Arial%2CHelvetica%2Csans-serif' font-weight='800' fill='%2523b07a4a' fill-opacity='0.07' transform='rotate%28-4 30 330%29'%3E%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%3C/text%3E%3Ctext x='300' y='420' font-size='34' font-family='Arial%2CHelvetica%2Csans-serif' font-weight='800' fill='%25238a8d99' fill-opacity='0.07' transform='rotate%287 300 420%29'%3E%D0%A4%D0%BE%D1%80%D0%BC%D0%B0%D1%82%3C/text%3E%3Ctext x='170' y='520' font-size='34' font-family='Arial%2CHelvetica%2Csans-serif' font-weight='800' fill='%2523b07a4a' fill-opacity='0.07' transform='rotate%283 170 520%29'%3ECMYK%3C/text%3E%3Ctext x='420' y='525' font-size='34' font-family='Arial%2CHelvetica%2Csans-serif' font-weight='800' fill='%25238a8d99' fill-opacity='0.07' transform='rotate%28-5 420 525%29'%3E%D0%A4%D1%80%D0%B0%D0%BA%D1%82%D0%B0%D0%BB%3C/text%3E%3Ctext x='150' y='400' font-size='28' font-family='Arial%2CHelvetica%2Csans-serif' font-weight='800' fill='%2523b07a4a' fill-opacity='0.07' transform='rotate%284 150 400%29'%3Edpi%3C/text%3E%3C/svg%3E");animation:bgB 150s linear infinite}
+@keyframes bgA{to{transform:translate3d(320px,320px,0)}}
+@keyframes bgB{to{transform:translate3d(-560px,560px,0)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+
+/* Текстът стои върху плътен фон, а плаващите думи се виждат само по краищата */
+header.band>.wrap,main>.band>.wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,34px);box-shadow:0 10px 30px -22px rgba(0,0,0,.35)}
+main>.band{border-top:0}
+main>.band+.band{padding-top:0}
+.note-band{background:var(--card);border-radius:12px;max-width:1140px;margin:0 auto 0;padding:12px 16px!important}
+@media(max-width:600px){header.band>.wrap,main>.band>.wrap{padding:14px;border-radius:12px}}
+.tr{color:var(--mute);font-size:.92em}
+.fmt-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin:14px 0 20px}
+.fmt-icons figure{margin:0;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px 8px}
+.fmt-icons svg{width:58px;height:72px;display:block;margin:0 auto 6px}.fmt-icons figcaption{font-size:13px;line-height:1.3;color:var(--mute)}.fmt-icons figcaption b{display:block;color:var(--ink);font-size:14px}
+.vis-cap{font-size:13px;color:#aaa;margin:4px 0 0}.vis h4{margin:14px 0 4px;font-size:15px;color:#fff}
+.bars{display:grid;gap:6px;margin-top:10px;font-size:13px}.bars div{display:grid;grid-template-columns:6.5em 1fr 5.5em;gap:8px;align-items:center}.bars i{display:block;height:14px;border-radius:4px;background:#e59a52}.bars span{font-family:"PT Mono",monospace;color:#fff;text-align:right}
+@media(max-width:600px){kbd{white-space:normal;overflow-wrap:anywhere}}
+
+/* Тест с избор */
+.qz{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--bg)}
+.qz h3{margin:0 0 8px;font-size:17px;line-height:1.35}.qz h3 span{color:var(--acc);font-family:"PT Mono",monospace;margin-right:6px}
+.qz button{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px/1.4 Manrope,sans-serif;cursor:pointer}
+.qz button:hover:not(:disabled){border-color:var(--acc)}.qz button:disabled{cursor:default}
+.qz button.ok{background:#1f7a3f;border-color:#1f7a3f;color:#fff}.qz button.bad{background:#b3261e;border-color:#b3261e;color:#fff}
+.qz .fb{margin-top:8px;padding:10px 12px;border-radius:8px;font-size:15px}.qz .fb.ok{background:rgba(46,160,90,.14)}.qz .fb.bad{background:rgba(200,50,40,.12)}
+.qz-score{margin-top:16px;padding:14px 16px;border-radius:12px;border:2px solid var(--acc);font-weight:700;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.qz-score button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--acc);color:#fff;font:700 15px Manrope,sans-serif;cursor:pointer}
+/* Общ футър на сайта – същият като в style.css */
+footer.site-footer{position:relative;z-index:1;clear:both;display:block;margin:64px 0 0;padding:36px 20px 26px;
+  background:#1a1d3a;color:#c4c7dc;text-align:left;border:0;
+  font:400 15px/1.5 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.005em}
+footer.site-footer *{box-sizing:border-box}
+footer.site-footer .sf-inner{max-width:1360px;margin:0 auto}
+footer.site-footer .sf-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;
+  padding:0 0 30px;border-bottom:1px solid rgba(255,255,255,.12)}
+footer.site-footer .sf-brand{display:flex;align-items:center;gap:14px;min-width:0}
+footer.site-footer .sf-logo{flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(135deg,#6d5df6,#a855f7);color:#fff;font:700 15px/1 'JetBrains Mono',Consolas,monospace;letter-spacing:-.04em}
+footer.site-footer .sf-brand-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+footer.site-footer .sf-name{display:block;margin:0;color:#fff;font-weight:700;font-size:19px;line-height:1.2}
+footer.site-footer .sf-tagline{display:block;margin:0;color:#c4c7dc;font-size:15px;line-height:1.4}
+footer.site-footer .sf-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;margin:0;padding:0;list-style:none}
+footer.site-footer .sf-links li{margin:0;padding:0;list-style:none}
+footer.site-footer .sf-links li::before,footer.site-footer .sf-links li::marker{content:none}
+footer.site-footer .sf-links a,
+footer.site-footer .sf-links a:visited{display:inline;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;
+  color:#fff;text-decoration:none;font-weight:500;font-size:16px;line-height:1.5;white-space:nowrap}
+footer.site-footer .sf-links a:hover,
+footer.site-footer .sf-links a:focus-visible{background:none;color:#fff;text-decoration:underline;text-underline-offset:4px;outline:none}
+footer.site-footer .sf-copy{margin:0;padding-top:26px;text-align:center;color:#a9adc6;font-size:14.5px}
+@media (max-width:640px){
+  footer.site-footer .sf-top{flex-direction:column;align-items:flex-start}
+  footer.site-footer .sf-links{gap:8px 20px}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<script src="../../site-top.js?v=20261218c"></script>
+<header class="band"><div class="wrap">
+ <div>
+  <p class="num">Мултимедия · 11 клас</p>
+  <h1>Растерна графика, цветове и формати</h1>
+  <p class="lead">Всяка снимка на екрана е мозайка от малки цветни квадратчета. Тук ще видите как са устроени: колко са, как се смесват цветовете им и защо един и същ кадър може да е 6 MB или 200 KB. Всеки опит е на живо.</p>
+ </div>
+ <div class="scr"><canvas id="zoomC" width="640" height="400" aria-label="Увеличение на снимка до пиксели"></canvas>
+  <div class="ctl"><label>Увеличение <input type="range" id="zoomR" min="1" max="40" value="1"><output id="zoomO">1×</output></label></div>
+  <p class="small" style="color:#aaa;margin:4px 0 0">Увеличете слънцето. Някъде след 8× започват да се виждат отделните пиксели.</p></div>
+</div></header>
+
+<nav><div class="scroll"><a href="#t1">Пиксели</a><a href="#t2">Растер или вектор</a><a href="#t3">Разделителна способност</a><a href="#t4">RGB и CMYK</a><a href="#t5">Битова дълбочина</a><a href="#t6">Размер и компресия</a><a href="#t7">Формати</a><a href="#t9">Корекции</a><a href="#t8">Практика</a><a href="#quiz">Тест</a><a href="#test">Провери се</a></div></nav>
+
+<main>
+<section class="band ex" id="t1"><div class="wrap cols">
+ <div><p class="num">Тема 1</p><h2>Пикселът: най-малката част от изображението</h2>
+  <p><b>Растерното изображение</b> (raster image) е таблица (растер) от пиксели. Всеки пиксел е квадратче с <i>един-единствен</i> цвят. Компютърът помни за всеки пиксел само числа – колко червено, зелено и синьо има в него.</p>
+  <div class="term"><b>Пиксел</b> (picture element) – най-малкият елемент на растерното изображение.<br><b>Размер в пиксели</b> (pixel dimensions) – ширина × височина, например 1920 × 1080.<br><b>Мегапиксел</b> (megapixel, MP) – един милион пиксела: 4000 × 3000 = 12 MP.</div>
+  <div class="how"><b>Как се смятат мегапикселите?</b>
+   <ol><li>Пикселите са подредени в редове и колони като клетки в таблица. Умножете колко са в един ред (ширината) по броя на редовете (височината): <span class="eq">4000 × 3000 = 12 000 000</span> пиксела.</li>
+   <li>„Мега“ значи милион. Разделете на 1 000 000: <span class="eq">12 000 000 ÷ 1 000 000 = 12 MP</span>.</li></ol>
+   <p>Пример: екран Full HD е 1920 × 1080 = 2 073 600 пиксела, или около 2 MP.</p></div>
+  <div class="why"><b>Защо е важно?</b> Броят на пикселите е фиксиран. Когато увеличавате изображението, GIMP не измисля нови детайли, а само „разтяга“ съществуващите пиксели. Затова увеличената растерна снимка изглежда размазана или на квадратчета.</div>
+ </div>
+ <div class="sticky scr"><b>Една снимка – три размера</b><div class="duo"><div><canvas id="res1" width="300" height="190"></canvas><p>480 × 300 px</p></div><div><canvas id="res2" width="300" height="190"></canvas><p>60 × 38 px, разтегната</p></div></div>
+  <p class="small" style="color:#aaa">Двете картинки са показани с еднакъв размер на екрана, но дясната има 64 пъти по-малко пиксели.</p></div>
+</div></section>
+
+<section class="band ex" id="t2"><div class="wrap">
+<div class="cols">
+ <div><p class="num">Тема 2</p><h2>Растерна или векторна графика</h2>
+  <p><b>Векторната графика</b> (vector graphics) не помни пиксели. Тя пази <i>описание</i> на фигурите: „кръг с център (50; 50), радиус 40, оранжев“. При всяко показване компютърът рисува фигурата наново, затова тя е остра при всяко увеличение.</p>
+  <table class="stack"><thead><tr><th></th><th>Растерна</th><th>Векторна</th></tr></thead><tbody>
+   <tr><td>Пази</td><td>цвета на всеки пиксел</td><td>формули на фигури</td></tr>
+   <tr><td>При увеличение</td><td>губи качество</td><td>остава остра</td></tr>
+   <tr><td>Подходяща за</td><td>снимки, плавни преходи</td><td>лога, икони, схеми, шрифтове</td></tr>
+   <tr><td>Размер на файла</td><td>расте с броя на пикселите, често е голям</td><td>обикновено е малък</td></tr>
+   <tr><td>Слабост</td><td>при уголемяване се вижда „на квадратчета“</td><td>не може да предаде истинска снимка с хиляди плавни нюанси</td></tr>
+   <tr><td>Програми</td><td>GIMP, Photoshop, Krita, Paint.NET, Photopea (в браузъра)</td><td>Inkscape, Illustrator, CorelDRAW, AutoCAD (за чертежи)</td></tr>
+   <tr><td>Формати</td><td>JPG, PNG, GIF, WebP, TIFF, BMP</td><td>SVG, AI, EPS, PDF, WMF</td></tr>
+  </tbody></table>
+  </div>
+ <div class="sticky scr"><b>Еднакво увеличение – различен резултат</b><div class="duo"><div><canvas id="vecR" width="300" height="300"></canvas><p>растерен кръг</p></div><div><svg id="vecS" viewBox="0 0 100 100" style="width:100%;background:#fff;border-radius:6px;display:block"><circle cx="50" cy="50" r="40" fill="#e59a52"/></svg><p>векторен кръг</p></div></div>
+  <div class="ctl"><label>Увеличение <input type="range" id="vecZ" min="1" max="16" value="1"><output id="vecO">1×</output></label></div></div>
+</div>
+<div class="cols" style="margin-top:30px">
+ <div>
+  <h3 style="margin-top:0">Къде срещаме растер и вектор</h3>
+  <table class="stack"><thead><tr><th>Пример</th><th>Вид</th><th>Защо</th></tr></thead><tbody>
+   <tr><td>Снимка от телефона</td><td>растер (JPG)</td><td>милиони цветове и плавни преходи</td></tr>
+   <tr><td>Екранна снимка</td><td>растер (PNG)</td><td>записва точно пикселите на екрана</td></tr>
+   <tr><td>Лого на училището</td><td>вектор (SVG)</td><td>трябва да е остро и на значка, и на банер</td></tr>
+   <tr><td>Буквите на шрифта</td><td>вектор</td><td>текстът се чете ясно при всякакъв размер</td></tr>
+   <tr><td>Икони в приложение</td><td>вектор или PNG</td><td>SVG се нагажда към всеки екран</td></tr>
+   <tr><td>План на сграда</td><td>вектор</td><td>нужни са точни линии и размери</td></tr>
+  </tbody></table>
+  <div class="why"><b>Може ли растер да стане вектор?</b> Да, чрез <i>трасиране</i> (tracing): програмата обхожда контурите и ги превръща във фигури. В Inkscape: <kbd>Path → Trace Bitmap</kbd> <span class="tr">(Контур → Векторизиране на растерно изображение)</span>. Получава се добре само при прости картинки – лога, силуети, рисунки с малко цветове. От снимка става „плакат“ от петна.</div>
+ </div>
+ <div class="sticky scr"><b>Една и съща гледка – растер и вектор</b><div class="duo"><div><canvas id="photoR" width="480" height="300"></canvas><p>растер: плавни нюанси, текстура и зърно – като истинска снимка</p></div><div><svg id="photoV" viewBox="0 0 480 300" style="width:100%;display:block;border-radius:6px"></svg><p>вектор: няколко еднотонни фигури, без плавни преходи</p></div></div>
+  <div class="btns" style="margin-top:8px"><button id="pzB" aria-pressed="false" style="min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #555;background:#3a3a3e;color:#eee;font:600 15px Manrope,sans-serif;cursor:pointer">Увеличи 4× около слънцето</button></div>
+  <p class="small" style="color:#aaa;margin:6px 0 0">Растерната картина пази милиони различни пиксели и затова изглежда истинска. При увеличение се виждат квадратчета. Векторната е описана с 8 фигури – файлът е малък и остър, но гледката прилича на рисунка, а не на снимка.</p></div>
+</div>
+<div class="cols" style="margin-top:30px">
+ <div>
+  <h3 style="margin-top:0">Трети вид: фрактална графика</h3>
+  <p><b>Фракталната графика</b> (fractal graphics) не пази нито пиксели, нито готови фигури, а <i>правило</i>, което се повтаря отново и отново. Всяко малко парче прилича на цялото – това се нарича <b>самоподобие</b> (self-similarity). Помислете за клон на дърво: от него излизат по-малки клончета, които изглеждат като малки клони, а от тях още по-малки.</p>
+  <p>Като векторната, и фракталната картина се пресмята наново при увеличение, затова при приближаване се появяват все нови детайли. Използва се за природни пейзажи (планини, облаци, дървета) в игри и филми, за ефекти и абстрактно изкуство. Най-известни са фракталите на Манделброт и Жулиа. Рисуват се със специални програми или с няколко реда код (например в Comenius Logo).</p>
+  <div class="why"><b>Фрактали в природата:</b> снежинки, кристали, папрати, карфиол, брегови линии и мълнии.</div>
+ </div>
+ <div class="sticky">
+  <div class="scr"><b>Опит: папрат от едно правило</b><canvas id="fern" width="300" height="300" style="margin-top:10px;max-width:300px;margin-inline:auto"></canvas>
+   <div class="ctl"><label>Повторения <input type="range" id="fernR" min="1" max="60" value="30"><output id="fernO"></output></label></div>
+   <p class="small" style="color:#aaa;margin:4px 0 0">Всяка точка се получава от предишната с едни и същи четири формули. Колкото повече повторения, толкова по-ясно се вижда листото. Всяко листенце е малко копие на цялата папрат.</p></div>
+ </div>
+</div>
+</div></section>
+
+<section class="band ex" id="t3"><div class="wrap cols">
+ <div><p class="num">Тема 3</p><h2>Разделителна способност (resolution): px, ppi и dpi</h2>
+  <p>Пикселите нямат определен физически размер. Колко голяма ще излезе снимката, зависи от това колко пиксела се събират в един инч (2,54 см).</p>
+  <div class="term"><b>ppi</b> (pixels per inch) – пиксели на инч, за екрани и файлове.<br><b>dpi</b> (dots per inch) – точки мастило на инч, за принтери. В практиката двата термина често се използват като синоними.</div>
+  <div class="why"><b>Правило:</b> за екран е важен само размерът в пиксели. За качествен печат са нужни около <b>300 dpi</b>. Формулата е: <span class="mono">размер в см = пиксели ÷ dpi × 2,54</span>.</div>
+  <h3>Какво значи тази формула?</h3>
+  <p><b>Инч</b> (inch) е мярка за дължина, която се използва в САЩ и Великобритания. Един инч е точно <b>2,54 см</b>, приблизително колкото ширината на палеца. Принтерите и програмите броят точките „на инч“, затова първо смятаме в инчове и чак накрая превръщаме в сантиметри.</p>
+  <div class="how"><b>Пример: снимка, широка 3000 px, отпечатана с 300 dpi</b>
+   <ol><li><b>Колко инча?</b> 300 dpi значи, че в един инч се събират 300 пиксела. Колко пъти по 300 има в 3000? <span class="eq">3000 ÷ 300 = 10 инча</span>.<br>Същото е като 3000 бонбона, подредени по 300 в кутия: стават 10 кутии.</li>
+   <li><b>Колко сантиметра?</b> Всеки инч е 2,54 см, значи 10 инча са <span class="eq">10 × 2,54 = 25,4 см</span>.</li></ol>
+   <p>Ако същата снимка се отпечата с 72 dpi: <span class="eq">3000 ÷ 72 ≈ 41,7 инча × 2,54 ≈ 106 см</span>. Ще излезе четири пъти по-широка, но размазана, защото всеки пиксел става голямо петно.</p></div>
+  <div class="how"><b>Колко голям е един пиксел на хартия?</b>
+   <p>Един инч (25,4 мм) се разделя на броя на точките: при 300 dpi пикселът е <span class="eq">25,4 ÷ 300 ≈ 0,08 мм</span> и окото не го забелязва. При 72 dpi е <span class="eq">25,4 ÷ 72 ≈ 0,35 мм</span> и квадратчетата вече се виждат.</p></div>
+  <div class="how"><b>Обратната задача: колко пиксела ми трябват?</b>
+   <p>Искате снимка 10 × 15 см с 300 dpi. Първо превърнете сантиметрите в инчове (делите на 2,54), после умножете по dpi:</p>
+   <ol><li>Ширина: <span class="eq">10 ÷ 2,54 ≈ 3,94 инча × 300 ≈ 1181 px</span></li>
+   <li>Височина: <span class="eq">15 ÷ 2,54 ≈ 5,91 инча × 300 ≈ 1772 px</span></li></ol>
+   <p>Значи ви трябва снимка поне 1181 × 1772 пиксела, около 2 MP.</p></div>
+  <p>В GIMP: <kbd>Image → Print Size</kbd> <span class="tr">(Изображение → Размер при печат)</span> променя dpi, без да пипа пикселите. <kbd>Image → Scale Image</kbd> <span class="tr">(Изображение → Мащабиране на изображението)</span> променя броя на пикселите.</p>
+ </div>
+ <div class="scr"><b>Калкулатор за печат</b>
+  <div class="calc"><label>Ширина, px<input type="number" id="pw" value="4000" min="1"></label><label>Височина, px<input type="number" id="ph" value="3000" min="1"></label><label>dpi<select id="pd"><option>72</option><option>150</option><option selected>300</option><option>600</option></select></label></div>
+  <div class="steps2" id="rSteps"></div><div class="res"><div>Мегапиксели: <span id="rMP"></span></div><div>Размер при печат: <span id="rCM"></span></div><div class="big" id="rVerdict"></div></div>
+  <div class="vis"><h4>На екрана: важни са само пикселите</h4><canvas id="visScr" width="480" height="230"></canvas><p class="vis-cap">Правоъгълниците са екраните в мащаб. Оранжевият е вашето изображение. Ако е по-голямо от екрана, екранът показва умалено копие.</p>
+  <h4>На хартия: важен е и dpi</h4><canvas id="visPap" width="480" height="230"></canvas><p class="vis-cap">Листовете са в истински пропорции. Променете dpi и вижте как се променя размерът на отпечатъка.</p></div></div>
+</div></section>
+
+<section class="band ex" id="t4"><div class="wrap cols">
+ <div><p class="num">Тема 4</p><h2>Цветови модели: RGB и CMYK</h2>
+  <p><b>RGB</b> е модел за екрани. Екранът свети с три цвята – червено (Red), зелено (Green) и синьо (Blue). Всеки канал има стойност от 0 до 255. Когато светлините се събират, се получава по-светъл цвят: червено + зелено = жълто, а трите на максимум дават бяло. Затова моделът се нарича <i>адитивен</i> (събирателен).</p>
+  <p><b>CMYK</b> е модел за печат: Cyan (синьозелено), Magenta (пурпурно), Yellow (жълто) и Key (черно). Мастилото поглъща светлина, затова при смесване цветът става по-тъмен. Моделът се нарича <i>субтрактивен</i> (изваждащ).</p>
+  <div class="term"><b>HEX код</b> (шестнайсетичен код) – RGB стойностите, записани в шестнайсетична бройна система: #FF8000 = R 255, G 128, B 0. Използва се в уеб дизайна и в GIMP.<br><span class="small">Как се чете: кодът се разделя на три двойки – FF (червено), 80 (зелено), 00 (синьо). В шестнайсетичната система има 16 цифри: 0–9 и A=10, B=11, C=12, D=13, E=14, F=15. Първата цифра от двойката се умножава по 16 и се добавя втората: FF = 15 × 16 + 15 = 255; 80 = 8 × 16 + 0 = 128; 00 = 0.</span></div>
+  <p><b>HSV</b> (наричан още <b>HSB</b>) е трети начин да се опише цвят. Той е най-близо до това как хората мислят за цветовете: първо казваме „оранжево“, после „по-бледо“ или „по-тъмно“.</p>
+  <div class="term"><b>H – тон</b> (Hue): самият цвят, като градуси по кръг от 0° до 360°. 0° е червено, 120° – зелено, 240° – синьо, а 360° пак е червено.<br><b>S – наситеност</b> (Saturation): от 0% (сиво, без цвят) до 100% (най-чистият цвят). Отива от центъра към ръба на кръга.<br><b>V – яркост</b> (Value или Brightness): от 0% (черно) до 100% (най-светло). Отива от върха на конуса нагоре.</div>
+  <p>HSV не описва нов вид цветове – това са същите RGB цветове, само подредени по друг начин. Удобен е, когато променяте цвят „на око“: в GIMP прозорецът за избор на цвят има полета H, S и V. Смесителят вдясно показва и HSV стойностите на цвета.</p>
+  <div class="why"><b>Защо отпечатаната снимка е по-бледа от екрана?</b> С RGB се получават по-ярки цветове, отколкото с CMYK. Наситеното неоново зелено на екрана просто не може да се отпечата с мастило.</div>
+ </div>
+ <div class="sticky scr"><b>Смесете цвят в RGB</b>
+  <div class="ctl"><label>R (червено) <input type="range" id="cR" min="0" max="255" value="255"><output id="oR"></output></label><label>G (зелено) <input type="range" id="cG" min="0" max="255" value="128"><output id="oG"></output></label><label>B (синьо) <input type="range" id="cB" min="0" max="255" value="0"><output id="oBl"></output></label></div>
+  <div class="swatch" id="sw"></div><div class="res"><div>HSV: <span id="hsvO"></span></div></div>
+  <div class="diag">
+   <svg viewBox="0 0 120 110" style="background:#000" role="img" aria-label="Адитивно смесване RGB"><g style="mix-blend-mode:screen;isolation:isolate"><circle cx="45" cy="42" r="30" fill="#f00" style="mix-blend-mode:screen"/><circle cx="75" cy="42" r="30" fill="#0f0" style="mix-blend-mode:screen"/><circle cx="60" cy="68" r="30" fill="#00f" style="mix-blend-mode:screen"/></g></svg>
+   <svg viewBox="0 0 120 110" style="background:#fff" role="img" aria-label="Субтрактивно смесване CMYK"><circle cx="45" cy="42" r="30" fill="#0ff" style="mix-blend-mode:multiply"/><circle cx="75" cy="42" r="30" fill="#f0f" style="mix-blend-mode:multiply"/><circle cx="60" cy="68" r="30" fill="#ff0" style="mix-blend-mode:multiply"/></svg>
+  </div><div class="duo" style="margin-top:0"><p>RGB – светлина (екран)</p><p>CMY(K) – мастило (печат)</p></div>
+  <canvas id="hsvC" width="360" height="300" style="margin-top:12px;background:#fff" role="img" aria-label="Конус на модела HSV: тонът е по кръга, наситеността е от центъра към ръба, яркостта е от върха нагоре"></canvas>
+  <div class="duo" style="margin-top:0;grid-template-columns:1fr"><p>HSV – тон (по кръга), наситеност (към ръба), яркост (нагоре)</p></div></div>
+</div></section>
+
+<section class="band ex" id="t5"><div class="wrap cols">
+ <div><p class="num">Тема 5</p><h2>Битова дълбочина (bit depth): колко цвята има</h2>
+  <p>Битовата дълбочина показва с колко бита се записва цветът на един пиксел. Повече битове значи повече възможни цветове.</p>
+  <div class="how"><b>Защо 8 бита дават 256 цвята?</b>
+   <p>Един бит е като ключ за лампа: има само две положения, 0 или 1. С всеки нов бит възможностите се удвояват:</p>
+   <ol><li>1 бит: 0, 1 → <span class="eq">2</span> възможности</li>
+   <li>2 бита: 00, 01, 10, 11 → <span class="eq">2 × 2 = 4</span></li>
+   <li>3 бита → <span class="eq">2 × 2 × 2 = 8</span> … 8 бита → <span class="eq">2 × 2 × … × 2 (8 пъти) = 256</span></li></ol>
+   <p>Затова един канал има стойности от 0 до 255, т.е. 256 стъпки. При 24 бита всеки от трите канала R, G и B има по 256 стъпки, а цветовете са <span class="eq">256 × 256 × 256 = 16 777 216</span>.</p></div>
+  <table><thead><tr><th>Битове на пиксел</th><th>Цветове</th><th>Пример</th></tr></thead><tbody>
+   <tr><td>1 бит</td><td>2</td><td>черно-бяло, факс</td></tr>
+   <tr><td>8 бита</td><td>256</td><td>нюанси на сивото или GIF с палитра</td></tr>
+   <tr><td>24 бита</td><td>16 777 216</td><td>обикновена снимка: 8 бита × 3 канала (R, G, B)</td></tr>
+   <tr><td>32 бита</td><td>16,7 млн. + прозрачност</td><td>PNG с алфа канал</td></tr>
+  </tbody></table>
+  <div class="scr" style="margin-top:14px"><b>Един и същ преход при различна битова дълбочина</b><canvas id="bitC" width="480" height="200" style="margin-top:10px"></canvas><p class="vis-cap">Всяка ивица е преход от черно до бяло. При 1 бит има само 2 нюанса, при 2 бита – 4, при 4 бита – 16, а при 8 бита – 256 и окото вижда плавен преход.</p></div>
+  <div class="why"><b>Какво става при малко цветове?</b> Плавните преходи (небе, залез) се превръщат в ивици. Това се нарича <i>постеризация</i> (posterization). В GIMP: <kbd>Colors → Posterize</kbd> <span class="tr">(Цветове → Постеризиране)</span> или <kbd>Image → Mode → Indexed</kbd> <span class="tr">(Изображение → Режим → Индексиран)</span> (палитра до 256 цвята).</div>
+  <div class="term"><b>Алфа канал</b> (alpha channel) – четвърти канал, който пази <i>прозрачността</i> на всеки пиксел: от 0 (напълно прозрачен) до 255 (плътен).</div>
+ </div>
+ <div class="sticky scr"><b>Намалете цветовете</b><canvas id="postC" width="480" height="300" style="margin-top:10px"></canvas>
+  <div class="ctl"><label>Нива на канал <input type="range" id="postR" min="2" max="64" value="64"><output id="postO"></output></label></div>
+  <div class="res"><div>Възможни цветове: <span id="postN"></span></div></div><p class="small" style="color:#aaa">Нивата са колко стъпки остават във всеки канал. Цветовете са нива × нива × нива, защото каналите са три. Например при 4 нива: 4 × 4 × 4 = 64 цвята.</p></div>
+</div></section>
+
+<section class="band ex" id="t6"><div class="wrap cols">
+ <div><p class="num">Тема 6</p><h2>Размер на файла и компресия (compression)</h2>
+  <p>Некомпресираният размер се смята така: <span class="mono">ширина × височина × битове ÷ 8</span> байта. Снимка 1920 × 1080 при 24 бита заема 1920 × 1080 × 3 = 6 220 800 байта, около <b>6,2 MB</b>. Затова файловете се компресират.</p>
+  <div class="how"><b>Стъпка по стъпка: снимка 1920 × 1080 с 24 бита</b>
+   <ol><li><b>Колко пиксела?</b> <span class="eq">1920 × 1080 = 2 073 600</span> пиксела.</li>
+   <li><b>Колко бита?</b> Всеки пиксел пази 24 бита: по 8 за червено, зелено и синьо. <span class="eq">2 073 600 × 24 = 49 766 400</span> бита.</li>
+   <li><b>Колко байта?</b> Компютърът брои паметта в байтове, а <b>1 байт = 8 бита</b>. Затова делим на 8: <span class="eq">49 766 400 ÷ 8 = 6 220 800</span> байта.<br>По-кратко: 24 бита ÷ 8 = 3 байта на пиксел, значи <span class="eq">2 073 600 × 3</span>.</li>
+   <li><b>Колко мегабайта?</b> 6 220 800 байта са около 6,2 милиона байта, затова казваме „около 6,2 MB“. Компютърът обаче брои 1 KB = 1024 байта и 1 MB = 1024 × 1024 = 1 048 576 байта. Затова в папката ще видите <span class="eq">6 220 800 ÷ 1 048 576 ≈ 5,9 MB</span>.</li></ol></div>
+  <div class="scr"><b>Калкулатор за размер без компресия</b>
+   <div class="calc"><label>Ширина, px<input type="number" id="fw" value="1920" min="1"></label><label>Височина, px<input type="number" id="fh" value="1080" min="1"></label><label>Битове на пиксел<select id="fb"><option>1</option><option>8</option><option selected>24</option><option>32</option></select></label></div>
+   <div class="steps2" id="fSteps"></div></div>
+  <div class="term"><ul style="margin:0;padding-left:20px">
+   <li><b>Компресия без загуба</b> (lossless) – размерът на файла намалява, но след отваряне всеки пиксел е напълно идентичен с оригинала. Принципът наподобява съкращаване на повтарящи се данни (например вместо 200 пъти „синьо“ се записва „200 × синьо“) – като опаковане на дрехи във вакуумна торба: заемат по-малко място, но всичко остава непокътнато.
+    <ul><li><i>Формати:</i> PNG, GIF, както и TIFF (при използване на компресия без загуба, макар че TIFF може да бъде и напълно некомпресиран).</li>
+    <li><i>Приложение:</i> лога, графики с текст, остри линии, изображения с прозрачност и архивиране.</li></ul></li>
+   <li style="margin-top:10px"><b>Компресия със загуба</b> (Lossy) – премахват се фини детайли, които човешкото око трудно забелязва. Файлът става много по-малък, но изгубената информация не може да се възстанови.
+    <ul><li><i>Формати:</i> JPG (JPEG), както и съвременни формати като WebP (в режим със загуба).</li>
+    <li><i>Приложение:</i> снимки в интернет, където бързото зареждане на страниците е приоритет.</li></ul></li>
+   <li style="margin-top:10px"><b>Векторни файлове</b> (SVG, AI, EPS) – не съхраняват пиксели, а математически описания на линии, криви и фигури. Затова са леки и се мащабират без загуба на качество. При нужда също могат да се компресират без загуба (например във формат SVGZ).</li>
+  </ul></div>
+  <div class="why"><b>Внимание:</b> всяко ново записване на JPG отново губи качество. Работете в XCF или PNG и изнасяйте в JPG само накрая.</div>
+  <p>Около текста и острите ръбове JPG оставя „квадратчета“ и „шум“. Това са <b>артефакти</b> (artifacts), получени от блоковете 8 × 8 пиксела, на които JPG разделя снимката.</p>
+ </div>
+ <div class="sticky scr"><b>Опит: качество на JPG</b><canvas id="jpgC" width="480" height="300" style="margin-top:10px"></canvas>
+  <div class="ctl"><label>Качество <input type="range" id="jpgR" min="1" max="100" value="80"><output id="jpgO"></output></label></div>
+  <div class="res"><div>Размер на JPG: <span id="jpgS"></span></div><div>Същата картинка като PNG: <span id="pngS"></span></div><div>Без компресия: <span id="rawS"></span></div></div><div class="bars" id="szBars"></div>
+  <p class="small" style="color:#aaa">Вдясно изображението е увеличено 2× около надписа, за да се виждат артефактите.</p></div>
+</div></section>
+
+<section class="band ex" id="t7"><div class="wrap">
+ <p class="num">Тема 7</p><h2>Графични формати (file formats): кой кога</h2>
+ <p>Форматът се познава по <b>разширението</b> – буквите след точката в името на файла, например <i>ekskurzia.jpg</i>. В папката всеки формат има своя иконка.</p>
+ <div class="fmt-icons">
+  <figure><svg viewBox="0 0 58 72" aria-hidden="true"><path d="M4 2h36l14 14v52a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#d9534f"/><path d="M40 2v12a2 2 0 0 0 2 2h12z" fill="#fff" opacity=".45"/><text x="7" y="22" font-family="Manrope,sans-serif" font-weight="800" font-size="13" fill="#fff">JPG</text><rect x="12" y="34" width="34" height="22" rx="2" fill="#fff"/><circle cx="20" cy="40" r="3" fill="#ffd23f"/><path d="M13 55l10-10 7 6 6-5 10 9z" fill="#d9534f"/></svg><figcaption><b>.jpg</b>снимки</figcaption></figure>
+  <figure><svg viewBox="0 0 58 72" aria-hidden="true"><path d="M4 2h36l14 14v52a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#2f7fd1"/><path d="M40 2v12a2 2 0 0 0 2 2h12z" fill="#fff" opacity=".45"/><text x="7" y="22" font-family="Manrope,sans-serif" font-weight="800" font-size="13" fill="#fff">PNG</text><g fill="#fff"><rect x="12" y="34" width="8" height="8"/><rect x="28" y="34" width="8" height="8"/><rect x="20" y="42" width="8" height="8"/><rect x="36" y="42" width="8" height="8"/><rect x="12" y="50" width="8" height="6"/><rect x="28" y="50" width="8" height="6"/></g></svg><figcaption><b>.png</b>прозрачност, текст</figcaption></figure>
+  <figure><svg viewBox="0 0 58 72" aria-hidden="true"><path d="M4 2h36l14 14v52a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#8e44ad"/><path d="M40 2v12a2 2 0 0 0 2 2h12z" fill="#fff" opacity=".45"/><text x="7" y="22" font-family="Manrope,sans-serif" font-weight="800" font-size="13" fill="#fff">GIF</text><g fill="#fff"><rect x="11" y="36" width="10" height="16" rx="1"/><rect x="24" y="36" width="10" height="16" rx="1" opacity=".75"/><rect x="37" y="36" width="10" height="16" rx="1" opacity=".5"/></g></svg><figcaption><b>.gif</b>анимация, 256 цвята</figcaption></figure>
+  <figure><svg viewBox="0 0 58 72" aria-hidden="true"><path d="M4 2h36l14 14v52a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#16a085"/><path d="M40 2v12a2 2 0 0 0 2 2h12z" fill="#fff" opacity=".45"/><text x="7" y="22" font-family="Manrope,sans-serif" font-weight="800" font-size="11" fill="#fff">WebP</text><rect x="12" y="34" width="34" height="22" rx="2" fill="#fff"/><circle cx="20" cy="40" r="3" fill="#ffd23f"/><path d="M13 55l10-10 7 6 6-5 10 9z" fill="#16a085"/></svg><figcaption><b>.webp</b>модерен за уеб</figcaption></figure>
+  <figure><svg viewBox="0 0 58 72" aria-hidden="true"><path d="M4 2h36l14 14v52a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#7f8c8d"/><path d="M40 2v12a2 2 0 0 0 2 2h12z" fill="#fff" opacity=".45"/><text x="7" y="22" font-family="Manrope,sans-serif" font-weight="800" font-size="13" fill="#fff">BMP</text><g fill="#fff"><rect x="13" y="34" width="10" height="10"/><rect x="24" y="34" width="10" height="10" opacity=".6"/><rect x="35" y="34" width="10" height="10"/><rect x="13" y="45" width="10" height="10" opacity=".6"/><rect x="24" y="45" width="10" height="10"/><rect x="35" y="45" width="10" height="10" opacity=".6"/></g></svg><figcaption><b>.bmp</b>стар, голям файл</figcaption></figure>
+  <figure><svg viewBox="0 0 58 72" aria-hidden="true"><path d="M4 2h36l14 14v52a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#b9770e"/><path d="M40 2v12a2 2 0 0 0 2 2h12z" fill="#fff" opacity=".45"/><text x="7" y="22" font-family="Manrope,sans-serif" font-weight="800" font-size="11" fill="#fff">TIFF</text><rect x="17" y="32" width="24" height="9" fill="#fff"/><rect x="12" y="40" width="34" height="12" rx="2" fill="#fff"/><rect x="18" y="47" width="22" height="10" fill="#fff" stroke="#888" stroke-width="1"/></svg><figcaption><b>.tiff</b>печат, архив</figcaption></figure>
+  <figure><svg viewBox="0 0 58 72" aria-hidden="true"><path d="M4 2h36l14 14v52a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#34495e"/><path d="M40 2v12a2 2 0 0 0 2 2h12z" fill="#fff" opacity=".45"/><text x="7" y="22" font-family="Manrope,sans-serif" font-weight="800" font-size="13" fill="#fff">RAW</text><rect x="12" y="38" width="34" height="18" rx="3" fill="#fff"/><rect x="20" y="34" width="10" height="5" rx="1" fill="#fff"/><circle cx="29" cy="47" r="6" fill="#34495e"/><circle cx="29" cy="47" r="3" fill="#fff"/></svg><figcaption><b>.raw</b>от фотоапарата</figcaption></figure>
+  <figure><svg viewBox="0 0 58 72" aria-hidden="true"><path d="M4 2h36l14 14v52a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#a65a1c"/><path d="M40 2v12a2 2 0 0 0 2 2h12z" fill="#fff" opacity=".45"/><text x="7" y="22" font-family="Manrope,sans-serif" font-weight="800" font-size="13" fill="#fff">XCF</text><g fill="#fff"><path d="M29 33l17 7-17 7-17-7z"/><path d="M12 46l17 7 17-7" fill="none" stroke="#fff" stroke-width="2.5"/></g></svg><figcaption><b>.xcf</b>работен файл на GIMP</figcaption></figure>
+  <figure><svg viewBox="0 0 58 72" aria-hidden="true"><path d="M4 2h36l14 14v52a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#e67e22"/><path d="M40 2v12a2 2 0 0 0 2 2h12z" fill="#fff" opacity=".45"/><text x="7" y="22" font-family="Manrope,sans-serif" font-weight="800" font-size="13" fill="#fff">SVG</text><path d="M13 54C20 34 38 34 45 54" fill="none" stroke="#fff" stroke-width="2.5"/><g fill="#fff" stroke="#e67e22" stroke-width="1"><rect x="10" y="51" width="6" height="6"/><rect x="42" y="51" width="6" height="6"/><rect x="26" y="36" width="6" height="6"/></g></svg><figcaption><b>.svg</b>векторен</figcaption></figure>
+ </div>
+ <table class="stack"><thead><tr><th>Формат</th><th>Вид</th><th>Компресия</th><th>Прозрачност</th><th>Анимация</th><th>Кога се използва</th></tr></thead><tbody>
+  <tr><td>JPG / JPEG</td><td>растерен</td><td>със загуба</td><td>не</td><td>не</td><td>Снимки за уеб, телефон, имейл</td></tr>
+  <tr><td>PNG</td><td>растерен</td><td>без загуба</td><td>да (алфа)</td><td>не</td><td>Лога без фон, екранни снимки, текст, графики</td></tr>
+  <tr><td>GIF</td><td>растерен, до 256 цвята</td><td>без загуба</td><td>да (вкл./изкл.)</td><td>да</td><td>Кратки анимации, прости икони</td></tr>
+  <tr><td>WebP</td><td>растерен</td><td>и двата вида</td><td>да</td><td>да</td><td>Модерен формат за уеб, по-малки файлове</td></tr>
+  <tr><td>BMP</td><td>растерен</td><td>обикновено без</td><td>рядко</td><td>не</td><td>Стар формат на Windows, много големи файлове</td></tr>
+  <tr><td>TIFF</td><td>растерен</td><td>без загуба</td><td>да</td><td>не</td><td>Печат, сканиране, архив</td></tr>
+  <tr><td>RAW</td><td>растерен</td><td>без загуба</td><td>не</td><td>не</td><td>„Суровите“ данни от сензора на фотоапарата</td></tr>
+  <tr><td>XCF / PSD</td><td>работен (GIMP / Photoshop)</td><td>без загуба</td><td>да</td><td>не</td><td>Незавършена работа: пазят слоеве и маски</td></tr>
+  <tr><td>SVG</td><td>векторен</td><td>текст (XML)</td><td>да</td><td>да</td><td>Лога, икони, графики за уеб</td></tr>
+ </tbody></table>
+ <div class="cols" style="margin-top:22px">
+  <div><div class="why" style="margin:0"><b>Бърз избор:</b> снимка за екран → JPG · снимка за печат в печатница → TIFF · нужна е прозрачност или остър текст → PNG · анимация → GIF или WebP · лого, което ще се уголемява → SVG · работата не е завършена → XCF.</div><div class="term"><b>Прозрачност</b> (transparency) – някои пиксели са невидими и през тях се вижда това, което е отдолу. Така един обект (лого, ябълка, подпис) може да се постави върху всякакъв фон. Поддържат я PNG, GIF, WebP, TIFF и SVG, но не и JPG.</div></div>
+  <div class="scr"><b>Как изглежда прозрачността</b><div class="duo"><div><canvas id="trA" width="200" height="150"></canvas><p>JPG – фонът остава бял</p></div><div><canvas id="trB" width="200" height="150"></canvas><p>PNG – шахматът означава прозрачно</p></div></div></div>
+ </div>
+</div></section>
+
+<section class="band ex" id="t9"><div class="wrap cols">
+ <div><p class="num">Тема 8</p><h2>Основни корекции на изображение</h2>
+  <p>Във всяка програма за растерна графика ще намерите едни и същи основни настройки. Всички те просто променят числата на пикселите – по едно и също правило за цялата снимка.</p>
+  <div class="term"><b>Яркост</b> (Brightness) – колко светла е цялата снимка. Към всеки канал се добавя едно и също число. Ако е твърде много, светлите места „изгарят“ в бяло и детайлът изчезва.<br><b>Контраст</b> (Contrast) – колко се различават светлите от тъмните места. При висок контраст снимката е рязка, но се губят детайли в сенките и светлините. При нисък изглежда мътна, „като в мъгла“.<br><b>Наситеност</b> (Saturation) – колко живи са цветовете. При 0 остава само яркостта и снимката става черно-бяла (монохромна).<br><b>Острота и размазване</b> (Sharpen и Blur) – острота подчертава границите между обектите. Размазването (Blur) смекчава шума или прави фона мек, както при портретите в телефона.<br><b>Изрязване</b> (Crop) – махат се излишните краища, за да личи главният обект.<br><b>Филтри</b> (Filters) – готови „рецепти“ от няколко настройки наведнъж, например сепия или стара снимка.</div>
+  <div class="why"><b>Важно:</b> корекциите губят информация. Ако изгорите светлите места до бяло, после не можете да ги върнете с намаляване на яркостта. Затова пазете оригинала и работете върху копие. В урок 2 ще видите как <kbd>Colors → Levels</kbd> <span class="tr">(Цветове → Нива)</span> изсветлява снимка, без да изгаря светлите места.</div>
+ </div>
+ <div class="sticky scr"><b>Опит: пробвайте настройките</b><canvas id="adjC" width="480" height="300" style="margin-top:10px"></canvas>
+  <div class="ctl"><label>Яркост <input type="range" id="aB" min="40" max="180" value="100"><output id="aBo"></output></label><label>Контраст <input type="range" id="aC" min="30" max="200" value="100"><output id="aCo"></output></label><label>Наситеност <input type="range" id="aS" min="0" max="250" value="100"><output id="aSo"></output></label><label>Размазване <input type="range" id="aR" min="0" max="8" value="0"><output id="aRo"></output></label><label>Сепия <input type="range" id="aP" min="0" max="100" value="0"><output id="aPo"></output></label></div>
+  <p class="small" style="color:#aaa;margin:6px 0 0">100% значи без промяна. Пробвайте наситеност 0% и яркост 180%.</p></div>
+</div></section>
+
+<section class="band ex" id="t8"><div class="wrap cols">
+ <div><p class="num">Практика</p><h2>Задача в GIMP</h2>
+  <p>Изтеглете примерната снимка и проверете в GIMP всичко от урока.</p>
+  <ol class="steps">
+   <li>Отворете <i>peizazh.png</i>. Разберете размера ѝ в пиксели: <kbd>Image → Canvas Size</kbd> <span class="tr">(Изображение → Размер на платното)</span> или долу в лентата на прозореца.</li>
+   <li><kbd>Image → Print Size</kbd> <span class="tr">(Изображение → Размер при печат)</span>: задайте 300 dpi. Колко сантиметра ще е при печат?</li>
+   <li><kbd>Image → Scale Image</kbd> <span class="tr">(Изображение → Мащабиране на изображението)</span>: намалете до 120 px ширина, после увеличете обратно до 480. Какво се случи и защо?</li>
+   <li>Отворете отново оригинала. <kbd>Image → Mode → Indexed</kbd> <span class="tr">(Изображение → Режим → Индексиран)</span> с 8 цвята. Какво стана с небето?</li>
+   <li>Отворете отново оригинала и изнесете три файла: <kbd>File → Export As</kbd> <span class="tr">(Файл → Изнасяне като)</span> → PNG, JPG с качество 90, JPG с качество 10.</li>
+   <li>Сравнете размерите на трите файла в папката. Запишете ги в таблица и обяснете разликата.</li>
+  </ol>
+ </div>
+ <div class="scr"><b>peizazh.png</b><img id="dlImg" alt="Пейзаж за практиката" style="margin-top:10px"><a class="next" id="dlA" download="peizazh.png" style="margin-top:10px">Изтегли peizazh.png</a><p class="small" style="color:#aaa">Ако бутонът не работи: десен бутон върху картинката → „Запазване на изображението“.</p></div>
+</div></section>
+
+<section class="band ex" id="quiz"><div class="wrap">
+ <h2>Тест</h2>
+ <p>Изберете един отговор на всеки въпрос. Веднага ще видите дали е верен, с кратко обяснение. Накрая ще видите резултата си.</p>
+ <div id="quizBox"></div>
+ <div class="qz-score" id="quizScore" aria-live="polite"></div>
+</div></section>
+
+<section class="band ex" id="test"><div class="wrap">
+ <h2>Провери се</h2>
+ <details><summary>1. Защо снимка с размер 300 × 200 px става размазана, когато я разпънете на целия екран?</summary><p>Броят на пикселите е фиксиран. При увеличение всеки пиксел се разтяга на голяма площ, а нови детайли не се появяват.</p></details>
+ <details><summary>2. Кое ще остане остро при увеличение 10 пъти: лого в SVG или в PNG?</summary><p>SVG, защото е векторно. Фигурите се рисуват наново по формулите им.</p></details>
+ <details><summary>3. Какво ще получите в RGB при R 255, G 255, B 0?</summary><p>Жълто. Червената и зелената светлина се събират.</p></details>
+ <details><summary>4. Колко сантиметра е широка снимка 3000 px при печат с 300 dpi?</summary><p>300 dpi значи 300 пиксела в един инч. 3000 ÷ 300 = 10 инча. Един инч е 2,54 см, значи 10 × 2,54 = 25,4 см.</p></details>
+ <details><summary>5. Колко байта заема некомпресирана снимка 1000 × 1000 px с 24 бита на пиксел?</summary><p>1000 × 1000 = 1 000 000 пиксела. 24 бита ÷ 8 = 3 байта на пиксел. 1 000 000 × 3 = 3 000 000 байта, около 3 MB (в папката ще пише около 2,9 MB, защото 1 MB = 1 048 576 байта).</p></details>
+ <details><summary>6. Трябва ви лого без фон за сайт. JPG или PNG?</summary><p>PNG, защото пази прозрачността. JPG ще направи фона бял.</p></details>
+ <details><summary>7. Защо JPG не е подходящ за работен файл, който ще редактирате многократно?</summary><p>Компресията е със загуба и всяко ново записване влошава качеството. Освен това JPG не пази слоеве.</p></details>
+<details><summary>8. Изображение 1024 × 768 px. Колко място заема без компресия при 24 бита, при 8 бита и при 1 бит на пиксел?</summary><p>Пикселите са 1024 × 768 = 786 432.<br>24 бита = 3 байта на пиксел: 786 432 × 3 = 2 359 296 байта ≈ 2,25 MB.<br>8 бита = 1 байт на пиксел: 786 432 байта = 768 KB.<br>1 бит = 1/8 байт на пиксел: 786 432 ÷ 8 = 98 304 байта = 96 KB.<br>Колкото по-малко цветове, толкова по-малък файл.</p></details>
+ <details><summary>9. Кое е растер и кое вектор: снимка от екскурзия, шрифтът Arial, лого за тениска?</summary><p>Снимката е растер. Шрифтът и логото са вектор, защото трябва да остават остри при всякакъв размер.</p></details>
+ <p style="margin-top:22px"><a class="next" href="urok-2-gimp-stapka-po-stapka.html">Към урок 2: GIMP стъпка по стъпка →</a></p>
+</div></section>
+</main>
+<p class="small note-band" style="text-align:center">Всички изображения в урока са генерирани за него и могат свободно да се използват в час.</p>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const rnd=seed=>()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+const fmtB=b=>b>1048576?(b/1048576).toFixed(2).replace('.',',')+' MB':(b/1024).toFixed(1).replace('.',',')+' KB';
+
+/* sample landscape 480×300 */
+function land(){const c=cv(480,300),x=c.getContext('2d');let g=x.createLinearGradient(0,0,0,190);g.addColorStop(0,'#1b2a6b');g.addColorStop(.5,'#c0577a');g.addColorStop(1,'#ffb35c');x.fillStyle=g;x.fillRect(0,0,480,200);
+ g=x.createRadialGradient(330,150,4,330,150,60);g.addColorStop(0,'#fff6c9');g.addColorStop(.35,'#ffd23f');g.addColorStop(1,'rgba(255,190,80,0)');x.fillStyle=g;x.fillRect(250,80,170,140);
+ x.fillStyle='#ffe066';x.beginPath();x.arc(330,150,22,0,7);x.fill();
+ x.fillStyle='#4b2e5e';x.beginPath();x.moveTo(0,190);x.lineTo(90,120);x.lineTo(170,175);x.lineTo(250,110);x.lineTo(360,185);x.lineTo(430,140);x.lineTo(480,170);x.lineTo(480,210);x.lineTo(0,210);x.fill();
+ g=x.createLinearGradient(0,200,0,300);g.addColorStop(0,'#e58a5c');g.addColorStop(1,'#2a3f7a');x.fillStyle=g;x.fillRect(0,200,480,100);
+ x.fillStyle='rgba(255,230,120,.6)';for(let i=0;i<7;i++)x.fillRect(310-i*3,212+i*11,40+i*6,3);
+ x.fillStyle='#1d2b3a';x.fillRect(40,232,6,52);x.fillStyle='#f4f1e8';x.fillRect(14,212,134,34);x.fillStyle='#1d2b3a';x.font='800 17px Manrope, sans-serif';x.fillText('ЕЗЕРО 1,2 км',20,235);
+ return c}
+
+const fontsReady=document.fonts?document.fonts.load('800 17px Manrope').catch(()=>{}):Promise.resolve();
+fontsReady.then(()=>{
+ const L=land();
+ /* hero zoom */
+ const zc=$('#zoomC'),zx=zc.getContext('2d');
+ const drawZoom=()=>{const z=+$('#zoomR').value;$('#zoomO').textContent=z+'×';const w=480/z,h=300/z,sx=Math.min(480-w,Math.max(0,350-w/2)),sy=Math.min(300-h,Math.max(0,162-h/2));
+  zx.imageSmoothingEnabled=false;zx.drawImage(L,sx,sy,w,h,0,0,640,400);
+  if(z>=10){const px=640/w;zx.strokeStyle='rgba(0,0,0,.25)';zx.lineWidth=1;zx.beginPath();const ox=-(sx%1)*px,oy=-(sy%1)*px;for(let X=ox;X<640;X+=px){zx.moveTo(X,0);zx.lineTo(X,400)}for(let Y=oy;Y<400;Y+=px){zx.moveTo(0,Y);zx.lineTo(640,Y)}zx.stroke()}};
+ $('#zoomR').addEventListener('input',drawZoom);drawZoom();
+ /* resolution compare */
+ $('#res1').getContext('2d').drawImage(L,0,0,300,190);
+ const sm=cv(60,38);sm.getContext('2d').drawImage(L,0,0,60,38);const r2=$('#res2').getContext('2d');r2.imageSmoothingEnabled=false;r2.drawImage(sm,0,0,300,190);
+ /* vector vs raster */
+ const rc=cv(40,40),rx=rc.getContext('2d');rx.fillStyle='#fff';rx.fillRect(0,0,40,40);rx.fillStyle='#e59a52';rx.beginPath();rx.arc(20,20,16,0,7);rx.fill();
+ const drawVec=()=>{const z=+$('#vecZ').value;$('#vecO').textContent=z+'×';const v=$('#vecR').getContext('2d');v.imageSmoothingEnabled=false;
+  const cl=(t,w,M)=>Math.min(M-w,Math.max(0,t-w/2));const w=40/z;v.drawImage(rc,cl(36,w,40),cl(20,w,40),w,w,0,0,300,300);
+  const s=100/z;$('#vecS').setAttribute('viewBox',`${cl(90,s,100)} ${cl(50,s,100)} ${s} ${s}`)};
+ $('#vecZ').addEventListener('input',drawVec);drawVec();
+ /* print calc */
+ const calc=()=>{const w=Math.max(1,+$('#pw').value||1),h=Math.max(1,+$('#ph').value||1),d=+$('#pd').value;$('#rMP').textContent=(w*h/1e6).toFixed(1).replace('.',',')+' MP';
+  const cw=w/d*2.54,ch=h/d*2.54,f2=v=>(Math.round(v*100)/100).toLocaleString('bg-BG'),f1=v=>v.toFixed(1).replace('.',',');
+  $('#rSteps').innerHTML=`<div>Ширина: <span class="eq">${w} ÷ ${d} = ${f2(w/d)} инча × 2,54 = ${f1(cw)} см</span></div><div>Височина: <span class="eq">${h} ÷ ${d} = ${f2(h/d)} инча × 2,54 = ${f1(ch)} см</span></div>`;
+  $('#rCM').textContent=`${cw.toFixed(1).replace('.',',')} × ${ch.toFixed(1).replace('.',',')} см`;
+  $('#rVerdict').textContent=d>=300?(cw>=21?'Става за A4 и по-голямо':'Отпечатък с високо качество'):d>=150?'Става за плакат, гледан отдалеч':'Само за екран';
+  /* screen visual */
+  {const x=$('#visScr').getContext('2d'),S=[['HD 1280×720',1280,720],['Full HD 1920×1080',1920,1080],['4K 3840×2160',3840,2160]],mx=Math.max(3840,w),my=Math.max(2160,h),k=Math.min(460/mx,210/my);
+   x.clearRect(0,0,480,230);x.font='12px Manrope, sans-serif';x.fillStyle='rgba(229,154,82,.35)';x.fillRect(10,220-h*k,w*k,h*k);x.strokeStyle='#e59a52';x.lineWidth=2;x.strokeRect(10,220-h*k,w*k,h*k);
+   S.forEach(([n,a,b],i)=>{x.strokeStyle=['#9ad1ff','#7ee0b0','#c9a8ff'][i];x.lineWidth=1.5;x.strokeRect(10,220-b*k,a*k,b*k);x.fillStyle=x.strokeStyle;x.fillText(n,14,220-b*k+14)});
+   x.fillStyle='#e59a52';x.font='700 12px Manrope, sans-serif';x.fillText(`изображение ${w}×${h}`,Math.min(10+w*k,470)-x.measureText(`изображение ${w}×${h}`).width-4,220-h*k-4<12?14:220-h*k-4)}
+  /* paper visual */
+  {const x=$('#visPap').getContext('2d'),P=[['снимка 15×10',15,10],['A4 29,7×21',29.7,21],['A3 42×29,7',42,29.7]],mx=Math.max(42,cw),my=Math.max(29.7,ch),k=Math.min(460/mx,210/my);
+   x.clearRect(0,0,480,230);x.font='12px Manrope, sans-serif';
+   P.forEach(([n,a,b],i)=>{x.fillStyle=['#f4f1e8','#e9e4d8','#ddd6c6'][i];x.globalAlpha=.16;x.fillRect(10,220-b*k,a*k,b*k);x.globalAlpha=1;x.strokeStyle='#ddd';x.lineWidth=1;x.strokeRect(10,220-b*k,a*k,b*k);x.fillStyle='#ddd';x.fillText(n,10+a*k-x.measureText(n).width-4,220-b*k+14)});
+   x.fillStyle='rgba(229,154,82,.45)';x.fillRect(10,220-ch*k,cw*k,ch*k);x.strokeStyle='#e59a52';x.lineWidth=2;x.strokeRect(10,220-ch*k,cw*k,ch*k);
+   x.fillStyle='#fff';x.font='700 12px Manrope, sans-serif';x.fillText(`отпечатък ${f1(cw)}×${f1(ch)} см при ${d} dpi`,14,216)}};
+ ['pw','ph','pd'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();
+ /* file size calc */
+ const fcalc=()=>{const w=Math.max(1,Math.round(+$('#fw').value||1)),h=Math.max(1,Math.round(+$('#fh').value||1)),b=+$('#fb').value,n=v=>v.toLocaleString('bg-BG'),px=w*h,bits=px*b,by=bits/8;
+  $('#fSteps').innerHTML=`<div>1) Пиксели: <span class="eq">${n(w)} × ${n(h)} = ${n(px)}</span></div><div>2) Битове: <span class="eq">${n(px)} × ${b} = ${n(bits)}</span></div><div>3) Байтове: <span class="eq">${n(bits)} ÷ 8 = ${n(Math.ceil(by))}</span></div><div>4) В папката: <span class="eq">≈ ${fmtB(by)}</span></div>`};
+ ['fw','fh','fb'].forEach(id=>$('#'+id).addEventListener('input',fcalc));fcalc();
+ /* RGB mixer */
+ const mix=()=>{const r=+$('#cR').value,g=+$('#cG').value,b=+$('#cB').value;$('#oR').textContent=r;$('#oG').textContent=g;$('#oBl').textContent=b;
+  const hex='#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();const sw=$('#sw');sw.style.background=hex;sw.style.color=(r*.3+g*.59+b*.11)>140?'#111':'#fff';sw.textContent=hex;
+  const mx=Math.max(r,g,b),mn=Math.min(r,g,b),dd=mx-mn;let hh=0;if(dd){hh=mx===r?((g-b)/dd)%6:mx===g?(b-r)/dd+2:(r-g)/dd+4;hh=Math.round(hh*60);if(hh<0)hh+=360}
+  $('#hsvO').textContent=`H ${hh}° · S ${mx?Math.round(dd/mx*100):0}% · V ${Math.round(mx/255*100)}%`};
+ ['cR','cG','cB'].forEach(id=>$('#'+id).addEventListener('input',mix));mix();
+ /* posterize */
+ const base=L.getContext('2d').getImageData(0,0,480,300);
+ const post=()=>{const n=+$('#postR').value,d=new ImageData(new Uint8ClampedArray(base.data),480,300),p=d.data,st=255/(n-1);for(let i=0;i<p.length;i++){if(i%4!==3)p[i]=Math.round(Math.round(p[i]/st)*st)}
+  $('#postC').getContext('2d').putImageData(d,0,0);$('#postO').textContent=n;$('#postN').textContent=(n**3).toLocaleString('bg-BG')+(n===64?' (тук по-малко от 24-битовите 16,7 млн.)':'')};
+ $('#postR').addEventListener('input',post);post();
+ /* jpg */
+ const jc=$('#jpgC').getContext('2d'),png=L.toDataURL('image/png'),bytes=u=>Math.round((u.length-u.indexOf(',')-1)*3/4);
+ $('#pngS').textContent=fmtB(bytes(png));$('#rawS').textContent=fmtB(480*300*3);
+ const jpg=()=>{const q=+$('#jpgR').value;$('#jpgO').textContent=q;const u=L.toDataURL('image/jpeg',q/100);$('#jpgS').textContent=fmtB(bytes(u));{const raw=480*300*3,pn=bytes(png),jp=bytes(u);$('#szBars').innerHTML=[['Без компресия',raw],['PNG',pn],['JPG '+q,jp]].map(([n,v])=>`<div><b style="font-weight:600;color:#ccc">${n}</b><i style="width:${Math.max(1,v/raw*100)}%"></i><span>${fmtB(v)}</span></div>`).join('')}const im=new Image();im.onload=()=>{jc.imageSmoothingEnabled=false;jc.drawImage(im,0,0,240,300,0,0,240,300);jc.drawImage(im,10,150,120,150,240,0,240,300);jc.fillStyle='rgba(0,0,0,.6)';jc.fillRect(244,4,60,22);jc.fillStyle='#fff';jc.font='13px "PT Mono",monospace';jc.fillText('2× лупа',248,20)};im.src=u};
+ $('#jpgR').addEventListener('input',jpg);jpg();
+ /* bit depth bands */
+ {const x=$('#bitC').getContext('2d');[[1,'1 бит · 2 нюанса'],[2,'2 бита · 4 нюанса'],[4,'4 бита · 16 нюанса'],[8,'8 бита · 256 нюанса']].forEach(([b,t],i)=>{const n=2**b,y=i*50;for(let X=0;X<480;X++){const v=Math.round(Math.floor(X/480*n)/(n-1)*255);x.fillStyle=`rgb(${v},${v},${v})`;x.fillRect(X,y,1,42)}
+  x.font='700 13px Manrope, sans-serif';const w=x.measureText(t).width;x.fillStyle='rgba(0,0,0,.65)';x.fillRect(6,y+10,w+12,22);x.fillStyle='#fff';x.fillText(t,12,y+26)})}
+ /* photo-like raster vs flat vector */
+ {const W=480,H=300,HZ=192,rr=rnd(11),P=[];for(let i=0;i<512;i++)P.push(rr());
+  const n1=x=>{const i=Math.floor(x),t=x-i,u=t*t*(3-2*t);return P[i&511]*(1-u)+P[(i+1)&511]*u};
+  const n2=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),tx=x-i,ty=y-j,ux=tx*tx*(3-2*tx),uy=ty*ty*(3-2*ty),h=(a,b)=>P[(a*57+b*131)&511];return (h(i,j)*(1-ux)+h(i+1,j)*ux)*(1-uy)+(h(i,j+1)*(1-ux)+h(i+1,j+1)*ux)*uy};
+  const fb1=(x,o)=>{let s=0,a=.5,f=1;for(let k=0;k<o;k++){s+=a*n1(x*f);a*=.5;f*=2.03}return s};
+  const fb2=(x,y,o)=>{let s=0,a=.5,f=1;for(let k=0;k<o;k++){s+=a*n2(x*f,y*f);a*=.5;f*=2.07}return s};
+  const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),SX=330,SY=112;
+  const far=x=>HZ-40-fb1(x/70+3,6)*70,near=x=>HZ-8-Math.max(0,fb1(x/80+40,5)-.25)*120;
+  const sky=(x,y)=>{const t=y/HZ;let c=t<.55?mix([34,52,110],[196,98,120],t/.55):mix([196,98,120],[255,178,96],(t-.55)/.45);const d=Math.hypot(x-SX,y-SY);c=mix(c,[255,236,180],Math.max(0,1-d/120)**2*.9);if(d<20)c=mix(c,[255,250,220],Math.min(1,(20-d)/3));
+   const cl=fb2(x/90,y/22,5);if(y<130&&cl>.55)c=mix(c,[250,190,170],Math.min(.5,(cl-.55)*2.2));return c};
+  const land=(x,y)=>{if(y>near(x)){const sh=fb2(x/14,y/14,5);return mix([40,30,58],[92,58,70],sh*.8+(y-near(x))/60*.1)}if(y>far(x)){const sh=fb2(x/25,y/25,5);return mix(mix([110,74,120],[150,92,128],sh),sky(x,HZ-10),.35)}return null};
+  const scene=(x,y)=>land(x,y)||sky(x,y);
+  const c=$('#photoR'),x=c.getContext('2d'),im=x.createImageData(W,H),d=im.data;
+  for(let y=0;y<H;y++)for(let X=0;X<W;X++){let col;if(y<HZ)col=scene(X,y);else{const dy=y-HZ,wob=(fb2(X/40,y/3,3)-.5)*(4+dy*.12),ry=Math.max(0,HZ-1-dy*1.1);col=scene(Math.min(W-1,Math.max(0,X+wob)),ry);col=mix(col,[30,44,90],Math.min(.75,.25+dy/160));
+    const st=Math.abs(X-SX+wob*3);if(st<26)col=mix(col,[255,220,150],Math.max(0,(1-st/26))*.55*(fb2(X/6,y/1.5,2)>.45?1:.25))}
+   const g=(rr()-.5)*14,i=(y*W+X)*4;d[i]=col[0]+g;d[i+1]=col[1]+g;d[i+2]=col[2]+g;d[i+3]=255}
+  x.putImageData(im,0,0);const full=document.createElement('canvas');full.width=W;full.height=H;full.getContext('2d').putImageData(im,0,0);
+  const pts=f=>{let p='';for(let X=0;X<=W;X+=40)p+=`${X},${Math.round(f(X))} `;return p};
+  const v=$('#photoV');v.innerHTML=`<rect width="480" height="110" fill="#22346e"/><rect y="110" width="480" height="82" fill="#c4627a"/><circle cx="${SX}" cy="${SY}" r="22" fill="#ffe066"/><polygon points="0,${HZ} ${pts(far)}480,${HZ}" fill="#8e5c86"/><polygon points="0,${HZ} ${pts(near)}480,${HZ}" fill="#3c2a4c"/><rect y="${HZ}" width="480" height="108" fill="#2b3f7a"/><rect x="${SX-24}" y="${HZ+10}" width="48" height="6" fill="#ffd27a"/><rect x="${SX-16}" y="${HZ+26}" width="32" height="5" fill="#ffd27a"/>`;
+  let z=0;$('#pzB').onclick=()=>{z^=1;$('#pzB').setAttribute('aria-pressed',!!z);$('#pzB').textContent=z?'Обратно 1×':'Увеличи 4× около слънцето';x.imageSmoothingEnabled=false;x.clearRect(0,0,W,H);if(z)x.drawImage(full,SX-60,SY-37.5,120,75,0,0,W,H);else x.drawImage(full,0,0);v.setAttribute('viewBox',z?`${SX-60} ${SY-37.5} 120 75`:'0 0 480 300')}}
+ /* HSV cone */
+ {const c=$('#hsvC'),x=c.getContext('2d'),W=360,H=300,cx=170,ty=78,R=105,k=.32,apx=268,im=x.createImageData(W,H),d=im.data;
+  const hsv=(h,s,v)=>{const f=n=>{const kk=(n+h/60)%6;return v*(1-s*Math.max(0,Math.min(kk,4-kk,1)))};return[f(5)*255,f(3)*255,f(1)*255]};
+  const put=(X,Y,c3)=>{X=Math.round(X);Y=Math.round(Y);if(X<0||Y<0||X>=W||Y>=H)return;const i=(Y*W+X)*4;d[i]=c3[0];d[i+1]=c3[1];d[i+2]=c3[2];d[i+3]=255};
+  for(let v=0;v<=1;v+=.002)for(let p=0;p<=Math.PI;p+=.004){put(cx+R*v*Math.cos(p),ty+(1-v)*(apx-ty)+k*R*v*Math.sin(p),hsv((p*180/Math.PI+360)%360,1,v))}
+  for(let Y=Math.floor(ty-k*R);Y<=ty+k*R;Y++)for(let X=cx-R;X<=cx+R;X++){const u=(X-cx)/R,w=(Y-ty)/(k*R),q=Math.hypot(u,w);if(q<=1){let a=Math.atan2(w,u)*180/Math.PI;if(a<0)a+=360;put(X,Y,hsv(a,q,1))}}
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);const t=document.createElement('canvas');t.width=W;t.height=H;t.getContext('2d').putImageData(im,0,0);x.drawImage(t,0,0);
+  x.strokeStyle='#333';x.fillStyle='#333';x.lineWidth=1.5;x.font='600 14px Manrope, sans-serif';
+  const arr=(x1,y1,x2,y2)=>{x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();const a=Math.atan2(y2-y1,x2-x1);x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-8*Math.cos(a-.4),y2-8*Math.sin(a-.4));x.lineTo(x2-8*Math.cos(a+.4),y2-8*Math.sin(a+.4));x.fill()};
+  arr(cx,ty-k*R-14,cx+R,ty-k*R-14);x.beginPath();x.moveTo(cx,ty-k*R-20);x.lineTo(cx,ty);x.stroke();x.fillText('S – наситеност',cx+8,ty-k*R-20);
+  arr(cx+R+30,apx,cx+R+30,ty);x.save();x.translate(cx+R+48,(apx+ty)/2+50);x.rotate(-Math.PI/2);x.fillText('V – яркост',0,0);x.restore();
+  x.beginPath();x.ellipse(cx,ty,R+16,k*R+16,0,Math.PI*.95,Math.PI*1.5);x.stroke();arr(cx-R*.55,ty-k*R-15.5,cx-R*.75,ty-k*R-11);x.fillText('H – тон',16,ty-k*R-6)}
+ /* fern */
+ {const fc=$('#fern').getContext('2d');const draw=()=>{const n=+$('#fernR').value*1000;$('#fernO').textContent=n.toLocaleString('bg-BG');fc.fillStyle='#111';fc.fillRect(0,0,300,300);fc.fillStyle='#6fcf8f';let X=0,Y=0,rr=rnd(7);
+   for(let i=0;i<n;i++){const q=rr();let nx,ny;if(q<.01){nx=0;ny=.16*Y}else if(q<.86){nx=.85*X+.04*Y;ny=-.04*X+.85*Y+1.6}else if(q<.93){nx=.2*X-.26*Y;ny=.23*X+.22*Y+1.6}else{nx=-.15*X+.28*Y;ny=.26*X+.24*Y+.44}X=nx;Y=ny;fc.fillRect(150+X*27,292-Y*28,1,1)}};
+  $('#fernR').addEventListener('input',draw);draw()}
+ /* adjustments */
+ {const ac=$('#adjC');ac.getContext('2d').drawImage(L,0,0);const ids=['aB','aC','aS','aR','aP'];
+  const adj=()=>{const [b,c,sa,bl,se]=ids.map(i=>+$('#'+i).value);ids.forEach((i,j)=>$('#'+i+'o').textContent=j===3?bl+' px':$('#'+i).value+'%');
+   ac.style.filter=`brightness(${b}%) contrast(${c}%) saturate(${sa}%) blur(${bl*ac.clientWidth/480}px) sepia(${se}%)`};
+  ids.forEach(i=>$('#'+i).addEventListener('input',adj));adj()}
+ /* transparency */
+ const star=(x,cx,cy)=>{x.fillStyle='#e59a52';x.beginPath();for(let i=0;i<10;i++){const r=i%2?22:50,a=i*Math.PI/5-Math.PI/2;x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}x.closePath();x.fill()};
+ const a=$('#trA').getContext('2d');a.fillStyle='#4a6b8a';a.fillRect(0,0,200,150);a.fillStyle='#fff';a.fillRect(45,20,110,110);star(a,100,78);
+ const b2=$('#trB').getContext('2d');for(let y=0;y<150;y+=12)for(let X=0;X<200;X+=12){b2.fillStyle=((X+y)/12)%2?'#cfcfcf':'#9a9a9a';b2.fillRect(X,y,12,12)}star(b2,100,78);
+ /* download */
+ $('#dlImg').src=png;$('#dlA').href=png;
+});
+}
+</script>
+<script>const CUR=0,QUIZ=[{"q": "Какво е пиксел?", "o": ["Най-малкият елемент на растерното изображение – квадратче с един цвят", "Формула, по която се рисува фигура", "Точка мастило, която принтерът поставя"], "a": 0, "w": "Пикселът (picture element) е най-малката част от растерното изображение. Всеки пиксел има само един цвят."}, {"q": "Снимка е 4000 × 3000 пиксела. Колко мегапиксела е?", "o": ["7 MP", "1,2 MP", "12 MP"], "a": 2, "w": "4000 × 3000 = 12 000 000 пиксела. Един мегапиксел е един милион пиксела, значи 12 MP."}, {"q": "Кое остава остро при увеличение 10 пъти?", "o": ["Снимка в JPG", "Лого в SVG", "Екранна снимка в PNG"], "a": 1, "w": "SVG е векторен формат. Фигурите се пресмятат наново при всяко увеличение и ръбовете остават остри. JPG и PNG са растерни и се разпикселяват."}, {"q": "Снимка, широка 1800 px, се печата с 300 dpi. Колко сантиметра ще е широка?", "o": ["15,24 см", "6 см", "54 см"], "a": 0, "w": "1800 ÷ 300 = 6 инча. Един инч е 2,54 см, значи 6 × 2,54 = 15,24 см."}, {"q": "Какъв цвят се получава в RGB при R 255, G 0, B 255?", "o": ["Жълто", "Бяло", "Пурпурно (магента)"], "a": 2, "w": "Червената и синята светлина се събират и дават пурпурно. Жълто е R 255 + G 255, а бяло – и трите канала на 255."}, {"q": "Колко цвята може да има снимка с 24 бита на пиксел (по 8 бита за R, G и B)?", "o": ["16 777 216", "256", "24"], "a": 0, "w": "Всеки канал има 2⁸ = 256 стъпки. Каналите са три: 256 × 256 × 256 = 16 777 216 цвята."}, {"q": "Колко байта заема некомпресирано изображение 1000 × 500 px с 24 бита на пиксел?", "o": ["500 000 байта", "1 500 000 байта", "12 000 000 байта"], "a": 1, "w": "1000 × 500 = 500 000 пиксела. 24 бита ÷ 8 = 3 байта на пиксел. 500 000 × 3 = 1 500 000 байта, около 1,5 MB."}, {"q": "Трябва ви лого без фон, което да сложите върху цветен сайт. Кой формат избирате?", "o": ["JPG", "BMP", "PNG"], "a": 2, "w": "PNG поддържа прозрачност (алфа канал), затова фонът остава прозрачен. JPG и BMP ще запълнят фона с цвят."}, {"q": "В модела HSV тонът (H) е 120°. Какъв е цветът?", "o": ["Зелен", "Червен", "Син"], "a": 0, "w": "Тонът се мери по кръг: 0° е червено, 120° – зелено, 240° – синьо."}];</script>
+<script src="mm.js?v=20261216a"></script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

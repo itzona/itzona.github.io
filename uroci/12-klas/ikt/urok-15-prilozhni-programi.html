@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef1fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Част от съдържанието е адаптирано по презентации на проект „Отворено учебно съдържание по програмиране и ИТ“, СофтУни Фондация, лиценз CC BY-NC-SA (https://github.com/BG-IT-Edu) -->
+<title>Урок 15: Приложни програми – основни функционални характеристики – Решаване на проблеми с ИКТ</title>
+<link rel="stylesheet" href="../../style.css?v=20261213p">
+<link rel="icon" type="image/svg+xml" href="../../icons/ikt.svg">
+</head>
+<body class="theme-12klas page-ikt">
+<script src="../../site-top.js?v=20261218c"></script>
+<header>
+  <div class="ht">
+        <h1 align="center" onclick="go(-1)" title="Към началната страница">Модул 4: Решаване на проблеми с ИКТ</h1>
+    <p align="center">Профилираната подготовка по информационни технологии (ИТ) за 12. клас</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main">
+<h2>Урок 15: Приложни програми – основни функционални характеристики</h2><p><b>Приложните програми</b> са софтуер, който помага на потребителя да извършва конкретни задачи – писане, изчисления, комуникация, рисуване, учене. Те работят върху операционната система.</p><div class="fig"><svg viewBox="0 0 440 158" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="11.5">
+<rect x="40" y="6" width="360" height="30" rx="8" fill="#fde68a" stroke="#3a5a8c"/><text x="220" y="26" font-weight="bold">Потребител</text>
+<rect x="40" y="42" width="360" height="30" rx="8" fill="#a5f3fc" stroke="#3a5a8c"/><text x="220" y="62"><tspan font-weight="bold">Приложни програми</tspan> – текст, таблици, бази, браузър…</text>
+<rect x="40" y="78" width="360" height="30" rx="8" fill="#d1fae5" stroke="#3a5a8c"/><text x="220" y="98"><tspan font-weight="bold">Операционна система</tspan> и драйвери (системен софтуер)</text>
+<rect x="40" y="114" width="360" height="30" rx="8" fill="#e9d5ff" stroke="#3a5a8c"/><text x="220" y="134"><tspan font-weight="bold">Хардуер</tspan> – процесор, памет, дискове, мрежа</text>
+</svg><small>Приложните програми работят върху операционната система</small></div>
+ <h3>Основни групи</h3><div class="fig"><svg viewBox="0 0 440 98" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="10.0"><rect x="0" y="3" width="66.66666666666667" height="92" rx="12" fill="#fde68a" stroke="#3a5a8c"/><text x="33.333333333333336" y="39" font-size="26">📄</text><text x="33.333333333333336" y="58" font-weight="bold" font-size="10.0">Офис</text><text x="33.333333333333336" y="73" font-size="9" fill="#334155">Word, Writer,</text><text x="33.333333333333336" y="84" font-size="9" fill="#334155">Docs</text><rect x="74.66666666666667" y="3" width="66.66666666666667" height="92" rx="12" fill="#a5f3fc" stroke="#3a5a8c"/><text x="108" y="39" font-size="26">🎨</text><text x="108" y="58" font-weight="bold" font-size="10.0">Графика</text><text x="108" y="73" font-size="9" fill="#334155">GIMP,</text><text x="108" y="84" font-size="9" fill="#334155">Photoshop</text><rect x="149.33333333333334" y="3" width="66.66666666666667" height="92" rx="12" fill="#d1fae5" stroke="#3a5a8c"/><text x="182.66666666666669" y="39" font-size="26">🌐</text><text x="182.66666666666669" y="58" font-weight="bold" font-size="10.0">Браузъри</text><text x="182.66666666666669" y="73" font-size="9" fill="#334155">Chrome,</text><text x="182.66666666666669" y="84" font-size="9" fill="#334155">Firefox</text><rect x="224" y="3" width="66.66666666666667" height="92" rx="12" fill="#c7d2fe" stroke="#3a5a8c"/><text x="257.3333333333333" y="39" font-size="26">🎬</text><text x="257.3333333333333" y="58" font-weight="bold" font-size="10.0">Медия</text><text x="257.3333333333333" y="73" font-size="9" fill="#334155">VLC,</text><text x="257.3333333333333" y="84" font-size="9" fill="#334155">iTunes</text><rect x="298.6666666666667" y="3" width="66.66666666666667" height="92" rx="12" fill="#e9d5ff" stroke="#3a5a8c"/><text x="332" y="39" font-size="26">🗄️</text><text x="332" y="58" font-weight="bold" font-size="10.0">СУБД</text><text x="332" y="73" font-size="9" fill="#334155">MySQL,</text><text x="332" y="84" font-size="9" fill="#334155">PostgreSQL</text><rect x="373.33333333333337" y="3" width="66.66666666666667" height="92" rx="12" fill="#fecaca" stroke="#3a5a8c"/><text x="406.6666666666667" y="39" font-size="26">🎮</text><text x="406.6666666666667" y="58" font-weight="bold" font-size="10.0">Игри</text><text x="406.6666666666667" y="73" font-size="9" fill="#334155">Steam,</text><text x="406.6666666666667" y="84" font-size="9" fill="#334155">Epic</text></svg><small>Основни видове приложен софтуер</small></div>
+ <table class="t"><tr><th>Група</th><th>За какво служи</th><th>Примери</th></tr>
+ <tr><td>Текстообработка</td><td>документи, доклади, писма</td><td>Word, LibreOffice Writer, Google Документи</td></tr>
+ <tr><td>Електронни таблици</td><td>изчисления, диаграми</td><td>Excel, LibreOffice Calc</td></tr>
+ <tr><td>Презентации</td><td>слайдове и изложение</td><td>PowerPoint, LibreOffice Impress</td></tr>
+ <tr><td>Бази от данни</td><td>съхранение и справки</td><td>Access, MySQL, SQLite</td></tr>
+ <tr><td>Графика и дизайн</td><td>изображения и илюстрации</td><td>GIMP, Inkscape, Photoshop</td></tr>
+ <tr><td>Аудио и видео</td><td>записване и монтаж</td><td>Audacity, Shotcut, DaVinci Resolve</td></tr>
+ <tr><td>Комуникация</td><td>писма, срещи, чат</td><td>e-mail клиенти, Teams, Zoom</td></tr>
+ <tr><td>Браузъри</td><td>работа с уеб страници и услуги</td><td>Chrome, Firefox, Edge</td></tr></table>
+ <h3>Основни функционални характеристики</h3><div class="fig"><svg viewBox="0 0 440 168" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="10">
+<rect x="8" y="6" width="200" height="140" rx="8" fill="#fff" stroke="#475569"/><rect x="8" y="6" width="200" height="22" rx="8" fill="#93c5fd"/><circle cx="22" cy="17" r="4" fill="#ef4444"/><circle cx="35" cy="17" r="4" fill="#facc15"/><circle cx="48" cy="17" r="4" fill="#22c55e"/>
+<g fill="#e2e8f0" stroke="#94a3b8"><rect x="16" y="34" width="22" height="18" rx="3"/><rect x="44" y="34" width="22" height="18" rx="3"/><rect x="72" y="34" width="22" height="18" rx="3"/></g>
+<g fill="#cbd5e1"><rect x="16" y="62" width="150" height="5"/><rect x="16" y="74" width="174" height="5"/><rect x="16" y="86" width="120" height="5"/></g>
+<rect x="136" y="110" width="58" height="24" rx="12" fill="#2563eb"/><text x="165" y="126" fill="#fff" font-weight="bold">OK</text><text x="108" y="162" font-weight="bold" font-size="11">GUI – графичен интерфейс</text>
+<rect x="232" y="6" width="200" height="140" rx="8" fill="#0f172a"/><g font-family="Consolas,monospace" font-size="9.5" fill="#4ade80" text-anchor="start"><text x="242" y="26">C:\&gt; ipconfig</text><text x="242" y="42">IPv4 Address: 192.168.1.23</text><text x="242" y="58">C:\&gt; tasklist</text><text x="242" y="74">explorer.exe     4120</text><text x="242" y="90">chrome.exe       5312</text><text x="242" y="106">C:\&gt; _</text></g>
+<text x="332" y="162" font-weight="bold" font-size="11">CLI – команден ред</text>
+</svg><small>Два вида потребителски интерфейс</small></div>
+ <ul class="tg"><li><code>Функционалност</code><span>какво позволява програмата и покрива ли нуждите ми?</span></li>
+ <li><code>Интерфейс</code><span>удобство, достъпност, лекота на научаване</span></li>
+ <li><code>Съвместимост</code><span>формати на файловете и операционни системи</span></li>
+ <li><code>Производителност</code><span>скорост и необходими ресурси</span></li>
+ <li><code>Сигурност</code><span>актуализации, защита на данните</span></li>
+ <li><code>Интеграция и разширения</code><span>добавки, връзка с други програми</span></li>
+ <li><code>Поддръжка</code><span>помощ, документация, общност</span></li>
+ <li><code>Лиценз и цена</code><span>какви права получавам и колко струва?</span></li></ul>
+ <h3>Видове лицензи</h3>
+ <table class="t"><tr><th>Вид</th><th>Какво означава</th></tr>
+ <tr><td>Комерсиален (собственически)</td><td>платен; потребителят получава право на ползване при условията на лицензионното споразумение</td></tr>
+ <tr><td>Пробен (trial / shareware)</td><td>безплатен за определен период или с ограничени функции</td></tr>
+ <tr><td>Безплатен (freeware)</td><td>безплатен за ползване, но изходният код обикновено е затворен</td></tr>
+ <tr><td>Свободен / с отворен код</td><td>изходният код е достъпен и може да се променя при условията на лиценза</td></tr>
+ <tr><td>Облачна услуга (SaaS)</td><td>ползва се през интернет, често срещу абонамент</td></tr></table>
+ <h3>Формати и съвместимост</h3>
+ <p>Отворените формати (например ODT, ODS, PDF) са лесни за обмен между различни програми. Затворените могат да губят форматиране при отваряне в друга програма. При обмен на документ винаги проверявай как изглежда в целевата програма.</p>
+ <h3>Софтуерът – три групи</h3>
+ <table class="t"><tr><th>Група</th><th>Предназначение</th><th>Примери</th></tr>
+ <tr><td>Системен</td><td>управлява хардуера и осигурява платформа за останалите програми</td><td>Windows, macOS, Linux; драйвери; антивирусни програми</td></tr>
+ <tr><td>Приложен</td><td>изпълнява конкретни задачи на потребителя</td><td>Word, Google Docs, GIMP, браузъри</td></tr>
+ <tr><td>Програмен</td><td>използва се за разработване на нови програми</td><td>среди за програмиране (Visual Studio, Eclipse, IntelliJ IDEA), компилатори и интерпретатори (GCC, Node.js)</td></tr></table>
+ <h3>Още видове приложен софтуер</h3>
+ <ul class="tg"><li><code>Медийни плеъри</code><span>VLC Media Player, Windows Media Player, iTunes</span></li>
+ <li><code>СУБД</code><span>системи за управление на бази от данни – MySQL, PostgreSQL, Microsoft SQL Server</span></li>
+ <li><code>Игри и развлечения</code><span>Steam, Epic Games Launcher, Minecraft Launcher</span></li></ul>
+ <p><b>Основни характеристики:</b> потребителски интерфейс (графичен – GUI, или команден ред – CLI), съвместимост с операционната система, функционалност, лиценз (платен, безплатен или с отворен код).</p>
+ <h3>Инсталиране и конфигуриране</h3><div class="fig"><svg viewBox="0 0 440 98" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="8.3"><rect x="0" y="3" width="66.66666666666667" height="92" rx="12" fill="#fde68a" stroke="#3a5a8c"/><text x="33.333333333333336" y="39" font-size="26">🧮</text><text x="33.333333333333336" y="58" font-weight="bold" font-size="8.3">Версия</text><text x="33.333333333333336" y="73" font-size="9" fill="#334155">32 или 64 bit</text><rect x="74.66666666666667" y="3" width="66.66666666666667" height="92" rx="12" fill="#a5f3fc" stroke="#3a5a8c"/><text x="108" y="39" font-size="26">⬇️</text><text x="108" y="58" font-weight="bold" font-size="8.3">Изтегляне</text><text x="108" y="73" font-size="9" fill="#334155">от официален</text><text x="108" y="84" font-size="9" fill="#334155">сайт</text><rect x="149.33333333333334" y="3" width="66.66666666666667" height="92" rx="12" fill="#d1fae5" stroke="#3a5a8c"/><text x="182.66666666666669" y="39" font-size="26">⚙️</text><text x="182.66666666666669" y="58" font-weight="bold" font-size="8.3">Инсталация</text><text x="182.66666666666669" y="73" font-size="9" fill="#334155">съветник</text><rect x="224" y="3" width="66.66666666666667" height="92" rx="12" fill="#c7d2fe" stroke="#3a5a8c"/><text x="257.3333333333333" y="39" font-size="26">🔗</text><text x="257.3333333333333" y="58" font-weight="bold" font-size="8.3">Зависимости</text><text x="257.3333333333333" y="73" font-size="9" fill="#334155">допълнителен</text><text x="257.3333333333333" y="84" font-size="9" fill="#334155">софтуер</text><rect x="298.6666666666667" y="3" width="66.66666666666667" height="92" rx="12" fill="#e9d5ff" stroke="#3a5a8c"/><text x="332" y="39" font-size="26">👤</text><text x="332" y="58" font-weight="bold" font-size="8.3">Профил</text><text x="332" y="73" font-size="9" fill="#334155">първо</text><text x="332" y="84" font-size="9" fill="#334155">стартиране</text><rect x="373.33333333333337" y="3" width="66.66666666666667" height="92" rx="12" fill="#fecaca" stroke="#3a5a8c"/><text x="406.6666666666667" y="39" font-size="26">🔄</text><text x="406.6666666666667" y="58" font-weight="bold" font-size="8.3">Обновяване</text><text x="406.6666666666667" y="73" font-size="9" fill="#334155">актуализации</text></svg><small>От избора на версия до поддръжката</small></div>
+ <table class="t"><tr><th>Стъпка</th><th>Какво правим</th></tr>
+ <tr><td>Избор на версия</td><td>някои програми имат версии за 32-bit или 64-bit архитектура</td></tr>
+ <tr><td>Изтегляне</td><td>от официални сайтове или магазини за приложения</td></tr>
+ <tr><td>Инсталация</td><td>следваме стъпките на съветника за инсталиране</td></tr>
+ <tr><td>Проверка на зависимости</td><td>някои програми изискват допълнителен софтуер</td></tr>
+ <tr><td>Първо стартиране</td><td>запознаване с основните функции; създаване на потребителски профил</td></tr>
+ <tr><td>Персонализиране</td><td>теми, шрифтове, интерфейс; връзка с облачни услуги и разширения</td></tr>
+ <tr><td>Поддръжка</td><td>проверка за актуализации (автоматични или ръчни), резервни копия, отстраняване на проблеми</td></tr></table>
+ <h3>Пример: инсталиране на Zoom</h3>
+ <p>1) Отиваме на zoom.us/download и избираме версията за Windows. 2) Стартираме изтегления файл – инсталира се автоматично. 3) При първо стартиране влизаме с профил или създаваме нов (дата на раждане, e-mail, код за потвърждение, име и парола). 4) От <b>Profile → Settings</b> сменяме темата и другите настройки. 5) Свързваме приложението с календара си (например Google Calendar).</p><p><b>Задача:</b> Избери задача (например „общ доклад на екип“) и сравни две програми по осем характеристики.</p>
+<h3>📝 Задача за изпълнение</h3><div class="task"><p class="tt">Сравни две програми от една група по характеристиките от урока.</p><p class="tw">Изпълни в: <b>Word, Google Документи или Notepad++</b></p><ol><li>Избери група (напр. текстообработка) и две програми – една платена и една безплатна (напр. Word и LibreOffice Writer).</li><li>Направи таблица, която ги сравнява по всичките осем характеристики от урока.</li><li>Определи вида лиценз на всяка програма.</li><li>Избери програма за училищен кабинет с ограничен бюджет и обоснови в 3–4 изречения.</li></ol><p class="tb">⭐ <b>Бонус:</b> Провери в какви формати можеш да запазиш документ и в двете програми.</p><p class="tf">📁 Запази като: <code>sravnenie-programi.docx</code></p></div>
+<h3>📝 Кратък тест</h3><div id="quiz"></div><div class="score" id="sc"></div>
+<div class="pager"><a href="urok-14-konfiguracii-2-sravnenie.html">← Назад</a><a href="urok-16-upravlenie-na-sistemi.html">Напред →</a></div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+
+<script>const CUR=14,QUIZ=[{"q":"Кое е приложна програма?","o":["Програма за електронни таблици","Драйвер на видеокарта","BIOS"],"a":0,"w":"Приложните програми решават задачи на потребителя."},{"q":"Какво означава „съвместимост“ на програма?","o":["Може да работи с нужните формати и системи","Има красиви икони","Е безплатна"],"a":0,"w":"Съвместимостта осигурява обмен на файлове и работа на различни платформи."},{"q":"Кой тип лиценз дава достъп до изходния код?","o":["Свободен / с отворен код","Само комерсиален","Само пробен"],"a":0,"w":"При свободния софтуер кодът е достъпен според условията на лиценза."},{"q":"Защо отворените формати са полезни?","o":["Улесняват обмена между различни програми","Правят файловете по-големи","Изискват платена програма"],"a":0,"w":"Различните програми могат да четат отворените формати."},{"q":"Кое е пример за програмен софтуер?","o":["Среда за програмиране (IDE)","Текстообработваща програма","Медиен плеър"],"a":0,"w":"Програмният софтуер служи за разработване на нови програми."},{"q":"Откъде изтегляме приложен софтуер?","o":["От официални сайтове и магазини за приложения","От случайни сайтове","От торент"],"a":0,"w":"Така се избягва зловреден софтуер."}];</script>
+<script src="ikt.js?v=20261212t"></script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

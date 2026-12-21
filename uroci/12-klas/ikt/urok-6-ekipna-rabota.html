@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef1fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Част от съдържанието е адаптирано по презентации на проект „Отворено учебно съдържание по програмиране и ИТ“, СофтУни Фондация, лиценз CC BY-NC-SA (https://github.com/BG-IT-Edu) -->
+<title>Урок 6: Екипна и групова работа – Решаване на проблеми с ИКТ</title>
+<link rel="stylesheet" href="../../style.css?v=20261213p">
+<link rel="icon" type="image/svg+xml" href="../../icons/ikt.svg">
+</head>
+<body class="theme-12klas page-ikt">
+<script src="../../site-top.js?v=20261218c"></script>
+<header>
+  <div class="ht">
+        <h1 align="center" onclick="go(-1)" title="Към началната страница">Модул 4: Решаване на проблеми с ИКТ</h1>
+    <p align="center">Профилираната подготовка по информационни технологии (ИТ) за 12. клас</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main">
+<h2>Урок 6: Екипна и групова работа</h2><p>Повечето софтуерни проекти се правят от екипи. Не всяка група е екип: в <b>групата</b> хората работят едновременно, а в <b>екипа</b> имат обща цел, допълват уменията си и носят обща отговорност за резултата.</p>
+ <h3>Развитие на екипа</h3><div class="fig"><svg viewBox="0 0 440 92" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="10.5">
+<rect x="0" y="6" width="80" height="34" rx="8" fill="#fde68a" stroke="#3a5a8c"/><text x="40" y="27" font-weight="bold">Формиране</text>
+<rect x="90" y="6" width="80" height="34" rx="8" fill="#fecaca" stroke="#3a5a8c"/><text x="130" y="27" font-weight="bold">Конфликти</text>
+<rect x="180" y="6" width="80" height="34" rx="8" fill="#a5f3fc" stroke="#3a5a8c"/><text x="220" y="27" font-weight="bold">Нормиране</text>
+<rect x="270" y="6" width="80" height="34" rx="8" fill="#d1fae5" stroke="#3a5a8c"/><text x="310" y="27" font-weight="bold">Изпълнение</text>
+<rect x="360" y="6" width="80" height="34" rx="8" fill="#e9d5ff" stroke="#3a5a8c"/><text x="400" y="27" font-weight="bold">Разпускане</text>
+<g font-size="9.5" fill="#475569"><text x="40" y="58">запознаване</text><text x="130" y="58">спорове</text><text x="220" y="58">правила</text><text x="310" y="58">резултати</text><text x="400" y="58">край</text>
+<text x="40" y="71">и роли</text><text x="130" y="71">за роли и начин</text><text x="220" y="71">и доверие</text><text x="310" y="71">висока ефективност</text><text x="400" y="71">на проекта</text></g>
+</svg><small>Етапи в развитието на екипа (по Б. Такман)</small></div>
+ <p>Конфликтите във втория етап са нормални – важно е екипът да ги преодолее чрез ясни роли, правила и открита комуникация.</p>
+ <h3>Роли и отговорности</h3>
+ <ul class="tg"><li><code>Ръководител</code><span>координира, следи срока и подпомага екипа</span></li>
+ <li><code>Анализатор / дизайнер</code><span>уточнява изискванията и проектира решението</span></li>
+ <li><code>Разработчик</code><span>създава продукта</span></li>
+ <li><code>Тестер</code><span>проверява качеството и докладва грешки</span></li>
+ <li><code>Отговорник за документацията</code><span>води записките, доклада и презентацията</span></li></ul>
+ <p>В малък екип един човек може да поеме няколко роли, но всяка отговорност трябва да има <b>име</b>.</p>
+ <h3>Правила за ефективна работа</h3>
+ <div class="box">• Обща цел и ясен план със срокове.<br>• Редовна кратка среща (например по 10–15 минути).<br>• Единно място за задачите и файловете.<br>• Уважителна комуникация и обратна връзка.<br>• Решенията се записват.</div>
+ <h3>Как решаваме конфликти?</h3>
+ <p>Вслушваме се във всички гледни точки, разделяме <b>фактите</b> от <b>мненията</b>, търсим общата цел и вземаме решение чрез критерии (например с матрица на решението), а не по силата на гласа.</p>
+ <h3>Инструменти</h3>
+ <p>Съвместни документи в облака, чат и видеоразговори, табло със задачи (Kanban) и система за контрол на версиите, когато се пише код.</p>
+ <h3>Етапите при формиране на екип – модел на Брус Тъкман</h3>
+ <table class="t"><tr><th>Етап</th><th>Пример</th></tr>
+ <tr><td>Формиране (Forming) – запознаване</td><td>екипът се събира за първа среща, обсъжда целите и се разпределят първоначални задачи</td></tr>
+ <tr><td>Буря (Storming) – конфликти и напрежение</td><td>двама програмисти спорят коя технология да използват</td></tr>
+ <tr><td>Нормиране (Norming) – хармонизиране</td><td>след дискусия екипът избира технология, с която повечето имат опит</td></tr>
+ <tr><td>Изпълнение (Performing) – висока продуктивност</td><td>програмистите работят по различни модули и редовно синхронизират работата си</td></tr>
+ <tr><td>Разпадане (Adjourning) – приключване</td><td>екипът представя софтуера на клиента и прави ретроспекция какво е минало добре и какво да се подобри</td></tr></table>
+ <h3>Техники за генериране на идеи</h3><div class="fig"><svg viewBox="0 0 440 200" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="11"><line x1="220" y1="100" x2="88" y2="40" stroke="#94a3b8" stroke-width="2"/><line x1="220" y1="100" x2="220" y2="24" stroke="#94a3b8" stroke-width="2"/><line x1="220" y1="100" x2="352" y2="40" stroke="#94a3b8" stroke-width="2"/><line x1="220" y1="100" x2="88" y2="160" stroke="#94a3b8" stroke-width="2"/><line x1="220" y1="100" x2="220" y2="176" stroke="#94a3b8" stroke-width="2"/><line x1="220" y1="100" x2="352" y2="160" stroke="#94a3b8" stroke-width="2"/><rect x="32" y="27" width="112" height="26" rx="13" fill="#fde68a" stroke="#3a5a8c"/><text x="88" y="44">Съдържание</text><rect x="164" y="11" width="112" height="26" rx="13" fill="#a5f3fc" stroke="#3a5a8c"/><text x="220" y="28">Дизайн</text><rect x="296" y="27" width="112" height="26" rx="13" fill="#d1fae5" stroke="#3a5a8c"/><text x="352" y="44">Функции</text><rect x="32" y="147" width="112" height="26" rx="13" fill="#c7d2fe" stroke="#3a5a8c"/><text x="88" y="164">Екип</text><rect x="164" y="163" width="112" height="26" rx="13" fill="#e9d5ff" stroke="#3a5a8c"/><text x="220" y="180">Срок</text><rect x="296" y="147" width="112" height="26" rx="13" fill="#fecaca" stroke="#3a5a8c"/><text x="352" y="164">Бюджет</text><ellipse cx="220" cy="100" rx="66" ry="28" fill="#c7d2fe" stroke="#3a5a8c" stroke-width="1.6"/><text x="220" y="97" font-weight="bold" font-size="12">Училищен</text><text x="220" y="111" font-weight="bold" font-size="12">сайт</text></svg><small>Мисловна карта: темата е в центъра, идеите се разклоняват</small></div>
+ <ul class="tg"><li><code>Мозъчна атака</code><span>свободно изказване на идеи без критика; после се оценяват и се отсяват най-добрите</span></li>
+ <li><code>Мисловни карти</code><span>визуален метод: основната тема е в центъра, а свързаните понятия се разклоняват като дърво – улеснява разбирането и запомнянето</span></li>
+ <li><code>Шест мислещи шапки</code><span>метод на Едуард де Боно за разглеждане на проблем от различни гледни точки</span></li></ul>
+ <table class="t"><tr><th>Шапка</th><th>Перспектива</th></tr>
+ <tr><td>🔵 Синя</td><td>контрол и организация</td></tr><tr><td>⚪ Бяла</td><td>факти и информация</td></tr>
+ <tr><td>🔴 Червена</td><td>чувства и емоции</td></tr><tr><td>⚫ Черна</td><td>рискове и негативи</td></tr>
+ <tr><td>🟡 Жълта</td><td>ползи и позитиви</td></tr><tr><td>🟢 Зелена</td><td>креативност и нови идеи</td></tr></table><div class="fig"><svg viewBox="0 0 440 112" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="11"><path d="M22 58 Q22 22 40 22 Q58 22 58 58Z" fill="#2563eb" stroke="#334155" stroke-width="1.4"/><ellipse cx="40" cy="60" rx="28" ry="7" fill="#2563eb" stroke="#334155" stroke-width="1.4"/><rect x="22" y="46" width="36" height="6" fill="#000" fill-opacity=".22"/><text x="40" y="88" font-weight="bold">Синя</text><text x="40" y="102" font-size="10" fill="#475569">контрол</text><path d="M94 58 Q94 22 112 22 Q130 22 130 58Z" fill="#ffffff" stroke="#334155" stroke-width="1.4"/><ellipse cx="112" cy="60" rx="28" ry="7" fill="#ffffff" stroke="#334155" stroke-width="1.4"/><rect x="94" y="46" width="36" height="6" fill="#000" fill-opacity=".22"/><text x="112" y="88" font-weight="bold">Бяла</text><text x="112" y="102" font-size="10" fill="#475569">факти</text><path d="M166 58 Q166 22 184 22 Q202 22 202 58Z" fill="#dc2626" stroke="#334155" stroke-width="1.4"/><ellipse cx="184" cy="60" rx="28" ry="7" fill="#dc2626" stroke="#334155" stroke-width="1.4"/><rect x="166" y="46" width="36" height="6" fill="#000" fill-opacity=".22"/><text x="184" y="88" font-weight="bold">Червена</text><text x="184" y="102" font-size="10" fill="#475569">емоции</text><path d="M238 58 Q238 22 256 22 Q274 22 274 58Z" fill="#111827" stroke="#334155" stroke-width="1.4"/><ellipse cx="256" cy="60" rx="28" ry="7" fill="#111827" stroke="#334155" stroke-width="1.4"/><rect x="238" y="46" width="36" height="6" fill="#000" fill-opacity=".22"/><text x="256" y="88" font-weight="bold">Черна</text><text x="256" y="102" font-size="10" fill="#475569">рискове</text><path d="M310 58 Q310 22 328 22 Q346 22 346 58Z" fill="#facc15" stroke="#334155" stroke-width="1.4"/><ellipse cx="328" cy="60" rx="28" ry="7" fill="#facc15" stroke="#334155" stroke-width="1.4"/><rect x="310" y="46" width="36" height="6" fill="#000" fill-opacity=".22"/><text x="328" y="88" font-weight="bold">Жълта</text><text x="328" y="102" font-size="10" fill="#475569">ползи</text><path d="M382 58 Q382 22 400 22 Q418 22 418 58Z" fill="#16a34a" stroke="#334155" stroke-width="1.4"/><ellipse cx="400" cy="60" rx="28" ry="7" fill="#16a34a" stroke="#334155" stroke-width="1.4"/><rect x="382" y="46" width="36" height="6" fill="#000" fill-opacity=".22"/><text x="400" y="88" font-weight="bold">Зелена</text><text x="400" y="102" font-size="10" fill="#475569">идеи</text></svg><small>Шест мислещи шапки – шест гледни точки към един проблем</small></div><p><b>Задача:</b> Съставете „споразумение на екипа“ с пет правила, роли и ден за седмична среща.</p>
+<h3>📝 Задача за изпълнение</h3><div class="task"><p class="tt">Реши конфликт в екип с матрица на решението.</p><p class="tw">Изпълни в: <b>Word, Excel или Notepad++</b></p><ol><li>Определи на кой етап от развитието на екипа е твоят клас или група сега и по какво го познаваш.</li><li>Ситуация: двама в екипа спорят какъв да е цветът и стилът на проекта им. Приложи стъпките от урока: отдели фактите от мненията и намери общата цел.</li><li>Направи матрица на решението: 3 варианта и 3 критерия с тегла (напр. четливост ×3, красота ×2, лесна изработка ×1). Оцени всеки вариант от 1 до 5 и пресметни сумите.</li><li>Запиши избрания вариант и как екипът ще запише решението.</li></ol><p class="tb">⭐ <b>Бонус:</b> Добави още един критерий и виж променя ли се победителят.</p><p class="tf">📁 Запази като: <code>ekip-reshenie.docx</code></p></div>
+<h3>📝 Кратък тест</h3><div id="quiz"></div><div class="score" id="sc"></div>
+<div class="pager"><a href="urok-5-analiz-na-riska.html">← Назад</a><a href="urok-7-reshavane-na-problemi.html">Напред →</a></div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+
+<script>const CUR=5,QUIZ=[{"q":"Каква е разликата между група и екип?","o":["Екипът има обща цел и обща отговорност","Групата е по-малка","Няма разлика"],"a":0,"w":"В екипа хората се допълват и носят обща отговорност."},{"q":"Кой етап в развитието на екипа е свързан със спорове за роли?","o":["Конфликти","Разпускане","Формиране"],"a":0,"w":"Във втория етап се уточняват ролите и начинът на работа."},{"q":"Какво е най-добре да направим при конфликт в екипа?","o":["Разделяме фактите от мненията и решаваме по критерии","Игнорираме проблема","Оставяме най-силния глас да решава"],"a":0,"w":"Така решението е обосновано и справедливо."},{"q":"Защо всяка отговорност трябва да има име?","o":["За да се знае кой отговаря за нея","За по-красив списък","Защото е задължително по закон"],"a":0,"w":"Без отговорник задачите остават неизпълнени."},{"q":"Как се нарича етапът, в който екипът представя продукта на клиента и прави ретроспекция?","o":["Разпадане (Adjourning)","Формиране","Нормиране"],"a":0,"w":"Това е последният етап в модела на Тъкман."},{"q":"Какво символизира синята шапка при „Шестте шапки“?","o":["Контрол и организация","Рискове и негативи","Нови идеи"],"a":0,"w":"Синята шапка отговаря за контрола и организацията."}];</script>
+<script src="ikt.js?v=20261212t"></script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

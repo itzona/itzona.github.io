@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 7: Векторна графика и Inkscape – Мултимедия, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/multimedia.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261213p">
+<link rel="stylesheet" href="../../urok-format.css?v=20261216w">
+<link rel="stylesheet" href="mm.css?v=20261213p">
+<link rel="stylesheet" href="vek.css?v=20261216w">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+
+</head>
+<body>
+<script src="../../site-top.js?v=20261218c"></script>
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 7 · Мултимедия · 11 клас</span>
+      <h1>Векторна графика и Inkscape</h1>
+      <p>От какво е изградено едно векторно изображение: обекти, пътеки, възли и криви на Безие. Работната среда и основните инструменти на Inkscape, запълване, контур и слоеве.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">✒</div><span class="w" style="left:4%;top:8%">Пътека</span><span class="w" style="left:62%;top:2%">Възел</span><span class="w" style="left:74%;top:44%">Безие</span><span class="w" style="left:0;top:56%">SVG</span><span class="w" style="left:50%;top:86%">Inkscape</span><span class="w" style="left:30%;top:30%">Слоеве</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Векторна графика</summary><div class="menu"><a href="#vektor">Какво е векторна графика</a><a href="#patek">Пътеки, възли, сегменти</a><a href="#sravnenie">Вектор или растер</a></div></details><details><summary>Inkscape</summary><div class="menu"><a href="#inkscape">Работната среда</a><a href="#instrumenti">Инструменти</a><a href="#zvezda">Фигури и Object to Path</a><a href="#zapalvane">Запълване и контур</a><a href="#sloeve">Слоеве</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<!-- ================= ВЕКТОРНА ГРАФИКА ================= -->
+<section class="band" id="vektor">
+  <div class="wrap">
+    <h2>Какво е векторна графика</h2>
+    <p class="muted">В урок 1 видяхме, че снимката е мрежа от пиксели. Векторното изображение е устроено по съвсем друг начин: то не помни цвета на всяка точка, а помни <b>фигурите</b>, от които е съставено, и как да ги нарисува отново.</p>
+    <div class="vk-def"><b>Векторна графика</b> е компютърно изображение, съставено от отделни <b>обекти</b>. Всеки обект е описан с точки и с линиите, които ги свързват. Компютърът пресмята обекта всеки път, когато го рисува – затова той остава остър при всякакъв размер.</div>
+    <figure class="vk-fig">
+      <svg viewBox="0 0 640 210" role="img" aria-label="Основни векторни обекти: правоъгълник с преливащ цвят, крива с възли, елипса, текст, триъгълник и пунктирана линия">
+        <defs><linearGradient id="f1g" x1="0" x2="1"><stop offset="0" stop-color="#7e22ce"/><stop offset="1" stop-color="#facc15"/></linearGradient></defs>
+        <rect x="22" y="22" width="150" height="86" fill="url(#f1g)" stroke="#1f2937" stroke-width="2"/>
+        <path d="M200 70 C240 10 280 20 320 40 S400 90 430 40 S520 0 560 30 L600 110" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+        <g fill="#fff" stroke="#dc2626" stroke-width="2"><circle cx="200" cy="70" r="5"/><circle cx="320" cy="40" r="5"/><circle cx="430" cy="40" r="5"/><circle cx="560" cy="30" r="5"/><circle cx="600" cy="110" r="5"/></g>
+        <ellipse cx="360" cy="112" rx="44" ry="24" fill="#7dd3fc" stroke="#1e3a8a" stroke-width="2.5" stroke-dasharray="7 4"/>
+        <path d="M60 140 L150 190" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="3 6"/><path d="M140 178 L152 191 L134 192" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+        <text x="250" y="180" font-size="36" font-weight="700" fill="#1f2937">Текст</text>
+        <path d="M520 120 L590 200 L460 196 Z" fill="#4ade80" stroke="#7f1d1d" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M520 120 Q528 168 525 178 Q560 182 590 200 M525 178 Q490 186 460 196" fill="none" stroke="#7f1d1d" stroke-width="3"/>
+      </svg>
+      <figcaption>Основни векторни обекти: правоъгълник с преливащо запълване, крива с възли, елипса с пунктирана линия, текст, стрелка и затворена фигура.</figcaption>
+    </figure>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card fn or"><h3>Свойства на линията</h3><p>Всяка линия има <b>форма</b>, <b>дебелина</b>, <b>цвят</b> и <b>вид</b> – плътна, пунктирана, на точки. Може да има и стрелка или друг знак в края си.</p></div>
+      <div class="card fn gr"><h3>Затворена линия – полигон</h3><p>Когато краят на линията се събере с началото ѝ, тя става <b>затворена фигура (полигон)</b>. Освен контура тя има и <b>запълване</b> – с цвят, преливане (градиент), текстура или шарка.</p></div>
+      <div class="card fn bl"><h3>Всеки обект е отделен</h3><p>Обектите не се „сливат“ с фона, както при рисуване в GIMP. Всеки може по всяко време да бъде избран, преместен, оцветен наново или изтрит, без да се пипат останалите.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ПЪТЕКИ ================= -->
+<section class="band alt" id="patek">
+  <div class="wrap">
+    <h2>Пътеки, възли и сегменти</h2>
+    <p class="muted">Основният градивен елемент на векторната графика е линията. Нека видим от какво се състои.</p>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card fn or"><h3>Пътека (path)</h3><p>Поредица от точки, свързани с една линия. Всеки векторен обект – и кръгът, и буквата, и звездата – в крайна сметка е една или няколко пътеки.</p></div>
+      <div class="card fn gr"><h3>Възел (node)</h3><p>Точка, която определя пътеката. Наричат се още <b>нодове</b> (от английското <i>node</i>). Когато местим възлите, променяме формата.</p></div>
+      <div class="card fn bl"><h3>Сегмент</h3><p>Частта от пътеката между два съседни възела. Той е или <b>права линия (отсечка)</b>, или <b>крива на Безие</b>.</p></div>
+      <div class="card fn rd"><h3>Крива на Безие</h3><p>Кривата се описва с два <b>допирателни вектора</b> („рамена“), които излизат от възлите. Дължината и посоката им определят колко и накъде се огъва кривата.</p></div>
+    </div>
+    <h3 class="vk-h3">Опитайте: огънете пътеката</h3>
+    <p class="vk-p">Влачете възлите (квадратчетата) и краищата на допирателните (кръгчетата). Долу се вижда как пътеката се записва във файла.</p>
+    <div class="vk-demo" id="bez">
+      <div class="vk-stage"><svg viewBox="0 0 520 300" aria-label="Пътека с четири възела, които могат да се местят"></svg></div>
+      <div>
+        <div class="vk-btns" id="bezSeg"><button type="button" data-v="c">Всички сегменти – криви</button><button type="button" data-v="l">Всички – отсечки</button></div>
+        <div class="vk-btns" id="bezNode"><button type="button" data-v="smooth">Средните възли – гладки</button><button type="button" data-v="cusp">Средните възли – ъглови</button></div>
+        <label class="ck"><input type="checkbox" id="bezClose"> Затвори пътеката (полигон)</label>
+        <div class="vk-info" id="bezInfo"></div>
+        <div class="vk-code" id="bezCode"></div>
+        <p class="vk-hint">M – „премести се“ (началото), L – отсечка, C – крива на Безие с двете рамена, Z – затваряне.</p>
+      </div>
+    </div>
+    <div class="more"><button class="plus" type="button" aria-expanded="false"><b>+</b>Откъде е името „крива на Безие“</button><div class="extra" hidden><p>През 60-те години на ХХ век френският инженер <b>Пиер Безие</b> работи в автомобилния завод „Рено“. Той търси начин формата на каросерията да се опише с числа, за да може машина да я изреже точно. Предлага кривите да се задават с крайни точки и „управляващи“ точки – и ги прави популярни. Днес същите криви са в шрифтовете, в анимацията, в CSS и във всички векторни редактори.</p><p>Едно векторно изображение може да съдържа хиляди пътеки – например подробна карта на град или илюстрация в детска книжка.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= ВЕКТОР ИЛИ РАСТЕР ================= -->
+<section class="band" id="sravnenie">
+  <div class="wrap">
+    <h2>Вектор или растер</h2>
+    <p class="muted">Векторната графика <b>не замества</b> растерната. Двата вида се допълват и всеки е по-добър за различни неща.</p>
+    <div class="vk-demo">
+      <div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <figure style="margin:0;text-align:center"><div class="vk-stage" style="aspect-ratio:1"><canvas id="zmR" width="300" height="300" style="width:100%;height:100%;display:block"></canvas></div><figcaption class="vk-hint"><b>Растер</b> (PNG, 40 × 40 px)</figcaption></figure>
+          <figure style="margin:0;text-align:center"><div class="vk-stage" style="aspect-ratio:1"><svg id="zmV" viewBox="0 0 40 40"></svg></div><figcaption class="vk-hint"><b>Вектор</b> (SVG)</figcaption></figure>
+        </div>
+      </div>
+      <div>
+        <label class="rg">Увеличение <input type="range" id="zmS" min="1" max="12" step="1" value="1"><output id="zmO">100%</output></label>
+        <div class="vk-info" id="zmI"></div>
+      </div>
+    </div>
+    <div class="scroll" style="margin-top:22px"><table>
+      <thead><tr><th></th><th>Векторна графика</th><th>Растерна графика</th></tr></thead>
+      <tbody>
+        <tr><td><b>Изградена от</b></td><td>обекти – пътеки, описани с числа</td><td>пиксели в мрежа</td></tr>
+        <tr><td><b>Увеличение</b></td><td>без загуба на качество</td><td>появяват се „стъпала“ и размазване</td></tr>
+        <tr><td><b>Размер на файла</b></td><td>зависи от броя на обектите, обикновено малък</td><td>зависи от броя на пикселите</td></tr>
+        <tr><td><b>Подходяща за</b></td><td>лога, икони, шрифтове, схеми, плакати, надписи за рязане</td><td>снимки и фотореалистични изображения</td></tr>
+        <tr><td><b>Формати</b></td><td>SVG, AI, EPS, CDR, PDF</td><td>JPG, PNG, GIF, BMP, WEBP</td></tr>
+        <tr><td><b>Програми</b></td><td>Inkscape, Adobe Illustrator, CorelDRAW</td><td>GIMP, Adobe Photoshop</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid2" style="margin-top:22px">
+      <div class="card fn or"><h3>Векторни редактори</h3><p>Най-известните са <b>Adobe Illustrator</b>, <b>CorelDRAW</b> и <b>Inkscape</b>. Първите два са платени. Ние ще работим с <b>Inkscape</b> – безплатен, с отворен код, за Windows, macOS и Linux, с богати възможности. Повечето векторни редактори могат да работят и с растерни изображения – например да вмъкнат снимка в плакат.</p></div>
+      <div class="card fn gr"><h3>Форматът SVG</h3><p>Inkscape записва файловете като <b>SVG</b> (от англ. <i>Scalable Vector Graphics</i> – мащабируема векторна графика). Това е текстов файл: всяка фигура е ред с числа. Браузърите показват SVG направо – всички рисунки в този урок са SVG.</p></div>
+    </div>
+    <h3 class="vk-h3">Опитайте: SVG е просто текст</h3>
+    <p class="vk-p">Променете числата или цветовете в кода – рисунката вдясно се обновява веднага.</p>
+    <div class="vk-demo">
+      <textarea id="svgEd" spellcheck="false" style="width:100%;min-height:220px;font:600 13.5px/1.55 'JetBrains Mono',monospace;border:1px solid var(--line);border-radius:12px;padding:10px;resize:vertical;box-sizing:border-box">&lt;rect x="10" y="60" width="180" height="130" fill="#bae6fd"/&gt;
+&lt;circle cx="150" cy="40" r="22" fill="#facc15"/&gt;
+&lt;path d="M10 190 L70 100 L130 190 Z" fill="#16a34a"/&gt;
+&lt;path d="M80 190 L130 120 L190 190 Z" fill="#15803d"/&gt;
+&lt;text x="100" y="30" font-size="16"
+  text-anchor="middle" fill="#1f2937"&gt;Връх&lt;/text&gt;</textarea>
+      <div><div class="vk-stage"><svg id="svgOut" viewBox="0 0 200 200"></svg></div><p class="vk-hint" id="svgMsg">Например: направете слънцето по-голямо (r="40") или сменете цвета на планината.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= РАБОТНА СРЕДА ================= -->
+<section class="band alt" id="inkscape">
+  <div class="wrap">
+    <h2>Работната среда на Inkscape</h2>
+    <p class="muted">Inkscape се изтегля безплатно от <b>inkscape.org</b>. След като го стартирате, се отваря прозорец с празна страница. Щракнете върху частите на схемата, за да видите за какво служат.</p>
+    <div class="vk-win" id="win">
+      <svg viewBox="0 0 560 380" role="img" aria-label="Схема на прозореца на Inkscape">
+        <rect width="560" height="380" rx="8" fill="#f5f5f4" stroke="#a8a29e"/>
+        <g class="zone" data-z="menu"><rect x="4" y="4" width="552" height="22" fill="#e7e5e4"/><g font-size="11" fill="#44403c"><text x="12" y="19">File  Edit  View  Layer  Object  Path  Text  Filters  Extensions  Help</text></g><rect class="hl" x="4" y="4" width="552" height="22"/></g>
+        <g class="zone" data-z="cmd"><rect x="4" y="28" width="552" height="22" fill="#fafaf9"/><g fill="#a8a29e"><rect x="12" y="33" width="12" height="12" rx="2"/><rect x="30" y="33" width="12" height="12" rx="2"/><rect x="48" y="33" width="12" height="12" rx="2"/><rect x="72" y="33" width="12" height="12" rx="2"/><rect x="90" y="33" width="12" height="12" rx="2"/><rect x="114" y="33" width="12" height="12" rx="2"/><rect x="132" y="33" width="12" height="12" rx="2"/><rect x="150" y="33" width="12" height="12" rx="2"/></g><rect class="hl" x="4" y="28" width="552" height="22"/></g>
+        <g class="zone" data-z="ctrl"><rect x="4" y="52" width="552" height="24" fill="#fff7ed"/><g font-size="10.5" fill="#9a3412"><text x="12" y="68">W: 120   H: 80   Rx: 0   Ry: 0   ⟲  ⟳</text></g><rect class="hl" x="4" y="52" width="552" height="24"/></g>
+        <g class="zone" data-z="tools"><rect x="4" y="78" width="30" height="252" fill="#e7e5e4"/><g fill="none" stroke="#57534e" stroke-width="1.5"><path d="M13 86 l12 7 -5 1.5 -2.5 5z"/><path d="M12 116c4-8 8 4 12-4"/><rect x="12" y="132" width="13" height="9"/><ellipse cx="18.5" cy="158" rx="7" ry="5"/><path d="M19 170l2 5 5 .5-4 3 1 5-4-3-4 3 1-5-4-3 5-.5z"/><path d="M19 198a4 4 0 1 1-4 4 7 7 0 1 1 7 7"/><path d="M12 228l9-9 3 3-9 9h-3z"/><path d="M13 252l6-10 6 10-6 4z"/><path d="M12 270q7-8 13 0"/><path d="M14 296l5-14 5 14M15.5 291h7"/><path d="M13 312h12v8H13z"/></g><rect class="hl" x="4" y="78" width="30" height="252"/></g>
+        <g class="zone" data-z="snap"><rect x="530" y="78" width="26" height="252" fill="#e7e5e4"/><g fill="#a8a29e"><rect x="537" y="86" width="12" height="12" rx="2"/><rect x="537" y="104" width="12" height="12" rx="2"/><rect x="537" y="122" width="12" height="12" rx="2"/><rect x="537" y="140" width="12" height="12" rx="2"/><rect x="537" y="158" width="12" height="12" rx="2"/></g><rect class="hl" x="530" y="78" width="26" height="252"/></g>
+        <g class="zone" data-z="canvas"><rect x="36" y="78" width="492" height="252" fill="#fff"/><rect x="200" y="96" width="150" height="212" fill="#fff" stroke="#57534e" stroke-width="1.2"/><g transform="translate(210,120)"><path d="M10 120 L60 40 L110 120Z" fill="#bbf7d0"/><circle cx="100" cy="30" r="12" fill="#fde047"/></g><text x="60" y="320" font-size="10.5" fill="#a8a29e">работно поле (плот)</text><text x="275" y="322" text-anchor="middle" font-size="10" fill="#57534e">страница</text><rect class="hl" x="36" y="78" width="492" height="252"/></g>
+        <g class="zone" data-z="pal"><rect x="4" y="332" width="552" height="18" fill="#fff"/><g><rect x="10" y="335" width="16" height="12" fill="#000"/><rect x="26" y="335" width="16" height="12" fill="#57534e"/><rect x="42" y="335" width="16" height="12" fill="#a8a29e"/><rect x="58" y="335" width="16" height="12" fill="#fff" stroke="#ddd"/><rect x="74" y="335" width="16" height="12" fill="#dc2626"/><rect x="90" y="335" width="16" height="12" fill="#f97316"/><rect x="106" y="335" width="16" height="12" fill="#facc15"/><rect x="122" y="335" width="16" height="12" fill="#84cc16"/><rect x="138" y="335" width="16" height="12" fill="#16a34a"/><rect x="154" y="335" width="16" height="12" fill="#06b6d4"/><rect x="170" y="335" width="16" height="12" fill="#2563eb"/><rect x="186" y="335" width="16" height="12" fill="#7c3aed"/><rect x="202" y="335" width="16" height="12" fill="#db2777"/><rect x="218" y="335" width="16" height="12" fill="#92400e"/></g><rect class="hl" x="4" y="332" width="552" height="18"/></g>
+        <g class="zone" data-z="status"><rect x="4" y="352" width="552" height="24" fill="#e7e5e4"/><rect x="10" y="356" width="40" height="16" fill="#fff" stroke="#a8a29e"/><rect x="14" y="359" width="14" height="10" fill="#bbf7d0"/><text x="60" y="368" font-size="10" fill="#44403c">Path 4 nodes in layer Layer 1. Click selection to toggle scale/rotation handles.</text><rect class="hl" x="4" y="352" width="552" height="24"/></g>
+      </svg>
+      <div class="vk-info" id="winInfo" style="margin:0"></div>
+    </div>
+    <div class="tip">Езикът на Inkscape се сменя от <b>Edit → Preferences → Interface → Language</b> (Редактиране → Настройки → Интерфейс → Език). В урока командите са на английски, а в скоби – преводът им, за да се ориентирате и в двата варианта.</div>
+  </div>
+</section>
+
+<!-- ================= ИНСТРУМЕНТИ ================= -->
+<section class="band" id="instrumenti">
+  <div class="wrap">
+    <h2>Инструменти</h2>
+    <p class="muted">Когато изберете инструмент, лентата с настройки над работното поле се сменя и показва неговите параметри. Inkscape <b>запомня</b> последните настройки на всеки инструмент – затова, преди да започнете, хвърлете поглед на лентата. Ако задържите мишката над бутон, се появява кратко описание и клавишът за него.</p>
+    <div class="vk-tools" id="tools"></div>
+    <div class="vk-tool-info" id="toolInfo"></div>
+    <div class="vk-two">
+      <figure class="vk-fig" style="margin:0"><svg viewBox="0 0 300 140" role="img" aria-label="Избран обект с осем стрелки за мащабиране и стрелки за завъртане"><g transform="translate(20,20)"><path d="M10 90 L60 10 L110 90Z" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/><rect x="2" y="2" width="116" height="96" fill="none" stroke="#1f2937" stroke-dasharray="4 3"/><g fill="#1f2937"><path d="M-6 -6l8 0-8 8z"/><path d="M126 -6l-8 0 8 8z"/><path d="M-6 106l8 0-8-8z"/><path d="M126 106l-8 0 8-8z"/><path d="M56 -8h8l-4-6z"/><path d="M56 108h8l-4 6z"/><path d="M-8 46v8l-6-4z"/><path d="M128 46v8l6-4z"/></g></g><g transform="translate(170,20)"><path d="M10 90 L60 10 L110 90Z" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/><rect x="2" y="2" width="116" height="96" fill="none" stroke="#1f2937" stroke-dasharray="4 3"/><g fill="none" stroke="#1f2937" stroke-width="2"><path d="M-8 4a10 10 0 0 1 12-12"/><path d="M128 4a10 10 0 0 0-12-12"/><path d="M-8 96a10 10 0 0 0 12 12"/><path d="M128 96a10 10 0 0 1-12 12"/><path d="M52 -8h16"/><path d="M52 108h16"/></g><circle cx="60" cy="50" r="4" fill="none" stroke="#1f2937" stroke-width="1.5"/></g></svg><figcaption>Инструмент за селекция: първо щракване – стрелки за мащабиране, второ – за завъртане и накланяне.</figcaption></figure>
+      <figure class="vk-fig" style="margin:0"><svg viewBox="0 0 300 140" role="img" aria-label="Крива с избран възел и двете му допирателни"><path d="M20 110 C60 40 120 40 150 70 S240 120 280 30" fill="none" stroke="#1f2937" stroke-width="4"/><g stroke="#78716c" stroke-width="1.2"><path d="M110 42 L190 98"/></g><g fill="#fff" stroke="#78716c" stroke-width="1.5"><circle cx="110" cy="42" r="5"/><circle cx="190" cy="98" r="5"/></g><g stroke="#1f2937" stroke-width="1.5"><rect x="15" y="105" width="10" height="10" fill="#fff"/><rect x="275" y="25" width="10" height="10" fill="#fff"/><rect x="144" y="64" width="12" height="12" fill="#facc15" transform="rotate(45 150 70)"/></g><text x="150" y="132" text-anchor="middle" font-size="12" fill="#57534e">избран възел и двете му рамена</text></svg><figcaption>Инструмент за възли: избраният възел е оцветен, от него излизат „подвижните рамена“.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ЗВЕЗДА ================= -->
+<section class="band alt" id="zvezda">
+  <div class="wrap">
+    <h2>Фигури и превръщане в пътека</h2>
+    <p class="muted">Правоъгълникът, елипсата, звездата и спиралата са „умни“ обекти: пазят своите параметри (брой върхове, закръгляне) и се променят с маркерите си. Нарисуваните с молив или с перото на Безие са обикновени пътеки с възли.</p>
+    <div class="vk-demo" id="star">
+      <div class="vk-stage"><svg viewBox="0 0 300 300" aria-label="Звезда или многоъгълник, който се променя"></svg></div>
+      <div>
+        <div class="vk-btns" id="stType"><button type="button" data-v="star">Звезда</button><button type="button" data-v="poly">Многоъгълник</button></div>
+        <label class="rg">Corners (Върхове) <input type="range" id="stN" min="3" max="12" value="5"><output></output></label>
+        <label class="rg">Spoke ratio (Съотношение) <input type="range" id="stR" min="10" max="100" value="45"><output></output></label>
+        <label class="rg">Rounded (Закръгляне) <input type="range" id="stRd" min="-60" max="60" value="0"><output></output></label>
+        <div class="vk-btns"><button type="button" id="stPath">Path → Object to Path</button><button type="button" id="stUndo" disabled>Edit → Undo (Ctrl+Z)</button></div>
+        <div class="vk-info" id="stInfo"></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:22px">
+      <div class="card fn or"><h3>Object to Path (Обект в пътека)</h3><p><b>Path → Object to Path</b> (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>C</kbd>) превръща фигура или текст в обикновена пътека. Параметрите се губят, но всеки възел вече може да се мести с инструмента за възли – така се правят лога от букви.</p></div>
+      <div class="card fn gr"><h3>Stroke to Path (Контур в пътека)</h3><p><b>Path → Stroke to Path</b> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>) превръща <b>контура</b> на обекта в отделна затворена пътека. Така линията става фигура, която може да се запълни с градиент или да се огъне.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ЗАПЪЛВАНЕ ================= -->
+<section class="band" id="zapalvane">
+  <div class="wrap">
+    <h2>Запълване и контур (Fill and Stroke)</h2>
+    <p class="muted">Цвят на запълването се избира най-бързо с щракване в <b>палитрата</b> долу, а цвят на контура – с <kbd>Shift</kbd>+щракване. Всички възможности са в прозореца <b>Object → Fill and Stroke</b> (Обект → Запълване и контур), <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>F</kbd>. Той се отваря и с двойно щракване върху цвета в лентата на състоянието.</p>
+    <div class="vk-demo" id="fs">
+      <div class="vk-stage chk"><svg viewBox="0 0 300 240" aria-label="Обект, чието запълване и контур се променят"></svg></div>
+      <div>
+        <div class="vk-btns" id="fsTab"><button type="button" data-v="fill">Fill (Запълване)</button><button type="button" data-v="paint">Stroke paint (Цвят на контура)</button><button type="button" data-v="style">Stroke style (Стил на контура)</button></div>
+        <div id="fsPane"></div>
+        <label class="rg">Blur (Размиване) <input type="range" id="fsBlur" min="0" max="20" value="0"><output></output></label>
+        <label class="rg">Opacity (Непрозрачност) <input type="range" id="fsOp" min="0" max="100" value="100"><output></output></label>
+        <div class="vk-code" id="fsCode"></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:22px">
+      <div class="card fn or"><h3>Видове запълване</h3><p>Без запълване (X), плътен цвят, <b>линеен</b> и <b>радиален градиент</b>, шарка (<i>Pattern</i>). Цветът се задава в модел RGB, HSL, CMYK или с цветно колело. Последните две цифри в кода, напр. <span class="vk-key">3b82f6ff</span>, са прозрачността (алфа канал): <b>ff</b> – напълно плътно.</p></div>
+      <div class="card fn gr"><h3>Градиент</h3><p>Инструментът <b>Gradient</b> (<kbd>G</kbd>) рисува преливане с влачене през обекта. Краищата на линията са маркери с цветове (<i>stops</i>). С двойно щракване върху линията се добавя нов маркер – още един цвят.</p></div>
+      <div class="card fn bl"><h3>Контур</h3><p>В <b>Stroke style</b> се задават дебелината (в px или mm), видът на линията (плътна или пунктир), формата на ъглите и краищата, стрелки и знаци в края.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= СЛОЕВЕ ================= -->
+<section class="band alt" id="sloeve">
+  <div class="wrap">
+    <h2>Слоеве</h2>
+    <p class="muted">Както в GIMP, и в Inkscape може да се работи със слоеве. Те се управляват от менюто <b>Layer</b> (Слой) и от прозореца <b>Layer → Layers and Objects</b> (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>L</kbd>). Всеки слой съдържа един или няколко обекта.</p>
+    <div class="vk-demo" id="lay">
+      <div class="vk-stage"><svg viewBox="0 0 300 200" aria-label="Рисунка в три слоя"></svg></div>
+      <div>
+        <div class="vk-layers" id="layPanel"></div>
+        <div class="vk-info" id="layInfo">Щракнете върху обект в рисунката, за да го изберете. Опитайте да скриете или заключите слой.</div>
+      </div>
+    </div>
+    <ul class="vk-ul" style="max-width:760px;margin:18px auto 0">
+      <li>Слоевете могат да бъдат <b>видими или скрити</b> (окото), <b>заключени или отключени</b> (катинара), да се разместват нагоре и надолу, да се преименуват и изтриват.</li>
+      <li>Както в GIMP, слоят има <b>режим на наслагване</b> (<i>Blend mode</i>) – например <i>Multiply</i>, и непрозрачност.</li>
+      <li>Обектите в заключен или невидим слой <b>не могат да се избират и променят</b> – удобно за фон, който не искаме да преместим по погрешка.</li>
+      <li>Новите обекти се създават в <b>активния слой</b>. Името му се вижда и в лентата на състоянието долу.</li>
+      <li>Избран обект се мести в слоя отгоре или отдолу с <kbd>Shift</kbd>+<kbd>Page Up</kbd> / <kbd>Shift</kbd>+<kbd>Page Down</kbd>, а в рамките на слоя – с <kbd>Page Up</kbd> / <kbd>Page Down</kbd> (<kbd>Home</kbd> – най-отгоре, <kbd>End</kbd> – най-отдолу).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= ЗАДАЧИ ================= -->
+<section class="band" id="zadachi">
+  <div class="wrap" style="max-width:1000px">
+    <h2>Задачи за часа</h2>
+    <p class="muted">Работете в Inkscape. Запазвайте често (<kbd>Ctrl</kbd>+<kbd>S</kbd>) – файлът е във формат SVG.</p>
+    <h3 class="vk-h3">Задача 1. Инсталирайте и разгледайте Inkscape</h3>
+    <ol class="vk-num">
+      <li><div>Инсталирайте Inkscape от <b>inkscape.org</b> или от папката, която ви е дал учителят, и го стартирайте.</div></li>
+      <li><div>Открийте частите от схемата по-горе: менюто, блока с инструменти, лентата с настройки, работното поле, палитрата и лентата на състоянието.</div></li>
+      <li><div>Задръжте мишката над всеки инструмент и прочетете описанието му и клавиша за него.</div></li>
+    </ol>
+    <h3 class="vk-h3">Задача 2. Значка „Нощ на звездите“</h3>
+    <p class="vk-p">Училищният клуб по астрономия иска значка за своята вечер на открито. Нарисувайте я само с инструментите от урока.</p>
+    <div class="vk-two">
+      <figure class="vk-fig" style="margin:0;max-width:320px"><svg viewBox="0 0 300 300" role="img" aria-label="Образец: тъмносиня квадратна значка със заоблени ъгли, луна, звезди, два зелени хълма и надпис"><rect x="10" y="10" width="280" height="280" rx="30" fill="#1e3a8a"/><circle cx="212" cy="88" r="30" fill="#fde68a"/><g fill="#facc15"><path id="st7" d="M0 -14 L4.1 -5.7 L13.3 -4.3 L6.7 2.2 L8.2 11.3 L0 7 L-8.2 11.3 L-6.7 2.2 L-13.3 -4.3 L-4.1 -5.7Z" transform="translate(70 70)"/><use href="#st7" transform="translate(50 50) scale(.6)"/><use href="#st7" transform="translate(56 -12) scale(.7)"/><use href="#st7" transform="translate(110 30) scale(.5)"/><use href="#st7" transform="translate(-30 70) scale(.45)"/></g><path d="M10 222 C70 160 130 170 180 220 L180 290 L40 290 Q10 290 10 260Z" fill="#16a34a"/><path d="M120 236 C180 180 250 186 290 214 L290 260 Q290 290 260 290 L120 290Z" fill="#166534"/><text x="150" y="272" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">НОЩ НА ЗВЕЗДИТЕ</text></svg><figcaption>Образец към задача 2</figcaption></figure>
+      <ol class="vk-num" style="margin:0">
+        <li><div><b>Фонът.</b> С <b>Rectangle</b> (<kbd>R</kbd>) нарисувайте квадрат – в лентата отгоре задайте <b>W 300</b> и <b>H 300</b> px. С кръглия маркер (или полетата <b>Rx</b> и <b>Ry</b> = 30) заоблете ъглите. Оцветете го тъмносиньо.</div></li>
+        <li><div><b>Луната.</b> С <b>Ellipse</b> (<kbd>E</kbd>) и задържан <kbd>Ctrl</kbd> нарисувайте кръг. Дайте му светложълт цвят, а контура махнете: <kbd>Shift</kbd>+щракване върху X в палитрата.</div></li>
+        <li><div><b>Звездите.</b> С <b>Star/Polygon</b> (<kbd>*</kbd>), режим <b>Star</b>, <b>Corners 5</b> и <b>Spoke ratio</b> около 0,4, нарисувайте звезда. Направете още 4 копия (<kbd>Ctrl</kbd>+<kbd>D</kbd>), разместете ги и ги направете с различна големина.</div></li>
+        <li><div><b>Хълмовете.</b> С перото на Безие (<kbd>B</kbd>) начертайте затворена крива (щракване и влачене за заоблените места). С инструмента за възли (<kbd>N</kbd>) я изгладете. Направете втори хълм в по-тъмно зелено и подредете с <kbd>Page Up</kbd> / <kbd>Page Down</kbd>.</div></li>
+        <li><div><b>Надписът.</b> С <b>Text</b> (<kbd>T</kbd>) напишете „НОЩ НА ЗВЕЗДИТЕ“ с бял удебелен шрифт. Центрирайте го спрямо фона с <b>Object → Align and Distribute</b> (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>A</kbd>).</div></li>
+      </ol>
+    </div>
+    <h3 class="vk-h3">Задача 3. Добавете детайли към значката</h3>
+    <div class="vk-two">
+      <figure class="vk-fig" style="margin:0;max-width:320px"><svg viewBox="0 0 300 300" role="img" aria-label="Образец: значката с небе в преливащ цвят, сияние около луната, надпис по дъга и пунктирана рамка"><defs><linearGradient id="sk7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><filter id="gl7" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter><path id="arc7" d="M60 150 A90 90 0 0 1 240 150"/></defs><rect x="10" y="10" width="280" height="280" rx="30" fill="url(#sk7)"/><circle cx="212" cy="100" r="34" fill="#fef3c7" opacity=".6" filter="url(#gl7)"/><circle cx="212" cy="100" r="26" fill="#fde68a"/><g fill="#facc15"><use href="#st7b" transform="translate(70 110)"/><use href="#st7b" transform="translate(110 200) scale(.6)"/><use href="#st7b" transform="translate(250 180) scale(.5)"/></g><path id="st7b" d="M0 -12 L3.5 -4.9 L11.4 -3.7 L5.7 1.9 L7 9.7 L0 6 L-7 9.7 L-5.7 1.9 L-11.4 -3.7 L-3.5 -4.9Z" fill="#facc15" transform="translate(40 200)"/><path d="M10 232 C70 180 130 190 180 236 L180 290 L40 290 Q10 290 10 260Z" fill="#16a34a"/><path d="M120 246 C180 200 250 206 290 228 L290 260 Q290 290 260 290 L120 290Z" fill="#166534"/><text font-size="21" font-weight="800" fill="#fff" letter-spacing="1"><textPath href="#arc7" startOffset="50%" text-anchor="middle">НОЩ НА ЗВЕЗДИТЕ</textPath></text><rect x="22" y="22" width="256" height="256" rx="22" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 6"/></svg><figcaption>Образец към задача 3</figcaption></figure>
+      <ol class="vk-num" style="margin:0">
+        <li><div><b>Небе с преливане.</b> Изберете фона и с инструмента <b>Gradient</b> (<kbd>G</kbd>) влачете отгоре надолу. Щракнете върху горния маркер и изберете тъмносин цвят, а за долния – лилав.</div></li>
+        <li><div><b>Сияние на луната.</b> Дублирайте луната (<kbd>Ctrl</kbd>+<kbd>D</kbd>), увеличете копието малко и в <b>Fill and Stroke</b> задайте <b>Blur 15</b> и <b>Opacity 60</b>. Свалете го под луната (<kbd>Page Down</kbd>).</div></li>
+        <li><div><b>Надпис по дъга.</b> Нарисувайте кръг в средата на значката. Изберете надписа и кръга и дайте <b>Text → Put on Path</b> (Текст → Поставяне по контур). После махнете запълването и контура на кръга – той остава невидим, а текстът го следва.</div></li>
+        <li><div><b>Пунктирана рамка.</b> Нарисувайте правоъгълник малко по-малък от фона, без запълване, с бял контур 2 px. В <b>Stroke style</b> изберете пунктир (<i>Dashes</i>) и заоблете ъглите.</div></li>
+        <li><div>Запазете значката като SVG (<kbd>Ctrl</kbd>+<kbd>S</kbd>).</div></li>
+      </ol>
+    </div>
+    <div class="grid2" style="margin-top:22px">
+      <div class="vk-check" data-k="mm7_check"><b>Провери своята работа</b>
+        <label><input type="checkbox"> Фонът е 300 × 300 px със заоблени ъгли</label>
+        <label><input type="checkbox"> Луната е кръг (рисуван с Ctrl), без контур</label>
+        <label><input type="checkbox"> Звездите са с инструмента Star и са с различна големина</label>
+        <label><input type="checkbox"> Хълмовете са затворени криви на Безие</label>
+        <label><input type="checkbox"> Небето е с градиент, луната има сияние</label>
+        <label><input type="checkbox"> Надписът е по дъга, а рамката е пунктирана</label>
+        <div class="vk-score"></div>
+      </div>
+      <div class="task" style="margin:0"><div class="num">?</div><div class="b"><p>Нарисували сте текст по кръга, но буквите вървят отдолу нагоре и са обърнати. Какво ще направите?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Текстът следва посоката на пътеката. Завъртете кръга (второ щракване с инструмента за селекция) или обърнете посоката на пътеката с <b>Path → Reverse</b> (Пътека → Обръщане на посоката). В Inkscape 1.x има и <b>Text → Put on Path</b> с настройка за страната на текста.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ex" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-6-uprazhnenie-canva.html"><small>← Урок 6</small>Упражнение в Canva: флаер, уеб банери и плакат</a><a class="nx" href="urok-8-operacii-s-pateki.html"><small>Урок 8 →</small>Упражнение: операции с пътеки</a></div></section>
+<p class="small note-band" style="text-align:center">Всички текстове, илюстрации, образци и файлове за упражненията са създадени специално за този урок и могат свободно да се използват в час.</p>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=6; /* номер на урока в P на mm.js, броен от 0 */</script>
+<script src="mm.js?v=20261216a"></script>
+<script>
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[
+["От какво е съставено векторното изображение?",["От пиксели, подредени в мрежа","От слоеве с пиксели","От обекти, описани с точки и линии между тях","От снимки с малък размер"],2,"Векторното изображение е съставено от обекти. Всеки обект е описан с точки (възли) и линии между тях и се пресмята наново при всяко рисуване."],
+["Как се нарича поредица от точки, свързани с една линия?",["Пътека","Сегмент","Палитра","Слой"],0,"Пътеката (path) е поредица от точки, свързани с линия. Всеки векторен обект е една или няколко пътеки."],
+["Какво е сегмент?",["Целият обект","Точката, в която започва пътеката","Цветът на контура","Частта от пътеката между два съседни възела"],3,"Сегментът е частта между два съседни възела – отсечка или крива на Безие."],
+["Какво определя формата на кривата на Безие в даден възел?",["Цветът на запълването","Дължината и посоката на допирателните (рамената)","Дебелината на линията","Броят на слоевете"],1,"Кривата се огъва според допирателните вектори – колкото по-дълго е рамото, толкова по-силно „дърпа“ кривата натам."],
+["Кое свойство имат затворените линии (полигоните), а отворените – не?",["Цвят на линията","Запълване","Дебелина","Вид на линията (пунктир)"],1,"Само затворената фигура има вътрешност, която може да се запълни с цвят, градиент или шарка."],
+["Кое е вярно за векторната графика?",["Губи качество при увеличение","Подходяща е за снимки","Не може да съдържа текст","Увеличава се без загуба на качество"],3,"Обектите се пресмятат наново при всеки размер, затова ръбовете остават остри. За снимки по-подходяща е растерната графика."],
+["Кой от тези редактори е безплатен и с отворен код?",["Inkscape","Adobe Illustrator","CorelDRAW","Adobe Photoshop"],0,"Inkscape е безплатен и с отворен код. Illustrator и CorelDRAW изискват платен лиценз, а Photoshop е растерен редактор."],
+["В какъв формат записва Inkscape своите файлове?",["XCF","JPG","SVG","DOCX"],2,"SVG (Scalable Vector Graphics) е текстов векторен формат, който браузърите показват направо. XCF е форматът на GIMP."],
+["С кой инструмент се местят отделните възли на една пътека?",["Select (Селекция)","Text (Текст)","Dropper (Пипета)","Node (Възли)"],3,"Инструментът за възли (N) показва възлите като квадратчета и позволява да се местят, добавят и изтриват."],
+["Какво става, ако рисувате правоъгълник със задържан Ctrl?",["Ъглите се закръглят","Получава се квадрат или правоъгълник с цяло съотношение на страните","Правоъгълникът става прозрачен","Създава се нов слой"],1,"С Ctrl страните са в цяло съотношение – 1:1 (квадрат), 2:1, 3:1 и т.н. Закръглянето се прави с кръглия маркер."],
+["Как с перото на Безие се рисува КРИВ сегмент?",["С двойно щракване","С клавиша Delete","Щракване и влачене, без да се пуска бутонът на мишката","Със задържан Shift и щракване"],2,"При влачене се изтегля рамото на възела и сегментът се огъва. Само щракване дава права линия."],
+["Как се копира избраният обект на същото място?",["Ctrl+D","Ctrl+G","Ctrl+Z","Shift+Ctrl+L"],0,"Ctrl+D (Edit → Duplicate) прави копие точно върху оригинала. Ctrl+G групира, Ctrl+Z отменя, Shift+Ctrl+L отваря слоевете."],
+["Какво прави Path → Object to Path?",["Изтрива обекта","Запазва файла като PNG","Превръща фигура или текст в обикновена пътека с възли","Групира обектите"],2,"Параметрите на фигурата (върхове, закръгляне, шрифт) се губят, но всеки възел вече може да се редактира."],
+["Защо не може да изберете обект в работното поле, макар че го виждате?",["Слоят, в който е обектът, е заключен","Обектът е твърде малък","Файлът не е запазен","Обектът е зелен"],0,"Обектите в заключен или скрит слой не могат да се избират и променят."],
+["Как се оцветява КОНТУРЪТ на избрания обект от палитрата?",["С двойно щракване върху цвета","С десен бутон върху обекта","С Ctrl+D","С Shift+щракване върху цвета"],3,"Щракване оцветява запълването, а Shift+щракване – контура."]
+];
+
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script src="vek.js?v=20261216a"></script>
+<script>
+/* ---------- 1. Крива на Безие ---------- */
+(function(){
+const box=document.getElementById("bez"),svg=box.querySelector("svg"),NS="http://www.w3.org/2000/svg";
+/* възли: x,y; рамена: in (hi) и out (ho) – абсолютни точки */
+let N=[{x:50,y:230},{x:180,y:90},{x:330,y:210},{x:470,y:70}];
+const initH=()=>{N[0].ho={x:90,y:150};N[1].hi={x:120,y:110};N[1].ho={x:240,y:70};N[2].hi={x:270,y:230};N[2].ho={x:390,y:190};N[3].hi={x:430,y:130};
+  N[0].hi={x:20,y:260};N[3].ho={x:500,y:40}};initH();
+let curve=true,smooth=true,closed=false;
+const f=n=>Math.round(n);
+function d(){let s=`M ${f(N[0].x)} ${f(N[0].y)}`;const seg=(a,b)=>curve?` C ${f(a.ho.x)} ${f(a.ho.y)}, ${f(b.hi.x)} ${f(b.hi.y)}, ${f(b.x)} ${f(b.y)}`:` L ${f(b.x)} ${f(b.y)}`;
+  for(let i=1;i<N.length;i++)s+=seg(N[i-1],N[i]);if(closed){s+=curve?seg(N[N.length-1],N[0]):"";s+=" Z"}return s}
+function draw(){let h="";
+  h+=`<path d="${d()}" fill="${closed?"#fed7aa":"none"}" stroke="#1f2937" stroke-width="4" stroke-linejoin="round"/>`;
+  if(curve)N.forEach((n,i)=>{const hs=[];if(i>0||closed)hs.push(["hi",n.hi]);if(i<N.length-1||closed)hs.push(["ho",n.ho]);
+    hs.forEach(([k,p])=>{h+=`<line x1="${n.x}" y1="${n.y}" x2="${p.x}" y2="${p.y}" stroke="#a8a29e" stroke-width="1.5"/><circle class="vk-h" data-i="${i}" data-k="${k}" cx="${p.x}" cy="${p.y}" r="9" fill="#fff" stroke="#78716c" stroke-width="2"/>`})});
+  N.forEach((n,i)=>{h+=`<rect class="vk-h" data-i="${i}" data-k="n" x="${n.x-9}" y="${n.y-9}" width="18" height="18" fill="${(i==1||i==2)&&curve&&smooth?"#fde68a":"#fff"}" stroke="#c2410c" stroke-width="2.5"${(i==1||i==2)&&curve&&!smooth?` transform="rotate(45 ${n.x} ${n.y})"`:""}/>`});
+  svg.innerHTML=h;
+  const segs=N.length-1+(closed?1:0);
+  document.getElementById("bezInfo").innerHTML=`<b>Възли:</b> ${N.length} · <b>Сегменти:</b> ${segs} (${curve?"криви на Безие":"отсечки"})${closed?" · пътеката е <b>затворена</b> и има запълване":""}<br>`+(curve?(smooth?"Средните възли са <b>гладки</b>: двете рамена са на една линия и кривата минава плавно.":"Средните възли са <b>ъглови</b>: рамената се движат поотделно и в точката се получава чупка."):"При отсечките няма рамена – формата зависи само от възлите.");
+  document.getElementById("bezCode").textContent=`<path d="${d()}"/>`}
+svg.addEventListener("pointerdown",e=>{const t=e.target.closest(".vk-h");if(!t)return;e.preventDefault();svg.setPointerCapture(e.pointerId);
+  const i=+t.dataset.i,k=t.dataset.k,n=N[i];
+  const mv=ev=>{const p=VK.pt(svg,ev);p.x=Math.max(5,Math.min(515,p.x));p.y=Math.max(5,Math.min(295,p.y));
+    if(k=="n"){const dx=p.x-n.x,dy=p.y-n.y;n.x+=dx;n.y+=dy;["hi","ho"].forEach(q=>{n[q].x+=dx;n[q].y+=dy})}
+    else{n[k].x=p.x;n[k].y=p.y;if(smooth&&(i==1||i==2)){const o=k=="hi"?"ho":"hi",L=Math.hypot(n[o].x-n.x,n[o].y-n.y),a=Math.atan2(n.y-p.y,n.x-p.x);n[o].x=n.x+L*Math.cos(a);n[o].y=n.y+L*Math.sin(a)}}
+    draw()};
+  const up=()=>{svg.removeEventListener("pointermove",mv);svg.removeEventListener("pointerup",up)};
+  svg.addEventListener("pointermove",mv);svg.addEventListener("pointerup",up)});
+VK.btns(document.getElementById("bezSeg"),v=>{curve=v=="c";draw()},"c");
+VK.btns(document.getElementById("bezNode"),v=>{smooth=v=="smooth";if(smooth)[1,2].forEach(i=>{const n=N[i],L=Math.hypot(n.ho.x-n.x,n.ho.y-n.y),a=Math.atan2(n.y-n.hi.y,n.x-n.hi.x);n.ho.x=n.x+L*Math.cos(a);n.ho.y=n.y+L*Math.sin(a)});draw()},"smooth");
+document.getElementById("bezClose").addEventListener("change",e=>{closed=e.target.checked;draw()});
+})();
+
+/* ---------- 2. Увеличение: растер срещу вектор ---------- */
+(function(){
+const src=document.createElement("canvas");src.width=src.height=40;const x=src.getContext("2d");
+x.fillStyle="#fff";x.fillRect(0,0,40,40);x.fillStyle="#f97316";x.beginPath();x.arc(20,17,11,0,7);x.fill();x.fillStyle="#1f2937";x.font="bold 9px Inter,Arial";x.textAlign="center";x.fillText("SVG",20,36);
+x.strokeStyle="#16a34a";x.lineWidth=1.5;x.beginPath();x.moveTo(4,4);x.lineTo(36,10);x.stroke();
+const R=document.getElementById("zmR"),rc=R.getContext("2d"),V=document.getElementById("zmV");
+V.innerHTML='<rect width="40" height="40" fill="#fff"/><circle cx="20" cy="17" r="11" fill="#f97316"/><text x="20" y="36" text-anchor="middle" font-size="9" font-weight="700" fill="#1f2937" font-family="Inter,Arial">SVG</text><path d="M4 4 L36 10" stroke="#16a34a" stroke-width="1.5"/>';
+const s=document.getElementById("zmS"),o=document.getElementById("zmO"),inf=document.getElementById("zmI");
+function upd(){const z=+s.value;o.textContent=z*100+"%";const w=40/z,c=(40-w)/2+(z>1?-6*(1-1/z):0),cy=(40-w)/2+(z>1?-3*(1-1/z):0);
+  rc.imageSmoothingEnabled=false;rc.clearRect(0,0,300,300);rc.drawImage(src,c,cy,w,w,0,0,300,300);
+  V.setAttribute("viewBox",`${c} ${cy} ${w} ${w}`);
+  inf.innerHTML=z==1?"При 100% двете изображения изглеждат почти еднакво.":`При ${z*100}% растерът показва ${Math.round(w)} × ${Math.round(w)} пиксела, разпънати върху цялото поле – виждат се квадратчетата. Векторът се <b>пресмята наново</b> и ръбовете остават гладки.`}
+s.addEventListener("input",upd);upd();
+})();
+
+/* ---------- 3. SVG редактор ---------- */
+(function(){
+const ta=document.getElementById("svgEd"),out=document.getElementById("svgOut"),msg=document.getElementById("svgMsg"),def=msg.textContent;
+function upd(){const t=ta.value;if(/<\s*script|on\w+\s*=|href|<\s*foreign/i.test(t)){msg.textContent="В това поле се рисуват само фигури.";return}
+  const doc=new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${t}</svg>`,"image/svg+xml");
+  if(doc.querySelector("parsererror")){msg.textContent="Има грешка в кода – проверете кавичките и знаците < >.";return}
+  out.innerHTML=t;msg.textContent=def}
+ta.addEventListener("input",upd);upd();
+})();
+
+/* ---------- 4. Прозорецът на Inkscape ---------- */
+(function(){
+const Z={menu:["Главно меню","Всички команди на програмата, подредени по теми: <b>File</b> (Файл), <b>Edit</b> (Редактиране), <b>Object</b> (Обект), <b>Path</b> (Пътека), <b>Text</b> (Текст), <b>Filters</b> (Филтри) и др."],
+ cmd:["Лента с команди","Бутони за най-честите команди от менюто: нов файл, отваряне, запазване, отмяна, групиране, отваряне на прозорците за запълване, слоеве, подравняване."],
+ ctrl:["Лента с настройки на инструмента","Помощното меню на <b>активния инструмент</b>. Сменя се при всеки инструмент: за правоъгълника – ширина, височина и закръгляне, за звездата – брой върхове, за текста – шрифт и размер. Тук са и инструментите за трансформация – координати X, Y, ширина W и височина H на избрания обект."],
+ tools:["Блок с инструменти (Toolbox)","Инструментите за избиране, рисуване и промяна: селекция, възли, правоъгълник, елипса, звезда, спирала, молив, перо на Безие, калиграфия, текст, градиент, пипета и др. Подробно ги разглеждаме в следващия раздел."],
+ snap:["Подравняване и прилепване","Бутони, с които обектите „прилепват“ към възли, ръбове, центрове и мрежа. В по-новите версии са събрани в едно меню горе вдясно. Подравняването на обекти едни спрямо други е в <b>Object → Align and Distribute</b>."],
+ canvas:["Работно поле (плот)","Тук рисувате. <b>Страницата</b> е областта, която ще се отпечата или изнесе. Обекти може да има и извън нея. Приближаване и отдалечаване – с <kbd>+</kbd> и <kbd>−</kbd>, с <kbd>Ctrl</kbd>+колелцето на мишката или с клавиш <kbd>5</kbd> (цялата страница)."],
+ pal:["Палитра","Щракване върху цвят оцветява <b>запълването</b> на избрания обект, <kbd>Shift</kbd>+щракване – <b>контура</b>. Бутонът с X премахва цвета."],
+ status:["Лента на състоянието","Вляво – цветът на запълването и контура на избрания обект (двойно щракване отваря <b>Fill and Stroke</b>). По средата – какъв е обектът, в кой слой е и подсказки какво може да направите с него. Вдясно – координати на мишката и мащаб."]};
+const svg=document.querySelector("#win svg"),inf=document.getElementById("winInfo");
+function set(k){svg.querySelectorAll(".zone").forEach(z=>z.classList.toggle("on",z.dataset.z==k));inf.innerHTML=`<b style="font-size:17px">${Z[k][0]}</b><br>${Z[k][1]}`}
+svg.addEventListener("click",e=>{const z=e.target.closest(".zone");if(z)set(z.dataset.z)});set("tools");
+})();
+
+/* ---------- 5. Инструменти ---------- */
+(function(){
+const I=(p)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const T=[
+ ["sel","Select","Селекция","S",'<path d="M6 3l12 7-5.5 1.5L10 18z"/>',"Избира, мести и променя обектите. Около избрания обект се появява пунктирана рамка с осем стрелки – с тях се променя размерът. Второ щракване върху обекта сменя стрелките: вече завъртат и накланят. В лентата отгоре се въвеждат точни стойности: координати <b>X</b> и <b>Y</b>, ширина <b>W</b> и височина <b>H</b>.","Няколко обекта се избират с <kbd>Shift</kbd>+щракване или като се очертаят с влачене. <kbd>Ctrl</kbd> при мащабиране пази пропорциите."],
+ ["node","Node","Възли","N",'<path d="M4 18C8 6 15 18 20 6"/><rect x="2.5" y="16.5" width="3" height="3"/><rect x="18.5" y="4.5" width="3" height="3"/><path d="M9 7l6 8"/>',"Редактира пътеките. Възлите се показват като квадратчета по контура. Местят се с мишката или със стрелките, изтриват се с <kbd>Delete</kbd>. Около избрания възел има тънки „подвижни рамена“ – с крайните им точки се променя видът и дължината на кривата.","От лентата отгоре: добавяне и изтриване на възли, прекъсване на линия, съединяване на две линии, превръщане на сегмент в отсечка или крива, гладък или ъглов възел."],
+ ["rect","Rectangle","Правоъгълник","R",'<rect x="4" y="6" width="16" height="12" rx="1"/>',"Рисува правоъгълник и квадрат. С <kbd>Ctrl</kbd> се получава квадрат или правоъгълник с цяло съотношение на страните (2:1, 3:1…). Квадратните маркери в ъглите променят размера, а кръглият – <b>закръгляването на ъглите</b> (Rx, Ry).","Копие на избрания обект: <kbd>Ctrl</kbd>+<kbd>D</kbd> (Duplicate)."],
+ ["ell","Ellipse","Елипса","E",'<ellipse cx="12" cy="12" rx="8" ry="6"/>',"Рисува елипса и окръжност. С <kbd>Ctrl</kbd> – окръжност или елипса с цяло съотношение. Квадратните маркери променят размера, а с кръглите се правят <b>сектор</b> („пица без парче“) или <b>дъга</b>.","В лентата отгоре: Start и End – началният и крайният ъгъл."],
+ ["star","Star / Polygon","Звезда и многоъгълник","*",'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',"Рисува звезда или многоъгълник. Звездата има два маркера – за дължината и за формата на върховете, а многоъгълникът – един, с който се завърта и мащабира. От лентата отгоре се задават броят на върховете (<b>Corners</b>), съотношението (<b>Spoke ratio</b>) и закръгляването (<b>Rounded</b>); с един бутон звездата става многоъгълник и обратно.","При отрицателно закръгляне то е обърнато. <kbd>Shift</kbd>+влачене на маркер закръгля, <kbd>Shift</kbd>+щракване маха закръгляването."],
+ ["spi","Spiral","Спирала","I",'<path d="M12 12a1.5 1.5 0 1 1 1.5 1.5 3 3 0 0 1-3-3 4.5 4.5 0 0 1 4.5-4.5 6 6 0 0 1 6 6 7.5 7.5 0 0 1-7.5 7.5"/>',"Рисува спирала на Архимед. Има два маркера – за вътрешния и за външния край. С тях се променя дължината на спиралата и радиусите на краищата.","Влачене на маркер с <kbd>Shift</kbd> или <kbd>Alt</kbd> променя радиуса или разпръскването. Отгоре: Turns (брой навивки) и Divergence (разпръскване)."],
+ ["pen","Pencil","Молив","P",'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',"Рисува свободни линии – като с молив на хартия. Програмата сама слага възли по линията и после те могат да се редактират с инструмента за възли.","За затворена линия завършете в първата точка – когато курсорът я наближи, тя се оцветява и може да пуснете бутона на мишката."],
+ ["bez","Pen (Bezier)","Перо на Безие","B",'<path d="M12 3l5 9-5 9-5-9z"/><circle cx="12" cy="12" r="1.5"/><path d="M12 21v1"/>',"Рисува криви на Безие. <b>Права линия</b>: щракване за начало и щракване за край – между тях се изтегля линия; накрая двойно щракване. <b>Крива</b>: щракване за начало, после щракване и <b>влачене, без да пускате бутона</b> – така се огъва сегментът. Продължавате до последната точка, където щраквате два пъти.","<kbd>Enter</kbd> или десен бутон завършва линията, <kbd>Backspace</kbd> маха последния възел, <kbd>Ctrl</kbd> – наклон през 15°."],
+ ["cal","Calligraphy","Калиграфия","C",'<path d="M4 18c3-9 7-12 16-13-4 4-6 9-13 13z"/>',"За художествени надписи и щрихи с „перо“. Настройките са в лентата отгоре: дебелина (<b>Width</b>), изтъняване (<b>Thinning</b>), ъгъл (<b>Angle</b>), фиксация (<b>Fixation</b>), маса (<b>Mass</b>), трептене (<b>Wiggle</b>).","Всеки щрих е отделен затворен обект, който може да се запълни."],
+ ["txt","Text","Текст","T",'<path d="M5 6V4h14v2"/><path d="M12 4v16"/><path d="M9 20h6"/>',"Пише надписи. Шрифтът, размерът, цветът и подравняването се сменят в лентата отгоре или в прозореца <b>Text → Text and Font</b> (Текст → Текст и шрифт), <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>T</kbd>.","<kbd>Alt</kbd>+стрелки – разстояние между буквите и отместване нагоре/надолу; <kbd>Alt</kbd>+<kbd>[</kbd> и <kbd>Alt</kbd>+<kbd>]</kbd> завъртат буквите. Текст по крива: изберете текста и кривата и дайте <b>Text → Put on Path</b>."],
+ ["fil","Paint Bucket","Кофа (запълване)","U",'<path d="M5 11l7-7 7 7-7 7z"/><path d="M19 14c1 2 2 3 2 4a2 2 0 0 1-4 0c0-1 1-2 2-4z"/>',"Запълва затворена област с цвета от палитрата – като кофата в Paint. В Inkscape тя създава <b>нов обект</b> с формата на областта, ограничена от линиите наоколо. Повече възможности дава прозорецът <b>Fill and Stroke</b> (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>F</kbd>).","Fill and Stroke има три раздела: Fill (запълване), Stroke paint (цвят на контура) и Stroke style (стил на контура)."],
+ ["gra","Gradient","Градиент","G",'<rect x="3" y="6" width="18" height="12" rx="1"/><path d="M6 12h12"/><circle cx="6" cy="12" r="1.5"/><rect x="16.5" y="10.5" width="3" height="3"/>',"Запълва обекта с преливащ цвят. Влачите през обекта – появява се линия с маркери, които определят посоката и дължината на преливането. Градиентите са <b>линейни</b> и <b>радиални</b>.","Цветът на маркер се избира, като щракнете върху него и после в палитрата. Двойно щракване върху линията добавя нов маркер."],
+ ["dro","Dropper","Пипета","D",'<path d="M14 4l6 6"/><path d="M17 3l4 4-3 3-4-4z"/><path d="M14 8L5 17v3h3l9-9"/>',"Взима цвят от друго място в работното поле и го дава на избрания обект. Изберете обекта, после с пипетата щракнете там, където е желаният цвят.","Обикновено щракване сменя запълването, а <kbd>Shift</kbd>+щракване – цвета на контура."],
+ ["era","Eraser","Гума","Shift+E",'<path d="M8 20h12"/><path d="M4 16l9-9 5 5-6 6H7z"/><path d="M9 11l5 5"/>',"Работи в два режима, които се избират в лентата отгоре: <b>изтриване на цели обекти</b>, през които минете, или <b>изрязване</b> на част от обекта по следата на гумата.",""]];
+const box=document.getElementById("tools"),inf=document.getElementById("toolInfo");
+box.innerHTML=T.map(t=>`<button type="button" data-v="${t[0]}">${I(t[4])}<span>${t[1]}<br><small>${t[2]} · ${t[3]}</small></span></button>`).join("");
+VK.btns(box,v=>{const t=T.find(q=>q[0]==v);inf.innerHTML=`<h3>${t[1]} <span style="font-weight:600;color:var(--muted)">(${t[2]})</span> <span class="sc"><kbd>${t[3]}</kbd></span></h3><p style="margin:4px 0">${t[5]}</p>${t[6]?`<p style="margin:6px 0 0;color:var(--muted)">${t[6]}</p>`:""}`},"sel");
+})();
+
+/* ---------- 6. Звезда и Object to Path ---------- */
+(function(){
+const box=document.getElementById("star"),svg=box.querySelector("svg");
+const n=document.getElementById("stN"),r=document.getElementById("stR"),rd=document.getElementById("stRd"),inf=document.getElementById("stInfo"),bp=document.getElementById("stPath"),bu=document.getElementById("stUndo");
+let type="star",path=null;/* path: масив от възли {x,y,hi,ho} след Object to Path */
+const C=150;let R1=120,rot=0;
+function verts(){const k=+n.value,rat=+r.value/100,v=[];const m=type=="star"?2*k:k;
+  for(let i=0;i<m;i++){const a=-Math.PI/2+rot+i*Math.PI*2/m,rr=type=="star"&&i%2?R1*rat:R1;v.push({x:C+rr*Math.cos(a),y:C+10+rr*Math.sin(a)})}return v}
+function nodes(){const v=verts(),q=+rd.value/100,m=v.length;
+  return v.map((p,i)=>{const a=v[(i-1+m)%m],b=v[(i+1)%m],tx=b.x-a.x,ty=b.y-a.y,L=Math.hypot(tx,ty)||1,ux=tx/L,uy=ty/L,
+    l1=q*Math.hypot(p.x-a.x,p.y-a.y),l2=q*Math.hypot(b.x-p.x,b.y-p.y);
+    return{x:p.x,y:p.y,hi:{x:p.x-ux*l1,y:p.y-uy*l1},ho:{x:p.x+ux*l2,y:p.y+uy*l2}}})}
+const f=v=>v.toFixed(1);
+function dOf(N){let s=`M${f(N[0].x)} ${f(N[0].y)}`;for(let i=1;i<=N.length;i++){const a=N[i-1],b=N[i%N.length];s+=` C${f(a.ho.x)} ${f(a.ho.y)} ${f(b.hi.x)} ${f(b.hi.y)} ${f(b.x)} ${f(b.y)}`}return s+"Z"}
+function draw(){
+  [n,r,rd].forEach(i=>{i.nextElementSibling.textContent=i==n?i.value:(i.value/100).toFixed(2);i.disabled=!!path});
+  r.closest("label").style.opacity=type=="poly"?.4:1;r.disabled=r.disabled||type=="poly";
+  const N=path||nodes();let h=`<path d="${dOf(N)}" fill="#4ade80" stroke="#7f1d1d" stroke-width="4" stroke-linejoin="round"/>`;
+  if(path)N.forEach((p,i)=>{h+=`<rect class="vk-h" data-i="${i}" x="${p.x-6}" y="${p.y-6}" width="12" height="12" fill="#fff" stroke="#1f2937" stroke-width="1.5"/>`});
+  else{const v=N;h+=`<path class="vk-h" data-m="1" d="M${v[0].x-8} ${v[0].y} l8 -8 8 8 -8 8z" fill="#fff" stroke="#1f2937" stroke-width="1.5"/>`;
+    if(type=="star")h+=`<path class="vk-h" data-m="2" d="M${v[1].x-8} ${v[1].y} l8 -8 8 8 -8 8z" fill="#fff" stroke="#1f2937" stroke-width="1.5"/>`}
+  svg.innerHTML=h;bp.disabled=!!path;bu.disabled=!path;
+  inf.innerHTML=path?`Това вече е <b>пътека</b> с ${N.length} възела. Параметрите на звездата ги няма, но всеки възел може да се влачи поотделно – опитайте! В лентата на състоянието пише: <i>Path ${N.length} nodes</i>.`:
+    `Това е обект <b>${type=="star"?"звезда":"многоъгълник"}</b> с ${n.value} върха. Влачете ромбчетата-маркери или плъзгачите. В лентата на състоянието пише: <i>${type=="star"?"Star":"Polygon"} with ${n.value} vertices</i>.`}
+svg.addEventListener("pointerdown",e=>{const t=e.target.closest(".vk-h");if(!t)return;e.preventDefault();svg.setPointerCapture(e.pointerId);
+  const mv=ev=>{const p=VK.pt(svg,ev);
+    if(path){const q=path[+t.dataset.i],dx=p.x-q.x,dy=p.y-q.y;[q,q.hi,q.ho].forEach(o=>{o.x+=dx;o.y+=dy})}
+    else{const d=Math.hypot(p.x-C,p.y-C-10);if(t.dataset.m=="2"){r.value=Math.max(10,Math.min(100,Math.round(d/R1*100)))}else{R1=Math.max(40,Math.min(135,d));rot=Math.atan2(p.y-C-10,p.x-C)+Math.PI/2}}
+    draw()};
+  const up=()=>{svg.removeEventListener("pointermove",mv);svg.removeEventListener("pointerup",up)};
+  svg.addEventListener("pointermove",mv);svg.addEventListener("pointerup",up)});
+[n,r,rd].forEach(i=>i.addEventListener("input",draw));
+VK.btns(document.getElementById("stType"),v=>{if(path)return;type=v;draw()},"star");
+bp.addEventListener("click",()=>{path=nodes();draw()});bu.addEventListener("click",()=>{path=null;draw()});
+draw();
+})();
+
+/* ---------- 7. Fill and Stroke ---------- */
+(function(){
+const box=document.getElementById("fs"),svg=box.querySelector("svg"),pane=document.getElementById("fsPane"),code=document.getElementById("fsCode");
+const S={fill:"flat",fc:"#3b82f6",fc2:"#2563eb",sc:"#1e3a8a",sw:6,dash:"solid",blur:0,op:100,tab:"fill"};
+const P={
+ fill:()=>`<div class="vk-btns" id="fsF">${[["none","X Без"],["flat","Плътен"],["lin","Линеен"],["rad","Радиален"],["pat","Шарка"]].map(([v,t])=>`<button type="button" data-v="${v}">${t}</button>`).join("")}</div><label class="rg">Цвят 1 <input type="color" id="fsC1" value="${S.fc}"><output></output></label>${S.fill=="lin"||S.fill=="rad"?`<label class="rg">Цвят 2 <input type="color" id="fsC2" value="${S.fc2}"><output></output></label>`:""}`,
+ paint:()=>`<label class="rg">Цвят на контура <input type="color" id="fsSC" value="${S.sc}"><output></output></label><div class="vk-btns" id="fsSN"><button type="button" data-v="on">Плътен цвят</button><button type="button" data-v="off">X Без контур</button></div>`,
+ style:()=>`<label class="rg">Width (Дебелина) <input type="range" id="fsW" min="0" max="20" value="${S.sw}"><output>${S.sw} px</output></label><div class="vk-btns" id="fsD">${[["solid","Плътна"],["dash","Пунктир"],["dot","Точки"]].map(([v,t])=>`<button type="button" data-v="${v}">${t}</button>`).join("")}</div>`};
+function pn(){pane.innerHTML=P[S.tab]();
+  if(S.tab=="fill"){VK.btns(document.getElementById("fsF"),v=>{if(v!=S.fill){S.fill=v;pn()}draw()},S.fill);const c1=document.getElementById("fsC1"),c2=document.getElementById("fsC2");c1.addEventListener("input",()=>{S.fc=c1.value;draw()});if(c2)c2.addEventListener("input",()=>{S.fc2=c2.value;draw()})}
+  if(S.tab=="paint"){const c=document.getElementById("fsSC");c.addEventListener("input",()=>{S.sc=c.value;S.sn=false;draw()});VK.btns(document.getElementById("fsSN"),v=>{S.sn=v=="off";draw()},S.sn?"off":"on")}
+  if(S.tab=="style"){const w=document.getElementById("fsW");w.addEventListener("input",()=>{S.sw=+w.value;w.nextElementSibling.textContent=S.sw+" px";draw()});VK.btns(document.getElementById("fsD"),v=>{S.dash=v;draw()},S.dash)}
+  draw()}
+function draw(){const fill={none:"none",flat:S.fc,lin:"url(#fsL)",rad:"url(#fsR)",pat:"url(#fsP)"}[S.fill];
+  const da={solid:"",dash:` stroke-dasharray="${S.sw*3} ${S.sw*2}"`,dot:` stroke-dasharray="0.1 ${S.sw*2}" stroke-linecap="round"`}[S.dash];
+  const st=S.sn?"none":S.sc;
+  svg.innerHTML=`<defs><linearGradient id="fsL"><stop offset="0" stop-color="${S.fc}"/><stop offset="1" stop-color="${S.fc2}"/></linearGradient><radialGradient id="fsR"><stop offset="0" stop-color="${S.fc}"/><stop offset="1" stop-color="${S.fc2}"/></radialGradient><pattern id="fsP" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fff"/><circle cx="8" cy="8" r="4" fill="${S.fc}"/></pattern><filter id="fsB" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${S.blur*.8}"/></filter></defs>
+  <path d="M150 30 L176 92 L242 96 L190 138 L208 204 L150 168 L92 204 L110 138 L58 96 L124 92Z" fill="${fill}" stroke="${st}" stroke-width="${S.sw}" stroke-linejoin="round"${da} opacity="${S.op/100}"${S.blur?' filter="url(#fsB)"':""}/>`;
+  pane.querySelectorAll("input[type=color]").forEach(i=>i.nextElementSibling.textContent=i.value.slice(1)+"ff");
+  code.textContent=`fill:${S.fill=="flat"?S.fc:S.fill=="none"?"none":S.fill=="lin"?"linearGradient":S.fill=="rad"?"radialGradient":"pattern"}; stroke:${st}; stroke-width:${S.sw}px;${S.dash!="solid"?" stroke-dasharray:…;":""} opacity:${S.op/100}${S.blur?`; blur:${S.blur}%`:""}`}
+VK.btns(document.getElementById("fsTab"),v=>{S.tab=v;pn()},"fill");
+const b=document.getElementById("fsBlur"),o=document.getElementById("fsOp");
+const bo=()=>{S.blur=+b.value;S.op=+o.value;b.nextElementSibling.textContent=S.blur;o.nextElementSibling.textContent=S.op;draw()};
+b.addEventListener("input",bo);o.addEventListener("input",bo);bo();
+})();
+
+/* ---------- 8. Слоеве ---------- */
+(function(){
+const box=document.getElementById("lay"),svg=box.querySelector("svg"),pan=document.getElementById("layPanel"),inf=document.getElementById("layInfo");
+const L=[{n:"Текст",v:1,l:0,o:'<text data-o="Надпис" x="150" y="44" text-anchor="middle" font-size="28" font-weight="900" fill="#1e3a5f">Връх</text>'},
+ {n:"Планини",v:1,l:0,o:'<path data-o="Планина" d="M10 190 L90 70 L170 190Z" fill="#16a34a"/><path data-o="Втора планина" d="M120 190 L200 90 L290 190Z" fill="#15803d"/>'},
+ {n:"Фон",v:1,l:1,o:'<rect data-o="Небе" width="300" height="200" fill="#bae6fd"/><circle data-o="Слънце" cx="250" cy="45" r="22" fill="#facc15"/>'}];
+let act=1,sel=null;
+const eye='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+ lock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+ unl='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>';
+function draw(){svg.innerHTML=L.slice().reverse().map((l,ri)=>{const i=L.length-1-ri;return `<g data-l="${i}" style="display:${l.v?"inline":"none"}">${l.o}</g>`}).join("")+(sel?`<rect x="${sel.x-3}" y="${sel.y-3}" width="${sel.width+6}" height="${sel.height+6}" fill="none" stroke="#1f2937" stroke-dasharray="4 3"/>`:"");
+  pan.innerHTML=`<div class="hd">Layers (Слоеве)</div>`+L.map((l,i)=>`<div class="ly${i==act?" on":""}" data-i="${i}"><button type="button" data-a="v" class="${l.v?"":"off"}" aria-label="Видим" title="Покажи/скрий">${eye}</button><button type="button" data-a="l" aria-label="Заключен" title="Заключи/отключи">${l.l?lock:unl}</button><span>${l.n}</span></div>`).join("")+`<div class="ft"><button type="button" data-a="up">▲ Нагоре</button><button type="button" data-a="dn">▼ Надолу</button></div>`}
+pan.addEventListener("click",e=>{const b=e.target.closest("button"),row=e.target.closest(".ly");
+  if(b&&b.dataset.a=="up"&&act>0){[L[act-1],L[act]]=[L[act],L[act-1]];act--;sel=null;inf.innerHTML=`Слоят „${L[act].n}“ е преместен нагоре – обектите му вече се рисуват върху по-долните.`}
+  else if(b&&b.dataset.a=="dn"&&act<L.length-1){[L[act+1],L[act]]=[L[act],L[act+1]];act++;sel=null;inf.innerHTML=`Слоят „${L[act].n}“ е преместен надолу.`}
+  else if(b&&row){const l=L[+row.dataset.i];if(b.dataset.a=="v"){l.v^=1;inf.innerHTML=`Слоят „${l.n}“ е ${l.v?"видим":"<b>скрит</b>"}.`}else{l.l^=1;inf.innerHTML=`Слоят „${l.n}“ е ${l.l?"<b>заключен</b> – обектите му не могат да се избират":"отключен"}.`}sel=null}
+  else if(row){act=+row.dataset.i;inf.innerHTML=`Активен слой: <b>${L[act].n}</b>. Нов обект ще се създаде в него.`}
+  draw()});
+svg.addEventListener("click",e=>{const o=e.target.closest("[data-o]");if(!o){sel=null;draw();return}
+  /* най-горният незаключен обект под мишката */
+  const els=document.elementsFromPoint(e.clientX,e.clientY).filter(x=>x.dataset&&x.dataset.o);
+  const ok=els.find(x=>!L[+x.parentNode.dataset.l].l);
+  if(!ok){sel=null;inf.innerHTML=`Щракнахте върху „${o.dataset.o}“, но слоят „${L[+o.parentNode.dataset.l].n}“ е <b>заключен</b> – обектът не може да се избере.`;draw();return}
+  const li=+ok.parentNode.dataset.l;sel=ok.getBBox();act=li;
+  inf.innerHTML=`Избран: <b>${ok.dataset.o}</b> в слой <b>${L[li].n}</b>.${ok!==els[0]?` (Отгоре има обект от заключен слой – той се „прескача“.)`:""}`;draw()});
+draw();
+})();
+
+</script>
+<script src="../../totop.js?v=20261129" defer></script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef1fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Екипен проект: сайт за коледен базар – Уроци по уеб дизайн</title>
+<link rel="stylesheet" href="../../style.css?v=20261213p">
+<link rel="icon" type="image/svg+xml" href="../../icons/web.svg">
+</head>
+<body class="theme-12klas page-web">
+<script src="../../site-top.js?v=20261218c"></script>
+<header>
+  <div class="ht">
+    <div class="ht-row">
+      <h1 align="center" onclick="go(-1)" title="Към началната страница">Модул 3: Уеб дизайн</h1>
+    </div>
+    <p align="center">Профилираната подготовка по информационни технологии (ИТ) за 12. клас</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav id="nav"></nav>
+  <nav class="toc-src" style="display:none" aria-hidden="true">
+    <a href="#uvod">Увод</a>
+    <a href="#plan">План по седмици</a>
+    <details data-dd><summary>Седмица 1: Планиране</summary>
+      <a href="#ekip">Всеки отговаря за своята част</a>
+      <a href="#kanban">Kanban дъска</a>
+      <a href="#kartichki">Задачи за дъската</a>
+      <a href="#model">Графичен модел</a>
+      <a href="#papki">Структура на папките</a>
+      <a href="#nav-menu">Навигационно меню</a>
+      <a href="#s1">Страница 1: Начало</a>
+    </details>
+    <details data-dd><summary>Седмица 2: HTML и CSS</summary>
+      <a href="#html">Технически изисквания</a>
+      <a href="#s2">Страница 2: Програма</a>
+      <a href="#s3">Страница 3: Поръчка</a>
+      <a href="#s4">Страница 4: Контакти</a>
+      <a href="#css">Оформление с CSS</a>
+      <a href="#css-nachini">Къде да пишете CSS</a>
+      <a href="#css-menu">Меню с бутони</a>
+      <a href="#css-main">Центриране и карти</a>
+    </details>
+    <details data-dd><summary>Седмица 3: Представяне</summary>
+      <a href="#review">Кръстосана проверка</a>
+      <a href="#prezentaciya">Презентация</a>
+      <a href="#primer">Пример</a>
+    </details>
+    <a href="#rubrika">Критерии за оценяване</a>
+  </nav>
+  <main id="main">
+<h2 id="uvod">Екипен проект: сайт за училищен коледен базар</h2>
+<p>Работите в малки екипи по <b>3–4 души</b>. Всеки екип е <b>дигитална агенция</b>, която трябва да изгради мини-уебсайт от <b>4 свързани HTML страници</b> за коледна инициатива на училището – базар, благотворителна разпродажба или записване на доброволци.</p>
+<p>Проектът има три части: първо организирате работата си на <b>Kanban дъска</b> и правите <b>графичен модел</b> на страниците, после пишете кода с наученото по <b>HTML</b>, а накрая <b>оформяте сайта с CSS</b> – центрирано съдържание, меню с бутони, цветове и карти. Представяте работата си с <b>презентация</b>. Към всяка част има <b>подсказки</b> с връзки към уроците, в които е обяснено как се прави.</p>
+<div class="box"><b>CSS още не сме го учили в час – и точно затова е в проекта.</b> Уроците по CSS вече са на сайта (<a href="urok-19-css-stilove-i-cvetove.html">CSS – стилове и цветове</a>, <a href="urok-20-css-klasove-i-selektori.html">класове и селектори</a>, <a href="urok-21-css-flexbox.html">Flexbox</a>, <a href="urok-22-css-adaptiven-dizayn.html">адаптивен дизайн</a>). Ще научите нещо ново, докато правите сайта. Основата остава <b>правилният HTML</b>, а CSS го прави да изглежда като истински сайт.</div>
+
+<h3 id="plan">План по седмици</h3>
+<p>Проектът е за <b>3 седмици по 4 часа</b>. Третата седмица е за проверка и представяне, затова кодът трябва да е готов до края на втората.</p>
+<table class="t"><tr><th>Седмица</th><th>Час</th><th>Какво правим</th></tr>
+<tr><td rowspan="3"><b>1. Планиране и начало</b></td><td>1</td><td>Екипи и роли, <a href="#kanban">Kanban дъска</a> (учителят е добавен), всеки взима своите <a href="#kartichki">карти</a></td></tr>
+<tr><td>2</td><td><a href="#model">Wireframe</a> на 4-те страници и mockup на началната</td></tr>
+<tr><td>3–4</td><td><a href="#papki">Папки</a>, <code>index.html</code> и общото <a href="#nav-menu">меню</a>; всеки започва своята страница</td></tr>
+<tr><td rowspan="2"><b>2. HTML и CSS</b></td><td>1–2</td><td>Всеки довършва своята HTML страница (<a href="#s2">таблица</a>, <a href="#s3">формуляр</a>, <a href="#s4">карта</a>)</td></tr>
+<tr><td>3–4</td><td><a href="#css">CSS</a> – всеки оформя своята част с помощта на уроците по CSS</td></tr>
+<tr><td rowspan="3"><b>3. Проверка и представяне</b></td><td>1</td><td><a href="#review">Peer Review</a> и поправки – след този час кодът не се променя</td></tr>
+<tr><td>2</td><td>Довършване на <a href="#prezentaciya">презентацията</a> (започнете я у дома)</td></tr>
+<tr><td>3–4</td><td><b>Представяне</b>: около 5 минути на екип и 2–3 минути въпроси – всеки обяснява своя код</td></tr></table>
+<div class="box"><b>Срокове на дъската:</b> до края на 1. седмица – модел и работещо меню; до края на 2. седмица – всички страници с CSS. В последните 10 минути на всеки час всеки мести своите карти.</div>
+
+<h3 id="ekip">Всеки отговаря за своята част</h3>
+<p>Оценката <b>не е еднаква за целия екип</b>. Всеки получава <b>обща оценка за екипа</b> и <b>лична оценка за това, което сам е направил</b>. Затова от самото начало трябва да се вижда <b>кой какво е направил</b>.</p>
+<div class="task"><p class="tt">Правила за всеки член на екипа</p><ol>
+<li><b>Поне една своя HTML страница</b> (или ясно отделена голяма част от страница). Една страница има <b>един автор</b>.</li>
+<li><b>Своя част от CSS</b> – например менюто, таблиците, формуляра или цветовете и шрифта. Всеки CSS раздел започва с коментар с името на автора – където и да е написан CSS-ът (вижте <a href="#css-nachini">3 начина</a>).</li>
+<li><b>Подпис във всеки файл</b> – на първия ред на всяка страница: <code>&lt;!-- Автор: Иван Петров · проверил: Мария Иванова --&gt;</code>.</li>
+<li><b>Свои карти на Kanban дъската</b> – всяка карта има <b>само един отговорник</b> и той сам я мести, докато работи.</li>
+<li><b>Проверява работата на друг член</b> (Peer Review) и записва какво е намерил.</li>
+<li>На презентацията <b>всеки показва и обяснява своите страници и своя CSS</b>.</li>
+</ol></div>
+<p><b>В HTML файла</b> – коментарът започва с <code>&lt;!--</code> и завършва с <code>--&gt;</code>. Пише се на първия ред, преди <code>&lt;!DOCTYPE html&gt;</code>. Браузърът не го показва на страницата – вижда се само в кода.</p>
+<pre>&lt;!-- Автор: Борис Георгиев · проверил: Мира Николова --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="bg"&gt;
+...</pre>
+<p><b>В CSS</b> (във файла <code>style.css</code> или в тага <code>&lt;style&gt;</code>) – коментарът започва с <code>/*</code> и завършва с <code>*/</code>. Пише се над правилата, които сте написали.</p>
+<pre>/* Таблици – Борис Георгиев */
+table { border-collapse: collapse; width: 100%; }
+th { background-color: #166534; color: white; }</pre>
+<div class="box"><b>Учителят може да помоли всеки да обясни или да промени на място свой ред код.</b> Ако на дъската няма карти с вашето име и в кода няма ваш подпис, личната оценка е <b>Слаб (2)</b> – дори сайтът на екипа да е много хубав.</div>
+
+<h3 id="kanban">Част 1: Управление на проекта (Trello / Notion / Jira)</h3>
+<p>Преди да напишете и един ред код, организирате работата на <b>Kanban дъска</b>. Всяка задача е отделна карта (ticket), която се мести отляво надясно, докато бъде готова.</p>
+<div class="fig"><svg viewBox="0 0 560 210" font-family="Arial" font-size="13" text-anchor="middle"><g font-weight="bold"><rect x="5" y="5" width="104" height="200" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/><text x="57" y="26">Backlog</text><text x="57" y="42" font-weight="normal" font-size="11" fill="#64748b">Идеи</text><rect x="117" y="5" width="104" height="200" rx="10" fill="#eff6ff" stroke="#bfdbfe"/><text x="169" y="26">To Do</text><text x="169" y="42" font-weight="normal" font-size="11" fill="#64748b">За изпълнение</text><rect x="229" y="5" width="104" height="200" rx="10" fill="#fff7ed" stroke="#fed7aa"/><text x="281" y="26">In Progress</text><text x="281" y="42" font-weight="normal" font-size="11" fill="#64748b">В процес</text><rect x="341" y="5" width="104" height="200" rx="10" fill="#faf5ff" stroke="#e9d5ff"/><text x="393" y="26">Review</text><text x="393" y="42" font-weight="normal" font-size="11" fill="#64748b">Проверка на кода</text><rect x="453" y="5" width="102" height="200" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/><text x="504" y="26">Done</text><text x="504" y="42" font-weight="normal" font-size="11" fill="#64748b">Готово</text></g><g font-size="11"><rect x="13" y="54" width="88" height="40" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="57" y="72">Снимки от</text><text x="57" y="86">миналия базар</text><rect x="125" y="54" width="88" height="40" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="169" y="72">Форма</text><text x="169" y="86">order.html</text><rect x="125" y="100" width="88" height="40" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="169" y="118">Контакти</text><text x="169" y="132">contacts.html</text><rect x="237" y="54" width="88" height="40" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="281" y="72">Таблица</text><text x="281" y="86">program.html</text><rect x="349" y="54" width="88" height="40" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="393" y="72">Меню</text><text x="393" y="86">&lt;nav&gt;</text><rect x="461" y="54" width="86" height="40" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="504" y="72">Папки и</text><text x="504" y="86">index.html</text></g><text x="280" y="190" fill="#3a5a8c" font-weight="bold">картата се мести отляво надясно →</text></svg><small>Пример за Kanban дъска в средата на проекта</small></div>
+<table class="t"><tr><th>Колона</th><th>Какво има в нея</th></tr>
+<tr><td>Backlog (Идеи)</td><td>всички идеи и задачи, за които още не е решено кой и кога ще ги прави</td></tr>
+<tr><td>To Do (За изпълнение)</td><td>задачи с отговорник и срок, които предстои да започнат</td></tr>
+<tr><td>In Progress (В процес)</td><td>задачите, по които някой работи в момента</td></tr>
+<tr><td>Review (Проверка на кода)</td><td>готови задачи, които друг член на екипа проверява</td></tr>
+<tr><td>Done (Готово)</td><td>проверени задачи, които са част от сайта</td></tr></table>
+<div class="box"><b>Важно:</b> добавете <b>учителя</b> като член на Kanban дъската на екипа (покана по имейл в Trello / Notion / Jira). Така учителят може да следи как се движат картите и да оценява управлението на проекта.</div>
+<p><b>Какво трябва да има всяка карта:</b> ясно заглавие, кратко описание (какво точно трябва да е направено), <b>един отговорник</b> (името на ученика, не „всички“) и <b>краен срок</b>. В коментарите на картата отговорникът пише какво е направил. Местете картите <b>реално</b>, докато работите – не всички наведнъж в последния час.</p>
+<details><summary>Подсказка: роли, задание и структура на сайта</summary><ul>
+<li>Кой какво прави в екипа – виж <a href="urok-3-etapi-na-sazdavane.html#roli">„Етапи при създаване на уеб сайт“ → Роли в екипа</a>.</li>
+<li>Как се описва какво трябва да прави сайтът (цел, аудитория, срокове) – <a href="urok-4-planirane-i-zadanie.html#zadanie">„Планиране и задание“ → Задание за уеб сайт</a>.</li>
+<li>Как да начертаете връзките между 4-те страници – <a href="urok-5-arhitektura-i-navigaciya.html#strukturi">„Архитектура, структура, навигация“ → Видове структури</a>.</li>
+<li>Скица на всяка страница преди кода – <a href="urok-6-wireframe-i-dostapnost.html">„Схема на уеб страница (wireframe)“</a>.</li>
+</ul></details>
+
+<h3 id="kartichki">Задачи (тикети) за дъската</h3>
+<p>Ето задачите, които трябва да бъдат разпределени между членовете на екипа. Можете да ги разделите и на по-малки карти. Разпределете ги така, че <b>всеки да има своя страница и своя част от CSS</b>.</p>
+<table class="t"><tr><th>№</th><th>Задача</th><th>Подсказка</th></tr>
+<tr><td>1</td><td>Графичен модел (wireframe / mockup) на 4-те страници</td><td><a href="#model">Графичен модел</a> · <a href="urok-6-wireframe-i-dostapnost.html">Wireframe</a> · <a href="urok-7-mockup-i-dizayn.html#etapi">Mockup</a></td></tr>
+<tr><td>2</td><td>Създаване на структурата на папките и <code>index.html</code></td><td><a href="#papki">Структура на папките</a> · <a href="urok-9-parva-html-stranica.html">Първата ми HTML страница</a></td></tr>
+<tr><td>3</td><td>Навигационно меню, което работи между всички страници</td><td><a href="#nav-menu">Навигационно меню</a> · <a href="urok-11-hipervrazki-i-spisatsi.html#vrazki">Хипервръзки</a> · <a href="urok-15-semantichna-struktura.html#semantika">&lt;nav&gt;</a></td></tr>
+<tr><td>4</td><td>Събиране и оптимизиране на коледни изображения и текстове</td><td><a href="urok-12-izobrazheniya.html#img">Изображения</a> · <a href="urok-2-avtorski-prava.html#cc">Авторски права и Creative Commons</a></td></tr>
+<tr><td>5</td><td>Страница с програма/график (с <code>&lt;table&gt;</code>)</td><td><a href="#s2">Страница 2</a> · <a href="urok-13-tablici.html">Таблици</a></td></tr>
+<tr><td>6</td><td>Форма за поръчка или записване на доброволци (<code>&lt;form&gt;</code>)</td><td><a href="#s3">Страница 3</a> · <a href="urok-18-formulyari.html">Формуляри</a></td></tr>
+<tr><td>7</td><td>CSS за цветове, шрифт и центрирано съдържание</td><td><a href="#css">Оформление с CSS</a> · <a href="urok-19-css-stilove-i-cvetove.html">CSS – стилове и цветове</a></td></tr>
+<tr><td>8</td><td>Меню с бутони (CSS)</td><td><a href="#css-menu">Меню с бутони</a> · <a href="urok-21-css-flexbox.html">Flexbox</a></td></tr>
+<tr><td>9</td><td>Оформление на таблиците, формуляра и картите (CSS)</td><td><a href="#css">Оформление с CSS</a> · <a href="urok-20-css-klasove-i-selektori.html">Класове и селектори</a></td></tr>
+<tr><td>10</td><td>Кръстосана проверка (Peer Review) за счупени линкове и валиден HTML</td><td><a href="#review">Peer Review</a> · <a href="urok-9-parva-html-stranica.html#tagove">Двойни и единични тагове</a></td></tr>
+<tr><td>11</td><td>Подготовка на презентацията със скрийншоти и връзки</td><td><a href="#prezentaciya">Презентация</a> · <a href="#primer">Пример</a></td></tr></table>
+
+<h3 id="model">Графичен модел на сайта</h3>
+<p>Преди кода екипът прави <b>графичен модел</b> – как ще изглежда всяка страница: къде е заглавието, менюто, снимката, таблицата, формулярът. Така всички в екипа работят по една и съща идея.</p>
+<ul>
+<li><b>Wireframe (схема)</b> на всяка от 4-те страници – с правоъгълници и надписи кой HTML елемент къде е.</li>
+<li><b>Mockup (графичен модел)</b> поне на началната страница – с цветове, шрифт и истински текст.</li>
+<li>Връзка към модела или изображение от него се слага в описанието на картата в дъската и в презентацията.</li>
+</ul>
+<table class="t"><tr><th>Инструмент</th><th>За какво е подходящ</th></tr>
+<tr><td><a href="https://app.diagrams.net/" target="_blank" rel="noopener">diagrams.net (draw.io)</a></td><td>безплатен, без регистрация; има готови фигури за wireframe (Other → Mockups); запазва се в Google Drive или на компютъра</td></tr>
+<tr><td><a href="https://www.figma.com/" target="_blank" rel="noopener">Figma</a></td><td>професионален инструмент за дизайн; целият екип работи едновременно по един файл; безплатен с образователен акаунт</td></tr>
+<tr><td><a href="https://penpot.app/" target="_blank" rel="noopener">Penpot</a></td><td>безплатна алтернатива на Figma с отворен код, работи в браузъра</td></tr>
+<tr><td><a href="https://excalidraw.com/" target="_blank" rel="noopener">Excalidraw</a></td><td>бърза скица „на ръка“ – удобна за първия wireframe</td></tr>
+<tr><td><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a></td><td>лесен за mockup с цветове и снимки; там може да се направи и презентацията</td></tr></table>
+<div class="box">Може и на <b>хартия</b> – тогава снимайте скицата и я качете в дъската и в презентацията.</div>
+<details><summary>Подсказка: как се прави wireframe и mockup</summary><ul>
+<li>Какво е wireframe и какво съдържа – <a href="urok-6-wireframe-i-dostapnost.html">„Схема на уеб страница (wireframe) и достъпност“</a>.</li>
+<li>Етапи при създаване на графичен модел – <a href="urok-7-mockup-i-dizayn.html#etapi">„Графичен модел (mockup)“</a>; избор на цветове – <a href="urok-7-mockup-i-dizayn.html#cvetove">Цветова схема</a>; подредба – <a href="urok-7-mockup-i-dizayn.html#podredba">Подредба и секции</a>.</li>
+<li>Как изглежда готов модел – виж слайдове 3 (wireframe) и 4 (mockup с цветове) от <a href="#primer">примерната презентация</a>.</li>
+</ul></details>
+
+<h3 id="papki">Структура на папките</h3>
+<p>Всички файлове на сайта са в <b>една папка</b>. Снимките се събират в подпапка <code>images</code>. Имената на файловете са на латиница, с малки букви и без интервали.</p>
+<pre>koleden-bazar/
+├── index.html       ← 1. Начало
+├── program.html     ← 2. Каталог / Програма
+├── order.html       ← 3. Записване / Поръчка
+├── contacts.html    ← 4. Контакти
+└── images/
+    ├── elha.jpg
+    └── podaraci.jpg</pre>
+<p><b>Относителни пътища.</b> Връзките между страниците и пътищата до снимките се пишат <b>спрямо папката на текущия файл</b>, а не с пълен адрес от компютъра (като <code>C:\Users\...</code>) – иначе сайтът няма да работи на друг компютър или в интернет.</p>
+<pre>&lt;a href="program.html"&gt;Програма&lt;/a&gt;               &lt;!-- файл в същата папка --&gt;
+&lt;img src="images/elha.jpg" alt="Украсена елха"&gt;  &lt;!-- файл в подпапка images --&gt;</pre>
+<details><summary>Подсказка: как се прави една HTML страница и как се пишат пътища</summary><ul>
+<li>Основната структура <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code> – <a href="urok-9-parva-html-stranica.html">„Първата ми HTML страница“</a>.</li>
+<li><code>&lt;meta charset="UTF-8"&gt;</code>, за да се вижда кирилицата – <a href="urok-17-meta-tagove-i-dom.html">„Мета тагове и HTML дървото“</a>.</li>
+<li>Път до снимка (<code>src</code>) – <a href="urok-12-izobrazheniya.html#img">„Изображения“ → Атрибути на &lt;img&gt;</a>.</li>
+<li>Връзка към друга страница (<code>href</code>) – <a href="urok-11-hipervrazki-i-spisatsi.html#vrazki">„Хипервръзки и списъци“</a>.</li>
+</ul></details>
+
+<h3 id="nav-menu">Навигационно меню</h3>
+<p>Едно и също меню се слага <b>в началото на всяка от 4-те страници</b>, в тага <code>&lt;nav&gt;</code>. Така от всяка страница може да се отиде на всяка друга.</p>
+<pre>&lt;nav&gt;
+  &lt;a href="index.html"&gt;Начало&lt;/a&gt; |
+  &lt;a href="program.html"&gt;Програма&lt;/a&gt; |
+  &lt;a href="order.html"&gt;Поръчка&lt;/a&gt; |
+  &lt;a href="contacts.html"&gt;Контакти&lt;/a&gt;
+&lt;/nav&gt;</pre>
+<details><summary>Подсказка: навигация и семантични тагове</summary><ul>
+<li>Видове навигация и защо менюто трябва да е еднакво навсякъде – <a href="urok-5-arhitektura-i-navigaciya.html#navigaciya">„Архитектура, структура, навигация“ → Видове навигация</a>.</li>
+<li>Таговете <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code> – <a href="urok-15-semantichna-struktura.html#semantika">„Контейнери и семантична структура“</a>.</li>
+<li>Как се пише връзка – <a href="urok-11-hipervrazki-i-spisatsi.html#vrazki">„Хипервръзки и списъци“ → Хипервръзка</a>.</li>
+</ul></details>
+
+<h3 id="html">Част 2: Технически изисквания (базов HTML)</h3>
+<table class="t"><tr><th>Страница</th><th>Задължителни HTML елементи</th></tr>
+<tr><td>0. Графичен модел</td><td>wireframe на 4-те страници и mockup на началната (diagrams.net, Figma, Penpot, Canva или хартия) – <a href="#model">виж по-горе</a></td></tr>
+<tr><td>1. Начало (<code>index.html</code>)</td><td>заглавия <code>&lt;h1&gt;</code>–<code>&lt;h3&gt;</code>, параграфи, тематично изображение (<code>&lt;img&gt;</code> с <code>alt</code>), навигация (<code>&lt;nav&gt;</code>)</td></tr>
+<tr><td>2. Каталог / Програма (<code>program.html</code>)</td><td>подредени и неподредени списъци (<code>&lt;ol&gt;</code>, <code>&lt;ul&gt;</code>), таблица (<code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code>) с часове, събития или цени</td></tr>
+<tr><td>3. Записване / Поръчка (<code>order.html</code>)</td><td>формуляр (<code>&lt;form&gt;</code>) с текстови полета (<code>&lt;input&gt;</code>), падащо меню (<code>&lt;select&gt;</code>), радио бутони и бутон за изпращане</td></tr>
+<tr><td>4. Контакти (<code>contacts.html</code>)</td><td>вградена карта (<code>&lt;iframe&gt;</code> от Google Maps), връзки за имейл (<code>mailto:</code>) и телефон (<code>tel:</code>)</td></tr>
+<tr><td>5. Оформление (CSS)</td><td>CSS по избор на екипа – в отделен файл, в <code>&lt;style&gt;</code> или в атрибута <code>style</code>: центрирано съдържание, цветна горна част, <b>меню с бутони</b>, карти, оформени таблица и формуляр – <a href="#css">виж Част 3</a></td></tr>
+<tr><td>Във всеки файл</td><td>коментар с <b>автора</b> и с кой е проверил – <a href="#ekip">виж „Всеки отговаря за своята част“</a></td></tr></table>
+
+<div class="box"><b>Подсказките показват само малък пример</b> – как започва кодът. Целите страници и стиловете пишете сами с помощта на уроците. Код, преписан едно към едно от примерния сайт, не се оценява.</div>
+
+<div class="task" id="s1"><p class="tt">Страница 1: Начало (index.html)</p><ol><li>Меню <code>&lt;nav&gt;</code> към всички страници.</li><li>Главно заглавие <code>&lt;h1&gt;</code> с името на базара и подзаглавия <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code>.</li><li>Няколко параграфа <code>&lt;p&gt;</code>: какво е базарът, кога и къде е, за каква кауза се събират средствата.</li><li>Тематично изображение <code>&lt;img&gt;</code> с описателен <code>alt</code>.</li></ol>
+<details><summary>Подсказка</summary><ul>
+<li>Заглавия <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> – <a href="urok-10-tekst-i-formatirane.html#zaglaviya">„Текст: абзаци, заглавия, форматиране“ → Заглавия</a>; параграфи – <a href="urok-10-tekst-i-formatirane.html#abzaci">Абзаци и нов ред</a>.</li>
+<li>Изображение и атрибутът <code>alt</code> – <a href="urok-12-izobrazheniya.html#img">„Изображения“</a>; защо <code>alt</code> е важен за хората с увредено зрение – <a href="urok-6-wireframe-i-dostapnost.html#dostapnost">„Достъпност“</a>.</li>
+<li>Меню – <a href="#nav-menu">Навигационно меню</a> по-горе.</li>
+</ul>
+<p class="tf"><b>Това е само пример за една част</b> – останалото пишете сами, със свое съдържание.</p>
+<pre>&lt;h1&gt;Име на вашия базар&lt;/h1&gt;
+&lt;img src="images/..." alt="какво има на снимката"&gt;
+&lt;h2&gt;Кога и къде?&lt;/h2&gt;
+&lt;p&gt;...&lt;/p&gt;
+&lt;!-- добавете още подзаглавия и абзаци --&gt;</pre></details></div>
+
+<div class="task" id="s2"><p class="tt">Страница 2: Каталог / Програма (program.html)</p><ol><li>Неподреден списък <code>&lt;ul&gt;</code> – например какво ще се продава (картички, сладки, украса).</li><li>Подреден списък <code>&lt;ol&gt;</code> – например стъпките на деня или класирането в конкурс.</li><li>Таблица с часове, събития или цени: заглавен ред с <code>&lt;th&gt;</code> и поне 4 реда с <code>&lt;td&gt;</code>.</li></ol>
+<details><summary>Подсказка</summary><ul>
+<li>Списъци <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code> – <a href="urok-11-hipervrazki-i-spisatsi.html#spisatsi">„Хипервръзки и списъци“ → Списъци</a>.</li>
+<li>Таблица ред по ред, <code>&lt;th&gt;</code>, <code>colspan</code> и оцветяване на ред – <a href="urok-13-tablici.html">„Таблици“</a>.</li>
+</ul>
+<p class="tf"><b>Това е само пример за една част</b> – останалото пишете сами, със свое съдържание.</p>
+<pre>&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Час&lt;/th&gt;&lt;th&gt;Събитие&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;10:00&lt;/td&gt;&lt;td&gt;...&lt;/td&gt;&lt;/tr&gt;
+  &lt;!-- още поне 3 реда --&gt;
+&lt;/table&gt;</pre></details></div>
+
+<div class="task" id="s3"><p class="tt">Страница 3: Записване / Поръчка (order.html)</p><ol><li>Формуляр <code>&lt;form&gt;</code> с текстови полета <code>&lt;input&gt;</code> с <code>&lt;label&gt;</code> – име, клас, имейл.</li><li>Падащо меню <code>&lt;select&gt;</code> – например продукт или смяна за доброволците.</li><li>Радио бутони – например „Ще дойда сам/а“ / „Ще дойда с родител“ или начин на плащане.</li><li>Бутон за изпращане.</li></ol>
+<details><summary>Подсказка</summary><ul>
+<li>Как форма изпраща данните (<code>action</code>, <code>name</code>) – <a href="urok-18-formulyari.html#izprashtane">„Формуляри“ → Как форма изпраща данните</a>.</li>
+<li>Текстови полета и <code>&lt;label&gt;</code> – <a href="urok-18-formulyari.html#tekst">Поле за текст</a>.</li>
+<li>Радио бутони (едно и също <code>name</code> в групата) – <a href="urok-18-formulyari.html#radio">Радиобутони</a>.</li>
+<li>Падащо меню <code>&lt;select&gt;</code> и <code>&lt;option&gt;</code> – <a href="urok-18-formulyari.html#select">Падащо меню</a>.</li>
+</ul>
+<p class="tf"><b>Това е само пример за една част</b> – останалото пишете сами, със свое съдържание.</p>
+<pre>&lt;form&gt;
+  &lt;label&gt;Име: &lt;input type="text" name="ime"&gt;&lt;/label&gt;
+  &lt;!-- още полета: клас, имейл --&gt;
+  &lt;!-- падащо меню &lt;select&gt; с няколко &lt;option&gt; --&gt;
+  &lt;!-- радио бутони с еднакво name --&gt;
+  &lt;!-- бутон за изпращане --&gt;
+&lt;/form&gt;</pre></details></div>
+
+<div class="task" id="s4"><p class="tt">Страница 4: Контакти (contacts.html)</p><ol><li>Вградена карта с местоположението на училището (<code>&lt;iframe&gt;</code> от Google Maps).</li><li>Връзка, която отваря ново писмо (<code>mailto:</code>).</li><li>Връзка, която набира телефона (<code>tel:</code>) – работи на телефон.</li></ol>
+<details><summary>Подсказка</summary><ul>
+<li>Какво е <code>&lt;iframe&gt;</code> (вграден прозорец към друга страница) – <a href="urok-16-audio-i-video.html#iframe">„Аудио и видео в HTML“ → Видео от друг сайт</a>. Картата се вгражда по същия начин.</li>
+<li>Код за картата: в <b>Google Maps</b> намерете училището → <b>Споделяне</b> → <b>Вграждане на карта</b> → <b>Копиране на HTML</b> и го поставете в страницата.</li>
+<li><code>mailto:</code> и <code>tel:</code> са обикновени връзки <code>&lt;a href&gt;</code> – само адресът започва различно. Виж <a href="urok-11-hipervrazki-i-spisatsi.html#vrazki">„Хипервръзки“</a>. Телефонът се пише без интервали, с код на държавата.</li>
+</ul>
+<p class="tf"><b>Това е само пример за една част</b> – останалото пишете сами, със свое съдържание.</p>
+<pre>&lt;a href="mailto:вашият@имейл"&gt;...&lt;/a&gt;
+&lt;!-- tel: се пише по същия начин; кодът за картата се взима от Google Maps --&gt;</pre></details></div>
+
+<h3 id="css">Част 3: Оформление с CSS</h3>
+<p>Сайтът трябва да изглежда <b>подредено и приятно</b>, а не като бял лист с текст. Всеки член на екипа пише CSS за своята част.</p>
+<h3 id="css-nachini">Къде да пишете CSS – изберете сами</h3>
+<p>Може да ползвате <b>който начин ви е удобен</b> – и трите се приемат. Може и да ги смесвате (например общ файл за менюто и <code>&lt;style&gt;</code> за една страница).</p>
+<table class="t"><tr><th>Начин</th><th>Как изглежда</th><th>Кога е удобен</th></tr>
+<tr><td><b>Отделен файл</b> <code>style.css</code></td><td><code>&lt;link rel="stylesheet" href="style.css"&gt;</code> в <code>&lt;head&gt;</code> на всяка страница</td><td>пишете веднъж, важи за всички страници – менюто изглежда еднакво навсякъде; така е в примерния сайт</td></tr>
+<tr><td><b>Вграден в страницата</b> – таг <code>&lt;style&gt;</code></td><td><code>&lt;style&gt; nav a { … } &lt;/style&gt;</code> в <code>&lt;head&gt;</code></td><td>всеки работи само в своя файл и не пречи на другите; общите правила (менюто) се копират във всяка страница</td></tr>
+<tr><td><b>В самия таг</b> – атрибут <code>style</code></td><td><code>&lt;h1 style="color:#b91c1c; text-align:center"&gt;</code></td><td>за малка промяна на един елемент; за цял сайт става дълго</td></tr></table>
+<div class="box">Каквото и да изберете, <b>подпишете своя CSS</b>: в CSS – <code>/* Меню – Алекс */</code>, в HTML – <code>&lt;!-- Автор: Алекс --&gt;</code>. Подробно за трите начина – <a href="urok-19-css-stilove-i-cvetove.html">„CSS – стилове и цветове“ → Как се включва CSS</a> и <a href="urok-14-atribut-style.html">„Оформление с атрибута style“</a>.</div>
+<div class="fig"><img src="primer-koleden-bazar/prezentaciya/index.png" alt="Началната страница на примерния сайт с CSS – цветна горна част, меню с бутони и центрирана карта" style="max-width:100%;border-radius:10px;border:1px solid #e5e7eb"><small>Така изглежда примерният сайт с CSS</small></div>
+<table class="t"><tr><th>Изискване</th><th>Как се прави (CSS)</th><th>Урок</th></tr>
+<tr><td>Еднакъв вид на всички страници</td><td>едни и същи цветове и меню навсякъде – с общ файл или като копирате правилата във всяка страница</td><td><a href="#css-nachini">Къде да пишете CSS</a></td></tr>
+<tr><td>Цветове и шрифт</td><td><code>color</code>, <code>background-color</code>, <code>font-family</code> – 2–3 цвята в коледна тема</td><td><a href="urok-19-css-stilove-i-cvetove.html">CSS – стилове и цветове</a> · <a href="urok-14-atribut-style.html">Атрибутът style</a></td></tr>
+<tr><td>Центрирано съдържание</td><td><code>max-width: 820px; margin: 0 auto;</code> за <code>main</code> и <code>text-align: center</code> за заглавията</td><td><a href="urok-20-css-klasove-i-selektori.html">Кутийният модел</a></td></tr>
+<tr><td>Меню с бутони в средата</td><td><code>display: flex; justify-content: center; gap</code>, бутоните с <code>padding</code>, <code>border-radius</code>, <code>:hover</code></td><td><a href="urok-21-css-flexbox.html">Flexbox</a></td></tr>
+<tr><td>Карти (кутии)</td><td>клас <code>.card</code> с бял фон, рамка, заоблени ъгли и отстъп</td><td><a href="urok-20-css-klasove-i-selektori.html">Класове и селектори</a></td></tr>
+<tr><td>Оформена таблица и формуляр</td><td><code>border-collapse</code>, цветен заглавен ред; полета и бутон със заоблени ъгли</td><td><a href="urok-13-tablici.html">Таблици</a> · <a href="urok-20-css-klasove-i-selektori.html">Селектори</a></td></tr>
+<tr><td>Бонус: изглежда добре и на телефон</td><td><code>@media (max-width: 600px) { … }</code>, <code>img { max-width: 100%; }</code></td><td><a href="urok-22-css-adaptiven-dizayn.html">Адаптивен дизайн</a></td></tr></table>
+
+<div class="task" id="css-menu"><p class="tt">Меню с бутони в средата</p><p>Менюто от <a href="#nav-menu">Навигационно меню</a> става ред от заоблени бутони, подредени в средата.</p>
+<p class="tf"><b>Това е само пример за една част</b> – останалото пишете сами, със свое съдържание.</p>
+<pre>/* Меню с бутони – вашето име */
+nav {
+  display: flex;
+  justify-content: center;   /* бутоните са в средата */
+}
+nav a {
+  padding: 8px 18px;
+  /* добавете: фон, цвят на текста, заоблени ъгли (border-radius),
+     без подчертаване (text-decoration) */
+}
+/* nav a:hover { ... } – друг цвят, когато мишката е върху бутона */</pre>
+<p>Текущата страница може да има клас <code>active</code> (<code>class="active"</code> на връзката) с друг цвят – само на страницата, на която сте. Разделителите <code>|</code> между връзките вече не трябват.</p>
+<details><summary>Подсказка</summary><ul>
+<li>Какво правят <code>display: flex</code>, <code>justify-content</code> и <code>gap</code> – <a href="urok-21-css-flexbox.html">„CSS: Flexbox – подреждане на елементи“</a>.</li>
+<li>Какво е клас и как се пише селектор <code>nav a</code> – <a href="urok-20-css-klasove-i-selektori.html">„CSS: div, span, класове и селектори“</a>.</li>
+<li>Плавна смяна на цвета при посочване (<code>transition</code>) – <a href="urok-22-css-adaptiven-dizayn.html">„CSS: адаптивен дизайн, преходи и анимации“</a>.</li>
+</ul></details></div>
+
+<div class="task" id="css-main"><p class="tt">Центрирано съдържание и карти</p>
+<p class="tf"><b>Това е само пример за една част</b> – останалото пишете сами, със свое съдържание.</p>
+<pre>/* Центриране и карти – вашето име */
+main {
+  max-width: 820px;
+  margin: 0 auto;     /* съдържанието е в средата */
+}
+.card {
+  /* добавете: бял фон, рамка, заоблени ъгли, отстъп отвътре (padding)
+     и разстояние до следващата карта (margin) */
+}</pre>
+<p>В HTML всяка част от страницата се слага в карта: <code>&lt;div class="card"&gt; … &lt;/div&gt;</code>.</p>
+<details><summary>Подсказка</summary><ul>
+<li><code>margin</code>, <code>padding</code>, <code>border</code> и защо <code>margin: auto</code> центрира – <a href="urok-20-css-klasove-i-selektori.html">„Кутийният модел“</a>.</li>
+<li>Цветовете се пишат с име, <code>#код</code> или <code>rgb()</code> – <a href="urok-19-css-stilove-i-cvetove.html">„CSS – стилове и цветове“</a>.</li>
+</ul></details></div>
+
+<h3 id="review">Кръстосана проверка (Peer Review)</h3>
+<p>Преди картата да отиде в <b>Done</b>, <b>друг</b> член на екипа проверява кода. Проверяващият пише в коментар на картата какво е намерил, а авторът поправя <b>сам</b> своя код. Списъкът за проверка:</p>
+<ul>
+<li>Менюто е на всяка страница и <b>всяка връзка</b> отваря правилната страница (няма счупени линкове).</li>
+<li>Пътищата са <b>относителни</b> – няма <code>C:\...</code> или <code>file:///</code>.</li>
+<li>Всички снимки се показват и имат <code>alt</code>.</li>
+<li>Всеки двоен таг е затворен (<code>&lt;p&gt;…&lt;/p&gt;</code>) и таговете не се „кръстосват“.</li>
+<li>Използвани са всички задължителни елементи от таблицата по-горе.</li>
+<li>Кодът минава без грешки във валидатора <a href="https://validator.w3.org/#validate_by_upload" target="_blank" rel="noopener">validator.w3.org</a> (качете файла с „Validate by File Upload“).</li>
+<li>CSS-ът работи на всяка страница (файлът е свързан или <code>&lt;style&gt;</code> е в <code>&lt;head&gt;</code>), сайтът изглежда еднакво навсякъде; менюто е от бутони в средата.</li>
+<li>Във всеки файл има коментар с <b>автора</b>; проверяващият добавя и своето име.</li>
+<li>Няма правописни грешки в текстовете.</li>
+</ul>
+<details><summary>Подсказка: правилно затворени тагове</summary><ul>
+<li>Кои тагове се затварят и кои не – <a href="urok-9-parva-html-stranica.html#tagove">„Първата ми HTML страница“ → Двойни и единични тагове</a>.</li>
+<li>Как таговете се влагат един в друг като дърво – <a href="urok-17-meta-tagove-i-dom.html#dom">„HTML дърво (DOM)“</a>.</li>
+</ul></details>
+
+<h3 id="prezentaciya">Презентация</h3>
+<p>Всеки екип представя проекта пред класа с <b>презентация</b> (Google Slides, PowerPoint или Canva) – около 5 минути. Презентацията съдържа:</p>
+<ol>
+<li><b>Заглавен слайд</b> – име на сайта, име на агенцията и членовете на екипа.</li>
+<li><b>Екип и роли</b> – таблица: кой коя страница и коя част от CSS е направил и чия работа е проверил.</li>
+<li><b>Графичен модел</b> – wireframe и mockup с цветове (изображения) и <b>връзка</b> към тях.</li>
+<li><b>Kanban дъската</b> – скрийншоти от началото, средата и края на работата и <b>връзка</b> към дъската.</li>
+<li><b>Структура на сайта</b> – папките и как са свързани страниците.</li>
+<li><b>По един слайд за всяка страница</b> – скрийншот, кратко обяснение какво има на нея, кои HTML елементи и CSS свойства са използвани, <b>име на автора</b> и <b>връзка</b> към страницата. <b>Всеки представя своите слайдове сам.</b></li>
+<li><b>Peer Review</b> – какви грешки намерихте и как ги поправихте.</li>
+<li><b>Какво научихме</b> – кое беше най-трудно и как го решихте като екип.</li>
+</ol>
+<details><summary>Подсказка: как се прави скрийншот</summary><ul>
+<li><b>Windows:</b> <code>Win + Shift + S</code> – избирате част от екрана и я поставяте в слайда с <code>Ctrl + V</code>.</li>
+<li><b>Mac:</b> <code>Cmd + Shift + 4</code>. <b>Chromebook:</b> <code>Ctrl + Shift + Покажи прозорците</code>.</li>
+<li>Връзка в слайда: маркирате текста → <code>Ctrl + K</code> → поставяте адреса.</li>
+</ul></details>
+
+<h3 id="rubrika">Критерии за оценяване (рубрика)</h3>
+<p>Крайната оценка на всеки ученик = <b>обща част за екипа (40%)</b> + <b>лична част (60%)</b>. Така двама от един екип може да имат различни оценки.</p>
+<table class="t"><tr><th>Критерий</th><th>Тежест</th><th>Какво се гледа</th></tr>
+<tr><th colspan="3">Обща част – еднаква за целия екип</th></tr>
+<tr><td>1. Управление на проекта</td><td><b>15%</b></td><td>Учителят е добавен към дъската; има графичен модел; задачите са разпределени равномерно; картите са движени реално (не наведнъж в последния час); има описания и срокове.</td></tr>
+<tr><td>2. Сайтът като цяло</td><td><b>15%</b></td><td>Работеща навигация между всички страници (относителни пътища), CSS оформление (по избран от екипа начин), еднакъв и подреден вид на всички страници.</td></tr>
+<tr><td>3. Презентация и тема</td><td><b>10%</b></td><td>Креативност на коледната тема, без правописни грешки, скрийншоти и връзки в презентацията.</td></tr>
+<tr><th colspan="3">Лична част – за всеки ученик поотделно</th></tr>
+<tr><td>4. Моята HTML страница</td><td><b>25%</b></td><td>Страницата с моя подпис: правилно затворени тагове, всички изискани елементи за нея, без грешки във валидатора.</td></tr>
+<tr><td>5. Моята част от CSS</td><td><b>15%</b></td><td>CSS-ът с моето име (във файл, в <code>&lt;style&gt;</code> или в <code>style</code>) работи и прави сайта по-хубав (меню с бутони, центриране, карти, таблица, формуляр…).</td></tr>
+<tr><td>6. Моите карти на дъската</td><td><b>10%</b></td><td>Карти с моето име, движени навреме; коментари какво съм направил; проверил съм работата на друг член (Peer Review).</td></tr>
+<tr><td>7. Обяснявам своя код</td><td><b>10%</b></td><td>На презентацията представям своите слайдове и мога да обясня или да променя на място ред от своя код.</td></tr></table>
+<div class="box">Ако ученик <b>няма свои карти на дъската и свой подписан код</b>, оценката му за проекта е <b>Слаб (2)</b>, независимо от оценката на екипа. Ако някой от екипа не работи, кажете на учителя навреме – не правете неговата част вместо него.</div>
+
+<h3 id="primer">Пример: как изглежда готовият проект</h3>
+<p>Това е примерен сайт на измислена агенция „Снежинка“ – с HTML и CSS. Менюто работи – щракнете по страниците. Той показва <b>как може да изглежда</b> готовият проект; вашият сайт е с ваше съдържание, ваши цветове и ваше оформление.</p>
+<div class="pvw"><div class="pvb"><i></i><i></i><i></i><span class="pvt">Коледен базар 2026</span></div><iframe class="pvf" src="primer-koleden-bazar/index.html" style="height:520px" title="Примерен сайт за коледен базар"></iframe></div>
+<p><a href="primer-koleden-bazar/index.html" target="_blank">Отвори примерния сайт в нов раздел</a></p>
+<p style="margin-top:28px">А това е примерната презентация на същия екип. Сменяйте слайдовете с бутоните или със стрелките на клавиатурата.</p>
+<div class="pvw"><div class="pvb"><i></i><i></i><i></i><span class="pvt">Презентация</span></div><iframe class="pvf" src="primer-koleden-bazar/prezentaciya.html" style="height:min(560px,62vw)" title="Примерна презентация"></iframe></div>
+<p><a href="primer-koleden-bazar/prezentaciya.html" target="_blank">Отвори презентацията на цял екран</a></p>
+
+<div class="pager"><a href="urok-18-formulyari.html">← Назад</a><a href="urok-19-css-stilove-i-cvetove.html">Напред →</a></div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+
+<script>const CUR=25,RAW=false;</script>
+<script src="web.js?v=20261212t"></script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

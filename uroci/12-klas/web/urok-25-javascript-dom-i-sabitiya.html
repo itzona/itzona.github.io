@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef1fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Урок 25: JavaScript: DOM и събития – малка апликация – Уроци по уеб дизайн</title>
+<link rel="stylesheet" href="../../style.css?v=20261213p">
+<link rel="icon" type="image/svg+xml" href="../../icons/web.svg">
+</head>
+<body class="theme-12klas page-web">
+<script src="../../site-top.js?v=20261218c"></script>
+<header>
+  <div class="ht">
+    <div class="ht-row">
+      <h1 align="center" onclick="go(-1)" title="Към началната страница">Модул 3: Уеб дизайн</h1>
+    </div>
+    <p align="center">Профилираната подготовка по информационни технологии (ИТ) за 12. клас</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main">
+<h2>Урок 25: JavaScript: DOM и събития – малка апликация</h2><p><b>DOM</b> е „дървото“ от елементи на страницата. С JavaScript намираме елементи, създаваме нови и реагираме на действията на потребителя.</p>
+<table class="t"><tr><th>Команда</th><th>Какво прави</th></tr>
+<tr><td><code>document.querySelector("#id")</code></td><td>намира елемент по CSS селектор (<code>#id</code>, <code>.клас</code>, <code>p</code>)</td></tr>
+<tr><td><code>document.querySelectorAll(".k")</code></td><td>намира всички съвпадения</td></tr>
+<tr><td><code>el.innerText = "…"</code></td><td>сменя текста</td></tr>
+<tr><td><code>el.classList.toggle("gotovo")</code></td><td>включва или изключва CSS клас</td></tr>
+<tr><td><code>document.createElement("li")</code></td><td>създава нов елемент; <code>parent.appendChild(li)</code> го вмъква</td></tr>
+<tr><td><code>el.onclick = function(){…}</code></td><td>реакция при клик</td></tr></table>
+
+<div class="fig"><svg class="w" viewBox="0 0 520 196" font-family="Arial" font-size="14" text-anchor="middle"><rect x="8" y="20" width="110" height="130" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="63" y="12" font-size="12.5" fill="#566073" font-weight="bold" >Какво се вижда</text><text x="24" y="56" font-size="15" fill="#1c2333" text-anchor="start" >• Хляб</text><text x="24" y="84" font-size="15" fill="#1c2333" text-anchor="start" >• Мляко</text><text x="24" y="112" font-size="15" fill="#16a34a" font-weight="bold" text-anchor="start" >• Сирене</text><rect x="20" y="126" width="86" height="18" rx="9" fill="#3a5a8c" stroke="#3a5a8c" stroke-width="1.5"/><text x="63" y="139" font-size="11.5" fill="#fff" font-weight="bold" >+ Добави</text><line x1="124" y1="90" x2="167.0" y2="90.0" stroke="#566073" stroke-width="2.5"/><polygon points="176.0,90.0 167.0,95.0 167.0,85.0" fill="#566073"/><text x="150" y="78" font-size="13" fill="#566073" font-weight="bold" >JS</text><text x="330" y="12" font-size="12.5" fill="#566073" font-weight="bold" >DOM дървото</text><circle cx="330" cy="40" r="20" fill="#c7d2fe" stroke="#6366f1" stroke-width="1.5"/><text x="330" y="45" font-size="14" fill="#1c2333" font-weight="bold" font-family="Consolas,monospace" >ul</text><line x1="330" y1="60" x2="250" y2="98" stroke="#64748b" stroke-width="1.5"/><line x1="330" y1="60" x2="330" y2="98" stroke="#64748b" stroke-width="1.5"/><line x1="330" y1="60" x2="410" y2="98" stroke="#64748b" stroke-width="1.5"/><circle cx="250" cy="118" r="20" fill="#fff" stroke="#3a5a8c" stroke-width="1.5"/><text x="250" y="123" font-size="14" fill="#1c2333" font-weight="bold" font-family="Consolas,monospace" >li</text><circle cx="330" cy="118" r="20" fill="#fff" stroke="#3a5a8c" stroke-width="1.5"/><text x="330" y="123" font-size="14" fill="#1c2333" font-weight="bold" font-family="Consolas,monospace" >li</text><circle cx="410" cy="118" r="20" fill="#bbf7d0" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="4"/><text x="410" y="123" font-size="14" fill="#1c2333" font-weight="bold" font-family="Consolas,monospace" >li</text><text x="250" y="160" font-size="12" fill="#1c2333" >Хляб</text><text x="330" y="160" font-size="12" fill="#1c2333" >Мляко</text><text x="410" y="160" font-size="12" fill="#16a34a" font-weight="bold" >Сирене</text><text x="455" y="82" font-size="12.5" fill="#16a34a" font-weight="bold" >ново!</text><text x="330" y="186" font-size="11" fill="#166534" font-weight="normal" font-family="Consolas,monospace" >createElement(&quot;li&quot;) + appendChild(li)</text></svg><small>Когато JavaScript добави нов елемент в дървото, той веднага се появява на страницата</small></div>
+<div class="box">Добра практика: външният вид е в CSS клас, а JavaScript само го включва и изключва с <code>classList</code>.</div>
+<p><b>Опитай:</b> добави бутон „Изчисти всички“, който изпразва списъка (<code>innerHTML = ""</code>).</p>
+<h3>🧪 Пробвай сам</h3><div class="lab"><div class="pane"><small>Код (можеш да го променяш)</small><textarea id="ed" spellcheck="false">&lt;style>
+ li { cursor:pointer; }
+ .gotovo { text-decoration:line-through; color:gray; }
+&lt;/style>
+&lt;input id="z" placeholder="Нова задача">
+&lt;button onclick="dobavi()">Добави&lt;/button>
+&lt;ul id="sp">&lt;/ul>
+&lt;p id="br">&lt;/p>
+&lt;script>
+  function dobavi() {
+    const t = document.getElementById("z").value.trim();
+    if (t == "") return;
+    const li = document.createElement("li");
+    li.innerText = t;
+    li.onclick = function () { li.classList.toggle("gotovo"); broi(); };
+    document.getElementById("sp").appendChild(li);
+    document.getElementById("z").value = "";
+    broi();
+  }
+  function broi() {
+    const o = document.querySelectorAll("li:not(.gotovo)").length;
+    document.getElementById("br").innerText = "Оставащи задачи: " + o;
+  }
+&lt;/script></textarea></div><div class="split" title="Дръпни за ширина"></div><div class="pane"><small>Резултат</small><iframe id="pv" sandbox="allow-scripts allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe></div></div><div class="grip" title="Дръпни за височина">⋯⋯ дръпни нагоре/надолу, за да промениш височината ⋯⋯</div>
+<h3>💻 Задача за Notepad++</h3><div class="task"><p class="tt">Направи списък за пазаруване с DOM и събития.</p><ol><li>Поле, бутон „Добави“ и празен <code>ul</code>.</li><li>При клик върху „Добави“ създай <code>li</code> с <code>createElement</code> и го вмъкни с <code>appendChild</code>; не добавяй празен текст.</li><li>При клик върху продукт го зачертай с <code>classList.toggle</code> (стилът е в CSS клас).</li><li>Покажи брояч „Продукти: N“, който се обновява.</li><li>Добави бутон „Премахни зачертаните“: намери ги с <code>querySelectorAll</code> и извикай <code>remove()</code> за всеки.</li></ol><p class="tb">⭐ <b>Бонус:</b> Добави и второ поле за количество, което се показва до продукта.</p><p class="tb" style="margin-top:16px"><b>🖼️ Как трябва да изглежда готовата страница</b> <span style="color:var(--muted);font-size:.85rem">(пример за основната задача – без бонуса)</span></p><div class="pvw"><div class="pvb"><i></i><i></i><i></i><span class="pvt">Списък за пазаруване</span></div><iframe class="pvf" id="pvx" srcdoc="<meta charset=&quot;UTF-8&quot;><body style=&quot;margin:0;padding:0&quot;><style>body{font-family:Arial;margin:12px}li{cursor:pointer;margin:4px 0}.zach{text-decoration:line-through;color:#94a3b8}</style><h2>Списък за пазаруване</h2><input id=&quot;p&quot; placeholder=&quot;Продукт&quot;> <button onclick=&quot;dob()&quot;>Добави</button> <button onclick=&quot;pre()&quot;>Премахни зачертаните</button><p id=&quot;br&quot;></p><ul id=&quot;sp&quot;></ul><p style=&quot;color:#64748b;font-size:.85rem&quot;>Кликни върху продукт, за да го зачертаеш.</p><script>function br(){document.getElementById('br').innerText='Продукти: '+document.querySelectorAll('#sp li').length}function mk(t,z){const li=document.createElement('li');li.innerText=t;if(z)li.classList.add('zach');li.onclick=function(){li.classList.toggle('zach')};document.getElementById('sp').appendChild(li);br()}function dob(){const i=document.getElementById('p');const t=i.value.trim();if(t==''){return}mk(t);i.value=''}function pre(){document.querySelectorAll('#sp li.zach').forEach(function(e){e.remove()});br()}mk('Мляко');mk('Хляб',true);mk('Сирене');</script>" style="height:400px" sandbox="allow-scripts allow-modals" title="Примерен изглед"></iframe></div><p class="tf">📁 Запази като: <code>pazaruvane.html</code></p><details><summary>Как да работя в Notepad++?</summary><ol><li>Отвори Notepad++ → <b>File → New</b> (Ctrl+N).</li><li>Напиши кода на задачата.</li><li><b>File → Save as…</b> (Ctrl+Alt+S) → в „Save as type“ избери <b>Hypertext Markup Language file</b> → напиши името от задачата (с <code>.html</code>) → <b>Save</b>. Запазвай всичко в една папка за уроците.</li><li>Отвори файла с двоен клик – ще се отвори в браузъра.</li><li>След всяка промяна: <b>Ctrl+S</b> в Notepad++ и <b>F5</b> в браузъра. Ако кирилицата е счупена – <b>Encoding → UTF-8</b>.</li></ol></details></div>
+<h3>📝 Кратък тест</h3><div id="quiz"></div><div class="score" id="sc"></div>
+<div class="pager"><a href="urok-24-javascript-usloviya-i-cikli.html">← Назад</a><a href="proekt-1-zadanie.html">Напред →</a></div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+
+<script>const CUR=13,RAW=false,QUIZ=[{"q":"Коя команда намира елемент по CSS селектор?","o":["document.write()","document.querySelector()","alert()"],"a":1,"w":"querySelector приема CSS селектор."},{"q":"Какво прави classList.toggle(\"gotovo\")?","o":["Изтрива елемента","Сменя таг","Добавя класа, ако го няма, и го маха, ако го има"],"a":2,"w":"toggle превключва класа."},{"q":"Кое създава нов елемент от JavaScript?","o":["document.createElement()","document.getElementById()","alert()"],"a":0,"w":"createElement създава елемента, appendChild го вмъква."},{"q":"Коя команда вмъква създаден елемент в страницата?","o":["appendChild()","querySelector()","alert()"],"a":0,"w":"createElement го създава, appendChild го поставя в родителя."},{"q":"Кое събитие се случва при кликване върху елемент?","o":["onload","onclick","oninput"],"a":1,"w":"onclick реагира на клик, oninput – на въвеждане."}];</script>
+<script src="web.js?v=20261212t"></script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

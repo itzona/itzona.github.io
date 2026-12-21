@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef1fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Образователни игри – IT Зона</title>
+<link rel="stylesheet" href="../style.css?v=20261213p">
+<link rel="stylesheet" href="../start.css?v=20261216w">
+<style>
+/* една игра да не се разтяга на цял ред; следващите се нареждат до нея */
+.theme-12klas.page-index .courses{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+/* футърът стои долу и при къса страница */
+body.page-index{display:flex;flex-direction:column;min-height:100vh}
+body.page-index .site-footer{margin-top:auto}
+/* шестте карти „Защо образователни игри?“ – по 3 на ред */
+.theme-12klas.page-index .facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+/* меню по класове над картите */
+.klas-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 22px}
+.klas-menu button{font:600 15px Inter,system-ui,sans-serif;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid #d5dbea;background:#fff;color:#334155;cursor:pointer}
+.klas-menu button:hover{border-color:#94a3b8}
+.klas-menu button[aria-pressed=true]{background:#1e293b;border-color:#1e293b;color:#fff}
+.courses .course[hidden]{display:none!important}
+/* заключване с ПИН */
+.lockbox{max-width:460px;margin:8px auto 40px;background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:32px 28px;text-align:center;box-shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.07)}
+.lockbox[hidden],#igri-list[hidden],.lk-out[hidden]{display:none!important}
+.lockbox .lk-ic{width:56px;height:56px;margin:0 auto 14px;border-radius:16px;display:grid;place-items:center;background:var(--ms,#FEF3C7);color:var(--m,#C2410C)}
+.lockbox h2{margin:0 0 6px;font-size:22px}
+.lockbox>p{color:#4B5563;margin:0 0 18px}
+.lockbox form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.lockbox input[type=password]{font:600 20px/1 Inter,system-ui,sans-serif;letter-spacing:.3em;text-align:center;width:170px;min-height:48px;border:1px solid #D1D5DB;border-radius:12px;padding:0 12px}
+.lockbox input[type=password]:focus{outline:3px solid var(--ms,#FEF3C7);border-color:var(--m,#C2410C)}
+.lockbox button,.lk-out button{font:700 16px Inter,system-ui,sans-serif;min-height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--m,#C2410C);color:#fff;cursor:pointer}
+.lockbox button:disabled{opacity:.6}
+.lk-rem{display:inline-flex;gap:8px;align-items:center;margin-top:14px;color:#4B5563;font-size:14px;cursor:pointer}
+.lockbox .lk-msg{min-height:1.4em;margin:10px 0 0;color:#DC2626!important;font-weight:600}
+.lk-out{text-align:center;margin:-6px 0 36px}
+.lk-out button{background:#fff;color:#4B5563;border:1px solid #D1D5DB;min-height:40px;font-size:14px}
+/* цвят на картите по класа: 11. клас – индиго, 12. клас – лилаво */
+body.theme-12klas.clean .course[data-klas="11"]{--c:#4338CA;--cs:#E0E7FF;--cb:#C7D2FE}
+body.theme-12klas.clean .course[data-klas="12"]{--c:#7E22CE;--cs:#F3E8FF;--cb:#E9D5FF}
+body.theme-12klas.clean .course[data-klas="vsichki"]{--c:#4F46E5;--cs:#EEF2FF;--cb:#C7D2FE}
+/* ===== плаващи елементи: игри и забавление (вместо кодовите тагове) ===== */
+body.page-igri::before,body.page-igri::after{content:none}
+.fun-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.fun-bg span{position:absolute;left:var(--x);top:var(--y);font-size:var(--s);line-height:1;opacity:var(--o,.4);
+  animation:fun-float var(--t) ease-in-out var(--d) infinite;will-change:transform;user-select:none}
+.fun-bg .chip{font:800 var(--s)/1 'JetBrains Mono',Consolas,monospace;color:#6b7fa3;opacity:.45;padding:.35em .6em;
+  border:2px solid currentColor;border-radius:.55em;letter-spacing:.04em;white-space:nowrap}
+.fun-bg .chip.c2{color:#a855f7}.fun-bg .chip.c3{color:#0d9488}.fun-bg .chip.c4{color:#e76f51}
+@keyframes fun-float{0%,100%{transform:translate3d(0,0,0) rotate(var(--r))}50%{transform:translate3d(10px,-28px,0) rotate(calc(var(--r) * -1))}}
+.fun-bg .spin{animation:fun-spin var(--t) linear var(--d) infinite}
+@keyframes fun-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.fun-bg span{animation:none}}
+</style>
+<link rel="icon" type="image/svg+xml" href="../icons/igra.svg">
+</head>
+<body class="theme-12klas page-index page-igri clean">
+<script src="../site-top.js?v=20261218c"></script>
+<header>
+  <div class="ht">
+    <div class="ht-row"><h1 align="center">Образователни игри</h1></div>
+    <p align="center">Игри по информационни технологии за всички класове</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav aria-label="Основна навигация">
+    <a href="https://itzona.github.io/">Начало</a>
+    <a href="../9-klas/index.html">9. клас</a>
+    <a href="../10-klas/index.html">10 клас</a>
+    <a href="../11-klas/index.html">11 клас</a>
+    <a href="../12-klas/index.html">12 клас</a>
+  </nav>
+
+  <section class="intro">
+    <h2>Учим, докато играем</h2>
+    <p>Тук са събрани образователни игри по информационни технологии. Всяка игра преговаря понятия от уроците и се играе от целия клас заедно – на един телефон, на компютър или на проектора. На всяка карта пише за кой клас е играта.</p>
+  </section>
+
+  <div id="igri-lock" class="lockbox">
+    <div class="lk-ic" aria-hidden="true"><svg class="ln" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+    <h2>Игрите са заключени</h2>
+    <p>Въведете ПИН, за да видите списъка с игри.</p>
+    <form id="lk-form" autocomplete="off">
+      <input id="lk-pin" type="password" inputmode="numeric" placeholder="ПИН" aria-label="ПИН" required>
+      <button type="submit">Отключи</button>
+    </form>
+    <label class="lk-rem"><input type="checkbox" id="lk-rem" checked> Запомни на това устройство</label>
+    <p class="lk-msg" id="lk-msg" role="alert"></p>
+  </div>
+  <div id="igri-list" hidden></div>
+  <p class="lk-out" id="lk-out" hidden><button type="button" id="lk-lock">Заключи отново</button></p>
+<script type="application/json" id="igri-data">{"i": 300000, "s": "mtLbI6QZPDKsmKpe8lwWfg==", "v": "uuNepZ0sd2i5fzZh", "c": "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"}</script>
+
+  <h2 class="sec-title">Защо образователни игри?</h2>
+  <p class="sec-sub">Какво печелим, когато урокът е игра</p>
+  <div class="facts">
+    <div class="fact"><span class="yr"></span><b>Преговор без зубрене</b><p>За да даде добра подсказка, ученикът трябва наистина да разбира понятието, а не само да го помни.</p></div>
+    <div class="fact"><span class="yr"></span><b>Говорим на ИТ език</b><p>Термините се използват на глас, в разговор – така се запомнят по-лесно и звучат по-естествено.</p></div>
+    <div class="fact"><span class="yr"></span><b>Целият клас участва</b><p>Всеки има роля и ход. Игрите включват и учениците, които рядко вдигат ръка.</p></div>
+    <div class="fact"><span class="yr"></span><b>Мислене и внимание</b><p>Слушане, анализ на чуждите отговори и логически изводи – същите умения, които трябват при решаване на проблеми.</p></div>
+    <div class="fact"><span class="yr"></span><b>Кратки и гъвкави</b><p>Един рунд отнема няколко минути – подходящ за начало на часа, за преговор или за последните минути.</p></div>
+    <div class="fact"><span class="yr"></span><b>Без инсталация</b><p>Игрите се отварят в браузъра на телефон, компютър или интерактивна дъска.</p></div>
+  </div>
+
+  <section class="profiles">
+    <h3>Как да използваме игрите в час</h3>
+    <p>Изберете тема, която съвпада с текущия урок, и пуснете играта на проектора или подавайте телефона от ученик на ученик. След всеки рунд отделете минута да обсъдите думата – какво означава и къде се среща.</p>
+    <p>Предстоят още игри за различните класове. Всяка нова ще се появи като карта в „Избери игра“.</p>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../6-klas/index.html">6. клас</a></li>
+        <li><a href="../7-klas/index.html">7. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../10-klas/index.html">10. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+        <li><a href="../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>
+/* Заключване с ПИН: списъкът с игри е шифрован (PBKDF2-SHA256 + AES-GCM, виж _igri/zakluchi.py)
+   и се показва само след верен ПИН. Самите игри се отварят по пряк линк без ПИН. */
+(function(){
+  var KEY='igri-pin',$=function(i){return document.getElementById(i)},D=JSON.parse($('igri-data').textContent);
+  var u8=function(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})};
+  function open(pin){
+    if(!window.crypto||!crypto.subtle)return Promise.reject(new Error('nocrypto'));
+    return crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey'])
+      .then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(D.s),iterations:D.i,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])})
+      .then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.v)},k,u8(D.c))})
+      .then(function(b){return new TextDecoder().decode(b)});
+  }
+  function show(html){
+    var l=$('igri-list');l.innerHTML=html;l.hidden=false;$('igri-lock').hidden=true;$('lk-out').hidden=false;menu();
+  }
+  function menu(){
+    var btns=document.querySelectorAll('.klas-menu button'),cards=document.querySelectorAll('.courses .course[data-klas]');
+    function f(k){
+      btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.klas===k?'true':'false')});
+      cards.forEach(function(c){c.hidden=!(k==='all'||c.dataset.klas===k||c.dataset.klas==='vsichki')});
+    }
+    btns.forEach(function(b){b.addEventListener('click',function(){f(b.dataset.klas);history.replaceState(null,'',b.dataset.klas==='all'?location.pathname:'#'+b.dataset.klas+'-klas')})});
+    var m=location.hash.match(/^#(11|12)-klas$/);if(m)f(m[1]);
+  }
+  $('lk-form').addEventListener('submit',function(e){
+    e.preventDefault();var pin=$('lk-pin').value.trim(),btn=this.querySelector('button');
+    btn.disabled=true;$('lk-msg').textContent='';
+    open(pin).then(function(h){
+      try{if($('lk-rem').checked)localStorage.setItem(KEY,pin);else sessionStorage.setItem(KEY,pin)}catch(x){}
+      show(h);
+    },function(err){
+      $('lk-msg').textContent=err&&err.message==='nocrypto'?'Браузърът не може да отключи страницата. Отворете я през https://.':'Грешен ПИН. Опитайте пак.';
+      $('lk-pin').select();
+    }).then(function(){btn.disabled=false});
+  });
+  $('lk-lock').addEventListener('click',function(){
+    try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(x){}
+    $('igri-list').innerHTML='';$('igri-list').hidden=true;$('lk-out').hidden=true;$('igri-lock').hidden=false;$('lk-pin').value='';$('lk-pin').focus();
+  });
+  var saved=null;try{saved=localStorage.getItem(KEY)||sessionStorage.getItem(KEY)}catch(x){}
+  if(saved)open(saved).then(show,function(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(x){}});
+})();
+</script>
+<script src="../totop.js?v=20261202c" defer></script>
+</body>
+</html>

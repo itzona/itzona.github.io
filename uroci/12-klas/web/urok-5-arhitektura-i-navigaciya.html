@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef1fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Урок 5: Проектиране: архитектура, структура, навигация – Уроци по уеб дизайн</title>
+<link rel="stylesheet" href="../../style.css?v=20261213p">
+<link rel="icon" type="image/svg+xml" href="../../icons/web.svg">
+</head>
+<body class="theme-12klas page-web">
+<script src="../../site-top.js?v=20261218c"></script>
+<header>
+  <div class="ht">
+    <div class="ht-row">
+      <h1 align="center" onclick="go(-1)" title="Към началната страница">Модул 3: Уеб дизайн</h1>
+    </div>
+    <p align="center">Профилираната подготовка по информационни технологии (ИТ) за 12. клас</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main">
+<h2>Урок 5: Проектиране: архитектура, структура, навигация</h2><p>Проектирането е етапът <b>след планирането</b>. То определя как ще изглежда сайтът и как ще бъде организиран.</p>
+<table class="t"><tr><th>Стъпка</th><th>Какво представлява</th></tr>
+<tr><td>Архитектура</td><td>структурна рамка: какви страници има и как са свързани</td></tr>
+<tr><td>Схема (Wireframe)</td><td>чертеж на страница без цветове и дизайн – подредба на съдържанието</td></tr>
+<tr><td>Графичен модел (Mockup)</td><td>визуален модел с цветове, изображения и шрифтове</td></tr>
+<tr><td>Прототип (Prototype)</td><td>интерактивен модел – показва как ще работи сайтът</td></tr></table>
+<h3>Архитектура, структура, навигация</h3>
+<table class="t"><tr><th>Понятие</th><th>Значение</th></tr>
+<tr><td>Архитектура</td><td>„скелетът“ на сайта – логическата йерархия, какви страници и функции има</td></tr>
+<tr><td>Структура</td><td>подредбата на страниците и връзките между тях; рисува се като блок-схема</td></tr>
+<tr><td>Навигация</td><td>пътищата и елементите за придвижване – менюта, бутони, линкове</td></tr></table>
+<h3 id="strukturi">Видове структури</h3>
+<table class="t"><tr><th>Структура</th><th>Как е устроена</th><th>Подходяща за</th></tr>
+<tr><td>Йерархична</td><td>главната страница е на върха, под нея раздели и подстраници</td><td>сайтове с много страници</td></tr>
+<tr><td>Линейна</td><td>страниците са в последователен ред</td><td>малки сайтове</td></tr>
+<tr><td>Мрежова</td><td>всяка страница може да е свързана с всяка</td><td>големи, силно свързани проекти</td></tr>
+<tr><td>Хибридна</td><td>комбинира другите видове</td><td>големи сайтове с различни раздели</td></tr></table>
+
+<div class="fig"><svg class="w" viewBox="0 0 520 142" font-family="Arial" font-size="14" text-anchor="middle"><text x="63" y="18" font-size="13" fill="#1c2333" font-weight="bold" >Йерархична</text><line x1="63" y1="36" x2="28" y2="80" stroke="#64748b" stroke-width="1.5"/><line x1="63" y1="36" x2="63" y2="80" stroke="#64748b" stroke-width="1.5"/><line x1="63" y1="36" x2="98" y2="80" stroke="#64748b" stroke-width="1.5"/><line x1="28" y1="80" x2="18" y2="120" stroke="#64748b" stroke-width="1.5"/><line x1="28" y1="80" x2="38" y2="120" stroke="#64748b" stroke-width="1.5"/><line x1="98" y1="80" x2="88" y2="120" stroke="#64748b" stroke-width="1.5"/><line x1="98" y1="80" x2="108" y2="120" stroke="#64748b" stroke-width="1.5"/><circle cx="63" cy="36" r="9" fill="#fde68a" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="28" cy="80" r="9" fill="#c7d2fe" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="63" cy="80" r="9" fill="#c7d2fe" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="98" cy="80" r="9" fill="#c7d2fe" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="18" cy="120" r="9" fill="#c7d2fe" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="38" cy="120" r="9" fill="#c7d2fe" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="88" cy="120" r="9" fill="#c7d2fe" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="108" cy="120" r="9" fill="#c7d2fe" stroke="#3a5a8c" stroke-width="1.5"/><text x="195" y="18" font-size="13" fill="#1c2333" font-weight="bold" >Линейна</text><line x1="159" y1="78" x2="163.0" y2="78.0" stroke="#64748b" stroke-width="1.8"/><polygon points="172.0,78.0 163.0,83.0 163.0,73.0" fill="#64748b"/><circle cx="150" cy="78" r="9" fill="#bbf7d0" stroke="#3a5a8c" stroke-width="1.5"/><line x1="190" y1="78" x2="194.0" y2="78.0" stroke="#64748b" stroke-width="1.8"/><polygon points="203.0,78.0 194.0,83.0 194.0,73.0" fill="#64748b"/><circle cx="181" cy="78" r="9" fill="#bbf7d0" stroke="#3a5a8c" stroke-width="1.5"/><line x1="221" y1="78" x2="225.0" y2="78.0" stroke="#64748b" stroke-width="1.8"/><polygon points="234.0,78.0 225.0,83.0 225.0,73.0" fill="#64748b"/><circle cx="212" cy="78" r="9" fill="#bbf7d0" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="243" cy="78" r="9" fill="#bbf7d0" stroke="#3a5a8c" stroke-width="1.5"/><text x="325" y="18" font-size="13" fill="#1c2333" font-weight="bold" >Мрежова</text><line x1="285" y1="50" x2="365" y2="50" stroke="#94a3b8" stroke-width="1.2"/><line x1="285" y1="50" x2="325" y2="80" stroke="#94a3b8" stroke-width="1.2"/><line x1="285" y1="50" x2="285" y2="118" stroke="#94a3b8" stroke-width="1.2"/><line x1="285" y1="50" x2="365" y2="118" stroke="#94a3b8" stroke-width="1.2"/><line x1="365" y1="50" x2="325" y2="80" stroke="#94a3b8" stroke-width="1.2"/><line x1="365" y1="50" x2="285" y2="118" stroke="#94a3b8" stroke-width="1.2"/><line x1="365" y1="50" x2="365" y2="118" stroke="#94a3b8" stroke-width="1.2"/><line x1="325" y1="80" x2="285" y2="118" stroke="#94a3b8" stroke-width="1.2"/><line x1="325" y1="80" x2="365" y2="118" stroke="#94a3b8" stroke-width="1.2"/><line x1="285" y1="118" x2="365" y2="118" stroke="#94a3b8" stroke-width="1.2"/><circle cx="285" cy="50" r="9" fill="#fbcfe8" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="365" cy="50" r="9" fill="#fbcfe8" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="325" cy="80" r="9" fill="#fbcfe8" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="285" cy="118" r="9" fill="#fbcfe8" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="365" cy="118" r="9" fill="#fbcfe8" stroke="#3a5a8c" stroke-width="1.5"/><text x="455" y="18" font-size="13" fill="#1c2333" font-weight="bold" >Хибридна</text><line x1="455" y1="36" x2="420" y2="78" stroke="#64748b" stroke-width="1.5"/><line x1="455" y1="36" x2="490" y2="78" stroke="#64748b" stroke-width="1.5"/><line x1="420" y1="78" x2="410" y2="120" stroke="#64748b" stroke-width="1.5"/><line x1="420" y1="78" x2="440" y2="120" stroke="#64748b" stroke-width="1.5"/><line x1="490" y1="78" x2="470" y2="120" stroke="#64748b" stroke-width="1.5"/><line x1="490" y1="78" x2="500" y2="120" stroke="#64748b" stroke-width="1.5"/><line x1="440" y1="120" x2="470" y2="120" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3"/><line x1="470" y1="120" x2="500" y2="120" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3"/><circle cx="455" cy="36" r="9" fill="#fde68a" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="420" cy="78" r="9" fill="#a5f3fc" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="490" cy="78" r="9" fill="#a5f3fc" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="410" cy="120" r="9" fill="#a5f3fc" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="440" cy="120" r="9" fill="#a5f3fc" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="470" cy="120" r="9" fill="#a5f3fc" stroke="#3a5a8c" stroke-width="1.5"/><circle cx="500" cy="120" r="9" fill="#a5f3fc" stroke="#3a5a8c" stroke-width="1.5"/></svg><small>Четирите вида структура на сайт – всеки кръг е една страница</small></div>
+<p>Пример за йерархична структура на училищен сайт:</p>
+<pre>Начало
+ ├─ Учебна дейност
+ │    └─ Учебни програми
+ ├─ Извънкласни дейности
+ ├─ Събития
+ └─ Контакти</pre>
+<p>При голям сайт се прави и <b>карта на сайта</b> (sitemap) – страница със списък от линкове към всички страници. Блок-схемата може да се нарисува безплатно на <b>app.diagrams.net</b>.</p>
+<h3 id="navigaciya">Видове навигация</h3>
+<p><b>Главна</b> – основното меню горе; <b>вътрешна</b> – в рамките на раздел; <b>странична</b> (sidebar) – категории и филтри; <b>футър</b> – допълнителни линкове долу; <b>бутонна/линкова</b> – води към действия и свързани теми.</p>
+<div class="box"><b>Правила:</b> главно меню с най-важните страници; менютата са на едно и също място; линковете се наименуват кратко и ясно. Добри практики: кратки имена на файлове и папки, подпапки за различното съдържание.</div>
+<p><b>Задача:</b> начертай структурата на своя проект и реши коя от четирите структури е най-подходяща.</p>
+<h3>Задача в diagrams.net</h3><div class="task"><p class="tt">Създай блок-схема на структурата на избрания от теб уеб сайт за практическия проект.</p><ol><li>Запиши страниците на сайта. Пример за сайт на училище: <b>Начало</b>; <b>Учебна дейност</b> (с подстраници <b>Учебни програми</b> и <b>Извънкласни дейности</b>); <b>Събития</b>; <b>Контакти</b>.</li><li>Влез в сайта <b>app.diagrams.net</b> и избери формата <b>правоъгълник</b>.</li><li>Постави толкова правоъгълници, колкото са уеб страниците, и ги разпредели <b>логично</b> и <b>йерархично</b>: началната страница най-горе, разделите под нея, подстраниците – под съответния раздел.</li><li>Напиши във всеки правоъгълник името на страницата.</li><li>Свържи правоъгълниците със стрелки – от по-горното към по-долното ниво.</li><li>Запази блок-схемата в <b>PNG формат</b>.</li></ol><p class="tb"><b>Бонус:</b> Под схемата напиши какъв тип е структурата (йерархична, линейна, мрежова) и кои страници ще са в главното меню (не повече от 6).</p><p class="tf">Запази като: <code>struktura.png</code></p><details><summary>Как да работя в diagrams.net?</summary><ol><li>Отвори <b>app.diagrams.net</b> → <b>Device</b> (на компютъра) → <b>Create New Diagram</b> → <b>Blank Diagram</b>.</li><li>От лявата лента <b>General</b> плъзни <b>Rectangle</b> върху листа; с двоен клик пишеш текст в него.</li><li>Стрелка: посочи правоъгълника, хвани синята стрелка от страната му и я изтегли до другия правоъгълник.</li><li>Картинка: <b>File → Export as → PNG</b> → <b>Export</b> → напиши името → <b>Save</b>.</li></ol></details></div>
+<h3>📝 Кратък тест</h3><div id="quiz"></div><div class="score" id="sc"></div>
+<div class="pager"><a href="urok-4-planirane-i-zadanie.html">← Назад</a><a href="urok-6-wireframe-i-dostapnost.html">Напред →</a></div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+
+<script>const CUR=16,RAW=false,QUIZ=[{"q":"Кой етап е „чертеж на страница без цветове“?","o":["Графичен модел","Схема (Wireframe)","Прототип"],"a":1,"w":"Wireframe показва само подредбата на съдържанието."},{"q":"Коя структура е най-разпространена?","o":["Йерархична (пирамидална)","Линейна","Мрежова"],"a":0,"w":"Главната страница е на върха, под нея са разделите."},{"q":"За какво се използва блок-схема при структурата?","o":["За избор на цветове","За качване на сайта","За визуализиране на връзките между страниците"],"a":2,"w":"Блок-схемата показва как са свързани страниците."},{"q":"Къде е главната навигация?","o":["Само във футъра","Основното меню в горната част на страницата","В отделен файл"],"a":1,"w":"Главното меню води към основните страници."},{"q":"Какво е sitemap?","o":["Страница със списък от линкове към всички страници","Вид шрифт","Рамка на изображение"],"a":0,"w":"Карта на сайта помага на потребителите и на търсачките."}];</script>
+<script src="web.js?v=20261212t"></script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

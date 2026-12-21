@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 8: Операции с пътеки – Мултимедия, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/multimedia.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261213p">
+<link rel="stylesheet" href="../../urok-format.css?v=20261216w">
+<link rel="stylesheet" href="mm.css?v=20261213p">
+<link rel="stylesheet" href="vek.css?v=20261216w">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+
+</head>
+<body>
+<script src="../../site-top.js?v=20261218c"></script>
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 8 · Мултимедия · 11 клас</span>
+      <h1>Упражнение: операции с пътеки</h1>
+      <p>Как от прости фигури се получават сложни: обединение, изрязване, сечение, изключване и разделяне на пътеки. Изрязване на снимка по форма с Clip и Mask – значка „облак“ със снимка на цвете.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">✂</div><span class="w" style="left:4%;top:8%">Union</span><span class="w" style="left:62%;top:2%">Difference</span><span class="w" style="left:74%;top:44%">Intersection</span><span class="w" style="left:0;top:56%">Exclusion</span><span class="w" style="left:50%;top:86%">Division</span><span class="w" style="left:30%;top:30%">Clip</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Операции</summary><div class="menu"><a href="#operacii">Операции с пътеки</a><a href="#opiti">Опитайте</a><a href="#red">Ред на обектите</a></div></details><a href="#clip">Clip и Mask</a><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<!-- ================= ОПЕРАЦИИ ================= -->
+<section class="band" id="operacii">
+  <div class="wrap">
+    <h2>Операции с пътеки</h2>
+    <p class="muted">Много сложни форми е трудно да се нарисуват възел по възел. Много по-лесно е да ги „сглобим“ от прости фигури – правоъгълници, кръгове, триъгълници – и да ги съчетаем с операция. В Inkscape операциите са в менюто <b>Path</b> (Пътека). Изберете поне два обекта и приложете операцията.</p>
+    <div class="vk-gal" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))" id="opCards"></div>
+    <div class="tip">Операциите работят върху <b>пътеки</b>. Ако изберете правоъгълник, елипса или текст, Inkscape сам ги превръща в пътеки (както при <b>Object to Path</b>). Резултатът взема цвета и контура на <b>долния</b> обект.</div>
+  </div>
+</section>
+
+<section class="band alt" id="opiti">
+  <div class="wrap">
+    <h2>Опитайте операциите</h2>
+    <p class="muted">Синият обект е отдолу, а оранжевият – отгоре. <b>Влачете горния обект</b> и вижте как се променя резултатът на всяка операция.</p>
+    <div class="vk-demo" id="bo">
+      <div class="vk-stage"><svg viewBox="0 0 400 300" aria-label="Два обекта и резултатът от операцията с тях"></svg></div>
+      <div>
+        <div class="vk-btns" id="boPair"><button type="button" data-v="rr">Два правоъгълника</button><button type="button" data-v="cr">Квадрат и кръг</button><button type="button" data-v="cc">Два кръга</button></div>
+        <div class="vk-btns" id="boOp">
+          <button type="button" data-v="orig">Начало</button><button type="button" data-v="union">Union</button><button type="button" data-v="diff">Difference</button><button type="button" data-v="inter">Intersection</button><button type="button" data-v="excl">Exclusion</button><button type="button" data-v="div">Division</button><button type="button" data-v="cut">Cut Path</button>
+        </div>
+        <label class="ck"><input type="checkbox" id="boEx"> Раздалечи получените части</label>
+        <label class="ck"><input type="checkbox" id="boOp80"> Непрозрачност на обектите 70%</label>
+        <div class="vk-info" id="boInfo"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="red">
+  <div class="wrap">
+    <h2>Кой обект е отгоре</h2>
+    <p class="muted">При <b>Difference</b>, <b>Division</b> и <b>Cut Path</b> е важно кой обект е отгоре – той „реже“ долния. Затова, преди операцията, подредете обектите.</p>
+    <div class="scroll" style="margin-top:16px"><table>
+      <thead><tr><th>Действие</th><th>Меню</th><th>Клавиш</th></tr></thead>
+      <tbody>
+        <tr><td>Една стъпка нагоре / надолу</td><td><b>Object → Raise / Lower</b> (Обект → Нагоре / Надолу)</td><td><kbd>Page Up</kbd> / <kbd>Page Down</kbd></td></tr>
+        <tr><td>Най-отгоре / най-отдолу</td><td><b>Object → Raise to Top / Lower to Bottom</b></td><td><kbd>Home</kbd> / <kbd>End</kbd></td></tr>
+        <tr><td>Дублиране на място</td><td><b>Edit → Duplicate</b> (Редактиране → Дублиране)</td><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td></tr>
+        <tr><td>Пропорционално мащабиране спрямо центъра</td><td>влачене на стрелка с инструмента за селекция</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd></td></tr>
+        <tr><td>Отмяна на последното действие</td><td><b>Edit → Undo</b> (Редактиране → Отмяна)</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid2" style="margin-top:22px">
+      <div class="card fn or"><h3>Прозрачност</h3><p>Inkscape поддържа прозрачност във всички цветови модели (RGB, HSL, CMYK) – това е канал <b>A</b> (алфа) в <b>Fill and Stroke</b>, или общата <b>Opacity</b> на обекта. Когато обектите са полупрозрачни (напр. 70%), се вижда къде се застъпват – така по-лесно се проследява какво прави всяка операция.</p></div>
+      <div class="card fn gr"><h3>Combine и Break Apart</h3><p><b>Path → Combine</b> (<kbd>Ctrl</kbd>+<kbd>K</kbd>) слепва няколко пътеки в един обект, без да променя формата им. <b>Path → Break Apart</b> (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>K</kbd>) прави обратното – разделя пътеката на отделни части. Полезно е след <b>Exclusion</b> или <b>Cut Path</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLIP И MASK ================= -->
+<section class="band alt" id="clip">
+  <div class="wrap">
+    <h2>Изрязване по форма: Clip и Mask</h2>
+    <p class="muted">Понякога искаме снимка да се вижда само в определена форма – кръг, сърце, буква. Снимката не се реже наистина, а се „скрива“ извън формата. Операцията може да се отмени по всяко време.</p>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card fn or"><h3>Object → Clip → Set</h3><p><b>Изрязване (маскиране)</b>: горният обект става „прозорец“ – от долния се вижда само частта под него. Цветът на горния обект няма значение. Обратно: <b>Object → Clip → Release</b> (Обект → Изрязване → Освобождаване).</p></div>
+      <div class="card fn gr"><h3>Object → Mask → Set</h3><p><b>Маска</b>: подобно на Clip, но горният обект трябва да е запълнен. Белият цвят показва, черният скрива, а сивото дава прозрачност. С бял-към-черен градиент се получава <b>плавно избледняване</b> на ръба.</p></div>
+    </div>
+    <h3 class="vk-h3">Стъпка по стъпка: облак със снимка</h3>
+    <p class="vk-p">Така ще се реши задача 2. Натискайте стъпките една след друга.</p>
+    <div class="vk-demo" id="pin">
+      <div class="vk-stage chk"><svg viewBox="0 0 340 260" aria-label="Значка облак със снимка на цвете"></svg></div>
+      <div>
+        <div class="vk-btns" id="pinStep"></div>
+        <div class="vk-info" id="pinInfo"></div>
+        <div class="vk-btns" id="pinMode" style="display:none"><button type="button" data-v="clip">Clip → Set</button><button type="button" data-v="mask">Mask → Set (с градиент)</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ЗАДАЧИ ================= -->
+<section class="band" id="zadachi">
+  <div class="wrap" style="max-width:1000px">
+    <h2>Задачи за часа</h2>
+    <p class="muted">Работете в Inkscape. Всяка задача запазете като отделен SVG файл.</p>
+    <h3 class="vk-h3">Задача 1. Опитайте всички операции</h3>
+    <ol class="vk-num">
+      <li><div>Създайте нов документ (<kbd>Ctrl</kbd>+<kbd>N</kbd>). Начертайте <b>квадрат и кръг, които се застъпват</b> (с <kbd>Ctrl</kbd>, за да са точни).</div></li>
+      <li><div>Оцветете ги по желание – с <b>Object → Fill and Stroke</b>, с двоен клик върху цвета в лентата на състоянието или с палитрата.</div></li>
+      <li><div>В <b>Fill and Stroke</b> задайте плътност (<b>A</b> или <b>Opacity</b>) <b>70%</b> и на двата – ще се вижда общата им част.</div></li>
+      <li><div>Изберете двата обекта (<kbd>Shift</kbd>+щракване или очертаване с мишката) и дайте <b>Path → Union</b> (Пътека → Обединяване). Разгледайте резултата.</div></li>
+      <li><div>Върнете се стъпка назад (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) и по същия начин опитайте <b>Difference</b>, <b>Intersection</b>, <b>Exclusion</b>, <b>Division</b> и <b>Cut Path</b>. След Division и Cut Path преместете частите, за да видите на колко парчета е разделена фигурата.</div></li>
+    </ol>
+    <div class="task"><div class="num">?</div><div class="b"><p>След <b>Difference</b> остана горният обект, а долният изчезна. Каква е грешката?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>При Difference горният обект изрязва долния и изчезва. Ако е останала само част от „големия“ обект, значи той е бил отгоре. Отменете (<kbd>Ctrl</kbd>+<kbd>Z</kbd>), свалете обекта, който искате да остане, най-отдолу (<kbd>End</kbd>) и повторете.</p></div></div></div>
+
+    <h3 class="vk-h3">Задача 2. Значка „облак“ със снимка</h3>
+    <div class="vk-two">
+      <div>
+        <figure class="vk-fig" style="margin:0 auto;max-width:300px"><svg viewBox="0 0 340 260" id="pinSample" role="img" aria-label="Образец: светлосин облак със снимка на цвете вътре"></svg><figcaption>Образец към задача 2</figcaption></figure>
+        <div class="vk-dl" style="grid-template-columns:1fr"><figure><img id="dlImg" alt="Снимка на цвете за задачата"><figcaption><b>cvete.jpg</b> – снимка за задачата (или ползвайте своя)</figcaption><a id="dlA" download="cvete.jpg">Изтегли cvete.jpg</a></figure></div>
+      </div>
+      <ol class="vk-num" style="margin:0">
+        <li><div><b>Формата.</b> Нарисувайте три кръга (<b>Ellipse</b> + <kbd>Ctrl</kbd>) – среден по-голям, два по-малки отстрани – и правоъгълник със заоблени ъгли отдолу, така че всички да се застъпват като облак. Работете само с контур, без запълване.</div></li>
+        <li><div><b>Обединяване.</b> Изберете четирите фигури и дайте <b>Path → Union</b>. Получава се една пътека с формата на облак.</div></li>
+        <li><div><b>Вътрешният облак.</b> Дублирайте облака (<kbd>Ctrl</kbd>+<kbd>D</kbd>) и го намалете пропорционално със задържани <kbd>Ctrl</kbd>+<kbd>Shift</kbd> – остава в центъра.</div></li>
+        <li><div><b>Снимката.</b> Внесете снимката – <b>File → Import</b> (Файл → Внасяне), <kbd>Ctrl</kbd>+<kbd>I</kbd> – и я сложете под вътрешния облак. Вътрешният облак трябва да е <b>над</b> снимката (<kbd>Page Up</kbd> / <kbd>Page Down</kbd>).</div></li>
+        <li><div>Изберете снимката и вътрешния облак и дайте <b>Object → Clip → Set</b>. Снимката се вижда само в облака. Ако сбъркате – <b>Object → Clip → Release</b>.</div></li>
+        <li><div>Оцветете външния облак (например светлосиньо) и го свалете най-отдолу (<kbd>End</kbd>). Опитайте и <b>Object → Mask → Set</b> с облак, запълнен с радиален градиент от бяло към черно – какво се променя?</div></li>
+      </ol>
+    </div>
+    <div class="grid2" style="margin-top:22px">
+      <div class="vk-check" data-k="mm8_check"><b>Провери своята работа</b>
+        <label><input type="checkbox"> Задача 1: опитах всички шест операции и знам какво прави всяка</label>
+        <label><input type="checkbox"> Облакът е <b>един</b> обект (след Union), без линии между кръговете</label>
+        <label><input type="checkbox"> Вътрешният облак е в центъра на външния</label>
+        <label><input type="checkbox"> Снимката се вижда само във вътрешния облак (Clip)</label>
+        <label><input type="checkbox"> Външният облак е оцветен и е под снимката</label>
+        <label><input type="checkbox"> Файлът е запазен като SVG</label>
+        <div class="vk-score"></div>
+      </div>
+      <div class="task" style="margin:0"><div class="num">?</div><div class="b"><p>Какво ще стане, ако при Clip изберете снимката и <b>външния</b> облак вместо вътрешния?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Снимката ще запълни целия облак и няма да остане цветна рамка около нея, защото облакът, използван за Clip, служи само като „прозорец“ – цветът му не се вижда.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ex" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-7-vektorna-grafika-inkscape.html"><small>← Урок 7</small>Векторна графика и Inkscape</a><a class="nx" href="urok-9-import-eksport-vektor.html"><small>Урок 9 →</small>Импортиране, векторизиране и експортиране</a></div></section>
+<p class="small note-band" style="text-align:center">Всички текстове, илюстрации, образци и файлове за упражненията са създадени специално за този урок и могат свободно да се използват в час.</p>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=7; /* номер на урока в P на mm.js, броен от 0 */</script>
+<script src="mm.js?v=20261216a"></script>
+<script>
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[
+["В кое меню на Inkscape са операциите с пътеки?",["Text (Текст)","Layer (Слой)","Path (Пътека)","Filters (Филтри)"],2,"Union, Difference, Intersection, Exclusion, Division и Cut Path са в менюто Path."],
+["Кога може да се приложи операция с пътеки?",["Когато са избрани поне два обекта","Когато е избран един обект","Само когато обектите не се застъпват","Само за текст"],0,"Операциите съчетават пътеки, затова трябва да изберете поне два обекта (Union и Combine работят и с повече)."],
+["Две пътеки се сливат в една обща пътека. Коя е операцията?",["Intersection","Difference","Division","Union"],3,"Union (обединение) взема всичко, което покриват двете пътеки."],
+["Остава само общата част на двете пътеки. Коя е операцията?",["Union","Intersection","Exclusion","Cut Path"],1,"Intersection (сечение) оставя само мястото, където пътеките се застъпват."],
+["При Difference кой обект изрязва другия?",["Долният изрязва горния","Горният изрязва долния","По-големият изрязва по-малкия","Този, който е избран пръв"],1,"Горната пътека изрязва долната и изчезва. Затова преди операцията подредете обектите."],
+["Общата част се премахва от двете пътеки и остатъкът е една пътека с „дупка“. Коя е операцията?",["Union","Intersection","Clip","Exclusion"],3,"Exclusion (изключване) маха застъпването и оставя останалото като една пътека."],
+["Каква е разликата между Division и Cut Path?",["Division дава затворени части, а Cut Path – отворени линии без запълване","Няма разлика","Cut Path обединява, а Division разделя","Division работи само с кръгове"],0,"И двете разрязват долната пътека по горната, но Division дава затворени, запълнени части, а Cut Path – срязан контур."],
+["Как се мести избраният обект най-отдолу?",["С клавиша Home","С Ctrl+D","С клавиша End","С Ctrl+K"],2,"End – най-отдолу, Home – най-отгоре, Page Up / Page Down – с една стъпка."],
+["Какво прави Object → Clip → Set?",["Изтрива снимката","Обединява двата обекта","Превръща снимката във вектор","Показва долния обект само в рамките на горния"],3,"Горният обект става „прозорец“ – от долния се вижда само частта под него. С Release се връща."],
+["С какво Mask се различава от Clip?",["Маската работи само с текст","Маската може да дава плавна прозрачност според светлината на горния обект","Маската изтрива снимката завинаги","Няма разлика"],1,"При Mask белият цвят показва, черният скрива, а сивите тонове дават частична прозрачност – напр. с градиент."],
+["Как се намалява кръг пропорционално, така че да остане в центъра?",["С клавиша Delete","С Path → Union","Влачене на стрелка със задържани Ctrl+Shift","Влачене със задържан Alt"],2,"Ctrl пази пропорциите, а Shift мащабира спрямо центъра."]
+];
+
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script src="vek.js?v=20261216a"></script>
+<script>
+/* ---------- Операции с пътеки: рисуване на резултата ---------- */
+const BO=(function(){
+const CA="#7dd3fc",SA="#0c4a6e",CB="#fdba74",SB="#9a3412";
+const sh=(s,a)=>s.t=="rect"?`<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" ${a||""}/>`:`<circle cx="${s.cx}" cy="${s.cy}" r="${s.r}" ${a||""}/>`;
+function render(p,op,A,B,o){o=o||{};const ex=o.ex?`transform="translate(${o.exd||22},${o.exd||22})"`:"",opa=o.op80?.8:1;
+  let d=`<defs><clipPath id="${p}cB">${sh(B)}</clipPath><mask id="${p}nB" maskUnits="userSpaceOnUse" x="-100" y="-100" width="700" height="700"><rect x="-100" y="-100" width="700" height="700" fill="#fff"/>${sh(B,'fill="#000"')}</mask><mask id="${p}nA" maskUnits="userSpaceOnUse" x="-100" y="-100" width="700" height="700"><rect x="-100" y="-100" width="700" height="700" fill="#fff"/>${sh(A,'fill="#000"')}</mask>
+  <filter id="${p}ol" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feFlood flood-color="${SA}"/><feComposite in2="d" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  const fA=`fill="${CA}"`,g=x=>`<g filter="url(#${p}ol)" opacity="${opa}">${x}</g>`,num=(x,y,n)=>o.nums?`<text x="${x}" y="${y}" font-size="16" font-weight="800" fill="#0c4a6e" text-anchor="middle">${n}</text>`:"";
+  const cA=A.t=="rect"?[A.x+14,A.y+22]:[A.cx-A.r/2,A.cy],cB=B.t=="rect"?[B.x+B.w-14,B.y+B.h-10]:[B.cx+B.r/3,B.cy+B.r/3];
+  if(op=="orig")d+=`<g opacity="${opa}">${sh(A,`fill="${CA}" stroke="${SA}" stroke-width="2.5"`)}${sh(B,`fill="${CB}" stroke="${SB}" stroke-width="2.5"`)}</g>`;
+  if(op=="union")d+=g(sh(A,fA)+sh(B,fA));
+  if(op=="diff")d+=g(sh(A,fA+` mask="url(#${p}nB)"`));
+  if(op=="inter")d+=g(`<g clip-path="url(#${p}cB)">${sh(A,fA)}</g>`);
+  if(op=="excl")d+=g(sh(A,fA+` mask="url(#${p}nB)"`)+sh(B,fA+` mask="url(#${p}nA)"`));
+  if(op=="div")d+=g(sh(A,fA+` mask="url(#${p}nB)"`))+num(cA[0],cA[1],1)+`<g ${ex}>${g(`<g clip-path="url(#${p}cB)">${sh(A,fA)}</g>`)}</g>`;
+  if(op=="cut")d+=`<g>${sh(A,`fill="none" stroke="${SA}" stroke-width="3" mask="url(#${p}nB)"`)}</g><g ${ex}><g clip-path="url(#${p}cB)">${sh(A,`fill="none" stroke="#dc2626" stroke-width="3"`)}</g></g>`;
+  return d}
+return{render,sh};
+})();
+
+const OPS=[
+ ["union","Union","Обединение","Ctrl + +","Двете пътеки се сливат в <b>една обща пътека</b> – взема се всичко, което покриват."],
+ ["diff","Difference","Изрязване (разлика)","Ctrl + −","<b>Горната</b> пътека изрязва долната и изчезва. Остава долната без общата част."],
+ ["inter","Intersection","Сечение","Ctrl + *","Остава само <b>общата част</b> – там, където двете пътеки се застъпват."],
+ ["excl","Exclusion","Изключване","Ctrl + ^","Общата част се <b>премахва</b> от двете пътеки. Остатъците образуват една пътека с „дупка“."],
+ ["div","Division","Разделяне","Ctrl + /","Горната пътека <b>разрязва</b> долната там, където я пресича, и изчезва. Получават се <b>затворени</b> отделни части."],
+ ["cut","Cut Path","Срязване на пътеката","Ctrl + Alt + /","Горната пътека срязва <b>контура</b> на долната на отделни <b>отворени</b> линии и изчезва. Запълването се маха."]];
+
+/* карти с всяка операция */
+(function(){const A={t:"rect",x:20,y:20,w:110,h:70},B={t:"rect",x:80,y:50,w:110,h:70};
+ document.getElementById("opCards").innerHTML=OPS.map((o,i)=>`<figure><svg viewBox="0 0 250 150" role="img" aria-label="${o[1]}">${BO.render("oc"+i,o[0],A,B,{ex:o[0]=="div"||o[0]=="cut",exd:18,nums:o[0]=="div"})}</svg><figcaption><b>${i+1}. ${o[1]} (${o[2]})</b><kbd>${o[3].replace(/ \+ /g,"</kbd>+<kbd>")}</kbd><br>${o[4]}</figcaption></figure>`).join("");
+ /* по-малко място за ръба на филтъра */
+})();
+
+/* интерактивна демонстрация */
+(function(){
+const box=document.getElementById("bo"),svg=box.querySelector("svg"),inf=document.getElementById("boInfo");
+const P={rr:[{t:"rect",x:70,y:60,w:170,h:120},{t:"rect",x:170,y:120,w:160,h:120}],cr:[{t:"rect",x:70,y:60,w:170,h:170},{t:"circ",cx:250,cy:170,r:85}],cc:[{t:"circ",cx:150,cy:150,r:90},{t:"circ",cx:250,cy:150,r:90}]};
+let pair="rr",op="orig",A,B;
+const ex=document.getElementById("boEx"),o8=document.getElementById("boOp80");
+function draw(){let h=BO.render("bo",op,A,B,{ex:ex.checked,nums:op=="div",op80:o8.checked});
+  h+=op=="orig"?"":BO.sh(B,'class="vk-h" fill="transparent" stroke="#9a3412" stroke-width="1.5" stroke-dasharray="5 4" opacity=".55"');
+  svg.innerHTML=h;if(op=="orig")svg.lastElementChild.lastElementChild.classList.add("vk-h");
+  const o=OPS.find(q=>q[0]==op);
+  inf.innerHTML=op=="orig"?"Изходно положение: два обекта. <b>Влачете оранжевия</b>, после изберете операция.":`<b>Path → ${o[1]}</b> (Пътека → ${o[2]}), <kbd>${o[3].replace(/ \+ /g,"</kbd>+<kbd>")}</kbd><br>${o[4]}${op=="orig"?"":"<br><span style='color:var(--muted)'>С пунктир е мястото на горния обект – можете да го влачите и сега.</span>"}`}
+svg.addEventListener("pointerdown",e=>{const t=e.target.closest(".vk-h");if(!t)return;e.preventDefault();svg.setPointerCapture(e.pointerId);
+  let p0=VK.pt(svg,e);
+  const mv=ev=>{const p=VK.pt(svg,ev),dx=p.x-p0.x,dy=p.y-p0.y;p0=p;if(B.t=="rect"){B.x=Math.round(B.x+dx);B.y=Math.round(B.y+dy)}else{B.cx=Math.round(B.cx+dx);B.cy=Math.round(B.cy+dy)}draw()};
+  const up=()=>{svg.removeEventListener("pointermove",mv);svg.removeEventListener("pointerup",up)};
+  svg.addEventListener("pointermove",mv);svg.addEventListener("pointerup",up)});
+VK.btns(document.getElementById("boPair"),v=>{pair=v;[A,B]=P[v].map(s=>({...s}));draw()},"rr");
+VK.btns(document.getElementById("boOp"),v=>{op=v;draw()},"orig");
+ex.addEventListener("change",draw);o8.addEventListener("change",draw);
+})();
+
+/* ---------- снимка на цвете (рисува се в браузъра) ---------- */
+function flowerPhoto(){const c=document.createElement("canvas");c.width=600;c.height=400;const x=c.getContext("2d");
+ let rs=7;const R=()=>{rs=(rs*1664525+1013904223)>>>0;return rs/4294967296};
+ let g=x.createLinearGradient(0,0,0,400);g.addColorStop(0,"#9cc65a");g.addColorStop(.5,"#5f9a2f");g.addColorStop(1,"#2f5e1c");x.fillStyle=g;x.fillRect(0,0,600,400);
+ x.filter="blur(7px)";
+ for(let i=0;i<70;i++){x.fillStyle=["#e9f5a8","#fef3c7","#d9f99d","#facc15","#ffffff","#a3d65c"][i%6];x.globalAlpha=.5+R()*.4;x.beginPath();x.arc(R()*600,R()*400,6+R()*22,0,7);x.fill()}
+ for(let i=0;i<10;i++){x.fillStyle="#dc2626";x.globalAlpha=.6;x.beginPath();x.arc(R()*600,R()*150,8+R()*10,0,7);x.fill()}
+ x.globalAlpha=1;x.filter="blur(1.5px)";
+ x.strokeStyle="#3f6212";x.lineWidth=9;x.beginPath();x.moveTo(300,220);x.quadraticCurveTo(310,320,290,400);x.stroke();
+ x.fillStyle="#4d7c0f";x.beginPath();x.ellipse(345,330,48,14,-.5,0,7);x.fill();
+ x.filter="none";
+ const pet=(a,rx,ry,col1,col2)=>{x.save();x.translate(300,200);x.rotate(a);g=x.createRadialGradient(0,-ry*.5,4,0,-ry*.6,ry*1.2);g.addColorStop(0,col1);g.addColorStop(1,col2);x.fillStyle=g;x.beginPath();x.ellipse(0,-ry*.62,rx,ry,0,0,7);x.fill();x.restore()};
+ for(let i=0;i<5;i++)pet(i*1.26+.3,78,82,"#f87171","#991b1b");
+ for(let i=0;i<4;i++)pet(i*1.57+.9,62,70,"#ef4444","#b91c1c");
+ x.fillStyle="#111827";x.beginPath();x.arc(300,200,30,0,7);x.fill();
+ x.fillStyle="#365314";x.beginPath();x.arc(300,200,15,0,7);x.fill();
+ x.fillStyle="#1f2937";for(let i=0;i<14;i++){const a=i/14*6.283;x.beginPath();x.arc(300+24*Math.cos(a),200+24*Math.sin(a),3.5,0,7);x.fill()}
+ return c}
+const PHOTO=flowerPhoto(),PURL=PHOTO.toDataURL("image/jpeg",.9);
+VK.file(document.getElementById("dlImg"),document.getElementById("dlA"),PHOTO,"image/jpeg",.9);
+
+/* ---------- Облак стъпка по стъпка ---------- */
+(function(){
+const svg=document.querySelector("#pin svg"),inf=document.getElementById("pinInfo"),md=document.getElementById("pinMode");
+const parts='<circle cx="105" cy="150" r="55"/><circle cx="172" cy="112" r="72"/><circle cx="240" cy="152" r="52"/><rect x="60" y="150" width="225" height="70" rx="35"/>';
+const inner=`<g transform="translate(170 160) scale(.74) translate(-170 -160)">${parts}</g>`;
+const IMG='<image href="'+PURL+'" x="55" y="55" width="240" height="160" preserveAspectRatio="none"/>';
+const ST=[
+ ["1. Три кръга и правоъгълник","Четири фигури само с контур. Те се застъпват и заедно приличат на облак."],
+ ["2. Path → Union","Фигурите стават <b>една</b> пътека с формата на облак – линиите вътре изчезват."],
+ ["3. Вътрешен облак","<kbd>Ctrl</kbd>+<kbd>D</kbd> и намаляване с <kbd>Ctrl</kbd>+<kbd>Shift</kbd> – копието остава в центъра."],
+ ["4. File → Import","Снимката е внесена и е <b>под</b> вътрешния облак. Облакът трябва да е отгоре."],
+ ["5. Object → Clip → Set","Снимката и вътрешният облак са избрани. Снимката се вижда само в облака, а самият облак не се вижда – той е „прозорецът“."],
+ ["6. Цвят на облака","Външният облак е запълнен със светлосиньо и е свален най-отдолу. Готово!"]];
+let step=0,mode="clip";
+function cloudSVG(s,m,uid){const ol=`<filter id="${uid}o" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="d"/><feFlood flood-color="#1f2937"/><feComposite in2="d" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+  let d=`<defs>${ol}<clipPath id="${uid}c" transform="translate(170 160) scale(.74) translate(-170 -160)">${parts}</clipPath><radialGradient id="${uid}g" cx="50%" cy="55%" r="60%"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="${uid}m" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="260"><g fill="url(#${uid}g)">${inner}</g></mask></defs>`;
+  if(s<1)d+=`<g fill="none" stroke="#1f2937" stroke-width="2.5">${parts}</g>`;
+  else d+=`<g filter="url(#${uid}o)" fill="${s>=5?"#7dd3fc":"#fff"}">${parts}</g>`;
+  if(s==3)d+=IMG;
+  if(s>=4)d+=m=="mask"?`<g mask="url(#${uid}m)">${IMG}</g>`:`<g clip-path="url(#${uid}c)">${IMG}</g>`;
+  if(s>=2&&s<4)d+=`<g fill="none" stroke="#c2410c" stroke-width="3" stroke-dasharray="${s==3?"0":"6 4"}">${inner}</g>`;
+  return d}
+const sb=document.getElementById("pinStep");sb.innerHTML=ST.map((s,i)=>`<button type="button" data-v="${i}">${s[0]}</button>`).join("");
+function draw(){svg.innerHTML=cloudSVG(step,mode,"pn");md.style.display=step>=4?"flex":"none";
+  inf.innerHTML=ST[step][1]+(step>=4&&mode=="mask"?"<br><b>Mask</b>: облакът е запълнен с радиален градиент от бяло (в средата) към черно (по ръба) – снимката плавно избледнява към краищата.":"")}
+VK.btns(sb,v=>{step=+v;draw()},"0");VK.btns(md,v=>{mode=v;draw()},"clip");
+document.getElementById("pinSample").innerHTML=cloudSVG(5,"clip","ps");
+})();
+
+</script>
+<script src="../../totop.js?v=20261129" defer></script>
+</body>
+</html>

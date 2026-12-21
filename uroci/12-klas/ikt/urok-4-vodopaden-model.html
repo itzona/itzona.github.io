@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef1fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Част от съдържанието е адаптирано по презентации на проект „Отворено учебно съдържание по програмиране и ИТ“, СофтУни Фондация, лиценз CC BY-NC-SA (https://github.com/BG-IT-Edu) -->
+<title>Урок 4: Етапи на водопадния модел – Решаване на проблеми с ИКТ</title>
+<link rel="stylesheet" href="../../style.css?v=20261213p">
+<link rel="icon" type="image/svg+xml" href="../../icons/ikt.svg">
+</head>
+<body class="theme-12klas page-ikt">
+<script src="../../site-top.js?v=20261218c"></script>
+<header>
+  <div class="ht">
+        <h1 align="center" onclick="go(-1)" title="Към началната страница">Модул 4: Решаване на проблеми с ИКТ</h1>
+    <p align="center">Профилираната подготовка по информационни технологии (ИТ) за 12. клас</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main">
+<h2>Урок 4: Етапи на водопадния модел</h2><p>Водопадният модел е най-известният последователен модел. Описан е през 1970 г. от Уинстън Ройс в труд за разработването на големи софтуерни системи. Името му идва от визуализацията: резултатът „пада“ от един етап към следващия.</p><div class="fig"><svg viewBox="0 0 440 200" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="9.5"><defs><marker id="mw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3a5a8c"/></marker></defs>
+<g stroke="#3a5a8c" stroke-width="1.5"><line x1="93" y1="34" x2="93" y2="46" marker-end="url(#mw)"/><line x1="151" y1="74" x2="151" y2="86" marker-end="url(#mw)"/><line x1="209" y1="114" x2="209" y2="126" marker-end="url(#mw)"/><line x1="267" y1="154" x2="267" y2="166" marker-end="url(#mw)"/></g>
+<rect x="8" y="6" width="170" height="28" rx="6" fill="#fde68a" stroke="#3a5a8c"/><text x="93" y="25" font-weight="bold">1. Анализ на изискванията</text>
+<rect x="66" y="46" width="170" height="28" rx="6" fill="#a5f3fc" stroke="#3a5a8c"/><text x="151" y="65" font-weight="bold">2. Проектиране</text>
+<rect x="124" y="86" width="170" height="28" rx="6" fill="#d1fae5" stroke="#3a5a8c"/><text x="209" y="105" font-weight="bold">3. Реализация</text>
+<rect x="182" y="126" width="170" height="28" rx="6" fill="#c7d2fe" stroke="#3a5a8c"/><text x="267" y="145" font-weight="bold">4. Тестване</text>
+<rect x="240" y="166" width="190" height="28" rx="6" fill="#e9d5ff" stroke="#3a5a8c"/><text x="335" y="185" font-weight="bold">5. Внедряване и поддръжка</text>
+</svg><small>Водопаден модел – „водата“ тече само надолу</small></div>
+ <h3>Етапи, дейности и резултати</h3>
+ <table class="t"><tr><th>Етап</th><th>Основни дейности</th><th>Резултат</th></tr>
+ <tr><td>1. Анализ на изискванията</td><td>разговори с клиента, описание на функции и ограничения</td><td>спецификация на изискванията</td></tr>
+ <tr><td>2. Проектиране</td><td>архитектура, интерфейс, структура на данните</td><td>проектна документация</td></tr>
+ <tr><td>3. Реализация</td><td>програмиране и изграждане на модулите</td><td>изходен код</td></tr>
+ <tr><td>4. Тестване</td><td>проверка на модулите и на цялата система</td><td>тестов доклад</td></tr>
+ <tr><td>5. Внедряване и поддръжка</td><td>инсталиране, обучение, поправки и развитие</td><td>готов продукт и документация</td></tr></table>
+ <h3>Пример: информационна система за училищна библиотека</h3>
+ <ul class="tg"><li><code>Анализ</code><span>Библиотекарят трябва да записва книги, читатели и заемания.</span></li>
+ <li><code>Проектиране</code><span>Таблици „Книги“, „Читатели“, „Заемания“; екрани за търсене и заемане.</span></li>
+ <li><code>Реализация</code><span>Създава се базата от данни и програмата.</span></li>
+ <li><code>Тестване</code><span>Проверяват се заемане, връщане, търсене и грешки при въвеждане.</span></li>
+ <li><code>Внедряване</code><span>Инсталиране, обучение на библиотекаря, поддръжка.</span></li></ul>
+ <div class="box"><b>Основен недостатък:</b> ако в края се окаже, че изискванията са били грешни, връщането назад е много скъпо. Затова моделът подхожда на проекти със стабилни изисквания.</div>
+ <h3>Четирите фази при управление на проекта</h3><div class="fig"><svg viewBox="0 0 440 98" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="11.0"><rect x="0" y="3" width="104" height="92" rx="12" fill="#fde68a" stroke="#3a5a8c"/><text x="52" y="39" font-size="26">💡</text><text x="52" y="58" font-weight="bold" font-size="11.0">Иницииране</text><text x="52" y="73" font-size="9" fill="#334155">цели, изисквания,</text><text x="52" y="84" font-size="9" fill="#334155">бюджет</text><rect x="112" y="3" width="104" height="92" rx="12" fill="#a5f3fc" stroke="#3a5a8c"/><text x="164" y="39" font-size="26">📅</text><text x="164" y="58" font-weight="bold" font-size="11.0">Планиране</text><text x="164" y="73" font-size="9" fill="#334155">график, ресурси</text><rect x="224" y="3" width="104" height="92" rx="12" fill="#d1fae5" stroke="#3a5a8c"/><text x="276" y="39" font-size="26">🛠️</text><text x="276" y="58" font-weight="bold" font-size="11.0">Разработване</text><text x="276" y="73" font-size="9" fill="#334155">код, тест,</text><text x="276" y="84" font-size="9" fill="#334155">интеграция</text><rect x="336" y="3" width="104" height="92" rx="12" fill="#c7d2fe" stroke="#3a5a8c"/><text x="388" y="39" font-size="26">✅</text><text x="388" y="58" font-weight="bold" font-size="11.0">Приключване</text><text x="388" y="73" font-size="9" fill="#334155">предаване</text><text x="388" y="84" font-size="9" fill="#334155">на клиента</text></svg></div>
+ <p>Освен чрез етапите на жизнения цикъл, водопадният модел може да се опише и през фазите на управлението на проекта:</p>
+ <table class="t"><tr><th>Фаза</th><th>Какво се прави</th><th>Пример</th></tr>
+ <tr><td>Иницииране (Initiation)</td><td>определят се целите, изискванията и бюджетът</td><td>решава се да се създаде нов уебсайт за клиенти</td></tr>
+ <tr><td>Планиране (Planning)</td><td>подробен график, разпределяне на ресурсите, дефиниране на изискванията</td><td>създава се диаграма на Гант в софтуер за управление на проекти</td></tr>
+ <tr><td>Разработване (Execution)</td><td>разработка, тестване и интеграция</td><td>разработчиците програмират системата по техническите спецификации</td></tr>
+ <tr><td>Приключване (Closure)</td><td>финализиране и предаване на продукта</td><td>клиентът одобрява софтуера и се преминава към поддръжка</td></tr></table>
+ <h3>Роли в екипа</h3>
+ <ul class="tg"><li><code>Ръководител на проекта</code><span>отговаря за планирането, изпълнението и приключването; комуникира с клиента; следи срока и бюджета</span></li>
+ <li><code>Изпълнител на проекта</code><span>изпълнява задачите, следва указанията на ръководителя, участва в разработката, тестването и внедряването</span></li></ul>
+ <table class="t"><tr><th>Етап от жизнения цикъл</th><th>Основна роля</th></tr>
+ <tr><td>Събиране и анализ на изисквания</td><td>Бизнес анализатор</td></tr><tr><td>Проектиране</td><td>Софтуерен архитект</td></tr>
+ <tr><td>Имплементация</td><td>Софтуерен разработчик</td></tr><tr><td>Тестване</td><td>Тест инженер (QA)</td></tr>
+ <tr><td>Внедряване и поддръжка</td><td>DevOps инженер</td></tr></table>
+ <div class="fig"><svg viewBox="0 0 440 66" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="8.2"><rect x="0" y="4" width="81.6" height="58" rx="8" fill="#fde68a" stroke="#3a5a8c"/><text x="40.8" y="24" font-weight="bold">Анализ</text><text x="40.8" y="37">Бизнес</text><text x="40.8" y="50">анализатор</text><rect x="89.6" y="4" width="81.6" height="58" rx="8" fill="#a5f3fc" stroke="#3a5a8c"/><text x="130.39999999999998" y="24" font-weight="bold">Проектиране</text><text x="130.39999999999998" y="37">Софтуерен</text><text x="130.39999999999998" y="50">архитект</text><rect x="179.2" y="4" width="81.6" height="58" rx="8" fill="#d1fae5" stroke="#3a5a8c"/><text x="220" y="30.5" font-weight="bold">Реализация</text><text x="220" y="43.5">Програмист</text><rect x="268.79999999999995" y="4" width="81.6" height="58" rx="8" fill="#c7d2fe" stroke="#3a5a8c"/><text x="309.59999999999997" y="24" font-weight="bold">Тестване</text><text x="309.59999999999997" y="37">Тест инженер</text><text x="309.59999999999997" y="50">(QA)</text><rect x="358.4" y="4" width="81.6" height="58" rx="8" fill="#e9d5ff" stroke="#3a5a8c"/><text x="399.2" y="24" font-weight="bold">Внедряване</text><text x="399.2" y="37">DevOps</text><text x="399.2" y="50">инженер</text></svg><small>Основна роля на всеки етап от жизнения цикъл</small></div><h3>Предимства и недостатъци</h3>
+ <table class="t"><tr><th>Предимства</th><th>Недостатъци</th></tr>
+ <tr><td>ясна структура и последователност</td><td>трудно адаптиране при промени в изискванията</td></tr>
+ <tr><td>добре дефинирани екипи</td><td>проблемите се откриват късно и разходите нарастват</td></tr>
+ <tr><td>лесно управление и планиране</td><td>клиентът вижда крайния продукт едва след завършване</td></tr></table>
+ <p>В Урок 8 ще изградиш Waterfall проект с времева линия в Asana.</p><p><b>Задача:</b> Опиши резултата от всеки етап за проект „онлайн магазин на ученическа фирма“.</p>
+<h3>📝 Задача за изпълнение</h3><div class="task"><p class="tt">Какво става, когато грешката е в изискванията? Анализирай сценарий във водопадния модел.</p><p class="tw">Изпълни в: <b>Word, Google Документи или Notepad++</b></p><ol><li>Сценарий: система за записване за спортни секции. При тестване се оказва, че липсва функция „отписване“ – пропусната в анализа.</li><li>Кои етапи трябва да се повторят и кои документи да се променят? Запиши по ред.</li><li>Ако всеки етап трае 2 седмици, колко време се губи най-малко? Обясни как стигна до числото.</li><li>Предложи две неща, които биха предотвратили грешката (напр. преглед на спецификацията с клиента, прототип).</li><li>Препоръчай дали за такъв проект е по-добре друг модел и защо.</li></ol><p class="tb">⭐ <b>Бонус:</b> Начертай водопад с връщане назад към първия етап и отбележи къде се появява грешката.</p><p class="tf">📁 Запази като: <code>gresheno-iziskvane.docx</code></p></div>
+<h3>📝 Кратък тест</h3><div id="quiz"></div><div class="score" id="sc"></div>
+<div class="pager"><a href="urok-3-ciklichni-modeli.html">← Назад</a><a href="urok-5-analiz-na-riska.html">Напред →</a></div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+
+<script>const CUR=3,QUIZ=[{"q":"Кой е първият етап във водопадния модел?","o":["Анализ на изискванията","Тестване","Внедряване"],"a":0,"w":"Започва се с разбиране на нуждите на клиента."},{"q":"Какъв е резултатът от етапа „Проектиране“?","o":["Проектна документация","Изходен код","Готов продукт"],"a":0,"w":"Проектирането описва как ще бъде изграден продуктът."},{"q":"Кой е основният недостатък на водопадния модел?","o":["Късно откриване на грешки в изискванията","Липса на етапи","Не изисква документация"],"a":0,"w":"Клиентът вижда продукта в края, а промените са скъпи."},{"q":"Кой етап обхваща инсталиране и обучение на потребителите?","o":["Внедряване","Анализ","Кодиране"],"a":0,"w":"При внедряването продуктът се предава на потребителите."},{"q":"Кои са четирите фази на Waterfall в управлението на проекта?","o":["Иницииране, планиране, разработване, приключване","Анализ, игра, реклама, пауза","Старт, среда, край, архив"],"a":0,"w":"Така моделът се описва през фазите на управлението."},{"q":"Кой отговаря за цялостното планиране, изпълнение и приключване в Waterfall?","o":["Ръководителят на проекта","Изпълнителят","Клиентът"],"a":0,"w":"Ръководителят комуникира с клиента и следи срока и бюджета."}];</script>
+<script src="ikt.js?v=20261212t"></script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef1fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Уроци по уеб дизайн – HTML, CSS, JavaScript</title>
+<link rel="stylesheet" href="../../style.css?v=20261213p">
+<link rel="stylesheet" href="../../start.css?v=20261216w">
+<link rel="icon" type="image/svg+xml" href="../../icons/web.svg">
+</head>
+<body class="theme-12klas page-web clean">
+<script src="../../site-top.js?v=20261218c"></script>
+<header>
+  <div class="ht">
+    <div class="ht-row">
+      <h1 align="center" onclick="go(-1)" title="Към началната страница">Модул 3: Уеб дизайн</h1>
+    </div>
+    <p align="center">Профилираната подготовка по информационни технологии (ИТ) за 12. клас</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main">
+  <div class="hero"><h2>Добре дошли в света на уеб дизайна</h2><p>Всеки сайт, който виждаш – от училищния до онлайн магазина – е създаден от обикновен текст, написан на три езика: <b>HTML</b>, <b>CSS</b> и <b>JavaScript</b>. В тези уроци ще научиш как се прави това от нулата.</p><button onclick="go(19)">Започни първия урок</button></div>
+
+  <h3>От код към сайт – пробвай сам!</h3>
+  <p>Една и съща страница в три стъпки. Натискай бутоните и гледай как кодът променя резултата.</p>
+  <div class="lay"><button onclick="layer(0)">1. HTML</button><button onclick="layer(1)">2. + CSS</button><button onclick="layer(2)">3. + JavaScript</button></div>
+  <p id="dtxt" style="font-weight:600"></p>
+  <div class="lab"><div class="pane"><small>Добавен код</small><pre id="dcode"></pre></div><div class="split" title="Дръпни за ширина"></div><div class="pane"><small>Резултат в браузъра</small><iframe id="demo" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></div></div><div class="grip" title="Дръпни за височина">⋯⋯ дръпни нагоре/надолу, за да промениш височината ⋯⋯</div>
+
+  <h3>Различни видове сайтове</h3>
+  <p>Всички са направени със същите три езика, но с различна цел и структура:</p>
+  <div class="sg">
+   <div class="sc"><div class="mk"><svg class="ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/></svg></div><div class="tx"><b>Блог</b>Личен дневник със статии и коментари. Основа: заглавие, дата, текст, снимки.</div></div>
+   <div class="sc"><div class="mk"><svg class="ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/></svg></div><div class="tx"><b>Електронен магазин</b>Продава стоки онлайн. Основа: каталог, цени, кошница, плащане.</div></div>
+   <div class="sc"><div class="mk"><svg class="ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/></svg></div><div class="tx"><b>Новинарски сайт</b>Новини и репортажи. Основа: водещи заглавия, рубрики, колони.</div></div>
+   <div class="sc"><div class="mk"><svg class="ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/></svg></div><div class="tx"><b>Форум</b>Хора дискутират по теми. Основа: теми, отговори, профили.</div></div>
+   <div class="sc"><div class="mk"><svg class="ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/></svg></div><div class="tx"><b>Корпоративен сайт</b>Представя фирма или услуга. Основа: банер, услуги, контакти.</div></div>
+  </div>
+
+  <h3>Структурата на сайта се строи с код</h3>
+  <p>Съвременният HTML има специални тагове за всяка част на страницата. Кодът отляво изгражда подредбата отдясно:</p>
+  <div class="sg" style="align-items:center"><pre style="margin:0">&lt;body&gt;
+ &lt;header&gt; … &lt;/header&gt;
+ &lt;nav&gt; … &lt;/nav&gt;
+ &lt;main&gt; … &lt;/main&gt;
+ &lt;aside&gt; … &lt;/aside&gt;
+ &lt;footer&gt; … &lt;/footer&gt;
+&lt;/body&gt;</pre>
+  <div class="mp"><div style="grid-area:h;background:#c7d2fe">&lt;header&gt; заглавна част</div><div style="grid-area:n;background:#a5f3fc">&lt;nav&gt; меню</div><div style="grid-area:m;background:#bbf7d0;height:70px;line-height:50px">&lt;main&gt;</div><div style="grid-area:s;background:#fde68a;line-height:50px">&lt;aside&gt;</div><div style="grid-area:f;background:#fecaca">&lt;footer&gt; долен колонтитул</div></div></div>
+
+  <h3>Интересно</h3>
+  <div class="fact"><b>Първият сайт в света</b> е пуснат през 1991 г. от Тим Бърнърс-Лий в CERN. Той е бил само текст и връзки – без картинки и цветове!</div>
+  <div class="fact"><b>JavaScript</b> е създаден през 1995 г. от Брендън Айк и според разказите първата му версия е написана за около 10 дни.</div>
+  <div class="fact"><b>CSS</b> е предложен през 1994 г. Преди него външният вид се е задавал направо в HTML, което е правело сайтовете трудни за поддръжка.</div>
+  <div class="fact">Браузърът чете кода <b>отгоре надолу</b>, а ти можеш да видиш кода на всеки сайт – натисни <b>F12</b> или <b>Ctrl+U</b> в браузъра.</div>
+
+  <h3>Какво ще научиш</h3>
+  <div class="sg">
+   <div class="sc"><div class="tx"><b>HTML – структура</b>Тагове, текст, връзки, списъци, изображения, таблици.<br><br><button class="lay" style="all:unset;color:#3a5a8c;font-weight:700;cursor:pointer" onclick="go(0)">Към уроците →</button></div></div>
+   <div class="sc"><div class="tx"><b>CSS – външен вид</b>Цветове, шрифтове, div, класове, селектори, кутиен модел.<br><br><button style="all:unset;color:#3a5a8c;font-weight:700;cursor:pointer" onclick="go(6)">Към уроците →</button></div></div>
+   <div class="sc"><div class="tx"><b>JavaScript – поведение</b>Променливи, функции, събития, реакция на клик.<br><br><button style="all:unset;color:#3a5a8c;font-weight:700;cursor:pointer" onclick="go(8)">Към урока →</button></div></div>
+  </div>
+  <div class="box">Съвет: кликни върху заглавието „Модул 3: Уеб дизайн“ най-горе, за да се върнеш тук по всяко време.</div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+
+<script>const CUR=-1;</script>
+<script src="web.js?v=20261212t"></script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Урок 2: GIMP стъпка по стъпка – Мултимедия, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/multimedia.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;700&family=PT+Mono&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ясен учебник за 11 клас – спокоен, практичен, с „защо“ на всяка стъпка
+   IDEA: работната маса на GIMP – тъмен „екран“ с изображение, до него тетрадка с инструкции
+   PICTURE: интерактивно „преди/след“ с Нива; живи демонстрации на хистограма, обръщане и маска
+   COLOUR and TYPE: бял лист, графитено мастило, тъмен панел #2b2b2e като GIMP, охра на Wilber за акцент; Manrope + PT Mono за менюта
+   LAYOUT: заглавие и демонстрация, лепкав ред с упражненията, всяко упражнение: цел/защо → стъпки → картинка → проверка */
+:root{color-scheme:light; /* винаги светла тема, както в другите уроци */ --bg:light-dark(#fbfaf7,#141416);--card:light-dark(#fff,#1e1e21);--ink:light-dark(#1c1d21,#ecebe6);--mute:light-dark(#5b5d66,#a6a7ad);--line:light-dark(#e3e1da,#333338);--acc:light-dark(#e8690c,#f08a3c);--scr:#2b2b2e;--ok:light-dark(#22703f,#6fcf8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .45em;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(32px,5.5vw,50px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:20px;margin-top:1.4em}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1140px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.lead{color:var(--mute);max-width:56ch}
+.lessons{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.lessons a,.lessons span{font-weight:700;font-size:14px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);color:var(--ink);text-decoration:none}.lessons span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.scr{background:var(--scr);border-radius:12px;padding:12px;color:#ddd;box-shadow:0 18px 40px -20px rgba(0,0,0,.5)}
+.scr .bar{display:flex;gap:6px;margin-bottom:10px}.scr .bar i{width:11px;height:11px;border-radius:50%;background:#555}
+.ba{position:relative;aspect-ratio:8/5;border-radius:6px;overflow:hidden;background:#000}
+.ba canvas{position:absolute;inset:0;width:100%;height:100%}
+.ba .lbl{position:absolute;top:8px;font:13px "PT Mono",monospace;background:rgba(0,0,0,.6);color:#fff;padding:2px 8px;border-radius:4px}
+.ba input{position:absolute;inset:auto 0 0 0;width:100%;margin:0}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-block:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1140px;margin:0 auto;padding:6px max(5vw,16px);overflow-x:auto}
+nav .scroll>a:first-child{margin-left:auto}nav .scroll>a:last-child{margin-right:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:8px}
+nav a:hover{background:var(--line)}
+.ex{border-top:1px solid var(--line)}
+.num{font:700 14px "PT Mono",monospace;color:var(--acc)}
+.cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:32px;align-items:start}
+.why{border-left:4px solid var(--acc);padding:10px 16px;background:var(--card);border-radius:0 10px 10px 0;margin:14px 0}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+ol.steps>li{counter-increment:s;position:relative;padding:12px 0 12px 46px;border-bottom:1px solid var(--line)}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:15px}
+ol.steps em{display:block;font-style:normal;color:var(--mute);font-size:15px;margin-top:4px}
+kbd{font:14px "PT Mono",monospace;background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.sticky{position:sticky;top:70px}
+.ev img{width:100%;height:auto;display:block;border-radius:6px}
+.dl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin-top:10px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none}
+.small{font-size:14px;color:var(--mute)}
+.check{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:18px}
+.check li{margin:4px 0}
+.demo{margin-top:16px}.demo canvas{width:100%;display:block;border-radius:6px;background:#000}
+.ctl{display:grid;gap:8px;margin-top:10px;font-size:14px}.ctl label{display:grid;grid-template-columns:7.5em 1fr 3em;gap:8px;align-items:center}
+.ctl output{font-family:"PT Mono",monospace;text-align:right}
+input[type=range]{accent-color:var(--acc);min-height:32px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #555;background:#3a3a3e;color:#eee;font:600 15px Manrope,sans-serif;cursor:pointer}
+.btns button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.flipbox{aspect-ratio:8/5;overflow:hidden;border-radius:6px;background:#000;display:grid;place-items:center}
+.flipbox img{width:100%;transition:transform .4s}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--line)}
+td:first-child{font-weight:800;white-space:nowrap}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0;color:var(--mute)}
+footer{color:var(--mute);font-size:14px}
+.how{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0}.how>b:first-child{color:var(--acc)}
+.how ol,.how ul{margin:6px 0 0;padding-left:22px}.how li{margin:5px 0}.how p{margin:6px 0}.eq{font-family:"PT Mono",monospace;background:var(--bg);border-radius:5px;padding:1px 6px}
+.oops{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:12px 16px;margin:14px 0}.oops b:first-child{color:var(--acc)}.oops ul{margin:6px 0 0;padding-left:22px}.oops li{margin:5px 0}
+.gw{width:100%;display:block;border-radius:8px;margin-top:10px}
+@media(max-width:820px){header .wrap,.cols{grid-template-columns:1fr}.sticky{position:static}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}}
+@media(prefers-reduced-motion:reduce){.flipbox img{transition:none}}
+
+/* Плаващи думи на фона, свързани с темата на урока */
+body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:-1;will-change:transform}
+body::before{inset:-320px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Ctext x='14' y='38' font-size='16' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%25238a8d99' fill-opacity='0.13' transform='rotate%28-6 14 38%29'%3EGIMP%3C/text%3E%3Ctext x='140' y='30' font-size='15' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%2523b07a4a' fill-opacity='0.13' transform='rotate%285 140 30%29'%3ECtrl%2BZ%3C/text%3E%3Ctext x='226' y='44' font-size='17' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%25238a8d99' fill-opacity='0.13' transform='rotate%28-4 226 44%29'%3EXCF%3C/text%3E%3Ctext x='20' y='104' font-size='17' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%2523b07a4a' fill-opacity='0.13' transform='rotate%286 20 104%29'%3ELevels%3C/text%3E%3Ctext x='128' y='98' font-size='17' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%25238a8d99' fill-opacity='0.13' transform='rotate%284 128 98%29'%3ECrop%3C/text%3E%3Ctext x='214' y='106' font-size='16' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%2523b07a4a' fill-opacity='0.13' transform='rotate%28-5 214 106%29'%3EBlur%3C/text%3E%3Ctext x='24' y='170' font-size='16' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%25238a8d99' fill-opacity='0.13' transform='rotate%286 24 170%29'%3Ealpha%3C/text%3E%3Ctext x='122' y='164' font-size='22' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%2523b07a4a' fill-opacity='0.13' transform='rotate%28-8 122 164%29'%3EFlip%3C/text%3E%3Ctext x='226' y='172' font-size='15' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%25238a8d99' fill-opacity='0.13' transform='rotate%284 226 172%29'%3ELayer%3C/text%3E%3Ctext x='16' y='236' font-size='16' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%2523b07a4a' fill-opacity='0.13' transform='rotate%28-4 16 236%29'%3EMask%3C/text%3E%3Ctext x='118' y='232' font-size='16' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%25238a8d99' fill-opacity='0.13' transform='rotate%285 118 232%29'%3EPNG%3C/text%3E%3Ctext x='226' y='238' font-size='16' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%2523b07a4a' fill-opacity='0.13' transform='rotate%28-6 226 238%29'%3EShift%2BM%3C/text%3E%3Ctext x='22' y='298' font-size='17' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%25238a8d99' fill-opacity='0.13' transform='rotate%285 22 298%29'%3EOpacity%3C/text%3E%3Ctext x='140' y='292' font-size='16' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%2523b07a4a' fill-opacity='0.13' transform='rotate%28-5 140 292%29'%3EThreshold%3C/text%3E%3Ctext x='222' y='300' font-size='16' font-family='Consolas%2CMenlo%2Cmonospace' font-weight='600' fill='%25238a8d99' fill-opacity='0.13' transform='rotate%284 222 300%29'%3EUndo%3C/text%3E%3C/svg%3E");animation:bgA 90s linear infinite}
+body::after{inset:-560px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560'%3E%3Ctext x='40' y='110' font-size='44' font-family='Arial%2CHelvetica%2Csans-serif' font-weight='800' fill='%25238a8d99' fill-opacity='0.07' transform='rotate%28-8 40 110%29'%3E%D0%A1%D0%BB%D0%BE%D0%B9%3C/text%3E%3Ctext x='270' y='70' font-size='40' font-family='Arial%2CHelvetica%2Csans-serif' font-weight='800' fill='%2523b07a4a' fill-opacity='0.07' transform='rotate%285 270 70%29'%3E%D0%9C%D0%B0%D1%81%D0%BA%D0%B0%3C/text%3E%3Ctext x='400' y='240' font-size='44' font-family='Arial%2CHelvetica%2Csans-serif' font-weight='800' fill='%25238a8d99' fill-opacity='0.07' transform='rotate%28-6 400 240%29'%3EGIMP%3C/text%3E%3Ctext x='30' y='330' font-size='40' font-family='Arial%2CHelvetica%2Csans-serif' font-weight='800' fill='%2523b07a4a' fill-opacity='0.07' transform='rotate%28-4 30 330%29'%3E%D0%9D%D0%B8%D0%B2%D0%B0%3C/text%3E%3Ctext x='300' y='420' font-size='34' font-family='Arial%2CHelvetica%2Csans-serif' font-weight='800' fill='%25238a8d99' fill-opacity='0.07' transform='rotate%287 300 420%29'%3E%D0%9B%D0%B0%D1%81%D0%BE%3C/text%3E%3Ctext x='170' y='520' font-size='34' font-family='Arial%2CHelvetica%2Csans-serif' font-weight='800' fill='%2523b07a4a' fill-opacity='0.07' transform='rotate%283 170 520%29'%3E%D0%A1%D1%8F%D0%BD%D0%BA%D0%B0%3C/text%3E%3Ctext x='420' y='525' font-size='34' font-family='Arial%2CHelvetica%2Csans-serif' font-weight='800' fill='%25238a8d99' fill-opacity='0.07' transform='rotate%28-5 420 525%29'%3E%D0%A4%D0%BE%D0%BD%3C/text%3E%3Ctext x='150' y='400' font-size='28' font-family='Arial%2CHelvetica%2Csans-serif' font-weight='800' fill='%2523b07a4a' fill-opacity='0.07' transform='rotate%284 150 400%29'%3E%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%3C/text%3E%3C/svg%3E");animation:bgB 150s linear infinite}
+@keyframes bgA{to{transform:translate3d(320px,320px,0)}}
+@keyframes bgB{to{transform:translate3d(-560px,560px,0)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+
+/* Текстът стои върху плътен фон, а плаващите думи се виждат само по краищата */
+header.band>.wrap,main>.band>.wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,34px);box-shadow:0 10px 30px -22px rgba(0,0,0,.35)}
+main>.band{border-top:0}
+main>.band+.band{padding-top:0}
+.note-band{background:var(--card);border-radius:12px;max-width:1140px;margin:0 auto 0;padding:12px 16px!important}
+@media(max-width:600px){header.band>.wrap,main>.band>.wrap{padding:14px;border-radius:12px}}
+.tr{color:var(--mute);font-size:.92em}
+.nosave{position:relative;margin-top:10px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.nosave canvas{width:100%;display:block;border-radius:6px;pointer-events:none}.nosave::after{content:"";position:absolute;inset:0}
+.hand{border:2px solid var(--acc);border-radius:12px;padding:12px 16px;margin:14px 0;background:var(--card)}.hand b:first-child{color:var(--acc)}
+@media(max-width:600px){kbd{white-space:normal;overflow-wrap:anywhere}}
+
+/* Тест с избор */
+.qz{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--bg)}
+.qz h3{margin:0 0 8px;font-size:17px;line-height:1.35}.qz h3 span{color:var(--acc);font-family:"PT Mono",monospace;margin-right:6px}
+.qz button{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px/1.4 Manrope,sans-serif;cursor:pointer}
+.qz button:hover:not(:disabled){border-color:var(--acc)}.qz button:disabled{cursor:default}
+.qz button.ok{background:#1f7a3f;border-color:#1f7a3f;color:#fff}.qz button.bad{background:#b3261e;border-color:#b3261e;color:#fff}
+.qz .fb{margin-top:8px;padding:10px 12px;border-radius:8px;font-size:15px}.qz .fb.ok{background:rgba(46,160,90,.14)}.qz .fb.bad{background:rgba(200,50,40,.12)}
+.qz-score{margin-top:16px;padding:14px 16px;border-radius:12px;border:2px solid var(--acc);font-weight:700;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.qz-score button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--acc);color:#fff;font:700 15px Manrope,sans-serif;cursor:pointer}
+/* Общ футър на сайта – същият като в style.css */
+footer.site-footer{position:relative;z-index:1;clear:both;display:block;margin:64px 0 0;padding:36px 20px 26px;
+  background:#1a1d3a;color:#c4c7dc;text-align:left;border:0;
+  font:400 15px/1.5 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.005em}
+footer.site-footer *{box-sizing:border-box}
+footer.site-footer .sf-inner{max-width:1360px;margin:0 auto}
+footer.site-footer .sf-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;
+  padding:0 0 30px;border-bottom:1px solid rgba(255,255,255,.12)}
+footer.site-footer .sf-brand{display:flex;align-items:center;gap:14px;min-width:0}
+footer.site-footer .sf-logo{flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(135deg,#6d5df6,#a855f7);color:#fff;font:700 15px/1 'JetBrains Mono',Consolas,monospace;letter-spacing:-.04em}
+footer.site-footer .sf-brand-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+footer.site-footer .sf-name{display:block;margin:0;color:#fff;font-weight:700;font-size:19px;line-height:1.2}
+footer.site-footer .sf-tagline{display:block;margin:0;color:#c4c7dc;font-size:15px;line-height:1.4}
+footer.site-footer .sf-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;margin:0;padding:0;list-style:none}
+footer.site-footer .sf-links li{margin:0;padding:0;list-style:none}
+footer.site-footer .sf-links li::before,footer.site-footer .sf-links li::marker{content:none}
+footer.site-footer .sf-links a,
+footer.site-footer .sf-links a:visited{display:inline;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;
+  color:#fff;text-decoration:none;font-weight:500;font-size:16px;line-height:1.5;white-space:nowrap}
+footer.site-footer .sf-links a:hover,
+footer.site-footer .sf-links a:focus-visible{background:none;color:#fff;text-decoration:underline;text-underline-offset:4px;outline:none}
+footer.site-footer .sf-copy{margin:0;padding-top:26px;text-align:center;color:#a9adc6;font-size:14.5px}
+@media (max-width:640px){
+  footer.site-footer .sf-top{flex-direction:column;align-items:flex-start}
+  footer.site-footer .sf-links{gap:8px 20px}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<script src="../../site-top.js?v=20261218c"></script>
+<header class="band"><div class="wrap">
+ <div>
+  <p class="num">Мултимедия · 11 клас · GIMP 2.10 / 3.0</p>
+  <h1>GIMP стъпка по стъпка: от тъмна снимка до фотомонтаж</h1>
+  <p class="lead">Шест упражнения: как се прави и защо се прави точно така. Всяко има изображение за практика. Изтеглете го, отворете го в GIMP и следвайте стъпките. Накрая проверете резултата по списъка и го сравнете с образеца на готовото изображение. Всяко упражнение се предава в два файла: <b>.xcf</b> и <b>.png</b>.</p>
+  <p class="small">Преди този урок вижте <a href="urok-1-rasterna-grafika.html" style="color:var(--acc)">урок 1</a> за пикселите, цветовете и форматите. Менютата и термините са дадени на английски, а в скоби – на български, както са в българския превод на GIMP. Според версията имената може леко да се различават.</p>
+ </div>
+ <div class="scr"><div class="bar"><i></i><i></i><i></i></div>
+  <div class="ba"><canvas id="heroA" width="800" height="500" aria-label="Изображение след Нива"></canvas><canvas id="heroB" width="800" height="500" aria-label="Тъмно изображение преди обработка"></canvas><span class="lbl" style="left:8px">преди</span><span class="lbl" style="right:8px">след Нива</span><input type="range" id="heroR" min="0" max="100" value="50" aria-label="Плъзгач преди и след"></div>
+  <p class="small" style="color:#aaa;margin:8px 0 0">Плъзнете, за да сравните. Информацията винаги е била в снимката.</p>
+ </div>
+</div></header>
+
+<nav><div class="scroll"><a href="#ex0">0 · Прозорецът на GIMP</a><a href="#ex1">1 · Нива</a><a href="#ex2">2 · Обръщане и завъртане</a><a href="#ex3">3 · Слоеве</a><a href="#ex4">4 · Премахване на фон</a><a href="#ex5">5 · Фотомонтаж с маска</a><a href="#ex6">6 · Формати</a><a href="#quiz">Тест</a><a href="#test">Провери се</a></div></nav>
+
+<main>
+<section class="band ex" id="ex0"><div class="wrap cols">
+ <div>
+  <p class="num">Преди да започнете</p><h2>Прозорецът на GIMP</h2>
+  <p><b>Цел:</b> да знаете къде е всичко, преди да започнете упражненията. Така няма да се губите, когато в стъпките пише „изберете инструмента“ или „погледнете прозореца Layers“.</p>
+  <div class="how"><b>Основните части</b>
+   <ol><li><b>Меню</b> най-горе: File (Файл), Edit (Редактиране), Select (Избор), View (Изглед), Image (Изображение), Layer (Слой), Colors (Цветове), Tools (Инструменти), Filters (Филтри), Windows (Прозорци). Тук са командите от стъпките, например <kbd>Colors → Levels</kbd> <span class="tr">(Цветове → Нива)</span>.</li>
+   <li><b>Кутия с инструменти</b> (Toolbox) вляво: ласо, магическа пръчка, местене, изрязване и др. В GIMP 2.10 и 3.0 сходните инструменти са групирани – задръжте бутона, за да видите и другите.</li>
+   <li><b>Настройки на инструмента</b> (Tool Options) под кутията. Всеки инструмент има свои настройки. Ако инструмент „се държи странно“, погледнете първо тук.</li>
+   <li><b>Платното</b> в средата – самото изображение. Долу в лентата пише размерът в пиксели и мащабът.</li>
+   <li><b>Прозорецът Layers</b> <span class="tr">(Слоеве)</span> вдясно – списък със слоевете. Ако не се вижда: <kbd>Windows → Dockable Dialogs → Layers</kbd> <span class="tr">(Прозорци → Прикачени диалози → Слоеве)</span>.</li></ol></div>
+  <div class="how"><b>Клавиши, които ще ви спасят</b>
+   <ul><li><kbd>Ctrl+Z</kbd> – отмяна на последното действие. Може много пъти подред. <kbd>Ctrl+Y</kbd> – връщане на отмененото.</li>
+   <li><kbd>Edit → Undo History</kbd> <span class="tr">(Редактиране → История на отмяната)</span> – списък с всички действия. Кликнете по-старо, за да се върнете до него.</li>
+   <li><kbd>1</kbd> – мащаб 100% (един пиксел от снимката = един пиксел на екрана). <kbd>Shift+Ctrl+J</kbd> – цялото изображение да се побере в прозореца.</li>
+   <li><kbd>Ctrl</kbd> + колелцето на мишката – приближаване и отдалечаване. Задръжте <kbd>Space</kbd> и движете мишката, за да местите изгледа.</li></ul></div>
+  <div class="hand"><b>📤 Как се предава всяко упражнение</b><p style="margin:6px 0 0">Предавате <b>два файла</b> с едно и също име:</p><ul style="margin:6px 0 0;padding-left:22px"><li><b>.xcf</b> – работният файл от <kbd>File → Save</kbd> <span class="tr">(Файл → Запазване)</span>. По него учителят вижда слоевете и как сте работили.</li><li><b>.png</b> – готовата картинка от <kbd>File → Export As</kbd> <span class="tr">(Файл → Изнасяне като)</span>.</li></ul><p style="margin:6px 0 0">Образецът на готовото изображение до всяко упражнение е само за сравнение и не може да се изтегли.</p></div>
+  <div class="why"><b>Save или Export?</b> <kbd>File → Save</kbd> <span class="tr">(Файл → Запазване)</span> записва само във формата на GIMP – <b>XCF</b>. Той пази слоевете, маските и селекциите, за да продължите по-късно. За PNG или JPG използвайте <kbd>File → Export As</kbd> <span class="tr">(Файл → Изнасяне като)</span> и напишете разширението в името, например <i>snimka.png</i>. GIMP избира формата според разширението.</div>
+  <div class="oops"><b>Ако прозорците са се разпилели</b><ul><li><kbd>Windows → Single-Window Mode</kbd> <span class="tr">(Прозорци → Режим с един прозорец)</span> – всичко се събира в един прозорец.</li><li>Скрили сте панелите с <kbd>Tab</kbd>? Натиснете <kbd>Tab</kbd> отново.</li></ul></div>
+ </div>
+ <div class="sticky scr"><b>Схема на прозореца</b>
+  <svg class="gw" viewBox="0 0 480 320" role="img" aria-label="Схема на прозореца на GIMP: меню горе, инструменти вляво, платно в средата, слоеве вдясно" style="background:#1d1d20;font-family:Manrope,sans-serif">
+   <rect x="0" y="0" width="480" height="26" fill="#3a3a3e"/><text x="10" y="17" fill="#ddd" font-size="11">File  Edit  Select  View  Image  Layer  Colors  Tools  Filters  Windows</text>
+   <rect x="6" y="32" width="96" height="130" rx="6" fill="#323236"/><g fill="#555">
+    <rect x="14" y="42" width="22" height="22" rx="4"/><rect x="42" y="42" width="22" height="22" rx="4"/><rect x="70" y="42" width="22" height="22" rx="4"/><rect x="14" y="70" width="22" height="22" rx="4"/><rect x="42" y="70" width="22" height="22" rx="4" fill="#e59a52"/><rect x="70" y="70" width="22" height="22" rx="4"/><rect x="14" y="98" width="22" height="22" rx="4"/><rect x="42" y="98" width="22" height="22" rx="4"/><rect x="70" y="98" width="22" height="22" rx="4"/></g>
+   <text x="54" y="148" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">① Инструменти</text>
+   <rect x="6" y="168" width="96" height="146" rx="6" fill="#323236"/><g fill="#555"><rect x="14" y="184" width="80" height="8" rx="4"/><rect x="14" y="202" width="60" height="8" rx="4"/><rect x="14" y="220" width="70" height="8" rx="4"/></g>
+   <text x="54" y="262" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">② Настройки</text><text x="54" y="278" fill="#bbb" font-size="10" text-anchor="middle">на инструмента</text>
+   <rect x="108" y="32" width="258" height="282" rx="6" fill="#141416"/>
+   <rect x="128" y="62" width="218" height="190" fill="#7ec8f0"/><rect x="128" y="190" width="218" height="62" fill="#2a7fb8"/><circle cx="300" cy="104" r="22" fill="#ffcf3a"/>
+   <text x="237" y="282" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">③ Платно</text><text x="237" y="300" fill="#bbb" font-size="10" text-anchor="middle">800 × 500 px · 100%</text>
+   <rect x="372" y="32" width="102" height="282" rx="6" fill="#323236"/>
+   <g font-size="10" fill="#ddd"><rect x="380" y="44" width="86" height="26" rx="4" fill="#e59a52"/><text x="406" y="61" fill="#fff">ябълка</text><rect x="380" y="76" width="86" height="26" rx="4" fill="#444"/><text x="406" y="93">сянка</text><rect x="380" y="108" width="86" height="26" rx="4" fill="#444"/><text x="406" y="125">фон</text>
+   <text x="386" y="61" font-size="11">👁</text><text x="386" y="93" font-size="11">👁</text><text x="386" y="125" font-size="11">👁</text></g>
+   <text x="423" y="282" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">④ Layers</text><text x="423" y="300" fill="#bbb" font-size="10" text-anchor="middle">слоеве</text>
+  </svg>
+  <p class="small" style="color:#aaa;margin:8px 0 0">Подредбата може леко да се различава според версията, но частите са същите. Горният слой в списъка закрива долните.</p></div>
+</div></section>
+
+<section class="band ex" id="ex1"><div class="wrap cols">
+ <div>
+  <p class="num">Упражнение 1</p><h2>Изсветляване на тъмна снимка с Нива</h2>
+  <p><b>Цел:</b> да направите видими детайлите в нощна снимка на пекарна: надписа, котката и прозореца.</p>
+  <div class="why"><b>Защо Нива, а не Яркост/Контраст?</b> Яркостта добавя една и съща стойност към всеки пиксел. Черното става сиво, а светлото прегаря. Нивата <i>разтягат</i> обхвата: казвате на GIMP „стойност 30 вече е бяло“ и всички тонове между 0 и 30 се разпределят по цялата скала от 0 до 255.</div>
+  <ol class="steps">
+   <li>Отворете <i>noshtna_pekarna.png</i>: <kbd>File → Open</kbd> <span class="tr">(Файл → Отваряне)</span>.<em>Работете с PNG. JPG компресията унищожава точно тези фини разлики в сенките.</em></li>
+   <li>Отворете <kbd>Colors → Levels</kbd> <span class="tr">(Цветове → Нива)</span> и погледнете хистограмата.<em>Хистограмата показва колко пиксела има от всяка яркост. Тук всички стълбчета са струпани вляво. Значи снимката е тъмна, но пикселите се различават помежду си, а това значи, че има информация.</em></li>
+   <li>Плъзнете <b>белия триъгълник</b> под хистограмата наляво, до края на „планината“ от стълбчета (около 25–35).<em>Така най-светлият реален пиксел става бял.</em></li>
+   <li>Ако снимката изглежда сива и мътна, плъзнете <b>черния триъгълник</b> надясно, до началото на стълбчетата.</li>
+   <li>Средният <b>сив триъгълник</b> (гама) изсветлява или потъмнява средните тонове, без да пипа черното и бялото. Нагласете го на око и натиснете <kbd>OK</kbd>.</li>
+   <li>По желание: <kbd>Filters → Enhance → Noise Reduction</kbd> <span class="tr">(Филтри → Подобряване → Намаляване на шума)</span>.<em>Когато изсветлите тъмна снимка, шумът (зърното) също се усилва.</em></li>
+   <li>Запазете работния файл: <kbd>File → Save</kbd> <span class="tr">(Файл → Запазване)</span> → <i>pekarna_gotova.xcf</i>. После изнесете готовата картинка: <kbd>File → Export As</kbd> <span class="tr">(Файл → Изнасяне като)</span> → <i>pekarna_gotova.png</i>.<em>Предавате и двата файла.</em></li>
+  </ol>
+  <div class="how"><b>Какво е хистограма?</b>
+   <p>Представете си, че подреждате всички пиксели на снимката по яркост – от 0 (черно) вляво до 255 (бяло) вдясно. Височината на всяко стълбче показва колко пиксела имат тази яркост. Ако всички стълбчета са вляво, снимката е тъмна. Ако са вдясно – светла. Ако са струпани в средата – сива и без контраст.</p></div>
+  <div class="how"><b>Как Нивата смятат новите стойности?</b>
+   <p>Да кажем, че оставяте черната точка на 0, а бялата местите на 30. GIMP разделя стойността на всеки пиксел на 30 и я умножава по 255:</p>
+   <ol><li>Пиксел 15 (почти черен): <span class="eq">15 ÷ 30 × 255 ≈ 128</span> – става средно сив и вече се вижда.</li>
+   <li>Пиксел 30: <span class="eq">30 ÷ 30 × 255 = 255</span> – става бял.</li>
+   <li>Пиксел 40: би трябвало да стане над 255, но по-високо няма, затова също става бял. Затова не дърпайте бялата точка навътре в „планината“ – светлите детайли ще се слеят в бяло.</li></ol>
+   <p>Черната точка работи обратно: ако я поставите на 5, всичко с яркост до 5 става чисто черно, а останалото се разтяга от 5 до 30: <span class="eq">(15 − 5) ÷ (30 − 5) × 255 = 102</span>.</p></div>
+  <div class="how"><b>А гамата?</b>
+   <p>Гамата не пипа черното (0) и бялото (255), а огъва средните тонове. При 1,00 няма промяна. В GIMP стойност над 1 изсветлява сенките и средните тонове, а под 1 ги потъмнява. Пробвайте с плъзгача „Гама“ в опита вдясно.</p></div>
+  <div class="oops"><b>Чести проблеми</b><ul><li><b>Снимката стана на петна и „шум“:</b> тъмните снимки имат малко информация, а Нивата я усилват заедно с шума. Нормално е – използвайте Noise Reduction или не разтягайте толкова силно.</li><li><b>Цветовете станаха странни:</b> проверете дали горе в прозореца Levels е избран канал <b>Value</b> <span class="tr">(Стойност)</span>, а не Red, Green или Blue.</li></ul></div>
+  <div class="why"><b>Алтернатива:</b> <kbd>Colors → Curves</kbd> <span class="tr">(Цветове → Криви)</span>. Издърпайте горната дясна точка на кривата наляво и ще получите същото като с Нивата. С кривите имате повече контрол, защото можете да добавяте точки.</div>
+  <div class="check"><b>Проверка</b><ul><li>Надписът се чете, котката и прозорецът се виждат.</li><li>Черното е черно, а не сиво.</li><li>Хистограмата вече се простира по цялата ширина.</li><li>Предадени са два файла: <b>.xcf</b> и <b>.png</b>.</li></ul></div>
+ </div>
+ <div class="sticky">
+  <div class="scr ev"><img id="i1" alt="Тъмна нощна снимка на пекарна"><a class="dl" id="d1" download="noshtna_pekarna.png">Изтегли noshtna_pekarna.png</a></div>
+  <div class="scr demo"><b>✅ Така трябва да изглежда готовото</b><div class="nosave"><canvas id="ok1" width="800" height="500" aria-label="Образец на готовото изображение"></canvas></div><p class="small" style="color:#aaa;margin:6px 0 0">Образец за сравнение – не се изтегля. Направете го сами в GIMP.</p></div>
+  <div class="scr demo"><b>Опитайте тук какво правят плъзгачите</b><canvas id="lvC" width="400" height="250"></canvas><canvas id="hist" width="400" height="70" style="margin-top:8px;background:#1d1d20"></canvas><p class="small" style="color:#ccc;margin:6px 0 0;font-family:'PT Mono',monospace" id="lvX"></p>
+   <div class="ctl"><label>Черна точка <input type="range" id="lvB" min="0" max="60" value="0"><output id="oB">0</output></label><label>Бяла точка <input type="range" id="lvW" min="20" max="255" value="255"><output id="oW">255</output></label><label>Гама <input type="range" id="lvG" min="30" max="300" value="100"><output id="oG">1,00</output></label></div></div>
+ </div>
+</div></section>
+
+<section class="band ex" id="ex2"><div class="wrap cols">
+ <div>
+  <p class="num">Упражнение 2</p><h2>Обръщане, изправяне и изрязване</h2>
+  <p><b>Цел:</b> снимката на плаката е огледална и наклонена. Направете я да се чете нормално и я изправете.</p>
+  <div class="why"><b>Как разпознавате огледален образ?</b> По текста: буквите са обърнати и се четат отдясно наляво. Завъртане на 180° <i>не</i> оправя огледален образ, защото само обръща картината с главата надолу.</div>
+  <ol class="steps">
+   <li>Отворете <i>plakat.png</i>.</li>
+   <li><kbd>Image → Transform → Flip Horizontally</kbd> <span class="tr">(Изображение → Трансформиране → Хоризонтално обръщане)</span>.<em>Защо от менюто <b>Image</b>, а не <b>Layer</b>: Image обръща цялото изображение с всичките му слоеве, а Layer обръща само активния слой. Това ще ви трябва в упражнение 3.</em></li>
+   <li>Изберете <b>Measure</b> <span class="tr">(Измерване)</span> <kbd>Shift+M</kbd> и прекарайте линия по ръба на рамката, който трябва да е хоризонтален. После натиснете <b>Straighten</b> <span class="tr">(Изправяне)</span> в настройките на инструмента.<em>GIMP сам изчислява ъгъла. Иначе с инструмента Rotate <span class="tr">(Завъртане)</span> <kbd>Shift+R</kbd> пробвате ъгъла на ръка.</em></li>
+   <li>След завъртането в ъглите се появяват празни триъгълници. Изберете <b>Crop</b> <span class="tr">(Изрязване)</span> <kbd>Shift+C</kbd>, начертайте правоъгълник само върху снимката и натиснете <kbd>Enter</kbd>.</li>
+   <li>Запазете работния файл: <kbd>File → Save</kbd> <span class="tr">(Файл → Запазване)</span> → <i>plakat_opraven.xcf</i>. После изнесете готовата картинка: <kbd>File → Export As</kbd> <span class="tr">(Файл → Изнасяне като)</span> → <i>plakat_opraven.png</i>.<em>Предавате и двата файла.</em></li>
+  </ol>
+  <div class="how"><b>Какво точно прави всяка команда?</b>
+   <ul><li><b>Flip Horizontally</b> разменя лявата и дясната страна, все едно гледате снимката в огледало. Пикселът от левия край отива в десния. Нищо не се губи и картината не се размазва.</li>
+   <li><b>Rotate</b> <span class="tr">(Завъртане)</span> завърта на произволен ъгъл. Тук плакатът е наклонен на 9°. При завъртане на ъгъл, различен от 90°, пикселите вече не попадат точно в клетките на растера и GIMP пресмята нови стойности от съседните. Затова снимката леко омеква. Завъртайте <i>веднъж</i> на точния ъгъл, а не много пъти по малко.</li>
+   <li><b>Measure и Straighten:</b> начертаната линия показва на GIMP кое трябва да е хоризонтално. Програмата измерва ъгъла между линията и истинската хоризонтала и завърта обратно точно толкова.</li>
+   <li><b>Crop</b> изхвърля всичко извън правоъгълника. Размерът на изображението в пиксели намалява.</li></ul></div>
+  <div class="oops"><b>Чести проблеми</b><ul><li><b>Обърна се само част от картината:</b> бил е избран <kbd>Layer → Transform</kbd> <span class="tr">(Слой → Трансформиране)</span> или е имало активна селекция. Отменете с <kbd>Ctrl+Z</kbd>, махнете селекцията с <kbd>Select → None</kbd> <span class="tr">(Избор → Нищо)</span> и използвайте <kbd>Image → Transform</kbd> <span class="tr">(Изображение → Трансформиране)</span>.</li><li><b>Не намирате Straighten:</b> в по-старите версии го няма. Тогава с инструмента Rotate въведете ъгъла на ръка: 9 или −9.</li></ul></div>
+  <div class="check"><b>Проверка</b><ul><li>Текстът се чете отляво надясно.</li><li>Рамката е успоредна на краищата на снимката.</li><li>Няма празни ъгли.</li><li>Предадени са два файла: <b>.xcf</b> и <b>.png</b>.</li></ul></div>
+ </div>
+ <div class="sticky">
+  <div class="scr ev"><img id="i2" alt="Огледален и наклонен плакат"><a class="dl" id="d2" download="plakat.png">Изтегли plakat.png</a></div>
+  <div class="scr demo"><b>✅ Така трябва да изглежда готовото</b><div class="nosave"><canvas id="ok2" width="800" height="500" aria-label="Образец на готовото изображение"></canvas></div><p class="small" style="color:#aaa;margin:6px 0 0">Образец за сравнение – не се изтегля. Направете го сами в GIMP.</p></div>
+  <div class="scr demo"><b>Разликата между обръщане и завъртане</b><div class="flipbox" style="margin-top:10px"><img id="flipImg" alt="Демонстрация на обръщане"></div>
+   <div class="btns"><button id="bF" aria-pressed="false">Обърни хоризонтално</button><button id="bR180" aria-pressed="false">Завърти 180°</button><button id="bR9" aria-pressed="false">Завърти 9°</button></div></div>
+ </div>
+</div></section>
+
+<section class="band ex" id="ex3"><div class="wrap cols">
+ <div>
+  <p class="num">Упражнение 3</p><h2>Слоеве: сглобете скъсана картичка</h2>
+  <p><b>Цел:</b> картичката е скъсана на 3 парчета. Разделете ги на отделни слоеве, завъртете ги и ги наредете обратно.</p>
+  <div class="why"><b>Защо слоеве?</b> Слоевете са като прозрачни фолиа едно върху друго. Ако всички парчета са в един слой, всяко завъртане върти всичко наведнъж. В отделни слоеве всяко парче се мести и върти само.</div>
+  <ol class="steps">
+   <li>Отворете <i>kartichka.png</i> и прозореца Layers: <kbd>Windows → Dockable Dialogs → Layers</kbd> <span class="tr">(Прозорци → Прикачени диалози → Слоеве)</span> (<kbd>Ctrl+L</kbd>).</li>
+   <li>Изберете <b>Free Select</b> <span class="tr">(Свободно избиране, ласо)</span> <kbd>F</kbd>. Кликайте точка по точка около първото парче, с малко тъмен фон около него. Затворете контура с клик върху първата точка и натиснете <kbd>Enter</kbd>.</li>
+   <li><kbd>Edit → Copy</kbd> <span class="tr">(Редактиране → Копиране)</span>, после <kbd>Edit → Paste as → New Layer</kbd> <span class="tr">(Редактиране → Поставяне като → Нов слой)</span>.<em>Парчето вече е самостоятелен слой. Вижте го в прозореца Layers.</em></li>
+   <li>Повторете за другите две парчета: изберете отново фоновия слой и изрежете следващото.</li>
+   <li>Скрийте фоновия слой, като кликнете окото до него. Сега виждате само парчетата.</li>
+   <li>Изберете слоя на парче и го завъртете: <kbd>Layer → Transform → Rotate 90°</kbd> <span class="tr">(Слой → Трансформиране → Завъртане на 90°)</span> / <kbd>180°</kbd>. За произволен ъгъл използвайте Rotate <span class="tr">(Завъртане)</span> <kbd>Shift+R</kbd>. Огледалното парче оправяте с <kbd>Layer → Transform → Flip Horizontally</kbd> <span class="tr">(Слой → Трансформиране → Хоризонтално обръщане)</span>.<em>Сега е <b>Layer</b>, не Image, защото искате да промените само това парче.</em></li>
+   <li>Наредете парчетата с <b>Move</b> <span class="tr">(Преместване)</span> <kbd>M</kbd>. В настройките изберете „Move the active layer“ <span class="tr">(Преместване на активния слой)</span>. Увеличете изгледа и местете с точност до пиксел със стрелките.</li>
+   <li>Отдолу добавете бял фон: <kbd>Layer → New Layer</kbd> <span class="tr">(Слой → Нов слой)</span> → Fill with: White <span class="tr">(Запълване с: бяло)</span>. Свалете го най-отдолу със стрелките в прозореца Layers.</li>
+   <li>Запазете като <i>kartichka.xcf</i> <kbd>File → Save</kbd> <span class="tr">(Файл → Запазване)</span>, за да останат слоевете, и изнесете като <i>kartichka.png</i> <kbd>File → Export As</kbd> <span class="tr">(Файл → Изнасяне като)</span>.<em>Предавате и двата файла.</em></li>
+  </ol>
+  <div class="how"><b>Как да четете прозореца Layers</b>
+   <ul><li><b>Редът има значение:</b> слоят най-горе в списъка се вижда най-отпред и закрива тези под него. Затова белият фон трябва да е най-отдолу.</li>
+   <li><b>Активният слой</b> е оцветен в списъка. Всички команди от менюто Layer и рисуването важат само за него. Ако нещо „не става“, първо проверете кой слой е активен.</li>
+   <li><b>Окото</b> скрива и показва слоя, без да го изтрива.</li>
+   <li><b>Прозрачните части</b> на слоя (шахматът) пропускат всичко отдолу. Затова парчетата се виждат едно до друго, макар да са в различни слоеве.</li></ul></div>
+  <div class="how"><b>Защо „Paste as → New Layer“, а не просто Ctrl+V?</b>
+   <p>Обикновеното <kbd>Ctrl+V</kbd> поставя „плаващ слой“ (Floating Selection, „плаваща селекция“). Той е временен и трябва или да се закачи за слой с <kbd>Ctrl+H</kbd>, или да се превърне в нов слой с <kbd>Layer → To New Layer</kbd> <span class="tr">(Слой → В нов слой)</span>. „Paste as → New Layer“ прави това наведнъж.</p></div>
+  <div class="oops"><b>Чести проблеми</b><ul><li><b>Сбъркахте точка с ласото:</b> <kbd>Backspace</kbd> маха последната точка.</li><li><b>Move мести грешния слой:</b> в настройките на Move изберете „Move the active layer“. Иначе GIMP мести слоя, върху чиито пиксели сте кликнали.</li><li><b>Парчето е с бели или тъмни ръбове:</b> това е част от фона, хванат с ласото. Не пречи, ако е тъмен и после е под белия слой. Иначе изтрийте ръба с гумичка.</li></ul></div>
+  <div class="check"><b>Проверка</b><ul><li>Текстът се чете и няма огледално парче.</li><li>В прозореца Layers има поне 4 слоя.</li><li>Парчетата са плътно едно до друго, без да се застъпват.</li><li>Предадени са два файла: <b>.xcf</b> и <b>.png</b>.</li></ul></div>
+ </div>
+ <div class="sticky"><div class="scr ev"><img id="i3" alt="Скъсана картичка на три парчета"><a class="dl" id="d3" download="kartichka.png">Изтегли kartichka.png</a></div>
+  <div class="scr demo"><b>✅ Така трябва да изглежда готовото</b><div class="nosave"><canvas id="ok3" width="600" height="380" aria-label="Образец на готовото изображение"></canvas></div><p class="small" style="color:#aaa;margin:6px 0 0">Образец за сравнение – не се изтегля. Направете го сами в GIMP.</p></div></div>
+</div></section>
+
+<section class="band ex" id="ex4"><div class="wrap cols">
+ <div>
+  <p class="num">Упражнение 4</p><h2>Премахване на бял фон</h2>
+  <p><b>Цел:</b> ябълката да остане на прозрачен фон, без бял ореол, за да я използвате във фотомонтаж.</p>
+  <div class="why"><b>Защо се получава бял ореол?</b> Ръбът на обекта е изгладен (anti-aliasing). Пикселите по него са смес от червено и бяло и не са нито „ябълка“, нито „фон“. Селекцията ги пропуска и те остават като светла рамка.</div>
+  <ol class="steps">
+   <li>Отворете <i>yabalka.png</i>.</li>
+   <li><kbd>Layer → Transparency → Add Alpha Channel</kbd> <span class="tr">(Слой → Прозрачност → Добавяне на алфа канал)</span>.<em>Без алфа канал изтриването оцветява с цвета на фона, вместо да прави пикселите прозрачни.</em></li>
+   <li>Изберете <b>Fuzzy Select</b> <span class="tr">(Размито избиране, магическа пръчка)</span> <kbd>U</kbd>, задайте Threshold <span class="tr">(Праг)</span> 20–30 и кликнете върху белия фон.<em>Threshold определя колко различни от кликнатия цвят може да са пикселите, които влизат в селекцията.</em></li>
+   <li>Махнете ореола: <kbd>Select → Grow</kbd> <span class="tr">(Избор → Разширяване)</span> с 1–2 px.<em>Избран е <b>фонът</b>, затова го разширявате. Така полуизгладеният ръб също ще бъде изтрит. Ако обратно сте избрали <b>обекта</b>, използвате <kbd>Select → Shrink</kbd> <span class="tr">(Избор → Свиване)</span>.</em></li>
+   <li>Натиснете <kbd>Delete</kbd>. Сивата шахматна дъска означава прозрачност.</li>
+   <li><kbd>Select → None</kbd> <span class="tr">(Избор → Нищо)</span> (<kbd>Shift+Ctrl+A</kbd>).</li>
+   <li>Проверка за ореол: добавете временен тъмен слой отдолу и увеличете ръба на 400%. После го изтрийте.</li>
+   <li>Запазете работния файл: <kbd>File → Save</kbd> <span class="tr">(Файл → Запазване)</span> → <i>yabalka_bez_fon.xcf</i>.</li>
+   <li><kbd>File → Export As</kbd> <span class="tr">(Файл → Изнасяне като)</span> → <b>yabalka_bez_fon.png</b>.<em>Задължително PNG. JPG не поддържа прозрачност и ще запълни фона отново с бяло.</em></li>
+  </ol>
+  <div class="how"><b>Какво значи Threshold 25?</b>
+   <p>Кликнатият пиксел е бял: R 255, G 255, B 255. При Threshold 25 магическата пръчка взима и съседните пиксели, които се различават от него с не повече от 25, т.е. всички със стойности от около 230 до 255. Те са „почти бели“. Ако числото е твърде голямо (например 120), в селекцията влизат и светлите части на ябълката, например отблясъкът. Ако е твърде малко, остават бели петна.</p></div>
+  <div class="how"><b>Откъде идва ореолът – с числа</b>
+   <p>По ръба на ябълката има пиксели, които са наполовина червени, наполовина бели, например R 235, G 120, B 125 – светлочервени. Те са твърде различни от бялото и магическата пръчка не ги хваща. Затова след изтриване остават като розова рамка. <kbd>Select → Grow</kbd> <span class="tr">(Избор → Разширяване)</span> с 2 px разширява селекцията с два пиксела навътре към ябълката и хваща точно тази рамка.</p></div>
+  <div class="how"><b>Какво е алфа канал?</b>
+   <p>Освен R, G и B всеки пиксел получава четвърто число – колко е плътен: 255 е напълно видим, 0 е напълно прозрачен, 128 е полупрозрачен. Без този канал GIMP няма къде да запише „прозрачно“ и затова оцветява с цвета на фона.</p></div>
+  <div class="oops"><b>Чести проблеми</b><ul><li><b>Изтри се и ябълката:</b> селекцията е била обърната. Отменете и проверете, че маркираните „мравки“ са около фона.</li><li><b>Вътре в листото остана бяло:</b> бели части, които не се допират до фона, не влизат в селекцията. Кликнете върху тях с <kbd>Shift</kbd>, за да ги добавите.</li></ul></div>
+  <div class="check"><b>Проверка</b><ul><li>Фонът е шахматна дъска.</li><li>На тъмен фон няма светла рамка.</li><li>Листото и дръжката са цели.</li><li>Предадени са два файла: <b>.xcf</b> и <b>.png</b>.</li></ul></div>
+ </div>
+ <div class="sticky"><div class="scr ev"><img id="i4" alt="Ябълка на бял фон"><a class="dl" id="d4" download="yabalka.png">Изтегли yabalka.png</a></div>
+  <div class="scr demo"><b>✅ Така трябва да изглежда готовото</b><div class="nosave"><canvas id="ok4" width="600" height="400" aria-label="Образец на готовото изображение"></canvas></div><p class="small" style="color:#aaa;margin:6px 0 0">Образец за сравнение – не се изтегля. Направете го сами в GIMP.</p></div></div>
+</div></section>
+
+<section class="band ex" id="ex5"><div class="wrap cols">
+ <div>
+  <p class="num">Упражнение 5</p><h2>Фотомонтаж: ябълката зад чашата</h2>
+  <p><b>Цел:</b> поставете ябълката от упражнение 4 на масата, отчасти скрита зад чашата, със сянка. Да изглежда като истинска снимка.</p>
+  <div class="why"><b>Защо маска, а не гумичка?</b> Гумичката изтрива пикселите завинаги. Маската само ги скрива: черно скрива, бяло показва. Ако сбъркате, рисувате с бяло и всичко се връща. Затова професионалистите работят с маски.</div>
+  <ol class="steps">
+   <li>Отворете <i>masa.jpg</i>. После <kbd>File → Open as Layers</kbd> <span class="tr">(Файл → Отваряне като слоеве)</span> → <i>yabalka_bez_fon.png</i>.<em>„Open as Layers“ добавя файла като нов слой в текущото изображение. Обикновеното „Open“ би го отворило в отделен прозорец.</em></li>
+   <li><b>Scale</b> <span class="tr">(Мащабиране)</span> <kbd>Shift+S</kbd>: заключете веригата за пропорции и намалете ябълката, докато размерът ѝ стане реален спрямо чашата.<em>Размерът се преценява по предмети, чийто истински размер знаем: чашата е висока около 10 см.</em></li>
+   <li>С <b>Move</b> <span class="tr">(Преместване)</span> <kbd>M</kbd> поставете ябълката така, че част от нея да е зад чашата. Засега стои пред нея, това се оправя в следващите стъпки.</li>
+   <li>Изберете слоя на ябълката → <kbd>Layer → Mask → Add Layer Mask</kbd> <span class="tr">(Слой → Маска → Добавяне на маска на слоя)</span> → <b>White (full opacity)</b> <span class="tr">(Бяло – пълна непрозрачност)</span>.<em>Бялата маска показва целия слой. В прозореца Layers се появява втора миниатюра.</em></li>
+   <li>Изберете фоновия слой и маркирайте чашата с Free Select <kbd>F</kbd>. Пак изберете <b>маската</b> на ябълката, като кликнете нейната миниатюра.</li>
+   <li>Задайте черен основен цвят и <kbd>Edit → Fill with FG Color</kbd> <span class="tr">(Редактиране → Запълване с основния цвят)</span>. Частта от ябълката зад чашата изчезва. <kbd>Select → None</kbd> <span class="tr">(Избор → Нищо)</span>.<em>Четка с черно или бяло върху маската доизглажда ръба.</em></li>
+   <li><b>Сянка:</b> нов прозрачен слой под ябълката → Ellipse Select <span class="tr">(Елипсовидно избиране)</span> <kbd>E</kbd> под нея → запълнете с черно → <kbd>Filters → Blur → Gaussian Blur</kbd> <span class="tr">(Филтри → Размазване → Гаусово размазване)</span> 15–25 px → Opacity <span class="tr">(Непрозрачност)</span> на слоя 40–60%.<em>Сянката „закрепва“ предмета за масата. Без нея ябълката изглежда, че лети.</em></li>
+   <li>Запазете <i>montazh.xcf</i> <kbd>File → Save</kbd> <span class="tr">(Файл → Запазване)</span> и изнесете <i>montazh.png</i> <kbd>File → Export As</kbd> <span class="tr">(Файл → Изнасяне като)</span>.<em>Предавате и двата файла. JPG ще направите отделно в упражнение 6.</em></li>
+  </ol>
+  <div class="how"><b>Маската – с числа</b>
+   <p>Маската е черно-бяла картина, „залепена“ за слоя. За всеки пиксел тя казва колко да се вижда:</p>
+   <ul><li>бяло (255) → пикселът се вижда 100%;</li><li>черно (0) → пикселът е скрит;</li><li>сиво (128) → пикселът се вижда наполовина.</li></ul>
+   <p>Сивото е полезно за меки преходи: ако нарисувате по ръба с мека четка, ябълката плавно ще изчезва зад чашата, вместо да е отрязана с нож.</p></div>
+  <div class="how"><b>Как да прецените размера</b>
+   <p>Чашата е висока около 10 см, а истинската ябълка е около 8 см. Значи ябълката трябва да е малко по-ниска от чашата. Ако чашата на снимката е 200 px, ябълката трябва да е около <span class="eq">200 × 8 ÷ 10 = 160 px</span>. Затворената верига при Scale пази пропорциите: ако ширината стане 160 px, височината се сменя автоматично и ябълката не се сплесква.</p></div>
+  <div class="how"><b>Сянката – какво правят числата</b>
+   <ul><li><b>Gaussian Blur 20 px:</b> всеки пиксел се смесва със съседите си до около 20 пиксела разстояние. Острият черен овал става мътно петно с меки краища – като истинска сянка.</li>
+   <li><b>Opacity 50%:</b> слоят се вижда наполовина и през сянката прозира дървото на масата. Истинските сенки не са плътно черни.</li>
+   <li>Сянката трябва да е от страната, обратна на светлината. Вижте сянката на чашата: тя е точно под нея, значи светлината идва отгоре. Затова и сянката на ябълката слагате под нея, а не встрани.</li></ul></div>
+  <div class="oops"><b>Чести проблеми</b><ul><li><b>Рисувате черно, а ябълката не изчезва, а почернява:</b> рисувате върху самия слой, а не върху маската. Кликнете миниатюрата на маската – около нея трябва да има бяла рамка.</li><li><b>Сянката е над ябълката:</b> преместете слоя на сянката под слоя на ябълката в прозореца Layers.</li></ul></div>
+  <div class="check"><b>Проверка</b><ul><li>Ябълката е с реален размер и е <b>зад</b> чашата.</li><li>Има мека сянка върху масата.</li><li>Поне 3 слоя, от които един с маска.</li><li>Предадени са два файла: <b>.xcf</b> и <b>.png</b>.</li></ul></div>
+ </div>
+ <div class="sticky">
+  <div class="scr ev"><img id="i5" alt="Маса с чаша и книги"><a class="dl" id="d5" download="masa.jpg">Изтегли masa.jpg</a></div>
+  <div class="scr demo"><b>✅ Така трябва да изглежда готовото</b><div class="nosave"><canvas id="ok5" width="1000" height="640" aria-label="Образец на готовото изображение"></canvas></div><p class="small" style="color:#aaa;margin:6px 0 0">Образец за сравнение – не се изтегля. Направете го сами в GIMP.</p></div>
+  <div class="scr demo"><b>Как работи маската на слоя</b><canvas id="mkC" width="400" height="250"></canvas>
+   <div class="btns"><button id="bMask" aria-pressed="false">Маска: изключена</button><button id="bShadow" aria-pressed="false">Сянка: изключена</button></div>
+   <p class="small" style="color:#aaa">Ябълката е горен слой. Маската скрива частта, която трябва да е зад чашата.</p></div>
+ </div>
+</div></section>
+
+<section class="band ex" id="ex6"><div class="wrap">
+ <p class="num">Упражнение 6</p><h2>Как и в какъв формат да запазите</h2>
+ <p>В GIMP <kbd>Save</kbd> <span class="tr">(Запазване)</span> записва само XCF, за всичко останало се използва <kbd>Export As</kbd> <span class="tr">(Изнасяне като)</span>. Правило: <b>XCF за работа, PNG или JPG за предаване.</b></p>
+ <table class="stack"><thead><tr><th>Формат</th><th>Слоеве</th><th>Прозрачност</th><th>Компресия</th><th>Кога</th></tr></thead><tbody>
+  <tr><td>XCF</td><td>да</td><td>да</td><td>без загуба</td><td>Работният файл. Всичко може да се поправи по-късно.</td></tr>
+  <tr><td>PNG</td><td>не</td><td>да</td><td>без загуба</td><td>Обекти без фон, екранни снимки, текст, графики.</td></tr>
+  <tr><td>JPG</td><td>не</td><td>не</td><td>със загуба</td><td>Снимки за споделяне, малък файл. Не се презаписва много пъти.</td></tr>
+ </tbody></table>
+ <div class="cols" style="margin-top:18px">
+  <div class="how" style="margin:0"><b>Какво значи „качество“ при JPG?</b>
+   <p>При Export As → JPG GIMP пита за качество от 0 до 100. Това не е процент от снимката, а колко детайли да се запазят. При 90 разликата с оригинала почти не се вижда, а файлът е няколко пъти по-малък. Под 50 започват да се виждат квадратчетата 8 × 8 пиксела, за които говорихме в урок 1. За повечето снимки 80–90 е добър избор.</p></div>
+  <div class="how" style="margin:0"><b>Как да запишете резултатите</b>
+   <p>Направете таблица с три колони: <i>файл</i>, <i>размер</i>, <i>как изглежда</i>. Размерът се вижда в папката (десен бутон → Properties / Свойства). Сравнете XCF, PNG, JPG 90 и JPG 30 и напишете с едно изречение защо XCF е най-голям, а JPG 30 – най-малък.</p></div>
+ </div>
+ <p class="small">Задача: изнесете монтажа като JPG с качество 90 и с качество 30. Сравнете размера на файловете и гледайте около ябълката: там се появяват „квадратчета“ (артефакти).</p>
+</div></section>
+
+<section class="band ex" id="quiz"><div class="wrap">
+ <h2>Тест</h2>
+ <p>Изберете един отговор на всеки въпрос. Веднага ще видите дали е верен, с кратко обяснение. Накрая ще видите резултата си.</p>
+ <div id="quizBox"></div>
+ <div class="qz-score" id="quizScore" aria-live="polite"></div>
+</div></section>
+
+<section class="band ex" id="test"><div class="wrap">
+ <h2>Провери се</h2>
+ <details><summary>1. Снимката е тъмна, а хистограмата е само в лявата третина. Какво правите?</summary><p>Colors → Levels: местите бялата точка наляво до края на стълбчетата, за да разтегнете тоновете.</p></details>
+ <details><summary>2. Текстът на снимката се чете наобратно. Помага ли завъртане на 180°?</summary><p>Не. Трябва Flip Horizontally (хоризонтално обръщане). Завъртането само обръща картината с главата надолу.</p></details>
+ <details><summary>3. Искате да завъртите само едно парче от картичката. От кое меню?</summary><p>Layer → Transform. Менюто Image би завъртяло цялото изображение.</p></details>
+ <details><summary>4. Изтрихте фона, но вместо прозрачност стана бяло. Какво сте пропуснали?</summary><p>Layer → Transparency → Add Alpha Channel, преди да изтриете.</p></details>
+ <details><summary>5. Какво прави черното върху маската на слоя?</summary><p>Скрива тази част от слоя, без да я изтрива. Бялото я показва отново.</p></details>
+ <details><summary>6. Защо не предавате монтажа само като JPG?</summary><p>JPG слива слоевете и губи качество. XCF пази слоевете и маските за поправки.</p></details>
+ <details><summary>7. При Нивата бялата точка е на 50. На каква стойност става пиксел със стойност 25?</summary><p>25 ÷ 50 × 255 ≈ 128, т.е. средно сив. Всеки пиксел с 50 или повече става бял.</p></details>
+ <details><summary>8. Какво ще стане, ако върху маската нарисувате със сиво (128)?</summary><p>Тази част от слоя ще се вижда наполовина – ще е полупрозрачна.</p></details>
+ <details><summary>9. Магическата пръчка хвана и отблясъка върху ябълката. Какво променяте?</summary><p>Намалявате Threshold, за да влизат в селекцията само пиксели, много близки до бялото на фона.</p></details>
+</div></section>
+</main>
+<p class="small note-band" style="text-align:center">Изображенията за упражненията са генерирани за урока и могат свободно да се използват в час.</p>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const rnd=seed=>()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+const gr=v=>`rgb(${v},${v},${v})`;
+function noise(c,amt,seed){const x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height),p=d.data,r=rnd(seed);for(let i=0;i<p.length;i+=4){const n=Math.round((r()-.5)*amt);p[i]=Math.max(0,Math.min(255,p[i]+n));p[i+1]=Math.max(0,Math.min(255,p[i+1]+n));p[i+2]=Math.max(0,Math.min(255,p[i+2]+n))}x.putImageData(d,0,0);return c}
+
+/* 1 night bakery (dark, coloured slightly) */
+function night(){const c=cv(800,500),x=c.getContext('2d');
+ x.fillStyle='rgb(6,7,10)';x.fillRect(0,0,800,500);
+ x.fillStyle='rgb(14,13,12)';x.fillRect(80,90,640,330);
+ x.fillStyle='rgb(26,20,10)';x.fillRect(150,120,500,80);
+ x.fillStyle='rgb(44,36,20)';x.font='800 58px Manrope, sans-serif';x.textAlign='center';x.fillText('ПЕКАРНА',400,182);
+ x.fillStyle='rgb(30,24,14)';x.fillRect(150,240,220,150);x.fillStyle='rgb(18,14,9)';x.fillRect(256,240,8,150);x.fillRect(150,312,220,6);
+ x.fillStyle='rgb(36,28,16)';for(let i=0;i<5;i++){x.beginPath();x.ellipse(185+i*40,370,16,9,0,0,7);x.fill()}
+ x.fillStyle='rgb(20,18,16)';x.fillRect(450,240,150,180);x.fillStyle='rgb(28,24,18)';x.beginPath();x.arc(580,330,5,0,7);x.fill();
+ x.fillStyle='rgb(10,10,12)';x.fillRect(0,420,800,80);
+ x.fillStyle='rgb(3,3,4)';x.beginPath();x.ellipse(690,445,34,20,0,0,7);x.fill();x.beginPath();x.arc(720,420,16,0,7);x.fill();x.beginPath();x.moveTo(708,410);x.lineTo(712,394);x.lineTo(718,408);x.moveTo(722,406);x.lineTo(730,392);x.lineTo(733,410);x.fill();x.lineWidth=7;x.strokeStyle='rgb(3,3,4)';x.beginPath();x.moveTo(658,450);x.quadraticCurveTo(630,420,648,400);x.stroke();
+ x.fillStyle='rgb(40,40,8)';x.beginPath();x.arc(715,418,2.5,0,7);x.arc(726,418,2.5,0,7);x.fill();
+ x.fillStyle='rgb(48,44,34)';x.fillRect(60,40,6,380);x.beginPath();x.arc(63,40,14,0,7);x.fill();
+ {const d=x.getImageData(0,0,800,500),q=d.data;for(let i=0;i<q.length;i+=4){q[i]*=.6;q[i+1]*=.6;q[i+2]*=.6}x.putImageData(d,0,0)}
+ return noise(c,4,3)}
+function levels(src,b,w,g){const c=cv(src.width,src.height),x=c.getContext('2d');x.drawImage(src,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),p=d.data,lut=new Uint8ClampedArray(256);
+ for(let v=0;v<256;v++){let t=(v-b)/Math.max(1,w-b);t=Math.min(1,Math.max(0,t));lut[v]=255*Math.pow(t,1/g)}
+ for(let i=0;i<p.length;i+=4){p[i]=lut[p[i]];p[i+1]=lut[p[i+1]];p[i+2]=lut[p[i+2]]}x.putImageData(d,0,0);return c}
+
+/* 2 mirrored, tilted poster */
+function poster(){const a=cv(800,500),x=a.getContext('2d');x.fillStyle='#d8d3c6';x.fillRect(0,0,800,500);
+ x.fillStyle='#4b3a2a';x.fillRect(150,70,500,330);x.fillStyle='#1f5f8b';x.fillRect(166,86,468,298);
+ x.fillStyle='#ffd23f';x.beginPath();x.arc(530,170,50,0,7);x.fill();
+ x.fillStyle='#fff';x.textAlign='left';x.font='800 50px Manrope, sans-serif';x.fillText('ДОБРЕ',196,180);x.fillText('ДОШЛИ!',196,240);x.font='700 28px Manrope, sans-serif';x.fillText('Кабинет по мултимедия',196,310);x.fillText('стая 21 →',196,352);
+ x.fillStyle='#8c8577';x.fillRect(0,440,800,60);
+ const c=cv(800,500),y=c.getContext('2d');y.fillStyle='#000';y.fillRect(0,0,800,500);y.translate(400,250);y.rotate(-9*Math.PI/180);y.scale(-1,1);y.drawImage(a,-400,-250);poster.orig=a;return c}
+
+/* 3 torn postcard in 3 pieces */
+async function postcard(){try{await document.fonts.load('600 40px Caveat')}catch(e){}
+ const W=600,Hh=380,n=cv(W,Hh),x=n.getContext('2d');let g=x.createLinearGradient(0,0,0,220);g.addColorStop(0,'#7ec8f0');g.addColorStop(1,'#d9f0fb');x.fillStyle=g;x.fillRect(0,0,W,230);
+ x.fillStyle='#2a7fb8';x.fillRect(0,230,W,70);x.fillStyle='#f1d9a0';x.fillRect(0,300,W,80);x.fillStyle='#ffcf3a';x.beginPath();x.arc(470,90,46,0,7);x.fill();
+ x.fillStyle='#fff';x.beginPath();x.moveTo(120,230);x.lineTo(160,150);x.lineTo(162,230);x.fill();x.fillStyle='#7a4a2a';x.fillRect(110,230,70,10);
+ x.fillStyle='#0f3557';x.font='600 54px Caveat, cursive';x.textAlign='center';x.fillText('Поздрави от Варна!',300,355);
+ x.strokeStyle='#fff';x.lineWidth=10;x.strokeRect(5,5,W-10,Hh-10);
+ const r=rnd(5),cut=x0=>{const pts=[];for(let y=0;y<=Hh;y+=19)pts.push([x0+(r()-.5)*22,y]);return pts},c1=cut(200),c2=cut(400);
+ const piece=(L,R)=>{const p=cv(W,Hh),q=p.getContext('2d');q.beginPath();if(L){L.forEach(([a,b],i)=>i?q.lineTo(a,b):q.moveTo(a,b))}else{q.moveTo(0,0);q.lineTo(0,Hh)}
+  if(R){R.slice().reverse().forEach(([a,b])=>q.lineTo(a,b))}else{q.lineTo(W,Hh);q.lineTo(W,0)}
+  if(!L){}q.closePath();q.clip();q.drawImage(n,0,0);return p};
+ const pc=[piece(null,c1),piece(c1,c2),piece(c2,null)];
+ const s=cv(1000,700),t=s.getContext('2d');t.fillStyle='#3a3c40';t.fillRect(0,0,1000,700);
+ [[pc[0],100,190,780,470,90,0],[pc[1],300,190,250,200,180,0],[pc[2],500,190,330,520,-15,1]].forEach(([p,cx,cy,px,py,d,m])=>{t.save();t.shadowColor='rgba(0,0,0,.5)';t.shadowBlur=14;t.translate(px,py);t.rotate(d*Math.PI/180);if(m)t.scale(-1,1);t.drawImage(p,-cx,-cy);t.restore()});
+ postcard.orig=n;return s.toDataURL('image/png')}
+
+/* 4 apple on white */
+function apple(sz){const S=sz||600,c=cv(S,S),x=c.getContext('2d'),k=S/600;x.scale(k,k);if(!sz){x.fillStyle='#fff';x.fillRect(0,0,600,600)}
+ let g=x.createRadialGradient(240,250,20,300,320,230);g.addColorStop(0,'#ff6b5a');g.addColorStop(.6,'#d4202a');g.addColorStop(1,'#7e0f16');x.fillStyle=g;
+ x.beginPath();x.moveTo(300,190);x.bezierCurveTo(380,140,500,180,490,320);x.bezierCurveTo(480,450,380,520,300,480);x.bezierCurveTo(220,520,120,450,110,320);x.bezierCurveTo(100,180,220,140,300,190);x.fill();
+ x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(220,260,26,48,-.5,0,7);x.fill();
+ x.strokeStyle='#5a3a1e';x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(300,200);x.quadraticCurveTo(296,150,318,110);x.stroke();
+ x.fillStyle='#3f9a3a';x.beginPath();x.moveTo(316,140);x.quadraticCurveTo(380,90,430,120);x.quadraticCurveTo(380,170,316,140);x.fill();return c}
+
+/* 5 table with mug and books */
+function table(){const c=cv(1000,640),x=c.getContext('2d');let g=x.createLinearGradient(0,0,0,360);g.addColorStop(0,'#e9e4d8');g.addColorStop(1,'#d3ccbb');x.fillStyle=g;x.fillRect(0,0,1000,380);
+ g=x.createLinearGradient(0,380,0,640);g.addColorStop(0,'#a8754a');g.addColorStop(1,'#7a5233');x.fillStyle=g;x.fillRect(0,380,1000,260);
+ x.strokeStyle='rgba(60,35,15,.25)';x.lineWidth=2;for(let i=0;i<8;i++){x.beginPath();x.moveTo(0,400+i*32);x.bezierCurveTo(300,390+i*32,700,420+i*32,1000,405+i*32);x.stroke()}
+ [['#2f5d8a',120,330,300,46],['#b8432f',135,284,270,46],['#e2b44a',110,238,290,46]].forEach(([col,X,Y,w,h])=>{x.fillStyle=col;x.fillRect(X,Y,w,h);x.fillStyle='rgba(255,255,255,.75)';x.fillRect(X+w-14,Y+6,8,h-12)});
+ x.fillStyle='rgba(0,0,0,.18)';x.beginPath();x.ellipse(650,505,120,22,0,0,7);x.fill();
+ x.fillStyle='#f4f4f2';x.beginPath();x.moveTo(570,300);x.lineTo(730,300);x.lineTo(720,500);x.quadraticCurveTo(650,520,580,500);x.closePath();x.fill();
+ x.fillStyle='#e0e0dc';x.beginPath();x.ellipse(650,300,80,16,0,0,7);x.fill();x.fillStyle='#5a3a22';x.beginPath();x.ellipse(650,302,70,11,0,0,7);x.fill();
+ x.strokeStyle='#f4f4f2';x.lineWidth=18;x.beginPath();x.arc(735,390,46,-1.3,1.3);x.stroke();
+ x.fillStyle='rgba(0,0,0,.08)';x.fillRect(690,310,30,180);x.fillStyle='#1f5f8b';x.font='800 30px Manrope, sans-serif';x.textAlign='center';x.fillText('11 Ж',650,420);
+ return noise(c,6,9).toDataURL('image/jpeg',.9)}
+
+/* render evidence */
+/* надпис „ОБРАЗЕЦ“ върху демонстрациите, за да не се предават като собствена работа */
+const wmk=(c,lbl)=>{const x=c.getContext('2d');x.save();x.translate(c.width/2,c.height/2);x.rotate(-.42);x.font=`800 ${Math.round(c.width/11)}px Manrope, sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillStyle='rgba(255,255,255,.3)';x.strokeStyle='rgba(0,0,0,.22)';x.lineWidth=Math.max(1.5,c.width/400);
+ for(let k=-1;k<=1;k++){x.fillText(lbl||'ОБРАЗЕЦ',0,k*c.height*.45);x.strokeText(lbl||'ОБРАЗЕЦ',0,k*c.height*.45)}x.restore()};
+const setImg=(n,url)=>{$('#i'+n).src=url;$('#d'+n).href=url};
+const fontsReady=document.fonts?Promise.all([document.fonts.load('800 50px Manrope'),document.fonts.load('600 40px Caveat')]).catch(()=>{}):Promise.resolve();
+fontsReady.then(async()=>{
+ const N=night();setImg(1,N.toDataURL('image/png'));
+ const hA=$('#heroA').getContext('2d'),hB=$('#heroB').getContext('2d');hA.drawImage(levels(N,0,30,1.2),0,0);wmk($('#heroA'));hB.drawImage(N,0,0);
+ const hero=()=>{$('#heroB').style.clipPath=`inset(0 ${100-$('#heroR').value}% 0 0)`};$('#heroR').addEventListener('input',hero);hero();
+ const small=cv(400,250);small.getContext('2d').drawImage(N,0,0,400,250);
+ const hist=new Array(256).fill(0);{const p=small.getContext('2d').getImageData(0,0,400,250).data;for(let i=0;i<p.length;i+=4)hist[Math.round((p[i]+p[i+1]+p[i+2])/3)]++}
+ const drawLv=()=>{const b=+$('#lvB').value,w=Math.max(b+5,+$('#lvW').value),g=$('#lvG').value/100;$('#oB').textContent=b;$('#oW').textContent=w;$('#oG').textContent=g.toFixed(2).replace('.',',');
+  $('#lvC').getContext('2d').drawImage(levels(small,b,w,g),0,0);wmk($('#lvC'),'ДЕМОНСТРАЦИЯ');
+  const hc=$('#hist'),x=hc.getContext('2d'),mx=Math.max(...hist.slice(1));x.clearRect(0,0,400,70);x.fillStyle='#bbb';for(let v=0;v<256;v++){const h=Math.min(66,66*Math.sqrt(hist[v]/mx));x.fillRect(v*400/256,70-h,1.6,h)}
+  x.fillStyle='#e59a52';x.fillRect(b*400/256-1,0,3,70);x.fillStyle='#fff';x.fillRect(w*400/256-1,0,3,70);
+  const nv=v=>Math.round(255*Math.pow(Math.min(1,Math.max(0,(v-b)/Math.max(1,w-b))),1/g));$('#lvX').textContent=`Пиксел 10 → ${nv(10)} · пиксел 20 → ${nv(20)} · пиксел 30 → ${nv(30)}`};
+ ['lvB','lvW','lvG'].forEach(id=>$('#'+id).addEventListener('input',drawLv));drawLv();
+ const P=poster().toDataURL('image/png');setImg(2,P);$('#flipImg').src=P;
+ const st={f:0,r180:0,r9:0},upd=()=>{$('#flipImg').style.transform=`rotate(${st.r180*180+st.r9*9}deg) scaleX(${st.f?-1:1})`;$('#bF').setAttribute('aria-pressed',!!st.f);$('#bR180').setAttribute('aria-pressed',!!st.r180);$('#bR9').setAttribute('aria-pressed',!!st.r9)};
+ $('#bF').onclick=()=>{st.f^=1;upd()};$('#bR180').onclick=()=>{st.r180^=1;upd()};$('#bR9').onclick=()=>{st.r9^=1;upd()};
+ setImg(4,apple().toDataURL('image/png'));
+ const T=table();setImg(5,T);
+ const timg=new Image();timg.onload=()=>{const ap=apple(150),ms={m:0,s:0};
+  const drawMk=()=>{const x=$('#mkC').getContext('2d');x.drawImage(timg,0,0,400,256);
+   if(ms.s){x.fillStyle='rgba(0,0,0,.35)';x.filter='blur(5px)';x.beginPath();x.ellipse(226,198,32,6,0,0,7);x.fill();x.filter='none'}
+   const L=cv(400,250),l=L.getContext('2d');l.drawImage(ap,190,112,90,90);
+   if(ms.m){l.globalCompositeOperation='destination-out';l.beginPath();l.moveTo(228,120);l.lineTo(292,120);l.lineTo(288,200);l.quadraticCurveTo(260,208,232,200);l.closePath();l.fill();l.beginPath();l.ellipse(260,120,32,7,0,0,7);l.fill()}
+   x.drawImage(L,0,0);wmk($('#mkC'),'ДЕМОНСТРАЦИЯ');$('#bMask').textContent='Маска: '+(ms.m?'включена':'изключена');$('#bShadow').textContent='Сянка: '+(ms.s?'включена':'изключена');$('#bMask').setAttribute('aria-pressed',!!ms.m);$('#bShadow').setAttribute('aria-pressed',!!ms.s)};
+  $('#bMask').onclick=()=>{ms.m^=1;drawMk()};$('#bShadow').onclick=()=>{ms.s^=1;drawMk()};drawMk()};timg.src=T;
+ setImg(3,await postcard());
+ document.querySelectorAll('.ba,.demo canvas,.flipbox').forEach(n=>{n.addEventListener('contextmenu',e=>e.preventDefault());n.addEventListener('dragstart',e=>e.preventDefault());n.style.webkitTouchCallout='none';n.style.userSelect='none'});
+ /* образци на готовото – само за гледане */
+ {const wm=c=>{const x=c.getContext('2d');x.save();x.translate(c.width/2,c.height/2);x.rotate(-.42);x.font=`800 ${Math.round(c.width/11)}px Manrope, sans-serif`;x.textAlign='center';x.fillStyle='rgba(255,255,255,.28)';x.strokeStyle='rgba(0,0,0,.18)';x.lineWidth=2;
+   for(let k=-1;k<=1;k++){x.fillText('ОБРАЗЕЦ',0,k*c.height*.45);x.strokeText('ОБРАЗЕЦ',0,k*c.height*.45)}x.restore()};
+  const ctx=n=>$('#ok'+n).getContext('2d');
+  ctx(1).drawImage(levels(N,0,30,1.2),0,0);wm($('#ok1'));
+  ctx(2).drawImage(poster.orig,60,40,680,420,0,0,800,500);wm($('#ok2'));
+  {const x=ctx(3);x.fillStyle='#fff';x.fillRect(0,0,600,380);x.drawImage(postcard.orig,0,0);wm($('#ok3'))}
+  {const x=ctx(4);for(let y=0;y<400;y+=20)for(let X=0;X<600;X+=20){x.fillStyle=((X+y)/20)%2?'#cfcfcf':'#9a9a9a';x.fillRect(X,y,20,20)}x.drawImage(apple(400),100,0);wm($('#ok4'))}
+  {const im=new Image();im.onload=()=>{const x=ctx(5);x.drawImage(im,0,0);x.save();x.filter='blur(12px)';x.fillStyle='rgba(0,0,0,.4)';x.beginPath();x.ellipse(565,495,80,15,0,0,7);x.fill();x.restore();
+    const L=cv(1000,640),l=L.getContext('2d');l.drawImage(apple(600),475,280,225,225);l.globalCompositeOperation='destination-out';l.beginPath();l.moveTo(570,300);l.lineTo(730,300);l.lineTo(720,500);l.quadraticCurveTo(650,520,580,500);l.closePath();l.fill();l.beginPath();l.ellipse(650,300,80,17,0,0,7);l.fill();
+    x.drawImage(L,0,0);wm($('#ok5'))};im.src=T}
+  document.querySelectorAll('.nosave').forEach(n=>{n.addEventListener('contextmenu',e=>e.preventDefault());n.addEventListener('dragstart',e=>e.preventDefault())})}
+});
+}
+</script>
+<script>const CUR=1,QUIZ=[{"q": "Снимката е тъмна, а стълбчетата на хистограмата са само вляво. Какво правите?", "o": ["Увеличавате яркостта максимално", "В Colors → Levels (Цветове → Нива) местите бялата точка наляво до края на стълбчетата", "Завъртате снимката на 180°"], "a": 1, "w": "Нивата разтягат тоновете: най-светлият реален пиксел става бял, а останалите се разпределят по цялата скала. Яркостта само добавя едно число и черното става сиво."}, {"q": "При Нивата бялата точка е на 40. В каква стойност се превръща пиксел със стойност 20?", "o": ["20", "255", "около 128"], "a": 2, "w": "20 ÷ 40 × 255 ≈ 128. Пикселът става средно сив. Всичко с 40 или повече става бяло."}, {"q": "Текстът на снимката се чете наобратно, като в огледало. Коя команда го оправя?", "o": ["Image → Transform → Flip Horizontally (Изображение → Трансформиране → Хоризонтално обръщане)", "Завъртане на 180°", "Crop (Изрязване)"], "a": 0, "w": "Огледалният образ се оправя с хоризонтално обръщане. Завъртането на 180° само обръща картината с главата надолу и текстът пак е огледален."}, {"q": "Искате да завъртите само едно парче от картичката, а не цялото изображение. От кое меню?", "o": ["Image → Transform (Изображение → Трансформиране)", "Layer → Transform (Слой → Трансформиране)", "Colors (Цветове)"], "a": 1, "w": "Менюто Layer променя само активния слой. Менюто Image променя цялото изображение с всичките му слоеве."}, {"q": "Изтрихте белия фон, но вместо шахматна дъска стана отново бяло. Какво сте пропуснали?", "o": ["Layer → Transparency → Add Alpha Channel (Добавяне на алфа канал)", "Да увеличите Threshold", "Да запазите като JPG"], "a": 0, "w": "Без алфа канал слоят няма къде да запише „прозрачно“ и GIMP запълва с цвета на фона. Първо се добавя алфа канал, после се трие."}, {"q": "След изтриване на фона около ябълката остана светла рамка (ореол). Избран е бил фонът. Какво правите?", "o": ["Select → Shrink (Избор → Свиване)", "Select → Grow (Избор → Разширяване) с 1–2 px и триете отново", "Select → None (Избор → Нищо)"], "a": 1, "w": "Ореолът е от изгладените пиксели по ръба. Като разширите селекцията на фона с 1–2 px, тя хваща и тях. Shrink се ползва, когато е избран обектът."}, {"q": "Какво става, ако върху маската на слоя нарисувате със сиво (128)?", "o": ["Тази част се изтрива завинаги", "Тази част се вижда изцяло", "Тази част става полупрозрачна"], "a": 2, "w": "Маската казва колко се вижда всеки пиксел: бяло – изцяло, черно – скрит, сиво – наполовина. Нищо не се изтрива и може да се поправи."}, {"q": "Защо пазите работата си в XCF?", "o": ["Защото пази слоевете и маските и можете да поправяте по-късно", "Защото файлът е най-малък", "Защото се отваря на всеки телефон"], "a": 0, "w": "XCF е работният формат на GIMP. Той пази слоеве, маски и селекции. За показване и споделяне изнасяте PNG или JPG."}, {"q": "Какви файлове предавате за всяко упражнение?", "o": ["Само .jpg", "Два файла: .xcf и .png", "Само .xcf"], "a": 1, "w": "XCF показва как сте работили (слоевете), а PNG е готовата картинка без загуба на качество."}];</script>
+<script src="mm.js?v=20261216a"></script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

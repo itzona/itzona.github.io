@@ -1,0 +1,189 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+/* Общото заглавие и меню на всички страници (класове, модули, уроци, 9. клас).
+   Зарежда се с @import от start.css, urok-clean.css и 9-klas/klas9.css – промени го тук, на едно място.
+   Заглавие и подзаглавие в центъра с цветна черта; менюто – центрирани заоблени бутони в цвета на страницата,
+   еднакви за „Начало“, класа и разделите; текущият раздел е запълнен с цвета. */
+
+/* цветът на страницата: --m (начални страници и уроци по уеб/ИКТ), --acc (уроците), синьо за 9. клас */
+body{--ua:var(--m,var(--acc,#EA580C))}
+html.uc body:not(.lbg-box):not(.clean){--ua:#EA580C}
+body.theme-9klas{--ua:#2563EB}
+.itz-lhdr{--ua:var(--m,var(--acc,#EA580C))}
+#itzbar{--ua:var(--acc,#2347d6)}
+:is(body,.itz-lhdr,#itzbar){--ua-d:color-mix(in srgb,var(--ua) 78%,#111);--ua-s:color-mix(in srgb,var(--ua) 9%,#fff);--ua-b:color-mix(in srgb,var(--ua) 26%,#fff)}
+
+/* ---------- заглавие ---------- */
+html body .itz-lhdr header,html body.theme-12klas.clean>header,html body .k9-hd{
+  display:block!important;padding:clamp(22px,3vw,36px) 24px clamp(10px,1.5vw,16px)!important;background:none!important;border:0!important;text-align:center!important}
+html body :is(.itz-lhdr header,.theme-12klas.clean>header,.k9-hd) .ht{max-width:1132px;margin:0 auto!important;padding:0!important;text-align:center!important}
+html body :is(.itz-lhdr header,.theme-12klas.clean>header,.k9-hd) .ht-row{display:flex;justify-content:center!important}
+html body :is(.itz-lhdr header,.theme-12klas.clean>header,.k9-hd) .ht h1{margin:0!important;text-align:center!important;
+  font:800 clamp(30px,4.6vw,52px)/1.1 Inter,system-ui,sans-serif!important;letter-spacing:-.03em!important;color:#1A1A1A!important}
+html body :is(.itz-lhdr header,.theme-12klas.clean>header,.k9-hd) .ht p{text-align:center!important;margin:10px auto 0!important;max-width:760px;
+  font:400 clamp(15px,1.6vw,18px)/1.5 Inter,system-ui,sans-serif!important;color:#5F6368!important}
+html body :is(.itz-lhdr header,.theme-12klas.clean>header,.k9-hd) .ht p::before{content:""!important;display:block!important;width:60px!important;height:4px!important;
+  border-radius:4px;margin:0 auto 12px!important;background:linear-gradient(90deg,var(--ua),color-mix(in srgb,var(--ua) 45%,#fff))!important}
+
+/* ---------- лентата на менюто ---------- */
+html body .itz-lhdr nav,html body.theme-12klas.clean #nav,html body.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"]),
+html body #itzbar .itzb-in,html body.theme-9klas nav.top .nav-in{
+  display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:8px!important;
+  max-width:1132px;width:100%!important;box-sizing:border-box;margin-left:auto!important;margin-right:auto!important;padding:10px 0!important;overflow:visible!important;
+  background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body.theme-12klas.clean :is(#nav,nav:has(>a[href="https://itzona.github.io/"])){background:rgba(250,249,246,.92)!important}
+html body #itzbar,html body.theme-9klas nav.top{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #itzbar .itzb-in,html body.theme-9klas nav.top .nav-in{width:auto!important;margin:0 24px!important}
+@media(min-width:1180px){html body #itzbar .itzb-in,html body.theme-9klas nav.top .nav-in{margin:0 auto!important}}
+html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"]))>*,html body #itzbar .itzb-in>*{flex:0 0 auto!important;width:auto!important}
+html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,#itzbar .itzb-in)>.dd,html body #itzbar .itzb-dd{display:inline-flex;position:relative}
+
+/* ---------- бутоните ---------- */
+html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])) :is(a.grp,button.grp),
+html body.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])>a,
+html body #itzbar .itzb-g,html body.theme-9klas nav.top .nav-in>a{
+  display:inline-flex!important;align-items:center;justify-content:center;gap:6px;height:38px;box-sizing:border-box;white-space:nowrap;
+  padding:0 16px!important;margin:0!important;border-radius:999px!important;border:1px solid var(--ua-b)!important;
+  background:#fff!important;color:var(--ua-d)!important;font:600 14px/1 Inter,system-ui,sans-serif!important;letter-spacing:0!important;
+  box-shadow:0 1px 2px rgba(26,26,26,.06)!important;text-decoration:none!important;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,.theme-12klas.clean nav,#itzbar,.theme-9klas nav.top) :is(a,button) svg{margin:0!important;vertical-align:0!important;flex:none;width:16px;height:16px}
+html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])) :is(a.grp,button.grp):hover,
+html body.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])>a:hover,
+html body #itzbar .itzb-g:hover,html body.theme-9klas nav.top .nav-in>a:hover{background:var(--ua-s)!important;color:var(--ua-d)!important;box-shadow:0 4px 12px -6px var(--ua)!important}
+html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])) :is(a.grp,button.grp):is(.on,[aria-expanded="true"],[aria-current]),
+html body.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])>a:is(.on,[aria-expanded="true"],[aria-current]),
+html body #itzbar .itzb-g:is(.on,[aria-expanded="true"]),html body.theme-9klas nav.top .nav-in>a:is(.on,[aria-current]){
+  background:var(--ua)!important;color:#fff!important;border-color:var(--ua)!important;box-shadow:0 6px 16px -8px var(--ua)!important}
+html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,#itzbar) .menu{border:1px solid #E5E7EB;border-radius:12px;box-shadow:0 2px 4px rgba(26,26,26,.05),0 18px 40px -14px rgba(26,26,26,.22)}
+
+@media(max-width:640px){
+  html body .itz-lhdr header,html body.theme-12klas.clean>header,html body .k9-hd{padding:28px 16px 16px!important}
+  html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])) :is(a.grp,button.grp),
+html body.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])>a,
+  html body #itzbar .itzb-g,html body.theme-9klas nav.top .nav-in>a{height:34px;padding:0 12px!important;font-size:13px!important}
+  html body .itz-lhdr nav,html body.theme-12klas.clean :is(#nav,nav),html body #itzbar .itzb-in,html body.theme-9klas nav.top .nav-in{gap:6px!important}
+  html body #itzbar .itzb-in,html body.theme-9klas nav.top .nav-in{margin:0 16px!important}}
+/* 9. клас е увеличен с zoom 1.25 (style.css) – заглавието и менюто се връщат в същия размер като на другите страници */
+html body.theme-9klas :is(.k9-hd,nav.top){zoom:.8}
+html body.theme-9klas nav.top .nav-in{max-width:1132px!important}
+
+/* ---------- долният колонтитул – еднакъв на всички страници (светъл, като на началната страница itzona.github.io):
+   връзките са обикновен сив текст (без бутончета), само иконата е в цвета на страницата (--ua) ---------- */
+html body footer.site-footer{background:#fff!important;border-top:1px solid #E5E7EB!important;color:#5F6368!important;padding:40px 20px!important}
+html body footer.site-footer .sf-inner{max-width:1132px!important}
+html body footer.site-footer .sf-top{border-bottom:1px solid #E5E7EB!important;padding-bottom:20px!important;gap:24px 40px!important}
+html body footer.site-footer .sf-brand{gap:12px!important}
+html body footer.site-footer .sf-logo{width:34px!important;height:34px!important;border-radius:10px!important;background:var(--ua)!important;border:0!important;color:#fff!important;
+  font:700 13px/1 Inter,system-ui,sans-serif!important;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--ua) 60%,transparent)!important}
+html body footer.site-footer .sf-brand-text{gap:2px!important}
+html body footer.site-footer .sf-name{color:#1A1A1A!important;font-size:15px!important}
+html body footer.site-footer :is(.sf-tagline,.sf-copy){color:#5F6368!important;font-size:14px!important}
+html body footer.site-footer .sf-copy{text-align:left!important;font-size:13px!important;padding-top:20px!important}
+html body footer.site-footer .sf-links{gap:4px 20px!important}
+html body footer.site-footer .sf-links a,html body footer.site-footer .sf-links a:visited{display:inline;height:auto;padding:0!important;border:0!important;border-radius:0!important;
+  background:none!important;box-shadow:none!important;color:#5F6368!important;font:400 14px/1.6 Inter,system-ui,sans-serif!important;text-decoration:none!important}
+html body footer.site-footer .sf-links a:hover,html body footer.site-footer .sf-links a:focus-visible{background:none!important;color:var(--ua)!important;text-decoration:none!important}
+
+/* ---------- лентата със съдържанието на урока (urok-menu.js) – еднаква във всички уроци ----------
+   бяла лента през цялата ширина, която остава горе при превъртане; точките са текстови връзки в цвета на страницата
+   (бутоните са само за главното меню с уроците); групите („Теория“) се отварят като падащо меню;
+   точката, която се чете в момента, е в цвета на страницата и подчертана. */
+.urok-toc{position:sticky!important;top:0;z-index:40;display:flex;align-items:center;box-sizing:border-box;width:100%;min-width:0;max-width:1180px;margin:10px auto 8px!important;
+  background:none;border:0}
+/* белият фон на лентата стига до краищата на екрана, дори когато лентата е в по-тясна колона */
+.urok-toc::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-100vmax;right:-100vmax;pointer-events:none;
+  background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-top:1px solid #E5E7EB;border-bottom:1px solid #E5E7EB;box-shadow:none;transition:box-shadow .2s}
+/* залепена горе (urok-menu.js добавя .stuck) – лека сянка, отделя се от текста */
+.urok-toc.stuck::before{border-top-color:transparent;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+html:has(.urok-toc),html:has(.urok-toc) body{overflow-x:clip}
+.urok-toc .ut-in{flex:1;min-width:0;display:flex;flex-wrap:nowrap;justify-content:safe center;align-items:stretch;gap:clamp(18px,2.6vw,36px);
+  overflow-x:auto;scrollbar-width:none;padding:0 16px}
+.urok-toc .ut-in::-webkit-scrollbar{display:none}
+.urok-toc .ut-in>a,.urok-toc .ut-gb{flex:none;position:relative;display:inline-flex;align-items:center;gap:4px;height:60px;padding:0 0 6px;box-sizing:border-box;margin:0;
+  background:none;border:0;border-radius:0;box-shadow:none;cursor:pointer;white-space:nowrap;
+  color:var(--ua-d)!important;font:700 16px/1 Inter,system-ui,sans-serif;letter-spacing:-.005em;text-decoration:none!important;transition:color .15s}
+.urok-toc .ut-gb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.6;transition:transform .2s}
+.urok-toc .ut-gb[aria-expanded="true"] svg{transform:rotate(180deg)}
+.urok-toc .ut-in>a::after,.urok-toc .ut-gb::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:3px;border-radius:3px;background:var(--ua);transform:scaleX(0);transition:transform .2s}
+.urok-toc .ut-in>a:hover,.urok-toc .ut-gb:hover{color:var(--ua)!important}
+.urok-toc .ut-in>a.on,.urok-toc .ut-gb.on{color:var(--ua)!important}
+.urok-toc .ut-in>a.on::after,.urok-toc .ut-gb.on::after{transform:scaleX(1)}
+/* падащото меню на група */
+.urok-toc .ut-menu{position:absolute;top:calc(100% - 4px);z-index:41;min-width:220px;max-width:min(340px,calc(100vw - 24px));max-height:70vh;overflow:auto;padding:6px;
+  background:#fff;border:1px solid #E5E7EB;border-radius:12px;box-shadow:0 2px 4px rgba(26,26,26,.05),0 18px 40px -14px rgba(26,26,26,.28)}
+.urok-toc .ut-menu[hidden]{display:none}
+.urok-toc .ut-menu a{display:block;padding:10px 12px;border-radius:8px;color:#1A1A1A!important;font:500 15px/1.3 Inter,system-ui,sans-serif;text-decoration:none!important}
+.urok-toc .ut-menu a:hover{background:var(--ua-s);color:var(--ua-d)!important}
+.urok-toc .ut-menu a.on{background:var(--ua-s);color:var(--ua)!important;font-weight:700}
+/* стрелки, когато точките не се побират */
+.urok-toc .ut-arr{flex:none;display:none;place-items:center;width:30px;height:30px;margin:0 6px;border-radius:50%;border:1px solid var(--ua-b);background:#fff;color:var(--ua-d);cursor:pointer;padding:0}
+.urok-toc .ut-arr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.urok-toc .ut-arr:hover{background:var(--ua);border-color:var(--ua);color:#fff}
+.urok-toc.can-prev .ut-prev,.urok-toc.can-next .ut-next{display:grid}
+/* в уроците менюто на модула не остава залепено горе – залепена е лентата на урока */
+html.uc body.clean #nav,html.uc body.clean .wrap>nav:not(.urok-toc){position:static!important}
+body.theme-9klas .urok-toc{zoom:.8}
+@media(max-width:640px){.urok-toc .ut-arr{display:none!important}.urok-toc .ut-in{justify-content:flex-start;gap:22px}
+  .urok-toc .ut-in>a,.urok-toc .ut-gb{height:54px;font-size:15px}}
+@media print{.urok-toc{display:none}}
+
+/* ---------- началните страници на класовете и модулите: менюто остава горе при превъртане ----------
+   (важи за всички класове – и за бъдещите: страница body.clean или 9. клас с body.k9-index; в уроците залепена е лентата на урока) */
+html:not(.uc) body.theme-12klas.clean :is(#nav,nav:has(>a[href="https://itzona.github.io/"])){position:sticky!important;top:0;z-index:30}
+html body.theme-9klas.k9-index nav.top{position:sticky!important;top:0;z-index:30;
+  background:rgba(250,249,246,.92)!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
+/* ---------- 9. клас: раздели с падащо меню (прави ги 9-klas/menu9.js) ---------- */
+html body.theme-9klas nav.top .nav-in>.dd{display:inline-flex;position:relative}
+html body.theme-9klas nav.top .nav-in>.dd>button.grp{
+  display:inline-flex!important;align-items:center;gap:6px;height:38px;box-sizing:border-box;white-space:nowrap;
+  padding:0 16px!important;margin:0!important;border-radius:999px!important;border:1px solid var(--ua-b)!important;
+  background:#fff!important;color:var(--ua-d)!important;font:600 14px/1 Inter,system-ui,sans-serif!important;
+  box-shadow:0 1px 2px rgba(26,26,26,.06)!important;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+html body.theme-9klas nav.top .nav-in>.dd>button.grp:hover{background:var(--ua-s)!important;box-shadow:0 4px 12px -6px var(--ua)!important}
+html body.theme-9klas nav.top .nav-in>.dd>button.grp:is(.on,[aria-expanded="true"]){background:var(--ua)!important;color:#fff!important;border-color:var(--ua)!important;box-shadow:0 6px 16px -8px var(--ua)!important}
+html body.theme-9klas nav.top .dd>.menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:60;
+  width:max-content;max-width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:8px;background:#fff;
+  border:1px solid #E5E7EB;border-radius:12px;box-shadow:0 2px 4px rgba(26,26,26,.05),0 18px 40px -14px rgba(26,26,26,.22);text-align:left}
+html body.theme-9klas nav.top .dd>.menu[hidden]{display:none}
+html body.theme-9klas nav.top .dd>.menu .mh{padding:6px 10px 8px;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6B7280;white-space:normal}
+html body.theme-9klas nav.top .dd>.menu a{display:flex;white-space:normal;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:#1A1A1A!important;
+  font:500 14px/1.3 Inter,system-ui,sans-serif;text-decoration:none!important;background:none;border:0;box-shadow:none}
+html body.theme-9klas nav.top .dd>.menu a:hover{background:var(--ua-s)}
+html body.theme-9klas nav.top .dd>.menu a .n{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;
+  background:var(--ua-s);color:var(--ua-d);font:700 12px/1 Inter,system-ui,sans-serif}
+html body.theme-9klas nav.top .dd>.menu a.on{background:var(--ua-s);color:var(--ua-d)!important;font-weight:600}
+html body.theme-9klas nav.top .dd>.menu a.on .n{background:var(--ua);color:#fff}
+@media(max-width:640px){html body.theme-9klas nav.top .nav-in>.dd>button.grp{height:34px;padding:0 12px!important;font-size:13px!important}}
+
+/* ---------- падащите менюта на модулите: дългите списъци се превъртат и не излизат извън екрана ---------- */
+html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,#itzbar,.theme-9klas nav.top) .menu{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html body.theme-9klas nav.top .dd>.menu{max-height:calc((100vh - 150px)*1.25);max-height:calc((100dvh - 150px)*1.25)}
+@media(max-width:640px){
+  /* на телефон менюто е през цялата ширина на лентата (не колкото бутона) */
+  html body .itz-lhdr nav,html body #itzbar .itzb-in,html body.theme-9klas nav.top .nav-in{position:relative}
+  html.uc body.theme-12klas.clean #nav{position:relative}
+  html:not(.uc) body.theme-12klas.clean #nav{position:sticky!important}
+  html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,#itzbar .itzb-in,.theme-9klas nav.top .nav-in)>.dd,html body #itzbar .itzb-dd{position:static!important}
+  html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,#itzbar,.theme-9klas nav.top) .menu{position:absolute!important;left:8px!important;right:8px!important;width:auto!important;
+    min-width:0!important;max-width:none!important;transform:none!important;margin-left:0!important;top:calc(100% + 4px)!important;z-index:60}
+  html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,#itzbar,.theme-9klas nav.top) .menu :is(a,button){white-space:normal!important}}
+/* последните раздели в лентата на 10. клас – менюто се отваря наляво, за да не излиза извън екрана */
+@media(min-width:641px){html body #itzbar .itzb-dd:nth-last-child(-n+2) .menu{left:auto!important;right:0!important}}
+
+/* Отвореното падащо меню на модула е над лентата със съдържанието на урока (.urok-toc, z-index 40) */
+html body:has(.urok-toc) nav:has(>.dd [aria-expanded="true"]){position:relative!important;z-index:45!important}
+
+/* в уроците лентата на урока е веднага под менюто на модула, без празно място */
+html.uc body.clean #nav,html.uc body.clean .wrap>nav:not(.urok-toc){margin-bottom:6px!important}
+
+/* ---------- краткият тест в урока е скрит зад бутон (urok-menu.js) ---------- */
+.qz-fold[hidden]{display:none!important}
+.qz-fold{margin-top:6px}
+button.qz-open{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 8px!important;padding:13px 26px!important;min-height:48px;
+  background:var(--ua,#EA580C)!important;color:#fff!important;border:0!important;border-radius:999px!important;box-shadow:0 4px 14px rgba(0,0,0,.12)!important;
+  font:700 16px/1.2 Inter,system-ui,sans-serif!important;cursor:pointer;text-transform:none;letter-spacing:0;transition:filter .15s,transform .15s}
+button.qz-open:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button.qz-open:focus-visible{outline:3px solid var(--ua,#EA580C);outline-offset:3px}
+button.qz-open svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+button.qz-open[aria-expanded="true"]{background:#fff!important;color:var(--ua-d,var(--ua,#C2410C))!important;box-shadow:inset 0 0 0 2px var(--ua,#EA580C)!important}
+button.qz-open[aria-expanded="true"] svg{transform:rotate(180deg)}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef1fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Част от съдържанието е адаптирано по презентации на проект „Отворено учебно съдържание по програмиране и ИТ“, СофтУни Фондация, лиценз CC BY-NC-SA (https://github.com/BG-IT-Edu) -->
+<title>Урок 3: Циклични модели – Решаване на проблеми с ИКТ</title>
+<link rel="stylesheet" href="../../style.css?v=20261213p">
+<link rel="icon" type="image/svg+xml" href="../../icons/ikt.svg">
+</head>
+<body class="theme-12klas page-ikt">
+<script src="../../site-top.js?v=20261218c"></script>
+<header>
+  <div class="ht">
+        <h1 align="center" onclick="go(-1)" title="Към началната страница">Модул 4: Решаване на проблеми с ИКТ</h1>
+    <p align="center">Профилираната подготовка по информационни технологии (ИТ) за 12. клас</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main">
+<h2>Урок 3: Циклични модели</h2><p>При <b>цикличните (итеративни) модели</b> продуктът се създава на части в повтарящи се цикли. След всеки цикъл има работеща версия, която клиентът вижда и коментира – така грешките и промените се откриват рано.</p><div class="fig"><svg viewBox="0 0 440 124" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="11.5"><defs><marker id="mc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3a5a8c"/></marker></defs>
+<g stroke="#3a5a8c" stroke-width="1.6" fill="none"><line x1="102" y1="40" x2="116" y2="40" marker-end="url(#mc)"/><line x1="212" y1="40" x2="226" y2="40" marker-end="url(#mc)"/><line x1="322" y1="40" x2="336" y2="40" marker-end="url(#mc)"/>
+<path d="M385 62 L385 92 L55 92 L55 64" marker-end="url(#mc)"/></g>
+<rect x="8" y="20" width="94" height="40" rx="8" fill="#fde68a" stroke="#3a5a8c"/><text x="55" y="45" font-weight="bold">Планиране</text>
+<rect x="118" y="20" width="94" height="40" rx="8" fill="#a5f3fc" stroke="#3a5a8c"/><text x="165" y="45" font-weight="bold">Разработка</text>
+<rect x="228" y="20" width="94" height="40" rx="8" fill="#d1fae5" stroke="#3a5a8c"/><text x="275" y="45" font-weight="bold">Тестване</text>
+<rect x="338" y="20" width="94" height="40" rx="8" fill="#e9d5ff" stroke="#3a5a8c"/><text x="385" y="45" font-weight="bold">Преглед</text>
+<text x="220" y="112" font-style="italic" fill="#475569">нов цикъл (итерация) – с поправки и нови изисквания</text>
+</svg><small>Цикличен модел – продуктът расте на части</small></div>
+ <h3>Основни циклични модели</h3>
+ <ul class="tg"><li><code>Итеративен</code><span>повтаряме цялото разработване, подобрявайки продукта при всеки цикъл</span></li>
+ <li><code>Инкрементален</code><span>добавяме нови функции на порции (инкременти)</span></li>
+ <li><code>Спирален</code><span>във всеки виток се прави анализ на риска, преди да се продължи</span></li>
+ <li><code>Гъвкави (Agile)</code><span>кратки цикли, тясно сътрудничество с клиента, бърза реакция на промени</span></li></ul>
+ <h3>Scrum накратко</h3>
+ <table class="t"><tr><th>Понятие</th><th>Значение</th></tr>
+ <tr><td>Спринт</td><td>кратък цикъл (обикновено 1–4 седмици), който завършва с работеща част от продукта</td></tr>
+ <tr><td>Product Backlog</td><td>подреден списък с всичко, което е нужно на продукта</td></tr>
+ <tr><td>Sprint Backlog</td><td>задачите, избрани за текущия спринт</td></tr>
+ <tr><td>Роли</td><td>Product Owner (представя клиента), Scrum Master (помага на процеса), екип на разработчиците</td></tr>
+ <tr><td>Срещи</td><td>планиране, ежедневна кратка среща, преглед на резултата, ретроспекция</td></tr></table>
+ <p><b>Kanban</b> е друг гъвкав подход: работата се визуализира върху дъска с колони (За правене → В процес → Готово), като се ограничава броят задачи, които се правят едновременно.</p>
+ <h3>Сравнение с линейните модели</h3>
+ <table class="t"><tr><th>Критерий</th><th>Линеен</th><th>Цикличен</th></tr>
+ <tr><td>Изисквания</td><td>определени предварително</td><td>уточняват се по време на работата</td></tr>
+ <tr><td>Клиентът вижда продукта</td><td>в края</td><td>след всеки цикъл</td></tr>
+ <tr><td>Промени</td><td>скъпи</td><td>очаквани и приемливи</td></tr>
+ <tr><td>Откриване на рискове</td><td>късно</td><td>рано</td></tr></table>
+ <h3>Agile, Scrum и Kanban – как се свързват?</h3><div class="fig"><svg viewBox="0 0 440 158" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="11">
+<text x="6" y="16" text-anchor="start" font-weight="bold">Водопад</text>
+<rect x="20" y="24" width="90" height="18" fill="#fde68a" stroke="#3a5a8c"/><rect x="110" y="24" width="90" height="18" fill="#a5f3fc" stroke="#3a5a8c"/><rect x="200" y="24" width="130" height="18" fill="#d1fae5" stroke="#3a5a8c"/><rect x="330" y="24" width="70" height="18" fill="#c7d2fe" stroke="#3a5a8c"/>
+<g font-size="9.5"><text x="65" y="37">Анализ</text><text x="155" y="37">Проект</text><text x="265" y="37">Разработка</text><text x="365" y="37">Тест</text></g>
+<text x="420" y="40" font-size="20">🎁</text><text x="434" y="62" font-size="10" fill="#b91c1c" text-anchor="end">клиентът вижда продукта в края</text>
+<text x="6" y="92" text-anchor="start" font-weight="bold">Agile / Scrum</text>
+<g><rect x="20" y="104" width="68" height="18" rx="4" fill="#fde68a" stroke="#3a5a8c"/><text x="54" y="117" font-size="9.5">Спринт 1</text><text x="54" y="100" font-size="15">🎁</text><rect x="96" y="104" width="68" height="18" rx="4" fill="#a5f3fc" stroke="#3a5a8c"/><text x="130" y="117" font-size="9.5">Спринт 2</text><text x="130" y="100" font-size="15">🎁</text><rect x="172" y="104" width="68" height="18" rx="4" fill="#d1fae5" stroke="#3a5a8c"/><text x="206" y="117" font-size="9.5">Спринт 3</text><text x="206" y="100" font-size="15">🎁</text><rect x="248" y="104" width="68" height="18" rx="4" fill="#c7d2fe" stroke="#3a5a8c"/><text x="282" y="117" font-size="9.5">Спринт 4</text><text x="282" y="100" font-size="15">🎁</text><rect x="324" y="104" width="68" height="18" rx="4" fill="#e9d5ff" stroke="#3a5a8c"/><text x="358" y="117" font-size="9.5">Спринт 5</text><text x="358" y="100" font-size="15">🎁</text></g>
+<text x="220" y="148" fill="#15803d" font-size="10">на всеки спринт има работеща версия и обратна връзка</text>
+</svg><small>Кога клиентът вижда продукта?</small></div>
+ <p><b>Agile</b> е общата философия: бърза адаптация, непрекъснато усъвършенстване и активно взаимодействие с клиентите. <b>Scrum</b> е една от най-популярните Agile рамки, а <b>Kanban</b> е Agile методология, която се фокусира върху визуализацията на задачите и оптимизацията на потока на работата.</p>
+ <h3>Ключови думи</h3>
+ <ul class="tg"><li><code>Sprint</code><span>период от 1 до 4 седмици, в който екипът работи по определен брой задачи</span></li>
+ <li><code>Product Backlog</code><span>списък със задачи и изисквания за целия продукт</span></li>
+ <li><code>Sprint Backlog</code><span>задачите за конкретния спринт</span></li>
+ <li><code>User Story</code><span>кратко описание на нужда или изискване от гледна точка на потребителя</span></li></ul>
+ <div class="box"><b>Пример за потребителска история:</b> „Като ученик искам да виждам разписанието си на телефона, за да знам в коя стая е следващият ми час.“</div>
+ <h3>Етапи (събития) в Scrum</h3><div class="fig"><svg viewBox="0 0 440 172" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="10.5"><defs><marker id="ms" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3a5a8c"/></marker></defs>
+<g stroke="#3a5a8c" stroke-width="1.6" fill="none"><line x1="98" y1="40" x2="116" y2="40" marker-end="url(#ms)"/><line x1="210" y1="40" x2="228" y2="40" marker-end="url(#ms)"/><line x1="322" y1="40" x2="340" y2="40" marker-end="url(#ms)"/>
+<line x1="388" y1="62" x2="388" y2="100" marker-end="url(#ms)"/><line x1="342" y1="124" x2="324" y2="124" marker-end="url(#ms)"/><line x1="230" y1="124" x2="212" y2="124" marker-end="url(#ms)"/><path d="M118 124 L90 124 L90 62" stroke-dasharray="4 3" marker-end="url(#ms)"/></g>
+<rect x="6" y="18" width="92" height="44" rx="8" fill="#fde68a" stroke="#3a5a8c"/><text x="52" y="38" font-weight="bold">Product</text><text x="52" y="52" font-weight="bold">Backlog</text>
+<rect x="118" y="18" width="92" height="44" rx="8" fill="#a5f3fc" stroke="#3a5a8c"/><text x="164" y="38" font-weight="bold">Sprint</text><text x="164" y="52" font-weight="bold">Planning</text>
+<rect x="230" y="18" width="92" height="44" rx="8" fill="#a5f3fc" stroke="#3a5a8c"/><text x="276" y="38" font-weight="bold">Sprint</text><text x="276" y="52" font-weight="bold">Backlog</text>
+<rect x="342" y="18" width="92" height="44" rx="8" fill="#d1fae5" stroke="#3a5a8c"/><text x="388" y="38" font-weight="bold">Спринт</text><text x="388" y="52">1–4 седмици</text>
+<text x="434" y="82" font-size="9.5" fill="#475569" text-anchor="end">🔁 Daily Stand-up (до 15 мин.)</text>
+<rect x="342" y="102" width="92" height="44" rx="8" fill="#c7d2fe" stroke="#3a5a8c"/><text x="388" y="122" font-weight="bold">Sprint</text><text x="388" y="136" font-weight="bold">Review</text>
+<rect x="230" y="102" width="92" height="44" rx="8" fill="#e9d5ff" stroke="#3a5a8c"/><text x="276" y="122" font-weight="bold">Sprint</text><text x="276" y="136" font-weight="bold">Retrospective</text>
+<rect x="118" y="102" width="92" height="44" rx="8" fill="#fecaca" stroke="#3a5a8c"/><text x="164" y="122" font-weight="bold">Нов</text><text x="164" y="136" font-weight="bold">инкремент</text>
+<text x="220" y="166" fill="#475569">След всеки спринт – работеща част от продукта, после нов цикъл</text>
+</svg><small>Процесът Scrum</small></div>
+ <table class="t"><tr><th>Събитие</th><th>Какво се случва</th></tr>
+ <tr><td>Sprint Planning</td><td>избират се задачи от беклога и се планират за следващия спринт</td></tr>
+ <tr><td>Daily Stand-up</td><td>кратка среща до 15 минути; всеки отговаря: <i>Какво направих вчера? Какво ще правя днес? Има ли пречки?</i></td></tr>
+ <tr><td>Sprint Review</td><td>в края на спринта екипът демонстрира завършените задачи и получава обратна връзка</td></tr>
+ <tr><td>Sprint Retrospective</td><td>какво е минало добре, какво да се подобри и какви действия да се предприемат за следващия спринт</td></tr></table>
+ <h3>Предимства и недостатъци на Scrum</h3>
+ <table class="t"><tr><th>Предимства</th><th>Недостатъци</th></tr>
+ <tr><td>гъвкавост и адаптивност към промени</td><td>изисква активно участие от клиента</td></tr>
+ <tr><td>често получава обратна връзка от клиента</td><td>възможен хаос без опитен Scrum Master</td></tr>
+ <tr><td>подобрена комуникация в екипа</td><td>трудно прогнозиране на крайния срок</td></tr></table>
+ <h3>Scrum и Kanban</h3><div class="fig"><svg viewBox="0 0 440 176" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="13" text-anchor="middle" font-size="10">
+<g><rect x="6" y="4" width="136" height="168" rx="8" fill="#f1f5f9" stroke="#94a3b8"/><rect x="152" y="4" width="136" height="168" rx="8" fill="#f1f5f9" stroke="#94a3b8"/><rect x="298" y="4" width="136" height="168" rx="8" fill="#f1f5f9" stroke="#94a3b8"/></g>
+<rect x="6" y="4" width="136" height="24" rx="8" fill="#fecaca"/><rect x="152" y="4" width="136" height="24" rx="8" fill="#fde68a"/><rect x="298" y="4" width="136" height="24" rx="8" fill="#bbf7d0"/>
+<g font-weight="bold" font-size="11"><text x="74" y="21">To Do</text><text x="220" y="21">In Progress</text><text x="366" y="21">Done</text></g>
+<g fill="#fff" stroke="#cbd5e1"><rect x="16" y="38" width="116" height="30" rx="5"/><rect x="16" y="76" width="116" height="30" rx="5"/><rect x="16" y="114" width="116" height="30" rx="5"/><rect x="162" y="38" width="116" height="30" rx="5"/><rect x="162" y="76" width="116" height="30" rx="5"/><rect x="308" y="38" width="116" height="30" rx="5"/><rect x="308" y="76" width="116" height="30" rx="5"/></g>
+<g fill="#1e293b"><text x="74" y="57">Дизайн на екраните</text><text x="74" y="95">Таблици в базата</text><text x="74" y="133">План за тестове</text><text x="220" y="57">Писане на кода</text><text x="220" y="95">Проверка на форма</text><text x="366" y="57">Събрани изисквания</text><text x="366" y="95">Избрани технологии</text></g>
+</svg><small>Канбан табло: задачите „пътуват“ отляво надясно</small></div>
+ <table class="t"><tr><th></th><th>Scrum</th><th>Kanban</th></tr>
+ <tr><td>Ритъм</td><td>фиксирани спринтове</td><td>непрекъснат поток от задачи</td></tr>
+ <tr><td>Роли</td><td>Product Owner, Scrum Master, екип</td><td>няма задължителни роли</td></tr>
+ <tr><td>Планиране</td><td>в началото на всеки спринт</td><td>задачите се добавят при нужда</td></tr>
+ <tr><td>Ограничение</td><td>обем работа за спринта</td><td>ограничаване на задачите „в процес“ (WIP)</td></tr></table>
+ <p>В Урок 8 ще изградиш Scrum табло с колони <b>Backlog – To Do – In Progress – Review / Testing – Done</b> в Trello.</p><p><b>Задача:</b> Раздели проект „мобилно приложение за училищно разписание“ на три итерации – какво получава клиентът след всяка от тях?</p>
+<h3>📝 Задача за изпълнение</h3><div class="task"><p class="tt">Планирай първия спринт за приложение „Ученически бележник“.</p><p class="tw">Изпълни в: <b>Word, Excel или Notepad++</b></p><ol><li>Напиши Product Backlog с 8 задачи (функции на приложението) и ги подреди по важност.</li><li>Избери 3–4 от тях за Sprint Backlog и запиши целта на спринта в едно изречение.</li><li>Кажи кой в класа би бил Product Owner, Scrum Master и кои – разработчици.</li><li>Изброй срещите от урока и кога ще се провеждат в твоя спринт (напр. 2 седмици).</li></ol><p class="tb">⭐ <b>Бонус:</b> Направи Kanban таблица с колони „За правене – В процес – Готово“ и ограничи „В процес“ до 2 задачи.</p><p class="tf">📁 Запази като: <code>scrum-backlog.xlsx</code></p></div>
+<h3>📝 Кратък тест</h3><div id="quiz"></div><div class="score" id="sc"></div>
+<div class="pager"><a href="urok-2-lineyni-modeli.html">← Назад</a><a href="urok-4-vodopaden-model.html">Напред →</a></div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+
+<script>const CUR=2,QUIZ=[{"q":"Какво е основното предимство на цикличните модели?","o":["Клиентът вижда работеща версия на всеки цикъл","Не е нужно планиране","Няма тестване"],"a":0,"w":"Така грешките и нови изисквания се откриват по-рано."},{"q":"Какво е спринт в Scrum?","o":["Кратък цикъл, завършващ с работеща част от продукта","Вид тест","Роля в екипа"],"a":0,"w":"Спринтът обикновено трае от една до четири седмици."},{"q":"Кой модел поставя анализа на риска във всеки виток?","o":["Спиралният","Водопадният","V-моделът"],"a":0,"w":"Спиралният модел оценява риска преди всеки следващ виток."},{"q":"За какво служи дъската в Kanban?","o":["За визуализиране на задачите и етапа, в който са","За съхранение на паролите","За рисуване на логото"],"a":0,"w":"Колоните показват състоянието на всяка задача."},{"q":"Колко най-много трае дневната Scrum среща?","o":["До 15 минути","Един час","Цял ден"],"a":0,"w":"Тя е кратка – до 15 минути."},{"q":"Кое НЕ е въпрос на дневната среща?","o":["Колко струва проектът?","Какво направих вчера?","Има ли пречки?"],"a":0,"w":"Въпросите са три: вчера, днес и пречки."},{"q":"Кой е недостатък на Scrum?","o":["Изисква активно участие от клиента","Рядка обратна връзка","Няма роли"],"a":0,"w":"Без ангажиран клиент и опитен Scrum Master методът не работи добре."}];</script>
+<script src="ikt.js?v=20261212t"></script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

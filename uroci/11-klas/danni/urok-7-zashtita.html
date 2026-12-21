@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 7: Защита на данните в електронни таблици – Обработка и анализ на данни, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/danni.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261213p">
+<link rel="stylesheet" href="../../urok-format.css?v=20261216w">
+<link rel="stylesheet" href="danni.css?v=20261213p">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+<style>
+
+/* текстът – през цялата ширина на кутията; два примера един до друг */
+main .band p{max-width:none}.mid{max-width:none}
+.lk-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;margin:8px 0}.lk-2>div{min-width:0}
+@media(max-width:760px){.lk-2{grid-template-columns:1fr}}
+/* ---------- урок 6: цветове на аргументите ---------- */
+.lk-v{color:#c2410c;background:#ffedd5}.lk-r{color:#1d4ed8;background:#dbeafe}.lk-i{color:#047857;background:#d1fae5}.lk-m{color:#6d28d9;background:#ede9fe}
+span.lk-v,span.lk-r,span.lk-i,span.lk-m,b.lk-v,b.lk-r,b.lk-i,b.lk-m{padding:1px 6px;border-radius:5px;font-weight:700}
+.lk-fx{font:600 15px "JetBrains Mono",Consolas,monospace;font-variant-ligatures:none;background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;padding:12px 16px;margin:12px 0;overflow-wrap:anywhere;line-height:2;text-align:left}
+.lk-fx .s{color:#94a3b8;padding:0 2px}
+.lk-fx span{white-space:nowrap}
+/* преглед */
+.lk-ovs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:18px 0}
+.lk-ov{background:#fff;border:1px solid #e5e7eb;border-top:4px solid var(--c);border-radius:14px;padding:16px 16px 12px;box-shadow:0 8px 22px -16px rgba(0,0,0,.35);text-align:center}
+.lk-ov.gr{--c:#10b981}.lk-ov.bl{--c:#3b82f6}.lk-ov.or{--c:#f59e0b}.lk-ov.pu{--c:#8b5cf6}
+.lk-ov h3{margin:10px 0 0;font-size:21px}.lk-ov .lk-ovf{margin:0 0 6px;color:var(--c);font-weight:700;font-size:14px}
+.lk-ov p{margin:4px 0;color:#4b5563;font-size:15px}
+.lk-ov p.lk-ovo{margin:2px 0 0;font-size:14px;color:#374151}.lk-ov p.lk-ovo i{color:var(--c);font-weight:700}
+.fn-or{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.fn-or span{background:#f3f4f6;border:1px solid #e5e7eb;border-radius:8px;padding:4px 10px;font-size:14px;color:#374151;text-align:left}
+code.fo{font:italic 700 1em Inter,"Nunito Sans",sans-serif;color:var(--acc,#1d6f42);background:none;padding:0;border:0}
+.lk-ov p.lk-ovo code.fo{color:var(--c)}code.fnl{font:inherit;background:none;padding:0;border:0;color:inherit}
+.lk-f[hidden]{display:none}
+.lk-ov dl{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;text-align:left;margin:10px 0 0;font-size:14px;border-top:1px dashed #e5e7eb;padding-top:8px}
+.lk-ov dt{font-weight:700;color:#374151}.lk-ov dd{margin:0;color:#4b5563}
+.lk-dg{position:relative;display:inline-grid;grid-template-columns:repeat(5,22px);gap:3px;padding:6px;background:#f8fafc;border-radius:8px}
+.lk-dg i{display:block;height:15px;border-radius:3px;background:#e5e7eb}
+.lk-dg b{position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:var(--c);font-size:18px}
+.lk-dg i.sc,.lk-lg i.sc{background:#fde68a}.lk-dg i.key,.lk-lg i.key{background:#f59e0b}.lk-dg i.pt,.lk-lg i.pt{background:#bbf7d0}.lk-dg i.res,.lk-lg i.res{background:#10b981}.lk-dg i.rg{background:#93c5fd}
+.lk-steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0;counter-reset:s}
+.lk-steps4>div{background:#fff;border:1px solid #e5e7eb;border-left:5px solid var(--c);border-radius:12px;padding:10px 14px;text-align:left}
+.lk-steps4>div>b{display:block;color:var(--c)}.lk-steps4>div span{font-size:14.5px;color:#4b5563}
+.lk-cmp td:first-child{font-weight:700;white-space:nowrap}
+.lk-cmp td.ok{color:#047857;font-weight:700}.lk-cmp td.no{color:#b91c1c;font-weight:700}
+/* симулатор и упражнение */
+.lk{margin:20px 0;text-align:left}
+.lk-box{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px;box-shadow:0 10px 26px -18px rgba(0,0,0,.4)}
+.lk-box.ex{background:#f5f9ff;border-color:#cfe0fb}
+@media(max-width:760px){.lk-box{grid-template-columns:1fr;padding:14px}}
+.lk-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-weight:700;color:#374151}
+.lk-hd small{background:#d1fae5;color:#047857;border-radius:6px;padding:2px 8px;font-size:12px}
+.lk-hd small.e{background:#dbeafe;color:#1d4ed8}
+.lk-tw{overflow-x:auto;border:1px solid #e5e7eb;border-radius:10px}
+.lk-t{border-collapse:collapse;width:100%;min-width:0;margin:0;border-radius:0;background:#fff;font-size:15px}
+.lk-t th,.lk-t td{border:1px solid #eef0f3;padding:8px 12px;text-align:left;white-space:nowrap;transition:background .25s,color .25s}
+.lk-t th{background:#f3f4f6;color:#6b7280;font-size:12.5px;text-align:center;font-weight:600}
+.lk-t td.h{font-weight:700;background:#f9fafb;color:#374151}.lk-t td.n{text-align:right;font-variant-numeric:tabular-nums}
+.lk-t td.rg{background:#eff6ff}
+.lk-t td.sc{background:#fef3c7}
+.lk-t td.pt{background:#dcfce7}
+.lk-t td.key{background:#fcd34d;font-weight:800;color:#1f2937}
+.lk-t td.res{background:#34d399;font-weight:800;color:#064e3b;box-shadow:inset 0 0 0 2px #059669}
+.lk-t td.bad{background:#fca5a5;font-weight:800;color:#7f1d1d;box-shadow:inset 0 0 0 2px #dc2626}
+.lk-lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 2px 0;font-size:13px;color:#6b7280}
+.lk-lg span{display:inline-flex;align-items:center;gap:5px}.lk-lg i{display:inline-block;width:14px;height:14px;border-radius:3px}
+.lk-p h4{margin:0 0 10px;font-size:18px}.lk-p .q{font-weight:700;color:#1e3a8a;margin:0 0 12px}
+.lk-f{display:grid;gap:4px;margin:0 0 12px}
+.lk-f label{font-size:13.5px;font-weight:700;color:#4b5563}
+.lk-f select,.lk-f input,.lk-in{font:inherit;font-size:16px;padding:9px 12px;border:1px solid #d1d5db;border-radius:9px;background:#fff;min-width:0;border-left:5px solid var(--k,#d1d5db)}
+.lk-f.v{--k:#ea580c}.lk-f.r{--k:#2563eb}.lk-f.i,.lk-f.r2{--k:#059669}.lk-f.m{--k:#7c3aed}
+.lk-in{width:7.5em;font:700 15px "JetBrains Mono",Consolas,monospace;padding:5px 8px;text-align:center;border-left-width:1px;border:2px solid var(--k)}
+.lk-in.v{--k:#ea580c}.lk-in.r{--k:#2563eb}.lk-in.i,.lk-in.r2{--k:#059669}.lk-in.m{--k:#7c3aed}.lk-in.res{--k:#111827;width:9em}
+.lk-in:focus,.lk-f select:focus,.lk-f input:focus{outline:3px solid #bfdbfe}
+.lk-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
+.lk-two div{display:grid;gap:4px}.lk-two label{font-size:12.5px;font-weight:700;color:#4b5563;text-transform:uppercase}
+.lk-two output,.lk-two span{display:block;border:1px solid #d1d5db;border-radius:9px;background:#fff;padding:9px 12px;font:700 16px "JetBrains Mono",Consolas,monospace;min-height:44px}
+.lk-two output{background:#f3f4f6;text-align:center}.lk-two output.ok{background:#34d399;color:#064e3b;border-color:#059669}.lk-two output.er{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+.lk-go{display:inline-block;border:0;border-radius:10px;background:var(--acc,#1d6f42);color:#fff;font:700 16px Inter,sans-serif;padding:11px 22px;cursor:pointer;width:100%}
+.lk-box.ex .lk-go{background:#2563eb;width:auto}
+.lk-go:hover{filter:brightness(1.08)}
+.lk-hint{font-size:13.5px;color:#6b7280;margin:-4px 0 12px}
+.lk-out{margin-top:12px}
+.lk-msg{border-radius:10px;padding:10px 14px;font-weight:700;margin:0 0 8px}
+.lk-msg.ok{background:#dcfce7;color:#065f46}.lk-msg.no{background:#fee2e2;color:#991b1b}.lk-msg.er{background:#fff7ed;color:#9a3412}
+.lk-st{margin:0;padding-left:22px;font-size:15px;color:#374151}.lk-st li{margin:5px 0}
+.lk-res{background:#34d399;color:#064e3b;padding:1px 7px;border-radius:5px;font-weight:800}
+.lk-err{background:#fee2e2;color:#b91c1c;padding:1px 7px;border-radius:5px;font-weight:800}
+.lk-ck{display:flex;align-items:center;gap:8px;font-weight:700;margin:0 0 12px;cursor:pointer}
+.lk-ck input{width:20px;height:20px;accent-color:var(--acc,#1d6f42)}
+.lk-dl{display:grid;gap:8px;margin:8px 0 0}.lk-dl div{border-radius:10px;padding:9px 12px;font-size:15px}
+.lk-dl .bad{background:#fee2e2;color:#7f1d1d}.lk-dl .good{background:#dcfce7;color:#064e3b}
+.lk-n{color:#be185d;background:#fce7f3}span.lk-n,b.lk-n{padding:1px 6px;border-radius:5px;font-weight:700}
+.lk-fx .lk-mt{white-space:normal;border:1.5px dashed #be185d;border-radius:7px;padding:1px 4px;background:#fdf2f8}
+.lk-lg i.rg{background:#eff6ff;box-shadow:inset 0 0 0 1px #93c5fd}
+.lk-md{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 12px}
+.lk-md button{font:inherit;font-size:14.5px;font-weight:700;border:1px solid #d1d5db;border-radius:999px;background:#fff;padding:7px 14px;cursor:pointer;color:#374151}
+.lk-md button.on{background:var(--acc,#1d6f42);border-color:var(--acc,#1d6f42);color:#fff}
+.lk-t td[data-n]{position:relative}
+.lk-t td[data-n]::before{content:attr(data-n);position:absolute;top:1px;right:3px;font:700 10.5px/1.2 Inter,sans-serif;color:#be185d}
+.lk-red .lk-rr{margin:6px 0;animation:lkin .35s ease}
+@keyframes lkin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.lk-grp{margin:30px 0 4px;font-size:20px;text-align:left;border-bottom:2px solid #e5e7eb;padding-bottom:6px}
+
+.lk-ns{border:1px solid #e5e7eb;border-left:4px solid #be185d;border-radius:10px;background:#fff;padding:10px 14px;margin:0 0 10px;font-size:15px;color:#374151;animation:lkin .35s ease}
+.lk-ns .t{font-weight:800;color:#1f2937;margin:0 0 6px}
+.lk-ns .lk-tw,.lk-ns .lk-ch{margin-top:8px}
+.lk-t td.no{background:#fee2e2;color:#991b1b}
+.lk-t td.dim{color:#c0c4cc}
+.lk-t td.sp{background:#f0fdf4;border:1px dashed #059669}
+.lk-t td.sp0{background:#d1fae5;font-weight:800;box-shadow:inset 0 0 0 2px #059669}
+.lk-t td.x{background:#f5f3ff;color:#5b21b6;font-weight:700}
+.lk-sub{margin:14px 0 6px;font-weight:700;color:#374151;font-size:14.5px}
+.lk-ch{display:flex;flex-wrap:wrap;gap:4px;padding:12px;background:#fff;border:1px solid #e5e7eb;border-radius:12px}
+.lk-ch span{display:grid;justify-items:center;min-width:30px;border:1px solid #e5e7eb;border-radius:7px;padding:5px 3px 2px;background:#f9fafb;transition:background .25s}
+.lk-ch b{font:700 17px "JetBrains Mono",Consolas,monospace;color:#111827;min-height:22px}
+.lk-ch small{font-size:11px;color:#9ca3af}
+.lk-ch span.res{background:#34d399;border-color:#059669}.lk-ch span.res small{color:#064e3b}
+.lk-ch span.key{background:#fcd34d;border-color:#d97706}
+.lk-ch span.sc{background:#fef3c7}
+.lk-ch span.no{background:#fee2e2;border-color:#fca5a5}.lk-ch span.no b{color:#dc2626;text-decoration:line-through}
+.lk-ch span.chg{background:#dbeafe;border-color:#3b82f6}
+.lk-ch.out span{background:#ecfdf5;border-color:#a7f3d0}
+.lk-f.dis{opacity:.45}
+.lk-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:500px){.lk-grid2{grid-template-columns:1fr}}
+
+.lk-t td[contenteditable]{cursor:text;outline:1px dashed #a7f3d0;outline-offset:-3px}
+.lk-t td[contenteditable]:focus{outline:2px solid #059669;background:#fff}
+.lk-fr{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#fff;border:1px solid #e5e7eb;border-radius:12px}
+.lk-fr span{display:grid;justify-items:center;min-width:46px;border:1px solid #e5e7eb;border-radius:8px;padding:5px 6px;background:#f9fafb}
+.lk-fr b{font:700 16px "JetBrains Mono",Consolas,monospace}.lk-fr small{font-size:11.5px;color:#6b7280}
+.lk-fr span.res{background:#34d399;border-color:#059669}.lk-fr span.res small{color:#064e3b}
+.lk-sv{display:block;width:100%;max-width:520px;height:auto;background:#fff;border:1px solid #e5e7eb;border-radius:12px;margin-top:10px}
+.lk-t td.yy{background:#bfdbfe}
+.lk-note{font-size:13px;color:#6b7280;margin:6px 2px 0}
+
+.lk-fb{display:flex;align-items:stretch;border:1px solid #e5e7eb;border-radius:10px 10px 0 0;border-bottom:0;background:#fff;font:600 14px "JetBrains Mono",Consolas,monospace;min-height:38px}
+.lk-fb .nb{padding:8px 10px;border-right:1px solid #e5e7eb;min-width:52px;color:#374151}
+.lk-fb .fs{padding:8px 8px;color:#9ca3af;font-style:italic;border-right:1px solid #e5e7eb}
+.lk-fb .fv{padding:8px 10px;overflow-wrap:anywhere;flex:1}
+.lk-fb .fv span{border-radius:4px;padding:0 3px;cursor:pointer}
+.lk-fb+.lk-tw{border-radius:0 0 10px 10px}
+.lk-t td[data-a]{cursor:pointer}
+.lk-t td.f{color:#065f46}
+.lk-t td.sel{box-shadow:inset 0 0 0 2px #15803d}
+.lk-t td.chg{animation:lkchg 1.2s ease-out}
+@keyframes lkchg{0%{background:#fde047}100%{background:inherit}}
+.lk-t td.tmp{background:#fcd34d;font-weight:800;color:#7c2d12;box-shadow:inset 0 0 0 2px #ea580c}
+.lk-t td.cor{background:#ecfdf5;color:#065f46;font-weight:700}
+.lk-t td.dv{background:#fef3c7;font-weight:700}
+.lk-scl{display:grid;gap:8px;margin:0 0 12px}
+.lk-scl button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;font:inherit;font-size:15px;border:1px solid #d1d5db;border-radius:10px;background:#fff;padding:9px 12px;cursor:pointer}
+.lk-scl button small{color:#6b7280;font-size:13px}
+.lk-scl button.on{border-color:var(--acc,#1d6f42);box-shadow:0 0 0 2px var(--acc,#1d6f42) inset;background:#f0fdf4}
+.lk-row{display:flex;flex-wrap:wrap;gap:8px}.lk-row .lk-go{width:auto;flex:1}
+.lk-go.gh{background:#fff;color:#374151;border:1px solid #d1d5db}
+.lk-add{border:1px dashed #d1d5db;border-radius:12px;padding:10px 12px;margin:12px 0 0}
+.lk-add summary{cursor:pointer;font-weight:700;color:#374151}
+.lk-add .lk-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.lk-dlgt{background:#f3f4f6;border:1px solid #e5e7eb;border-radius:10px 10px 0 0;padding:6px 12px;font-weight:700;font-size:14px;color:#374151;margin:0}
+.lk-dlgb{border:1px solid #e5e7eb;border-top:0;border-radius:0 0 10px 10px;padding:12px 12px 2px;margin:0 0 12px;background:#fff}
+.lk-stat{border:1px solid #e5e7eb;border-radius:10px;background:#fff;padding:10px 12px;margin:0 0 10px;font-size:14.5px}
+.lk-stat b{display:block;margin:0 0 4px}
+.lk-sum td,.lk-sum th{text-align:right}.lk-sum td:first-child,.lk-sum th:first-child{text-align:left}
+.lk-sum tr.g td{background:#f3f4f6;font-weight:700;color:#6b7280;font-size:13px}
+.lk-pk{display:grid;gap:14px}
+.lk-pk>div{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px}
+.lk-pk p{margin:0 0 8px;font-weight:600;color:#1f2937}
+.lk-pk .lk-row button{font:inherit;font-size:15px;border:1px solid #d1d5db;border-radius:9px;background:#f9fafb;padding:7px 12px;cursor:pointer}
+.lk-pk .lk-row button.ok{background:#34d399;border-color:#059669;color:#064e3b;font-weight:700}
+.lk-pk .lk-row button.no{background:#fee2e2;border-color:#fca5a5;color:#991b1b;text-decoration:line-through}
+.lk-pk .lk-msg{margin:8px 0 0;font-weight:500}
+.lk-box.one{grid-template-columns:1fr}
+.lk-lg i.rg{background:#93c5fd}
+
+.lk-np{border:1px solid #d1d5db;border-radius:10px;overflow:hidden;background:#fff;margin:0 0 12px}
+.lk-np .t{background:#f3f4f6;border-bottom:1px solid #e5e7eb;padding:5px 10px;font-size:13px;font-weight:700;color:#374151}
+.lk-np pre{margin:0;padding:10px 12px;font:14px/1.55 "JetBrains Mono",Consolas,monospace;font-variant-ligatures:none;white-space:pre;overflow-x:auto;color:#111827;background:#fff}
+.lk-np pre i{font-style:normal;color:#2563eb;background:#dbeafe;border-radius:3px;padding:0 2px}
+.lk-np pre u{text-decoration:none;color:#c2410c;background:#ffedd5;border-radius:3px}
+.lk-t td.bad2{background:#fee2e2;color:#991b1b;font-weight:700}
+.lk-t td.num{text-align:right}
+.lk-t th.ty{font-size:11.5px;color:#6b7280;text-align:left}
+.lk-t td.err{background:#fee2e2;color:#b91c1c;font-weight:700;font-style:italic}
+.lk-t td.nul{color:#9ca3af;font-style:italic}
+.lk-t td.hl{background:#fef3c7}
+.lk-t tr.gone td{background:#fee2e2;color:#991b1b;text-decoration:line-through}
+.lk-t td.sep{border-left:2px solid #2563eb}
+.lk-pqs{border:1px solid #e5e7eb;border-radius:10px;background:#fff;margin:0 0 12px}
+.lk-pqs .t{font-size:12.5px;font-weight:800;color:#6b7280;letter-spacing:.04em;padding:8px 12px 4px}
+.lk-pqs ol{list-style:none;margin:0;padding:0 6px 6px}
+.lk-pqs li{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 8px;border-radius:7px;font-size:14.5px;cursor:pointer}
+.lk-pqs li.on{background:#dcfce7;font-weight:700}
+.lk-pqs li button{border:0;background:none;color:#b91c1c;font-size:16px;cursor:pointer;padding:0 4px}
+.lk-pqb{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.lk-pqb button{font:inherit;font-size:14px;border:1px solid #d1d5db;border-radius:8px;background:#f9fafb;padding:6px 10px;cursor:pointer}
+.lk-pqb button:hover{background:#ecfdf5;border-color:#10b981}
+.lk-ck2{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px}
+.lk-ck2 label{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px;cursor:pointer}
+.lk-ck2 input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc,#1d6f42)}
+.lk-ck2 input[type=text]{width:3em;font:700 15px "JetBrains Mono",monospace;padding:3px 6px;border:1px solid #d1d5db;border-radius:6px;text-align:center}
+.lk-nav{display:grid;gap:6px;margin:0 0 12px}
+.lk-nav button{text-align:left;font:inherit;font-size:15px;border:1px solid #d1d5db;border-radius:9px;background:#fff;padding:8px 12px;cursor:pointer}
+.lk-nav button.on{border-color:var(--acc,#1d6f42);box-shadow:0 0 0 2px var(--acc,#1d6f42) inset;background:#f0fdf4}
+.lk-nav button small{display:block;color:#6b7280;font-size:13px}
+.lk-ls{margin:6px 0 0;padding-left:20px;font-size:14.5px}.lk-ls li{margin:3px 0}
+
+.lk-tabs{display:flex;gap:2px;margin:0;border-bottom:1px solid #e5e7eb;background:#f3f4f6;padding:4px 6px 0}
+.lk-tabs button{font:inherit;font-size:13.5px;font-weight:700;border:1px solid transparent;border-bottom:0;border-radius:7px 7px 0 0;background:none;padding:5px 10px;cursor:pointer;color:#6b7280}
+.lk-tabs button.on{background:#fff;border-color:#e5e7eb;color:#111827;margin-bottom:-1px}
+.lk-dlgb .pn{display:none}.lk-dlgb .pn.on{display:block}
+.lk-t td.circ{box-shadow:inset 0 0 0 2px #dc2626;border-radius:40%/60%;background:#fff1f2}
+.lk-t td.new{background:#dcfce7;transition:background .6s}
+.lk-t td.inv{color:#b91c1c;font-weight:700}
+.lk-t td.unl{background:#fef9c3}
+.lk-t td.sel{box-shadow:inset 0 0 0 2px #2563eb}
+.lk-t td.pick{cursor:pointer}
+.lk-t td .hb{font-size:10px;font-weight:800;color:#7c3aed;margin-left:4px;vertical-align:super}
+.lk-fb{display:flex;align-items:center;gap:8px;font:600 14px "JetBrains Mono",Consolas,monospace;border:1px solid #d1d5db;border-radius:8px;background:#fff;padding:6px 10px;margin:0 0 8px;min-height:20px}
+.lk-fb b{font-family:Inter,sans-serif;color:#6b7280;min-width:28px}.lk-fb i{font-style:italic;color:#9ca3af}
+.lk-tip{position:relative;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:7px 10px;font-size:13.5px;margin:6px 0 8px;color:#78350f}
+.lk-tip b{display:block}
+.lk-al{border:1px solid #d1d5db;border-radius:10px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:12px 14px;margin:10px 0;font-size:14.5px}
+.lk-al .h{display:flex;gap:8px;align-items:center;font-weight:800;margin:0 0 6px}
+.lk-al .ic{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:900;font-size:14px}
+.lk-al .ic.stop{background:#dc2626}.lk-al .ic.warning{background:#f59e0b}.lk-al .ic.information{background:#2563eb}
+.lk-al .bt{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}
+.lk-al .bt button{font:inherit;font-size:14px;border:1px solid #d1d5db;border-radius:7px;background:#f9fafb;padding:5px 14px;cursor:pointer}
+.lk-al .bt button:first-child{border-color:#2563eb;background:#eff6ff}
+.lk-al small{display:block;color:#6b7280;margin-top:4px}
+.lk-mx{width:100%;border-collapse:collapse;font-size:14.5px}
+.lk-mx td{border-bottom:1px solid #e5e7eb;padding:7px 8px;vertical-align:top}
+.lk-mx td:first-child{font-weight:700;width:40%}
+.lk-mx .y{color:#065f46}.lk-mx .n{color:#991b1b}.lk-mx .w{color:#92400e}
+.lk-mx .m{display:inline-block;min-width:22px;text-align:center;font-weight:900;border-radius:5px;margin-right:6px}
+.lk-mx .y .m{background:#dcfce7}.lk-mx .n .m{background:#fee2e2}.lk-mx .w .m{background:#fef3c7}
+.lk-ck2.col{flex-direction:column;gap:6px}
+.lk-ck2 input[type=checkbox]{flex-shrink:0}
+.lk-ck2 input[disabled]+span{color:#9ca3af}
+.lk-ent{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.lk-ent input{flex:1 1 170px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;min-width:0}
+.lk-ent button{font:inherit;min-height:40px;font-weight:700;border:1px solid #d1d5db;border-radius:8px;background:#f9fafb;padding:0 12px;cursor:pointer}
+.lk-tt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.lk-tt th,.lk-tt td{border:1px solid #e5e7eb;padding:5px 8px;text-align:center}
+.lk-tt th{background:#f3f4f6}.lk-tt td.ok{background:#dcfce7}.lk-tt td.no{background:#fee2e2}
+
+.fx code .fa{cursor:pointer;border-radius:4px;padding:0 1px;border-bottom:2px dotted currentColor;transition:background .2s}
+.fx code .fa:hover{background:#fef3c7}
+.fx code .fa.on{background:#fde68a;border-bottom-style:solid}
+.fx .fxn{display:block;margin-top:6px;padding:7px 10px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;font:14px/1.5 Inter,"Nunito Sans",sans-serif;color:#374151}
+.fx .fxn b.c{padding:0 5px;border-radius:4px}
+.fx .fxn[hidden]{display:none}
+.fx-tip{font-size:13px;color:#6b7280;margin:2px 0 0}
+table.sh td{transition:background .2s,box-shadow .2s}
+table.sh td.hl-r{background:#dbeafe}
+table.sh td.hl-v{background:#fcd34d;font-weight:800}
+table.sh td.hl-i{background:#d1fae5}
+table.sh td.hl-res{background:#34d399;font-weight:800;box-shadow:inset 0 0 0 2px #059669}
+table.sh td.hl-no{background:#fee2e2;color:#991b1b}
+
+</style>
+</head>
+<body>
+<script src="../../site-top.js?v=20261218c"></script>
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 7 · Обработка и анализ на данни · 11 клас</span>
+      <h1>Защита на данните в електронни таблици</h1>
+      <p>Как да не позволим на никого (и на себе си по погрешка) да изтрие формула, да въведе грешна стойност или да отвори файл с лични данни.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🔒</div><span class="w" style="left:6%;top:8%">Protect Sheet</span><span class="w" style="left:64%;top:2%">Locked</span><span class="w" style="left:76%;top:44%">Парола</span><span class="w" style="left:0;top:58%">Data Validation</span><span class="w" style="left:56%;top:84%">🔒</span><span class="w" style="left:30%;top:36%">Read-only</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#obzor">Преглед</a><a href="#niva">Нива на защита</a><a href="#validation">Проверка на данните</a><a href="#list">Защита на лист</a><a href="#drugi">Други мерки</a><a href="#obobshtenie">Обобщение</a><a href="#proverka">Упражнения с проверка</a></div></details><a href="#zadachi">Задачи</a><a href="#praktika">Практика</a><a href="#test">Тест</a><a href="#rechnik">Речник</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="obzor">
+  <div class="wrap">
+    <h2>Защита на данните – преглед</h2>
+    <p class="muted">Четири нива на защита – от „да не се въведе грешна оценка“ до „файлът да не се отваря без парола“. Всяко пази различно нещо и не замества другите.</p>
+<div class="lk-ovs"><div class="lk-ov gr"><div class="lk-dg" aria-hidden="true"><i class="res"></i><i class="res"></i><i class="res"></i><i class="res"></i><i class="res"></i><i class="res"></i><i class="res"></i><i class="key"></i><i class="res"></i><i class="res"></i><i class="res"></i><i class="res"></i><i class="res"></i><i class="res"></i><i class="res"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><h3><code class="fnl">Data Validation</code></h3><p class="lk-ovo">проверка (валидиране) на данните</p><p class="lk-ovf">кои стойности се приемат</p><p>Правило за клетките: цяло число 2–6, списък, дължина 10 знака, формула. Грешката изобщо не влиза в таблицата.</p><dl><dt>Въпрос</dt><dd>Как да не може да се въведе оценка 7?</dd></dl></div><div class="lk-ov or"><div class="lk-dg" aria-hidden="true"><i class="key"></i><i class="key"></i><i class="key"></i><i class="sc"></i><i class="sc"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="sc"></i><i class="sc"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="sc"></i><i class="sc"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><h3><code class="fnl">Protect Sheet</code></h3><p class="lk-ovo">защити листа</p><p class="lk-ovf">клетките и формулите</p><p>Заключените (Locked) клетки не могат да се променят. Клетките за попълване първо се отключват.</p><dl><dt>Въпрос</dt><dd>Как да не се изтрие формулата в бланката?</dd></dl></div><div class="lk-ov bl"><div class="lk-dg" aria-hidden="true"><i class="rg"></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><i class=""></i><i class=""></i><i class=""></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><h3><code class="fnl">Protect Workbook</code></h3><p class="lk-ovo">защити работната книга – структурата</p><p class="lk-ovf">листовете</p><p>Листовете не могат да се трият, преименуват, местят или показват скрити. Клетките не са защитени.</p><dl><dt>Въпрос</dt><dd>Как да не изчезне лист „Цени“?</dd></dl></div><div class="lk-ov pu"><div class="lk-dg" aria-hidden="true"><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class=""></i><i class=""></i><i class=""></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><h3><code class="fnl">Encrypt with Password</code></h3><p class="lk-ovo">шифровай с парола</p><p class="lk-ovf">целият файл</p><p>Без паролата файлът не се отваря – съдържанието е шифровано. За лични данни.</p><dl><dt>Въпрос</dt><dd>Как файлът със заплати да не се отвори от чужд?</dd></dl></div></div><h3 style="margin-top:28px">Откъде идват имената</h3><p>Командите и полетата в прозорците са на английски:</p><div class="fn-or"><span><b><code class="fnl">Data Validation</code></b> – проверка (валидиране) на данните</span><span><b><code class="fnl">Allow</code></b> – разреши – какво е позволено</span><span><b><code class="fnl">Whole number</code></b> – цяло число</span><span><b><code class="fnl">Decimal</code></b> – десетично (дробно) число</span><span><b><code class="fnl">List</code></b> – списък – падащ</span><span><b><code class="fnl">Text length</code></b> – дължина на текста</span><span><b><code class="fnl">Custom</code></b> – по избор – по формула</span><span><b><code class="fnl">Input Message</code></b> – съобщение при въвеждане – подсказка</span><span><b><code class="fnl">Error Alert</code></b> – предупреждение за грешка</span><span><b><code class="fnl">Stop</code></b> – спри – не позволява</span><span><b><code class="fnl">Warning</code></b> – предупреждение – пита</span><span><b><code class="fnl">Information</code></b> – информация – само съобщава</span><span><b><code class="fnl">Circle Invalid Data</code></b> – огради невалидните данни</span></div><div class="fn-or"><span><b><code class="fnl">Locked</code></b> – заключена</span><span><b><code class="fnl">Hidden</code></b> – скрита – формулата</span><span><b><code class="fnl">Protect Sheet</code></b> – защити листа</span><span><b><code class="fnl">Unprotect Sheet</code></b> – махни защитата на листа</span><span><b><code class="fnl">Allow Edit Ranges</code></b> – разреши редактиране на области</span><span><b><code class="fnl">Protect Workbook</code></b> – защити работната книга – структурата</span><span><b><code class="fnl">Encrypt with Password</code></b> – шифровай с парола</span><span><b><code class="fnl">Mark as Final</code></b> – отбележи като окончателен</span><span><b><code class="fnl">Read-only</code></b> – само за четене</span><span><b><code class="fnl">GDPR</code></b> ← <code class="fo" lang="en">General Data Protection Regulation</code> – Общ регламент за защита на данните (ЕС)</span></div><h3 style="margin-top:28px">Как се избира защита – 4 въпроса</h3><div class="lk-steps4"><div style="--c:#059669"><b>1. Грешни стойности?</b><span><b>Data Validation <span class="tr">(Проверка на данните)</span></b> – правило за клетката и съобщение Stop. За старите грешки – Circle Invalid Data <span class="tr">(Ограждане на невалидните данни)</span>.</span></div><div style="--c:#ea580c"><b>2. Изтрити формули?</b><span>Отключете клетките за попълване (махнете <b>Locked <span class="tr">(Заключена)</span></b>), скрийте формулите (<b>Hidden</b>), после <b>Protect Sheet <span class="tr">(Защита на лист)</span></b>.</span></div><div style="--c:#2563eb"><b>3. Изтрити листове?</b><span><b>Protect Workbook <span class="tr">(Защита на работната книга)</span></b> (Structure) – пази листовете, не клетките.</span></div><div style="--c:#7c3aed"><b>4. Чужд човек?</b><span><b>Encrypt with Password <span class="tr">(Шифроване с парола)</span></b> – без паролата файлът не се отваря. Защитата на лист не е тайна.</span></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="niva">
+  <div class="wrap">
+    <h2>Защо и на какви нива</h2>
+    <p class="muted">Защитата пази данните от <b>случайни грешки</b> (изтрита формула), от <b>грешно въвеждане</b> (оценка 8) и от <b>непозволен достъп</b> (заплати, ЕГН). В Excel има няколко нива – всяко пази различно нещо.</p>
+<div class="scroll"><table><tr><th>Ниво</th><th>Какво пази</th><th>Къде</th></tr><tr><td>Проверка на данните</td><td>въвеждат се само позволени стойности</td><td>Data <span class="tr">(Данни)</span> → Data Validation <span class="tr">(Проверка на данните)</span></td></tr><tr><td>Заключени клетки + защита на лист</td><td>клетки и формули не могат да се променят</td><td>Review <span class="tr">(Преглед)</span> → Protect Sheet <span class="tr">(Защита на лист)</span></td></tr><tr><td>Защита на работна книга</td><td>листовете не могат да се добавят, трият, преименуват, скриват</td><td>Review <span class="tr">(Преглед)</span> → Protect Workbook <span class="tr">(Защита на работната книга)</span></td></tr><tr><td>Парола за отваряне</td><td>файлът не може да се отвори без парола (криптиране)</td><td>File <span class="tr">(Файл)</span> → Info <span class="tr">(Информация)</span> → Protect Workbook <span class="tr">(Защита на работната книга)</span> → Encrypt with Password <span class="tr">(Шифроване с парола)</span></td></tr><tr><td>Само за четене</td><td>отваря се, но промените не се записват в оригинала</td><td>File <span class="tr">(Файл)</span> → Save As <span class="tr">(Записване като)</span> → Tools <span class="tr">(Инструменти)</span> → General Options <span class="tr">(Общи опции)</span></td></tr></table></div><h3 style="margin-top:26px">Изпробвайте: какво пази всяка защита</h3><p>Включвайте защитите и вижте какво може да направи човек, който получи файла: ✔ може, ✘ не може, ! само предупреждение.</p><div class="lk" id="lk-lvl"></div>
+  </div>
+</section>
+
+<section class="band" id="validation">
+  <div class="wrap">
+    <h2>Проверка на данните (Data Validation)</h2>
+    <p class="muted">Ограничава какво може да се въведе в клетка. Първата защита – грешката изобщо не стига до таблицата.</p>
+<div class="grid2"><figure class="xdw"><div class="xdl"><div class="t"><span>Data Validation <small class="tr">(Проверка на данните)</small></span><i>? ✕</i></div><div class="tb"><span class="on">Settings</span><span class="">Input Message <small class="tr">(Входно съобщение)</small></span><span class="">Error Alert <small class="tr">(Предупреждение за грешка)</small></span></div><div class="bd"><div class="r"><span>Allow:</span><span class="in hi">Whole number ▾</span></div><div class="r"><span>Data:</span><span class="in">between ▾</span></div><div class="r"><span>Minimum:</span><span class="in hi">2</span></div><div class="r"><span>Maximum:</span><span class="in hi">6</span></div><span class="ck">☑ Ignore blank</span></div><div class="ft"><span class="hi">OK</span><span class="">Cancel</span></div></div><figcaption>Раздел Settings: какво е позволено</figcaption></figure><figure class="xdw"><div class="xdl"><div class="t"><span>Data Validation <small class="tr">(Проверка на данните)</small></span><i>? ✕</i></div><div class="tb"><span class="">Settings</span><span class="">Input Message <small class="tr">(Входно съобщение)</small></span><span class="on">Error Alert <small class="tr">(Предупреждение за грешка)</small></span></div><div class="bd"><span class="ck hi">☑ Show error alert after invalid data is entered</span><div class="r"><span>Style:</span><span class="in hi">⛔ Stop ▾</span></div><div class="r"><span>Title:</span><span class="in">Грешна оценка</span></div><div class="r"><span>Error message <small class="tr">(Съобщение за грешка)</small>:</span><span class="in hi">Оценката е цяло число от 2 до 6.</span></div></div><div class="ft"><span class="hi">OK</span><span class="">Cancel</span></div></div><figcaption>Раздел Error Alert <span class="tr">(Предупреждение за грешка)</span>: какво съобщение да излиза</figcaption></figure></div><div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Настройки (Settings)</h3><p><b>Allow <span class="tr">(разреши)</span>:</b></p><ul><li><b>Whole number <span class="tr">(цяло число)</span></b> – цяло число, напр. между 1 и 6;</li><li><b>Decimal <span class="tr">(Десетично)</span></b> – дробно, напр. 2.00…6.00;</li><li><b>List <span class="tr">(списък)</span></b> – от падащ списък;</li><li><b>Date <span class="tr">(Дата)</span></b> – дата в интервал;</li><li><b>Text length <span class="tr">(Дължина на текста)</span></b> – дължина, напр. ЕГН точно 10 знака;</li><li><b>Custom <span class="tr">(По избор)</span></b> – по формула.</li></ul></div><div class="card fn or"><h3>Съобщения</h3><p><b>Input Message <span class="tr">(Входно съобщение)</span></b> – подсказка, когато клетката е избрана: „Въведете оценка от 2 до 6“.</p><p><b>Error Alert <span class="tr">(Предупреждение за грешка)</span></b> – при грешна стойност:</p><ul><li><b>Stop <span class="tr">(Стоп)</span></b> – не позволява въвеждането;</li><li><b>Warning <span class="tr">(Предупреждение)</span></b> – пита „Продължаване?“;</li><li><b>Information <span class="tr">(Информация)</span></b> – само съобщава.</li></ul></div><div class="card fn bl"><h3>Custom <span class="tr">(По избор)</span> – с формула</h3><div class="fx"><code>=COUNTIF($A$2:$A$500; A2)=1</code><small>не позволява повтарящ се номер/имейл</small></div><div class="fx"><code>=ISNUMBER(B2)</code><small>само числа</small></div><div class="fx"><code>=B2&lt;=C2</code><small>отстъпката да не е по-голяма от цената</small></div></div></div><h3 style="margin-top:26px">Изпробвайте: Data Validation <span class="tr">(Проверка на данните)</span></h3><p>Задайте правилото в прозореца и въведете стойност в C8. Сменете Style – Stop, Warning, Information – и вижте разликата. Circle Invalid Data <span class="tr">(Ограждане на невалидните данни)</span> огражда старите грешки.</p><div class="lk" id="lk-val"></div><div class="ex"><b class="t">Пример: дневник с проверки</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>1</th><td class="h">Ученик</td><td class="h">Клас (списък ▼)</td><td class="h">Оценка (2–6)</td><td class="h">Дата</td></tr><tr><th>2</th><td>Ани</td><td>11а</td><td class="n">6</td><td class="n">12.11.2026</td></tr><tr><th>3</th><td>Борис</td><td>11б</td><td class="r">7 ✘</td><td class="n">15.11.2026</td></tr></table></div><p>За C2:C30: Allow <b>Whole number <span class="tr">(цяло число)</span></b>, between <b>2</b> and <b>6</b>, Error Alert <span class="tr">(Предупреждение за грешка)</span> <b>Stop <span class="tr">(Стоп)</span></b> – стойността 7 не се приема. <b>Circle Invalid Data <span class="tr">(Ограждане на невалидните данни)</span></b> (Data Validation <span class="tr">(Проверка на данните)</span> ▼) огражда с червено старите грешни стойности.</p></div>
+  </div>
+</section>
+
+<section class="band alt" id="list">
+  <div class="wrap">
+    <h2>Заключени клетки и защита на лист</h2>
+    <p class="muted">По подразбиране <b>всички</b> клетки са маркирани като заключени (Locked), но това действа едва след <b>Protect Sheet <span class="tr">(Защита на лист)</span></b>. Затова редът е: първо отключваме клетките за попълване, после защитаваме листа.</p>
+<div class="grid2"><figure class="xdw"><div class="xdl"><div class="t"><span>Format Cells <small class="tr">(Форматиране на клетки)</small></span><i>? ✕</i></div><div class="tb"><span class="">Number</span><span class="">Alignment</span><span class="">Font</span><span class="">Border</span><span class="">Fill</span><span class="on">Protection</span></div><div class="bd"><span class="ck hi">☐ Locked</span><span class="ck">☐ Hidden</span><small>Locking cells or hiding formulas has no effect until you protect the worksheet (Review tab, Protect Sheet <small class="tr">(Защита на лист)</small> button).</small></div><div class="ft"><span class="hi">OK</span><span class="">Cancel</span></div></div><figcaption>Стъпка 1: клетките за попълване → Ctrl <span class="abr">(от англ. <i lang="en">Control</i> – клавиш за управление)</span>+1 → Protection <span class="tr">(Защита)</span> → махнете Locked <span class="tr">(Заключена)</span></figcaption></figure><figure class="xdw"><div class="xdl"><div class="t"><span>Protect Sheet <small class="tr">(Защита на лист)</small></span><i>? ✕</i></div><div class="bd"><span class="ck">☑ Protect worksheet and contents of locked cells</span><div class="r"><span>Password to unprotect sheet:</span><span class="in hi">••••••</span></div><div class="sec">Allow all users of this worksheet to:</div><span class="ck">☐ Select locked cells</span><span class="ck hi">☑ Select unlocked cells <small class="tr">(Избиране на незаключените клетки)</small></span><span class="ck">☐ Format cells <small class="tr">(Форматиране на клетки)</small></span><span class="ck">☐ Insert rows</span><span class="ck">☐ Delete rows</span><span class="ck">☐ Sort</span><span class="ck">☐ Use AutoFilter <small class="tr">(Използване на автофилтър)</small></span></div><div class="ft"><span class="hi">OK</span><span class="">Cancel</span></div></div><figcaption>Стъпка 2: Review <span class="tr">(Преглед)</span> → Protect Sheet <span class="tr">(Защита на лист)</span></figcaption></figure></div><div class="mid stack2"><div class="card fn gr"><h3>Стъпки</h3><ol><li>Маркирайте клетките, които потребителят ТРЯБВА да попълва (напр. B2:B20).</li><li><kbd>Ctrl</kbd>+<kbd>1</kbd> → раздел <b>Protection <span class="tr">(Защита)</span></b> → махнете отметката <b>Locked <span class="tr">(Заключена)</span></b> → OK <span class="abr">(от англ. <i lang="en">Okay</i> – добре, потвърди)</span>.</li><li>(По желание) маркирайте клетките с формули → Protection <span class="tr">(Защита)</span> → <b>Hidden <span class="tr">(Скрита)</span></b> – формулата няма да се вижда в лентата.</li><li><b>Review <span class="tr">(Преглед)</span> → Protect Sheet <span class="tr">(Защита на лист)</span></b> → парола (по желание) → изберете какво е позволено (Select unlocked cells, Format cells <span class="tr">(Форматиране на клетки)</span>, Sort <span class="tr">(Сортиране)</span>, Use AutoFilter <span class="tr">(Използване на автофилтър)</span>…) → OK.</li></ol><div class="tip">💡 Махане на защитата: Review <span class="tr">(Преглед)</span> → <b>Unprotect Sheet <span class="tr">(Премахване на защитата на листа)</span></b> (иска паролата). Загубена парола трудно се възстановява – запишете я!</div></div></div><div class="grid" style="margin-top:20px"><div class="card fn bl"><h3>Allow Edit Ranges <span class="tr">(Разрешаване на редактиране на диапазони)</span></h3><p>Review <span class="tr">(Преглед)</span> → <b>Allow Edit Ranges <span class="tr">(Разрешаване на редактиране на диапазони)</span></b> – различни области с различни пароли. Пример: учителят по математика редактира колона „Математика“, а учителят по БЕЛ <span class="abr">(български език и литература)</span> – колона „БЕЛ“.</p></div><div class="card fn or"><h3>Защита на работната книга</h3><p>Review <span class="tr">(Преглед)</span> → <b>Protect Workbook <span class="tr">(Защита на работната книга)</span></b> (Structure) – не могат да се добавят, трият, местят, преименуват или показват скрити листове. Самите клетки <b>не</b> са защитени – за тях е Protect Sheet <span class="tr">(Защита на лист)</span>.</p></div><div class="card fn rd"><h3>Парола за файла</h3><p>File <span class="tr">(Файл)</span> → Info <span class="tr">(Информация)</span> → <b>Protect Workbook <span class="tr">(Защита на работната книга)</span> → Encrypt with Password <span class="tr">(Шифроване с парола)</span></b>. Без паролата файлът не може да се отвори – подходящо за лични данни (ЕГН, заплати, здравни данни).</p><p>Mark as Final <span class="tr">(Маркиране като окончателен)</span> – файлът се отваря само за четене (лесно се маха, само предупреждение).</p></div></div><h3 style="margin-top:26px">Изпробвайте: Locked <span class="tr">(Заключена)</span>, Hidden <span class="tr">(Скрита)</span> и Protect Sheet <span class="tr">(Защита на лист)</span></h3><p>Маркирайте клетки, махнете Locked или сложете Hidden, защитете листа и опитайте да промените формула или да пишете в колона „Брой“.</p><div class="lk" id="lk-prot"></div><div class="ex"><b class="t">Пример: бланка за поръчка</b><p>В бланката клиентът попълва само <b>Код</b> и <b>Брой</b> (отключени, жълти клетки). Цената, стойността и общата сума са формули – заключени и скрити. Листът е защитен с позволено само „Select unlocked cells <span class="tr">(Избиране на незаключените клетки)</span>“ – с <kbd>Tab</kbd> курсорът прескача само между полетата за попълване.</p></div><figure class="xlw"><div class="xl-title"><span>📗 Бланка.xlsx – Excel</span><i>— ▢ ✕</i></div><div class="xl-tabs"><span class="">File</span><span class="">Home</span><span class="">Insert</span><span class="">Page Layout</span><span class="">Formulas</span><span class="">Data</span><span class="on">Review</span><span class="">View</span></div><div class="xl-rib"><div class="xl-grp"><div class="xl-btns"><span class="xl-b">Spelling</span></div><div class="xl-gn">Proofing</div></div><div class="xl-grp"><div class="xl-btns"><span class="xl-b">New Comment</span></div><div class="xl-gn">Comments</div></div><div class="xl-grp has"><div class="xl-btns"><span class="xl-b hi">Protect Sheet<i class="xl-m">1</i></span><span class="xl-b">Protect Workbook</span><span class="xl-b">Allow Edit Ranges</span></div><div class="xl-gn">Protect</div></div></div><div class="xl-fb"><span class="xl-nb">D3<i class="xl-m">2</i></span><span class="xl-fx">fx</span><span class="xl-f"><i class="xl-m">3</i></span></div><div class="xl-grid"><table><tr><th></th><th class="">A</th><th class="">B</th><th class="">C</th><th class="on">D</th></tr><tr><th class="">1</th><td class="h">Бланка за поръчка</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><th class="">2</th><td class="">Код</td><td class="">Брой</td><td class="">Цена</td><td class="">Стойност</td></tr><tr><th class="on">3</th><td class="y">P02</td><td class="y n">10</td><td class="n">1.20</td><td class="n sel">12.00</td></tr><tr><th class="">4</th><td class="y"></td><td class="y"></td><td class=""></td><td class=""></td></tr><tr><th class="">5</th><td class=""></td><td class=""></td><td class="">Общо:</td><td class="n">12.00</td></tr></table></div><div class="xl-sheets"><span class="on">Лист1</span><span>⊕</span></div><figcaption><b class="k">1</b>бутонът <b>Protect Sheet <span class="tr">(Защита на лист)</span></b> в раздел <b>Review <span class="tr">(Преглед)</span></b> · <b class="k">2</b><b>Name Box <span class="tr">(Поле за име)</span></b> – адресът на избраната клетка · <b class="k">3</b><b>лентата за формули</b> – тук се пише и се вижда формулата; в клетката се вижда резултатът<br>Жълтите клетки са отключени – там клиентът пише. Колоните „Цена“ и „Стойност“ са формули, заключени и с отметка Hidden: при защитен лист лентата за формули е празна.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="drugi">
+  <div class="wrap">
+    <h2>Други мерки за сигурност на данните</h2>
+    <p class="muted">Защитата в Excel е само част от грижата за данните.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Резервни копия</h3><p>Правилото <b>3-2-1</b>: 3 копия, на 2 различни носителя, 1 извън дома/офиса (облак). Version History <span class="tr">(Хронология на версиите)</span> в OneDrive връща стара версия на файла.</p></div><div class="card fn bl"><h3>Лични данни (GDPR)</h3><p>Таблици с ЕГН, адреси, телефони се пазят с парола и се дават само на хора, които имат нужда. Когато е възможно – премахнете или скрийте личните колони преди споделяне.</p></div><div class="card fn rd"><h3>Ограничения</h3><p>Защитата на лист <b>не е криптиране</b> – тя пази от случайни промени, но не от опитен потребител. За истинска тайна – парола за отваряне на файла.</p></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="obobshtenie">
+  <div class="wrap">
+    <h2>Обобщение: видовете защита</h2>
+    <p class="muted">Всички защити от урока на едно място – какво пазят и какво не.</p>
+<div class="lk-cmp"><div class="scroll"><table><tr><th>Защита</th><th>Превод</th><th>Какво пази</th><th>Какво НЕ пази</th><th>Къде в Excel</th></tr><tr><td><b>Data Validation <span class="tr">(Проверка на данните)</span></b></td><td>проверка (валидиране) на данните</td><td>клетката от грешни стойности (Stop)</td><td>не проверява вече въведеното и поставеното с Paste</td><td>Data <span class="tr">(Данни)</span> → Data Validation <span class="tr">(Проверка на данните)</span></td></tr><tr><td><b>Circle Invalid Data <span class="tr">(Ограждане на невалидните данни)</span></b></td><td>огради невалидните данни</td><td>– (само показва грешките)</td><td>не ги поправя</td><td>Data <span class="tr">(Данни)</span> → Data Validation <span class="tr">(Проверка на данните)</span> ▼</td></tr><tr><td><b>Locked <span class="tr">(Заключена)</span> + Protect Sheet <span class="tr">(Защита на лист)</span></b></td><td>защити листа</td><td>заключените клетки и формулите</td><td>отключените клетки, листовете, файла</td><td>Ctrl+1 → Protection <span class="tr">(Защита)</span>; Review <span class="tr">(Преглед)</span> → Protect Sheet <span class="tr">(Защита на лист)</span></td></tr><tr><td><b>Hidden <span class="tr">(Скрита)</span></b></td><td>скрита – формулата</td><td>формулата да не се вижда (при защитен лист)</td><td>стойността в клетката</td><td>Ctrl+1 → Protection <span class="tr">(Защита)</span></td></tr><tr><td><b>Allow Edit Ranges <span class="tr">(Разрешаване на редактиране на диапазони)</span></b></td><td>разреши редактиране на области</td><td>области с отделни пароли</td><td>–</td><td>Review <span class="tr">(Преглед)</span> → Allow Edit Ranges <span class="tr">(Разрешаване на редактиране на диапазони)</span></td></tr><tr><td><b>Protect Workbook <span class="tr">(Защита на работната книга)</span></b></td><td>защити работната книга – структурата</td><td>листовете: триене, преименуване, местене</td><td>клетките</td><td>Review <span class="tr">(Преглед)</span> → Protect Workbook <span class="tr">(Защита на работната книга)</span></td></tr><tr><td><b>Encrypt with Password <span class="tr">(Шифроване с парола)</span></b></td><td>шифровай с парола</td><td>целия файл от отваряне</td><td>след отваряне – нищо (комбинирайте)</td><td>File <span class="tr">(Файл)</span> → Info <span class="tr">(Информация)</span> → Protect Workbook <span class="tr">(Защита на работната книга)</span></td></tr><tr><td><b>Mark as Final <span class="tr">(Маркиране като окончателен)</span></b></td><td>отбележи като окончателен</td><td>– (само предупреждава)</td><td>всеки натиска Edit Anyway</td><td>File <span class="tr">(Файл)</span> → Info <span class="tr">(Информация)</span> → Protect Workbook <span class="tr">(Защита на работната книга)</span></td></tr></table></div></div><div class="card fn bl"><h3>Да не се объркаме</h3><ul><li>Отметката <b>Locked <span class="tr">(Заключена)</span></b> сама не прави нищо – действа едва след <b>Protect Sheet <span class="tr">(Защита на лист)</span></b>. По подразбиране всички клетки са Locked.</li><li>Ако защитите листа, преди да отключите клетките за попълване, никой не може да пише и в тях.</li><li><b>Warning <span class="tr">(Предупреждение)</span></b> и <b>Information <span class="tr">(Информация)</span></b> не спират грешката – само <b>Stop <span class="tr">(Стоп)</span></b>.</li><li>Data Validation <span class="tr">(Проверка на данните)</span> не проверява стойности, въведени преди правилото – за тях е Circle Invalid Data <span class="tr">(Ограждане на невалидните данни)</span>.</li><li>Защитата на лист пази от грешки, не от опитен човек. Тайното се пази с <b>Encrypt with Password <span class="tr">(Шифроване с парола)</span></b>.</li></ul></div>
+  </div>
+</section>
+
+<section class="band" id="proverka">
+  <div class="wrap">
+    <h2>Упражнения с проверка</h2>
+    <p class="muted">Задайте настройките и натиснете „Провери отговора“. Симулаторът показва какво ще се случи в Excel – и при верен, и при грешен отговор.</p>
+<h3 class="lk-grp">Коя защита?</h3><div class="lk" id="lk-e1"></div><h3 class="lk-grp">Data Validation <span class="tr">(Проверка на данните)</span></h3><div class="lk" id="lk-e2"></div><div class="lk" id="lk-e3"></div><div class="lk" id="lk-e4"></div><div class="lk" id="lk-e5"></div><h3 class="lk-grp">Защита на лист</h3><div class="lk" id="lk-e6"></div><h3 class="lk-grp">Нивата на защита</h3><div class="lk" id="lk-e7"></div><div class="lk" id="lk-e8"></div>
+  </div>
+</section>
+
+<section class="band alt" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитайте да решите задачите сами – в тетрадка или в Excel, – преди да видите отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>В C2:C30 се въвеждат оценки. Позволете само цели числа от 2 до 6 и покажете съобщение „Оценката е от 2 до 6“ при грешка.</p><div class="hint">Подсказка: Data Validation <span class="tr">(Проверка на данните)</span> – Whole number <span class="tr">(цяло число)</span>, Error Alert <span class="tr">(Предупреждение за грешка)</span></div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Маркирайте C2:C30 → Data <span class="tr">(Данни)</span> → Data Validation <span class="tr">(Проверка на данните)</span> → Settings <span class="tr">(Настройки)</span>: Allow <span class="tr">(разреши)</span> <b>Whole number <span class="tr">(цяло число)</span></b>, between, Minimum <span class="tr">(Минимум)</span> 2, Maximum <span class="tr">(Максимум)</span> 6 → Error Alert <span class="tr">(Предупреждение за грешка)</span>: Style <b>Stop <span class="tr">(Стоп)</span></b>, Error message <span class="tr">(Съобщение за грешка)</span> „Оценката е от 2 до 6“ → OK.</p></div></div></div><div class="task"><div class="num">2</div><div class="b"><p>Направете в колона B падащ списък с „Да“ и „Не“ без отделна област.</p><div class="hint">Подсказка: Source може да е написан с ;</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Data Validation <span class="tr">(Проверка на данните)</span> → Allow <span class="tr">(разреши)</span>: <b>List <span class="tr">(списък)</span></b> → Source <span class="tr">(източник)</span>: <code>Да;Не</code> (при английски настройки <code>Да,Не</code>).</p></div></div></div><div class="task"><div class="num">3</div><div class="b"><p>ЕГН трябва да е точно 10 знака. Каква проверка ползвате?</p><div class="hint">Подсказка: Text length <span class="tr">(Дължина на текста)</span></div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Allow: <b>Text length <span class="tr">(Дължина на текста)</span></b> → equal to → 10. (Форматирайте колоната като Text, за да не се губят водещите нули.)</p></div></div></div><div class="task"><div class="num">4</div><div class="b"><p>Не позволявайте един и същ имейл да се въведе два пъти в A2:A500. Напишете формулата за Custom.</p><div class="hint">Подсказка: COUNTIF да е 1</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=COUNTIF($A$2:$A$500; A2)=1</code></div></div></div></div><div class="task"><div class="num">5</div><div class="b"><p>Защитихте листа, но вече никой не може да попълва и полетата за въвеждане. Каква стъпка е пропусната?</p><div class="hint">Подсказка: Locked</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Преди Protect Sheet <span class="tr">(Защита на лист)</span> трябваше да маркирате клетките за попълване → <kbd>Ctrl</kbd>+<kbd>1</kbd> → Protection <span class="tr">(Защита)</span> → да махнете <b>Locked <span class="tr">(Заключена)</span></b>.</p></div></div></div><div class="task"><div class="num">6</div><div class="b"><p>Как да скриете формулите, така че при защитен лист да не се виждат в лентата за формули?</p><div class="hint">Подсказка: Hidden</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Маркирайте клетките с формули → <kbd>Ctrl</kbd>+<kbd>1</kbd> → Protection <span class="tr">(Защита)</span> → отметка <b>Hidden <span class="tr">(Скрита)</span></b> → после Review <span class="tr">(Преглед)</span> → Protect Sheet <span class="tr">(Защита на лист)</span>.</p></div></div></div><div class="task"><div class="num">7</div><div class="b"><p>Колегите не трябва да изтриват или преименуват листовете в книгата, но могат да пишат в клетките. Коя защита?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Review <span class="tr">(Преглед)</span> → <b>Protect Workbook <span class="tr">(Защита на работната книга)</span></b> (Structure). Листовете остават незащитени.</p></div></div></div><div class="task"><div class="num">8</div><div class="b"><p>Файл със заплати трябва да не може да се отвори от външен човек. Какво правите?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>File <span class="tr">(Файл)</span> → Info <span class="tr">(Информация)</span> → Protect Workbook <span class="tr">(Защита на работната книга)</span> → <b>Encrypt with Password <span class="tr">(Шифроване с парола)</span></b> и задавате силна парола.</p></div></div></div><div class="task"><div class="num">9</div><div class="b"><p>В стара таблица вече има въведени грешни оценки (например 0 и 9). Как да ги откриете бързо, след като добавите проверка 2–6?</p><div class="hint">Подсказка: Circle Invalid Data <span class="tr">(Ограждане на невалидните данни)</span></div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Data <span class="tr">(Данни)</span> → Data Validation <span class="tr">(Проверка на данните)</span> ▼ → <b>Circle Invalid Data <span class="tr">(Ограждане на невалидните данни)</span></b> – грешните стойности се ограждат с червено.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="praktika">
+  <div class="wrap" style="max-width:900px">
+    <h2>Практика с файл в Excel</h2>
+    <p class="muted">Изтегли файла, отвори го в Excel и реши задачите. Отговорите са пресметнати за данните във файла – сравни своя резултат.</p>
+    <div class="dl"><div class="ic">📗</div><div class="tx"><b>Бланка за поръчка и дневник с грешки</b><small>Листове: „Бланка“, „Цени“, „Дневник“. Бланката има готови формули, които взимат цените от лист „Цени“.</small></div><a class="btn" href="files/urok-7-zashtita.xlsx" download>⬇ Изтегли urok-7-zashtita.xlsx</a></div>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Лист „Бланка“: въведете в A2 код P03 и брой 5. Какво се появява в C2:E2 и в E12?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>C2: Молив, D2: 0.6, E2: <b>3</b>, а E12 (Общо): <b>3</b>.</p></div></div></div><div class="task"><div class="num">2</div><div class="b"><p>Лист „Бланка“: позволете в B2:B11 само цели числа от 1 до 100 със съобщение при грешка, а в A2:A11 – падащ списък с кодовете от лист „Цени“.</p><div class="hint">Подсказка: Data Validation <span class="tr">(Проверка на данните)</span>; Source: =Цени!$A$2:$A$9</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>B2:B11 → Whole number <span class="tr">(цяло число)</span>, between 1 and 100, Error Alert <span class="tr">(Предупреждение за грешка)</span> Stop <span class="tr">(Стоп)</span>. A2:A11 → List <span class="tr">(списък)</span>, Source <span class="tr">(източник)</span> <code>=Цени!$A$2:$A$9</code>.</p></div></div></div><div class="task"><div class="num">3</div><div class="b"><p>Лист „Бланка“: отключете само жълтите клетки A2:B11, скрийте формулите в C:E и защитете листа с парола. Опитайте да изтриете формула в E5 – какво става?</p><div class="hint">Подсказка: Ctrl+1 → Protection <span class="tr">(Защита)</span>; Review <span class="tr">(Преглед)</span> → Protect Sheet <span class="tr">(Защита на лист)</span></div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Excel показва съобщение, че клетката е защитена. Формулите не се виждат в лентата за формули, а в жълтите клетки може да се пише.</p></div></div></div><div class="task"><div class="num">4</div><div class="b"><p>Лист „Дневник“: добавете проверка за оценки 2–6 в C2:C21 и използвайте Circle Invalid Data <span class="tr">(Ограждане на невалидните данни)</span>. Колко оценки са оградени?</p><div class="hint">Подсказка: Data <span class="tr">(Данни)</span> → Data Validation <span class="tr">(Проверка на данните)</span> ▼ → Circle Invalid Data <span class="tr">(Ограждане на невалидните данни)</span></div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p><b>4</b> оценки (стойности извън 2–6).</p></div></div></div><div class="task"><div class="num">5</div><div class="b"><p>Лист „Дневник“: направете колона „Клас“ с падащ списък 11а, 11б, 11в и намерете невалидните класове.</p><div class="hint">Подсказка: Source: 11а;11б;11в</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>B2:B21 → List <span class="tr">(списък)</span> → Source <span class="tr">(източник)</span> <code>11а;11б;11в</code> → Circle Invalid Data <span class="tr">(Ограждане на невалидните данни)</span> → <b>2</b> клетки (12а).</p></div></div></div><div class="task"><div class="num">6</div><div class="b"><p>Защитете структурата на книгата, така че листът „Цени“ да не може да бъде изтрит или преименуван. Проверете с десен бутон върху листа.</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Review <span class="tr">(Преглед)</span> → <b>Protect Workbook <span class="tr">(Защита на работната книга)</span></b> → Structure <span class="tr">(Структура)</span>. Командите Delete <span class="tr">(Изтриване)</span> и Rename <span class="tr">(Преименуване)</span> в менюто на листа стават сиви.</p></div></div></div><div class="task"><div class="num">7</div><div class="b"><p>Запишете копие на файла с парола за отваряне.</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>File <span class="tr">(Файл)</span> → Info <span class="tr">(Информация)</span> → Protect Workbook <span class="tr">(Защита на работната книга)</span> → <b>Encrypt with Password <span class="tr">(Шифроване с парола)</span></b> → въведете и потвърдете паролата → запишете. При следващо отваряне Excel иска паролата.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">10 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+<section class="band" id="rechnik">
+  <div class="wrap">
+    <h2>Речник на урока</h2>
+    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
+    <details class="gl-dd"><summary><span class="gl-o">Покажи речника</span><span class="gl-c">Скрий речника</span></summary>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>GDPR</b></td><td><i lang="en">General Data Protection Regulation</i><br>Общ регламент за защита на данните, ОРЗД</td></tr><tr><td><b>ЕС</b></td><td>Европейски съюз</td></tr><tr><td><b>ЕГН</b></td><td>единен граждански номер</td></tr><tr><td><b>OK</b></td><td><i lang="en">Okay</i><br>добре, потвърди</td></tr><tr><td><b>COUNTIF</b></td><td><i lang="en">Count If</i><br>преброй, ако</td></tr><tr><td><b>ISNUMBER</b></td><td><i lang="en">Is Number</i><br>дали е число</td></tr><tr><td><b>Ctrl</b></td><td><i lang="en">Control</i><br>клавиш за управление</td></tr><tr><td><b>БЕЛ</b></td><td>български език и литература</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">File</td><td>Файл</td></tr><tr><td lang="en">Data</td><td>Данни</td></tr><tr><td lang="en">Review</td><td>Преглед</td></tr><tr><td lang="en">Format Cells</td><td>Форматиране на клетки</td></tr><tr><td lang="en">Date</td><td>Дата</td></tr><tr><td lang="en">Name Box</td><td>Поле за име</td></tr><tr><td lang="en">Sort</td><td>Сортиране</td></tr><tr><td lang="en">Data Validation</td><td>Проверка на данните</td></tr><tr><td lang="en">Circle Invalid Data</td><td>Ограждане на невалидните данни</td></tr><tr><td lang="en">Settings</td><td>Настройки</td></tr><tr><td lang="en">Input Message</td><td>Входно съобщение</td></tr><tr><td lang="en">Error Alert</td><td>Предупреждение за грешка</td></tr><tr><td lang="en">Whole number</td><td>Цяло число</td></tr><tr><td lang="en">Decimal</td><td>Десетично</td></tr><tr><td lang="en">Custom</td><td>По избор</td></tr><tr><td lang="en">Protect Sheet</td><td>Защита на лист</td></tr><tr><td lang="en">Unprotect Sheet</td><td>Премахване на защитата на листа</td></tr><tr><td lang="en">Protect Workbook</td><td>Защита на работната книга</td></tr><tr><td lang="en">Allow Edit Ranges</td><td>Разрешаване на редактиране на диапазони</td></tr><tr><td lang="en">Protection</td><td>Защита</td></tr><tr><td lang="en">Locked</td><td>Заключена</td></tr><tr><td lang="en">Hidden</td><td>Скрита</td></tr><tr><td lang="en">Encrypt with Password</td><td>Шифроване с парола</td></tr><tr><td lang="en">Mark as Final</td><td>Маркиране като окончателен</td></tr><tr><td lang="en">Version History</td><td>Хронология на версиите</td></tr><tr><td lang="en">Save As</td><td>Записване като</td></tr><tr><td lang="en">General Options</td><td>Общи опции</td></tr><tr><td lang="en">Tools</td><td>Инструменти</td></tr><tr><td lang="en">Info</td><td>Информация</td></tr><tr><td lang="en">Select unlocked cells</td><td>Избиране на незаключените клетки</td></tr><tr><td lang="en">Use AutoFilter</td><td>Използване на автофилтър</td></tr><tr><td lang="en">Warning</td><td>Предупреждение</td></tr><tr><td lang="en">Information</td><td>Информация</td></tr><tr><td lang="en">Allow</td><td>Разреши</td></tr><tr><td lang="en">List</td><td>Списък</td></tr><tr><td lang="en">Source</td><td>Източник</td></tr><tr><td lang="en">Delete</td><td>Изтриване</td></tr><tr><td lang="en">Text length</td><td>Дължина на текста</td></tr><tr><td lang="en">Stop</td><td>Стоп</td></tr><tr><td lang="en">Structure</td><td>Структура</td></tr><tr><td lang="en">Minimum</td><td>Минимум</td></tr><tr><td lang="en">Maximum</td><td>Максимум</td></tr><tr><td lang="en">Error message</td><td>Съобщение за грешка</td></tr><tr><td lang="en">Rename</td><td>Преименуване</td></tr><tr><td lang="en">Format cells</td><td>Форматиране на клетки</td></tr></table></div></div></div>
+    </details>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-6-tarsene-i-prepratki.html"><small>← Урок 6</small>Функции за търсене и препратки. Връзки между листове</a><a class="nx" href="urok-8-obobshtavashti-tablici.html"><small>Урок 8 →</small>Обобщаващи таблици и диаграми</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=6;
+/* плаващи думи във фона според темата */
+window.LESSON_BG=["🔒", "🔑", "Protect Sheet", "Protect Workbook", "Locked", "Hidden", "Password", "Data Validation", "1–6", "Encrypt", "Read-only", "Allow Edit Ranges", "Stop", "Warning"];</script>
+<script src="danni.js?v=20261212t"></script>
+<script>
+/* „Покажи отговора“ в задачите */
+document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Какво трябва да направите, за да действа отметката Locked?", ["нищо", "да защитите листа (Protect Sheet)", "да скриете листа", "да запишете файла"], 1, "Locked действа само при защитен лист."], ["По подразбиране клетките в Excel са:", ["заключени (Locked), но листът не е защитен", "отключени", "защитени с парола", "скрити"], 0, "Всички са Locked, но защитата не е включена."], ["Кой вид Error Alert (Предупреждение за грешка) НЕ позволява грешна стойност?", ["Warning", "Information", "Stop", "Input Message (Входно съобщение)"], 2, "Stop блокира въвеждането."], ["Как се създава падащ списък?", ["Review (Преглед) → List (списък)", "Home (Начало) → Format", "Insert (Вмъкване) → List (списък)", "Data Validation (Проверка на данните) → Allow (разреши): List (списък)"], 3, "Allow: List и Source."], ["Какво пази Protect Workbook (Защита на работната книга) (Structure)?", ["формулите", "файла от отваряне", "листовете от добавяне, триене, преименуване", "клетките"], 2, "Защитава структурата на книгата."], ["Кое прави файла невъзможен за отваряне без парола?", ["Encrypt with Password (Шифроване с парола)", "Hidden", "Mark as Final (Маркиране като окончателен)", "Protect Sheet (Защита на лист)"], 0, "Криптиране с парола."], ["Какво прави отметката Hidden при защитен лист?", ["скрива клетката", "скрива формулата в лентата за формули", "скрива листа", "скрива реда"], 1, "Стойността се вижда, формулата – не."], ["Проверка „Text length (Дължина на текста) = 10“ е подходяща за:", ["цена", "дата", "ЕГН", "оценка"], 2, "ЕГН има точно 10 цифри."], ["Как се откриват вече въведени невалидни стойности?", ["Clear", "Find", "Circle Invalid Data (Ограждане на невалидните данни)", "Sort"], 2, "Огражда ги с червено."], ["Защитата на лист е:", ["резервно копие", "антивирус", "криптиране", "защита от случайни промени, не истинско криптиране"], 3, "Тя пази от грешки, не от опитен нарушител."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261202c" defer></script>
+<script>
+window.LKW={"lk-val": {"k": "val", "title": "Дневник – колона C", "col": "Оценка", "L": "C", "rows": ["6", "5", "7", "4", "0", "5"], "cfs": [["=COUNTIF($C$2:$C$7;C2)=1", "dup"], ["=ISNUMBER(C2)", "num"]], "h": "Симулатор: Data → Data Validation", "a": {"allow": "whole", "op": "between", "v1": "2", "v2": "6", "style": "stop", "ttl": "Грешна оценка", "msg": "Оценката е цяло число от 2 до 6.", "inp": "Въведете оценка от 2 до 6"}}, "lk-prot": {"k": "prot", "title": "Бланка за поръчка", "data": [["Продукт", "Брой", "Цена", "Стойност"], ["Тетрадка", "10", "2.50", ""], ["Химикалка", "5", "1.20", ""], ["Папка", "2", "3.80", ""], ["", "", "Общо:", ""]], "f": {"1,3": "=B2*C2", "2,3": "=B3*C3", "3,3": "=B4*C4", "4,3": "=SUM(D2:D4)"}, "h": "Симулатор: заключени клетки и Protect Sheet"}, "lk-lvl": {"k": "lvl", "title": "Какво може друг човек", "h": "Симулатор: нивата на защита"}, "lk-e1": {"k": "pick", "title": "Коя защита ще ползвате?", "q": "Щракнете върху командата за всеки случай.", "tools": ["Data Validation", "Protect Sheet", "Protect Workbook", "Encrypt with Password", "Circle Invalid Data"], "qs": [["В колоната с оценки да не може да се въведе 7.", 0, "Правило Whole number 2–6 и Stop."], ["Колегите попълват бланката, но не трябва да изтриват формулите.", 1, "Отключвате полетата за попълване и защитавате листа."], ["Никой да не може да изтрие или преименува лист „Цени“.", 2, "Защитава структурата – листовете."], ["Файл със заплати не трябва да се отваря от чужд човек.", 3, "Без паролата файлът не се отваря."], ["В стара таблица вече има оценки 0 и 9 – трябва бързо да ги намерите.", 4, "Огражда с червено стойностите, които не отговарят на правилото."], ["В колона „Клас“ да се избира от падащ списък.", 0, "Allow: List и Source."]]}, "lk-e2": {"k": "val", "ex": true, "title": "Дневник – колона C", "col": "Оценка", "L": "C", "rows": ["5", "6", "4"], "cfs": [["=COUNTIF($C$2:$C$7;C2)=1", "dup"], ["=ISNUMBER(C2)", "num"]], "a": {"allow": "any", "style": "warning"}, "goal": {"allow": "whole", "op": "between", "v1": "2", "v2": "6", "style": "stop", "msg": true}, "tests": ["2", "6", "4", "7", "1", "5.5", "отличен"], "q": "Задача: В колоната да се приемат само цели числа от 2 до 6. Грешна стойност да не може да се въведе и да излиза ваше съобщение.", "okmsg": "Whole number, between 2 и 6, Stop и съобщение."}, "lk-e3": {"k": "val", "ex": true, "title": "Ученици – колона D", "col": "ЕГН", "L": "D", "rows": ["0841011234", "0852023456"], "cfs": [["=COUNTIF($C$2:$C$7;C2)=1", "dup"], ["=ISNUMBER(C2)", "num"]], "a": {"allow": "whole", "op": "between", "v1": "1", "v2": "9999999999"}, "goal": {"allow": "len", "op": "equal", "v1": "10"}, "tests": ["0841011234", "084101123", "08410112345", "9912319999"], "q": "Задача: ЕГН трябва да има точно 10 знака – нито повече, нито по-малко.", "okmsg": "Text length, equal to 10. (Колоната е Text, за да не се губи нулата.)"}, "lk-e4": {"k": "val", "ex": true, "title": "Ученици – колона B", "col": "Клас", "L": "B", "rows": ["11а", "11б"], "cfs": [["=COUNTIF($C$2:$C$7;C2)=1", "dup"], ["=ISNUMBER(C2)", "num"]], "a": {"allow": "any"}, "goal": {"allow": "list", "src": "11а;11б;11в"}, "tests": ["11а", "11б", "11в", "12а", "11г"], "q": "Задача: В колоната да се избира от падащ списък с класовете 11а, 11б и 11в.", "okmsg": "List, Source: 11а;11б;11в."}, "lk-e5": {"k": "val", "ex": true, "title": "Регистрация – колона A", "col": "Имейл", "L": "A", "rows": ["ani@abv.bg", "boris@abv.bg", "vik@abv.bg"], "cfs": [["=COUNTIF(A2:A7;A2)=1", "duprel"], ["=COUNTIF($A$2:$A$7;A2)=1", "dup"], ["=ISNUMBER(A2)", "num"], ["=LEN(A2)=10", "len10"]], "a": {"allow": "custom", "cf": "0"}, "goal": {"allow": "custom", "cf": "1"}, "tests": ["ani@abv.bg", "new@abv.bg", "vik@abv.bg"], "q": "Задача: Един имейл да не може да се въведе два пъти. Изберете вярната формула – опитайте да въведете ani@abv.bg с всяка.", "okmsg": "Областта трябва да е абсолютна ($A$2:$A$7). С A2:A7 при всеки следващ ред тя се мести надолу и не вижда имейлите над него."}, "lk-e6": {"k": "prot", "ex": true, "title": "Бланка за поръчка", "data": [["Продукт", "Брой", "Цена", "Стойност"], ["Тетрадка", "10", "2.50", ""], ["Химикалка", "5", "1.20", ""], ["Папка", "2", "3.80", ""], ["", "", "Общо:", ""]], "f": {"1,3": "=B2*C2", "2,3": "=B3*C3", "3,3": "=B4*C4", "4,3": "=SUM(D2:D4)"}, "goal": {"unl": ["1,1", "2,1", "3,1"], "hid": ["1,3", "2,3", "3,3", "4,3"], "prot": true, "selL": false}, "q": "Задача: Клиентът попълва само колона „Брой“ (B2:B4). Отключете само тези клетки, скрийте формулите в колона D, забранете избирането на заключени клетки и защитете листа.", "okmsg": "Само B2:B4 са отключени, формулите са Hidden, листът е защитен – с Tab се минава само през полетата за попълване."}, "lk-e7": {"k": "lvl", "ex": true, "title": "Какво може друг човек", "goal": {"book": true, "enc": true}, "q": "Задача: Колегите могат да пишат навсякъде в клетките, но не трябва да трият или преименуват листове. Файлът не трябва да се отваря от чужд човек.", "okmsg": "Protect Workbook + Encrypt with Password. Protect Sheet би спрял писането."}, "lk-e8": {"k": "lvl", "ex": true, "title": "Какво може друг човек", "goal": {"sheet": true}, "q": "Задача: Всеки трябва да може да отвори файла и да попълни жълтите клетки, но формулите да не могат да се променят.", "okmsg": "Само Protect Sheet – жълтите клетки са отключени."}};
+
+/* Урок 7: проверка на данните и защита */
+(function(){
+const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"),COL=c=>String.fromCharCode(65+c),NUM=/^-?\d+([.,]\d+)?$/;
+const steps=L=>`<ol class="lk-st">${L.map(s=>`<li>${s}</li>`).join("")}</ol>`;
+const sel=(id,k,label,opts,v,cls)=>`<div class="lk-f ${cls||""}"><label for="${id}-${k}">${label}</label><select id="${id}-${k}" data-a="${k}">${opts.map(([a,t])=>`<option value="${E(a)}"${String(a)===String(v)?" selected":""}>${E(t)}</option>`).join("")}</select></div>`;
+const inp=(id,k,label,v,cls)=>`<div class="lk-f ${cls||""}"><label for="${id}-${k}">${label}</label><input id="${id}-${k}" data-a="${k}" value="${E(v==null?"":v)}" autocomplete="off" spellcheck="false"></div>`;
+const shell=(el,W,h,right)=>{el.innerHTML=`<div class="lk-box${W.ex?" ex":""}"><div><div class="lk-hd">${E(W.title||"")}<small${W.ex?' class="e"':""}>${W.ex?"Упражнение":"Опитай"}</small></div><div class="lk-l"></div></div><div class="lk-p">${W.q?`<p class="q">${W.q}</p>`:""}${h?`<h4>${E(h)}</h4>`:""}${right}<div class="lk-out" aria-live="polite"></div></div></div>`;
+  return{lf:el.querySelector(".lk-l"),out:el.querySelector(".lk-out")}};
+const num=v=>+String(v).replace(",",".");
+
+/* ---------- Data Validation ---------- */
+const ALLOW=[["any","Any value (всяка стойност)"],["whole","Whole number (цяло число)"],["dec","Decimal (десетично число)"],["list","List (списък)"],["len","Text length (дължина на текста)"],["custom","Custom (по формула)"]];
+const OPS=[["between","between (между)"],["equal","equal to (равно на)"],["ge","greater than or equal to (≥)"],["le","less than or equal to (≤)"]];
+const STY=[["stop","Stop (спри)"],["warning","Warning (предупреждение)"],["information","Information (информация)"]];
+const opOk=(x,a)=>{const p=num(a.v1),q=num(a.v2);return a.op==="between"?x>=p&&x<=q:a.op==="equal"?x===p:a.op==="ge"?x>=p:x<=p};
+const opTxt=a=>a.op==="between"?`между ${a.v1} и ${a.v2}`:a.op==="equal"?`равно на ${a.v1}`:a.op==="ge"?`≥ ${a.v1}`:`≤ ${a.v1}`;
+/* valid: стойността v на ред i (0 = първият ред с данни) при всички стойности A */
+function valid(W,a,v,i,A){v=String(v);if(v==="")return true;
+  if(a.allow==="any")return true;
+  if(a.allow==="whole")return NUM.test(v)&&Number.isInteger(num(v))&&opOk(num(v),a);
+  if(a.allow==="dec")return NUM.test(v)&&opOk(num(v),a);
+  if(a.allow==="list")return String(a.src||"").split(/[;,]/).map(x=>x.trim()).filter(Boolean).includes(v.trim());
+  if(a.allow==="len")return opOk(v.length,a);
+  const k=(W.cfs[+a.cf]||[])[1];
+  if(k==="dup")return A.filter(x=>String(x)===v).length===1;
+  if(k==="duprel")return A.slice(i).filter(x=>String(x)===v).length===1;
+  if(k==="num")return NUM.test(v);
+  if(k==="len10")return v.length===10;return true}
+function why(W,a){if(a.allow==="any")return"всяка стойност е позволена";if(a.allow==="list")return`само от списъка: ${E(a.src)}`;
+  if(a.allow==="custom")return`само ако формулата <code class="fnl">${E((W.cfs[+a.cf]||[""])[0])}</code> дава TRUE`;
+  return({whole:"цяло число",dec:"число",len:"дължина на текста"})[a.allow]+" "+opTxt(a)}
+function val(el,W){const id=el.id,a=Object.assign({allow:"any",op:"between",v1:"",v2:"",src:"",cf:"0",inp:"",style:"stop",msg:"",ttl:""},W.a);
+  let A=W.rows.slice(),tab=0,circ=false,flash=-1,pend=null;const n0=W.rows.length;
+  const right=`<div class="lk-dlgt">Data Validation (Проверка на данните)</div><div class="lk-tabs">${["Settings","Input Message","Error Alert"].map((t,i)=>`<button type="button" data-t="${i}">${t}</button>`).join("")}</div><div class="lk-dlgb">
+    <div class="pn" data-p="0">${sel(id,"allow","Allow (разреши)",ALLOW.filter(x=>!W.allows||W.allows.includes(x[0])),a.allow,"v")}<div class="fs"></div></div>
+    <div class="pn" data-p="1">${inp(id,"inp","Input message (подсказка, когато клетката е избрана)",a.inp,"i")}</div>
+    <div class="pn" data-p="2">${sel(id,"style","Style (вид)",STY,a.style,"m")}${inp(id,"ttl","Title (заглавие)",a.ttl,"")}${inp(id,"msg","Error message (съобщение)",a.msg,"i")}</div></div>
+    ${W.ex?'<button class="lk-go" type="button" data-b="chk">Провери отговора</button>':""}`;
+  const {lf,out}=shell(el,W,W.h||"",right);
+  const fs=el.querySelector(".fs");
+  const fields=()=>{fs.innerHTML=a.allow==="list"?inp(id,"src","Source (източник – стойностите с ;)",a.src,"r")
+      :a.allow==="custom"?sel(id,"cf","Formula (формула)",W.cfs.map((c,i)=>[i,c[0]]),a.cf,"r")
+      :a.allow==="any"?'<p class="lk-hint">Без ограничение.</p>'
+      :sel(id,"op","Data (условие)",OPS,a.op,"m")+(a.op==="between"?'<div class="lk-grid2">'+inp(id,"v1","Minimum",a.v1,"r")+inp(id,"v2","Maximum",a.v2,"r")+"</div>":inp(id,"v1",a.allow==="len"?"Length (дължина)":"Value (стойност)",a.v1,"r"));
+    bind(fs)};
+  const bind=root=>root.querySelectorAll("[data-a]").forEach(x=>{if(x._b)return;x._b=1;x.addEventListener(x.tagName==="SELECT"?"change":"input",()=>{a[x.dataset.a]=x.value;if(x.tagName==="SELECT"&&(x.dataset.a==="allow"||x.dataset.a==="op"))fields();draw()})});
+  const tabs=()=>{el.querySelectorAll(".lk-tabs button").forEach(b=>b.classList.toggle("on",+b.dataset.t===tab));el.querySelectorAll(".pn").forEach(p=>p.classList.toggle("on",+p.dataset.p===tab))};
+  el.querySelectorAll(".lk-tabs button").forEach(b=>b.addEventListener("click",()=>{tab=+b.dataset.t;tabs()}));
+  const draw=()=>{const rows=[[W.col]].concat(A.map(v=>[v]));
+    let h=`<div class="lk-tw"><table class="lk-t"><tr><th></th><th>${W.L}</th></tr>`+rows.map((r,i)=>`<tr><th>${i+1}</th><td class="${i===0?"h":""}${i>0&&circ&&!valid(W,a,A[i-1],i-1,A)?" circ":""}${i-1===flash?" new":""}${i>n0&&!valid(W,a,A[i-1],i-1,A)?" inv":""}${i>0&&NUM.test(r[0])?" n":""}">${E(r[0])}</td></tr>`).join("")+
+      `<tr><th>${rows.length+1}</th><td class="sel"></td></tr></table></div>`;
+    h+=(a.inp?`<div class="lk-tip"><b>${E(W.col)}</b>${E(a.inp)}</div>`:"")+
+      `<div class="lk-ent"><input id="${id}-e" placeholder="Напишете в ${W.L}${rows.length+1} и Enter" autocomplete="off" spellcheck="false" aria-label="Стойност за клетка ${W.L}${rows.length+1}"><button type="button" data-b="ent">Enter</button></div>`+
+      `<div class="lk-row" style="margin:0 0 6px"><button class="lk-go gh" type="button" data-b="circ">${circ?"Clear Validation Circles (махни кръговете)":"Circle Invalid Data (огради невалидните)"}</button></div><div class="lk-alw"></div>`;
+    lf.innerHTML=h;const e=lf.querySelector("input");
+    const enter=()=>{const v=e.value.trim();if(v==="")return;const i=A.length,T=A.concat([v]);
+      if(valid(W,a,v,i,T)){A=T;flash=i;draw();out.innerHTML=`<div class="lk-msg ok">„${E(v)}“ е приета – отговаря на правилото (${why(W,a)}).</div>`;return}
+      const m=a.msg||"This value doesn't match the data validation restrictions defined for this cell.",t=a.ttl||"Microsoft Excel";
+      const B=a.style==="stop"?[["Retry","retry"],["Cancel","cancel"]]:a.style==="warning"?[["Yes","yes"],["No","retry"],["Cancel","cancel"]]:[["OK","yes"],["Cancel","cancel"]];
+      lf.querySelector(".lk-alw").innerHTML=`<div class="lk-al" role="alertdialog"><div class="h"><span class="ic ${a.style}">${a.style==="stop"?"✕":a.style==="warning"?"!":"i"}</span>${E(t)}</div>${E(m)}${a.style==="warning"?"<br>Continue?":""}
+        <small>${a.style==="stop"?"Stop – стойността не може да се въведе: Retry (опитай пак) или Cancel (откажи).":a.style==="warning"?"Warning – „Продължаване?“: Yes я въвежда въпреки грешката, No – поправяте, Cancel – отказвате.":"Information – само съобщава: OK я въвежда, Cancel – отказвате."}</small>
+        <div class="bt">${B.map(([x,k])=>`<button type="button" data-r="${k}">${x}</button>`).join("")}</div></div>`;
+      lf.querySelectorAll(".lk-al button").forEach(b=>b.addEventListener("click",()=>{const r=b.dataset.r;
+        if(r==="yes"){A=T;flash=i;draw();out.innerHTML=`<div class="lk-msg er">„${E(v)}“ е въведена, въпреки че е невалидна (червено) – ${a.style==="warning"?"Warning":"Information"} не спира грешката. Circle Invalid Data ще я огради.</div>`}
+        else if(r==="retry"){lf.querySelector(".lk-alw").innerHTML="";e.select();e.focus()}
+        else{e.value="";lf.querySelector(".lk-alw").innerHTML="";out.innerHTML=`<div class="lk-msg ok">Въвеждането е отказано – клетката остава празна.</div>`}}));
+      out.innerHTML=`<div class="lk-msg no">„${E(v)}“ не отговаря на правилото (${why(W,a)}).</div>`};
+    e.addEventListener("keydown",ev=>{if(ev.key==="Enter")enter()});lf.querySelector('[data-b="ent"]').addEventListener("click",enter);
+    lf.querySelector('[data-b="circ"]').addEventListener("click",()=>{circ=!circ;draw();const k=A.filter((v,i)=>!valid(W,a,v,i,A)).length;
+      out.innerHTML=circ?`<div class="lk-msg ${k?"er":"ok"}">${k?`Оградени са <b>${k}</b> стойности, които не отговарят на правилото – въведени са преди него (или с Warning/Information).`:"Няма невалидни стойности."}</div>`:""})};
+  const chk=el.querySelector('[data-b="chk"]');
+  if(chk)chk.addEventListener("click",()=>{const G=Object.assign({op:"between",v1:"",v2:"",src:"",cf:"0"},W.goal),T=W.tests;
+    const n=W.rows.length,r=T.map(v=>{const X=W.rows.concat([v]);return [v,valid(W,a,v,n,X),valid(W,G,v,n,X)]}),okR=r.every(x=>x[1]===x[2]),okS=!G.style||a.style===G.style,okM=!G.msg||a.msg.trim()!=="";
+    const P=[];if(!okR)P.push("Правилото пропуска или спира не тези стойности, които трябва – вижте червените клетки в таблицата.");if(!okS)P.push(`Видът на съобщението (Style) трябва да е <b>${STY.find(x=>x[0]===G.style)[1]}</b>.`);if(!okM)P.push("Напишете съобщение за грешка (Error Alert → Error message).");
+    out.innerHTML=(okR&&okS&&okM?`<div class="lk-msg ok">✔ Вярно! ${W.okmsg||""}</div>`:`<div class="lk-msg no">✘ Още не е вярно.</div>`+steps(P))+
+      `<table class="lk-tt"><tr><th>Стойност</th><th>Вашето правило</th><th>Трябва</th></tr>${r.map(([v,x,y])=>`<tr><td>${E(v)}</td><td class="${x===y?"ok":"no"}">${x?"приема":"спира"}</td><td>${y?"приема":"спира"}</td></tr>`).join("")}</table>`});
+  fields();bind(el);tabs();draw()}
+
+/* ---------- заключени клетки и Protect Sheet ---------- */
+function evalF(f,V){let s=f.slice(1).toUpperCase();
+  s=s.replace(/SUM\(([A-Z])(\d+):([A-Z])(\d+)\)/g,(m,c1,r1,c2,r2)=>{let t=0;for(let r=+r1;r<=+r2;r++)for(let c=c1.charCodeAt(0);c<=c2.charCodeAt(0);c++)t+=num(V(r-1,c-65))||0;return String(t)});
+  s=s.replace(/([A-Z])(\d+)/g,(m,c,r)=>String(num(V(+r-1,c.charCodeAt(0)-65))||0));
+  if(!/^[\d.+\-*/() ]+$/.test(s))return"";try{const x=Function("return "+s)();return x.toFixed(2)}catch(e){return""}}
+function prot(el,W){const id=el.id,D=W.data.map(r=>r.slice()),F=Object.assign({},W.f||{}),nR=D.length,nC=D[0].length;
+  const key=(r,c)=>r+","+c,unl=new Set(W.unl||[]),hid=new Set(W.hid||[]),A={selL:true,selU:true,fmt:false,ins:false,del:false};let P=false,S=new Set(),cur=null;
+  const V=(r,c)=>F[key(r,c)]?evalF(F[key(r,c)],V):D[r][c];
+  const right=`<div class="lk-dlgt">Format Cells → Protection (Ctrl+1)</div><div class="lk-dlgb"><p class="lk-hint" style="margin:0 0 8px">Щракнете клетки в таблицата (всяко щракване маркира или размаркира), после задайте отметките.</p>
+      <div class="lk-ck2 col"><label><input type="checkbox" data-c="L"><span>Locked (заключена)</span></label><label><input type="checkbox" data-c="H"><span>Hidden (скрита формула)</span></label></div></div>
+    <div class="lk-dlgt">Review → Protect Sheet</div><div class="lk-dlgb"><div class="lk-ck2 col">
+      <label><input type="checkbox" data-o="selL" checked><span>Select locked cells (избиране на заключени)</span></label><label><input type="checkbox" data-o="selU" checked><span>Select unlocked cells (избиране на отключени)</span></label>
+      <label><input type="checkbox" data-o="fmt"><span>Format cells (форматиране)</span></label><label><input type="checkbox" data-o="del"><span>Delete rows (изтриване на редове)</span></label></div>
+      <button class="lk-go" type="button" data-b="p" style="margin:6px 0 10px">Protect Sheet (защити листа)</button></div>
+    ${W.ex?'<button class="lk-go" type="button" data-b="chk">Провери отговора</button>':""}`;
+  const {lf,out}=shell(el,W,W.h||"",right);
+  const msgP='<div class="lk-al" role="alertdialog"><div class="h"><span class="ic warning">!</span>Microsoft Excel</div>The cell or chart you\'re trying to change is on a protected sheet. To make a change, unprotect the sheet. You might be requested to enter a password.<small>Клетката е на защитен лист. За да я промените, махнете защитата (Unprotect Sheet) – може да се иска парола.</small></div>';
+  const canSel=(r,c)=>!P||(unl.has(key(r,c))?A.selU:A.selL);
+  const draw=()=>{let h=`<div class="lk-fb"><b>${cur?COL(cur[1])+(cur[0]+1):""}</b>${cur?(F[key(...cur)]?(P&&hid.has(key(...cur))?'<i>(формулата е скрита – Hidden)</i>':E(F[key(...cur)])):E(D[cur[0]][cur[1]])):""}</div>`;
+    h+='<div class="lk-tw"><table class="lk-t"><tr><th></th>'+Array.from({length:nC},(_,c)=>`<th>${COL(c)}</th>`).join("")+"</tr>";
+    for(let r=0;r<nR;r++){h+=`<tr><th>${r+1}</th>`;for(let c=0;c<nC;c++){const k=key(r,c),v=V(r,c);
+      h+=`<td data-k="${k}" class="pick${r===0?" h":""}${unl.has(k)?" unl":""}${S.has(k)?" sel":""}${NUM.test(v)?" n":""}">${E(v)}${hid.has(k)?'<span class="hb">H</span>':""}</td>`}h+="</tr>"}
+    h+='</table></div><div class="lk-lg"><span><i style="background:#fef9c3"></i>отключена (без Locked)</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px #2563eb"></i>маркирана</span><span><b style="color:#7c3aed;font-size:11px">H</b> Hidden</span></div>';
+    h+=`<div class="lk-sub">Листът е ${P?'<b style="color:#b91c1c">защитен</b>':'<b style="color:#065f46">незащитен</b>'}${cur?` · действие с ${COL(cur[1])}${cur[0]+1}`:""}</div><div class="lk-ent"><input id="${id}-w" placeholder="Напишете нова стойност" autocomplete="off" aria-label="Нова стойност"><button type="button" data-b="w">Enter</button><button type="button" data-b="d">Delete</button><button type="button" data-b="tab">Tab ⇥</button></div><div class="lk-alw"></div>`;
+    lf.innerHTML=h;
+    lf.querySelectorAll("td[data-k]").forEach(td=>td.addEventListener("click",()=>{const [r,c]=td.dataset.k.split(",").map(Number);
+      if(!canSel(r,c)){out.innerHTML='<div class="lk-msg er">При защитения лист тази клетка не може да се избере (махнато е „Select locked cells“).</div>';return}
+      const k=td.dataset.k;if(P){S=new Set([k])}else if(S.has(k))S.delete(k);else S.add(k);cur=[r,c];out.innerHTML="";draw();sync()}));
+    const act=d=>{if(!cur){out.innerHTML='<div class="lk-msg er">Първо щракнете клетка.</div>';return}const k=key(...cur),al=lf.querySelector(".lk-alw");
+      if(P&&!unl.has(k)){al.innerHTML=msgP;out.innerHTML=`<div class="lk-msg ok">Защитата работи: ${COL(cur[1])}${cur[0]+1} е заключена${F[k]?" – формулата е запазена":""}.</div>`;return}
+      const nv=d?"":lf.querySelector(`#${id}-w`).value.trim();const had=F[k];delete F[k];D[cur[0]][cur[1]]=nv;draw();
+      out.innerHTML=had?`<div class="lk-msg no">Формулата <code class="fnl">${E(had)}</code> е ${d?"изтрита":"заменена"} – ${P?"":"листът не е защитен, затова нищо не я пази. "}Сумите, които зависят от нея, вече са грешни.</div>`:`<div class="lk-msg ok">В ${COL(cur[1])}${cur[0]+1} е записано „${E(nv)}“${P?" – клетката е отключена, затова може":""}.</div>`};
+    lf.querySelector('[data-b="w"]').addEventListener("click",()=>act(false));lf.querySelector(`#${id}-w`).addEventListener("keydown",e=>{if(e.key==="Enter")act(false)});
+    lf.querySelector('[data-b="d"]').addEventListener("click",()=>act(true));
+    lf.querySelector('[data-b="tab"]').addEventListener("click",()=>{const L=[];for(let r=0;r<nR;r++)for(let c=0;c<nC;c++)if(canSel(r,c))L.push([r,c]);
+      const i=cur?L.findIndex(x=>x[0]===cur[0]&&x[1]===cur[1]):-1;cur=L[(i+1)%L.length];S=new Set([key(...cur)]);draw();sync();
+      out.innerHTML=P&&!A.selL?'<div class="lk-msg ok">Tab прескача само между отключените клетки – удобно за попълване на бланка.</div>':""})};
+  const cbs=el.querySelectorAll("[data-c]");
+  const sync=()=>{const L=[...S];cbs.forEach(x=>{const set=x.dataset.c==="L"?L.map(k=>!unl.has(k)):L.map(k=>hid.has(k));x.disabled=P||!L.length;x.checked=set.length&&set.every(Boolean);x.indeterminate=set.some(Boolean)&&!set.every(Boolean)})};
+  cbs.forEach(x=>x.addEventListener("change",()=>{S.forEach(k=>{if(x.dataset.c==="L"){if(x.checked)unl.delete(k);else unl.add(k)}else{if(x.checked)hid.add(k);else hid.delete(k)}});draw();sync()}));
+  el.querySelectorAll("[data-o]").forEach(x=>x.addEventListener("change",()=>{A[x.dataset.o]=x.checked}));
+  const pb=el.querySelector('[data-b="p"]');
+  pb.addEventListener("click",()=>{P=!P;pb.textContent=P?"Unprotect Sheet (махни защитата)":"Protect Sheet (защити листа)";el.querySelectorAll("[data-o]").forEach(x=>x.disabled=P);
+    if(P){S=cur?new Set([key(...cur)]):new Set();if(cur&&!canSel(...cur)){cur=null;S=new Set()}}draw();sync();
+    out.innerHTML=P?`<div class="lk-msg ok">Листът е защитен. Опитайте да промените клетка с формула и жълта клетка.</div>`+steps([`Заключени клетки: ${nR*nC-unl.size} – не могат да се променят.`,`Отключени (жълти): ${unl.size} – там може да се пише.`].concat(hid.size?[`Скрити формули: ${hid.size} – в лентата за формули не се виждат.`]:[])):'<div class="lk-msg er">Защитата е махната – всички клетки могат да се променят.</div>'});
+  const chk=el.querySelector('[data-b="chk"]');
+  if(chk)chk.addEventListener("click",()=>{const G=W.goal,eq=(s,L)=>s.size===L.length&&L.every(k=>s.has(k)),Q=[];
+    if(!eq(unl,G.unl))Q.push(`Отключени трябва да са точно клетките за попълване (${G.unl.length}). Сега са отключени ${unl.size}${[...unl].some(k=>!G.unl.includes(k))?" – между тях има и клетки, които трябва да останат заключени":""}.`);
+    if(G.hid&&!G.hid.every(k=>hid.has(k)))Q.push("Не на всички клетки с формули е сложено Hidden.");
+    if(G.prot&&!P)Q.push("Листът не е защитен – Locked и Hidden действат едва след Protect Sheet.");
+    if(G.selL===false&&A.selL)Q.push("Махнете „Select locked cells“, за да не може да се избират заключените клетки.");
+    out.innerHTML=Q.length?`<div class="lk-msg no">✘ Още не е вярно.</div>`+steps(Q):`<div class="lk-msg ok">✔ Вярно! ${W.okmsg||""}</div>`});
+  draw();sync()}
+
+/* ---------- нивата на защита ---------- */
+const LV=[["sheet","Protect Sheet – защита на листа (жълтите клетки са отключени)"],["book","Protect Workbook – структурата (листовете)"],["enc","Encrypt with Password – парола за отваряне"],["fin","Mark as Final – отбелязан като окончателен"]];
+const ACT=[["Да отвори файла без паролата","open"],["Да пише в жълта клетка (за попълване)","write"],["Да промени клетка с формула","formula"],["Да изтрие или преименува лист","sheetop"],["Да запише промени във файла","save"]];
+function res(t,k){if(k==="open")return t.enc?["n","Excel иска паролата – без нея файлът не се отваря (шифрован е)."]:["y","Отваря се."];
+  const f=t.fin?["w","Отваря се само за четене, но има бутон „Edit Anyway“ (редактирай все пак) – само предупреждение."]:null;
+  if(k==="write")return f||["y","Може – клетката е отключена"+(t.sheet?"":" (листът и без това не е защитен)")+"."];
+  if(k==="formula")return t.sheet?["n","Не може – клетката е заключена, а листът е защитен."]:f||["y","Може – нищо не я пази (формулата може да се изтрие по погрешка)."];
+  if(k==="sheetop")return t.book?["n","Не може – командите Delete и Rename са сиви (защитена структура)."]:f||["y","Може."];
+  return f||["y","Може."]}
+function lvl(el,W){const id=el.id,a=Object.assign({sheet:false,book:false,enc:false,fin:false},W.a);
+  const right=`<div class="lk-dlgt">Включени защити</div><div class="lk-dlgb"><div class="lk-ck2 col">${LV.map(([k,t])=>`<label><input type="checkbox" data-a="${k}"${a[k]?" checked":""}><span>${t}</span></label>`).join("")}</div></div>
+    ${W.ex?'<button class="lk-go" type="button" data-b="chk">Провери отговора</button>':""}`;
+  const {lf,out}=shell(el,W,W.h||"",right);
+  const draw=()=>{lf.innerHTML=`<div class="lk-sub">Какво може друг човек, който получи файла?</div><table class="lk-mx">${ACT.map(([t,k])=>{const [c,x]=res(a,k);return `<tr class="${c}"><td>${t}</td><td class="${c}"><span class="m">${c==="y"?"✔":c==="n"?"✘":"!"}</span>${x}</td></tr>`}).join("")}</table>`};
+  el.querySelectorAll("[data-a]").forEach(x=>x.addEventListener("change",()=>{a[x.dataset.a]=x.checked;draw();out.innerHTML=""}));
+  const chk=el.querySelector('[data-b="chk"]');
+  if(chk)chk.addEventListener("click",()=>{const G=W.goal,bad=LV.filter(([k])=>!!a[k]!==!!G[k]);
+    out.innerHTML=bad.length?`<div class="lk-msg no">✘ Още не е вярно.</div>`+steps(ACT.filter(([t,k])=>res(a,k)[0]!==res(G,k)[0]).map(([t,k])=>`<b>${t}</b>: при вашия избор – ${res(a,k)[1]} А трябва: ${res(G,k)[1]}`).concat(bad.some(([k])=>a[k]&&!G[k])&&ACT.every(([t,k])=>res(a,k)[0]===res(G,k)[0])?["Има излишна защита – махнете това, което не се иска."]:[]))
+      :`<div class="lk-msg ok">✔ Вярно! ${W.okmsg||""}</div>`});
+  draw()}
+
+/* ---------- Коя защита? ---------- */
+function pick(el,W){const T=W.tools;
+  el.innerHTML=`<div class="lk-box ex one"><div><div class="lk-hd">${E(W.title||"Коя защита?")}<small class="e">Упражнение</small></div><p class="q" style="font-weight:700;color:#1e3a8a">${W.q||""}</p><div class="lk-pk">`+
+    W.qs.map(([q],i)=>`<div data-i="${i}"><p>${i+1}. ${q}</p><div class="lk-row">${T.map((t,j)=>`<button type="button" data-j="${j}">${E(t)}</button>`).join("")}</div><div class="o"></div></div>`).join("")+"</div></div></div>";
+  el.querySelectorAll(".lk-pk>div").forEach(d=>{const [,k,why]=W.qs[+d.dataset.i];d.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const j=+b.dataset.j;
+    d.querySelectorAll("button").forEach(x=>x.className="");b.className=j===k?"ok":"no";
+    d.querySelector(".o").innerHTML=j===k?`<div class="lk-msg ok">✔ Вярно! ${why}</div>`:`<div class="lk-msg no">✘ Не е вярно. Опитайте пак.</div>`}))})}
+
+const K={val,prot,lvl,pick},C=window.LKW||{};
+for(const id in C){const el=document.getElementById(id);if(el&&K[C[id].k])K[C[id].k](el,C[id])}
+})();
+
+/* Щракване върху част от формулата: оцветява в таблицата какво означава тази част */
+(function(){
+const NUM=/^-?\d+([.,]\d+)?$/,E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const C2N=s=>[...s].reduce((n,ch)=>n*26+ch.charCodeAt(0)-64,0),N2C=n=>{let s="";while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=(n-m-1)/26}return s};
+const REF=/(?:'[^']*'!|[A-Za-zА-Яа-я_0-9.]+!)?\$?([A-Z]{1,2})\$?(\d+)(?::\$?([A-Z]{1,2})\$?(\d+))?/g;
+/* ---------- разбор на формулата ---------- */
+function parse(s){let i=0;
+  function args(){const out=[];let cur=[],buf="",p=0;const fl=()=>{if(buf){cur.push(buf);buf=""}};
+    while(i<s.length){const c=s[i];
+      if(c==='"'){let j=s.indexOf('"',i+1);if(j<0)j=s.length-1;buf+=s.slice(i,j+1);i=j+1;continue}
+      if(c==="'"){let j=s.indexOf("'",i+1);if(j<0)j=s.length-1;buf+=s.slice(i,j+1);i=j+1;continue}
+      const m=/[A-Za-z]/.test(c)&&!/[A-Za-z0-9.$!:]/.test(s[i-1]||"")?s.slice(i).match(/^([A-Za-z][A-Za-z0-9.]*)\(/):null;
+      if(m){fl();i+=m[0].length;cur.push({fn:m[1].toUpperCase(),a:args()});continue}
+      if(c==="("){p++;buf+=c;i++;continue}
+      if(c===")"){if(p>0){p--;buf+=c;i++;continue}fl();out.push(cur);i++;return out}
+      if(c===";"&&p===0){fl();out.push(cur);cur=[];i++;continue}
+      buf+=c;i++}
+    fl();out.push(cur);return out}
+  return args()[0]||[]}
+const txt=a=>a.map(x=>typeof x==="string"?x:x.fn+"("+x.a.map(txt).join(";")+")").join("");
+const KNOWN=/^(VLOOKUP|HLOOKUP|LOOKUP|XLOOKUP|MATCH|INDEX|SUMIFS|COUNTIFS|AVERAGEIFS|MAXIFS|MINIFS|SUMIF|COUNTIF|SORT|FILTER|UNIQUE|SUMPRODUCT|AVERAGE|MEDIAN|MODE\.SNGL|MIN|MAX|COUNT|STDEV\.S|STDEV\.P|VAR\.S|RANK\.EQ|LARGE|SMALL|QUARTILE\.INC|PERCENTILE\.INC|TRIMMEAN|FREQUENCY|CORREL|FORECAST\.LINEAR|SLOPE)$/;
+function html(nodes){return nodes.map(x=>typeof x==="string"?E(x):call(x)).join("")}
+function call(x){const A=x.a.map(a=>txt(a).trim());
+  return `<span class="fc" data-f="${x.fn}" data-a="${E(JSON.stringify(A)).replace(/"/g,"&quot;")}">${x.fn}(`+x.a.map((a,k)=>{
+    if(a.every(y=>typeof y==="string")){const t=txt(a),l=t.match(/^\s*/)[0],r=t.match(/\s*$/)[0],m=t.trim();
+      if(!KNOWN.test(x.fn)&&!/[A-Z]{1,2}\$?\d/.test(m.replace(/"[^"]*"/g,"")))return E(t);
+      return E(l)+(m?`<span class="fa" data-i="${k}" title="Щракнете – вижте в таблицата">${E(m)}</span>`:"")+E(r)}
+    return html(a)}).join(";")+")</span>"}
+
+/* ---------- таблицата ---------- */
+function sheetMap(tb){const rows=[...tb.rows],let_=[...rows[0].cells].slice(1).map(c=>c.textContent.trim());
+  const M={},R=[];rows.slice(1).forEach(tr=>{const cs=[...tr.cells],rn=+cs[0].textContent.trim();R.push(rn);cs.slice(1).forEach((td,j)=>{if(let_[j])M[let_[j]+rn]=td})});
+  return{tb,M,cols:let_.map(C2N),rows:R}}
+function cellsOf(S,t){const L=[];String(t).replace(/"[^"]*"/g,"").replace(REF,(m,a,b,c,d)=>{if(/!/.test(m))return m;const c1=C2N(a),r1=+b,c2=c?C2N(c):c1,r2=d?+d:r1;
+  for(let r=Math.min(r1,r2);r<=Math.max(r1,r2);r++)for(let k=Math.min(c1,c2);k<=Math.max(c1,c2);k++){const td=S.M[N2C(k)+r];if(td)L.push({td,r,c:k})}return m});return L}
+function area(t){REF.lastIndex=0;const m=REF.exec(String(t).replace(/"[^"]*"/g,""));REF.lastIndex=0;if(!m||/!/.test(m[0]))return null;
+  const c1=C2N(m[1]),r1=+m[2],c2=m[3]?C2N(m[3]):c1,r2=m[4]?+m[4]:r1;return{c1:Math.min(c1,c2),c2:Math.max(c1,c2),r1:Math.min(r1,r2),r2:Math.max(r1,r2),s:m[0].replace(/\$/g,"")}}
+const val=(S,t)=>{t=String(t).trim();if(/^".*"$/.test(t))return t.slice(1,-1);const a=/^\$?[A-Z]{1,2}\$?\d+$/.test(t)?area(t):null;
+  if(a){const td=S.M[N2C(a.c1)+a.r1];return td?td.textContent.trim():null}return t};
+const eq=(x,v)=>NUM.test(x)&&NUM.test(v)?+x.replace(",",".")===+v.replace(",","."):x.localeCompare(v,"bg",{sensitivity:"base"})===0;
+const cell=(S,c,r)=>S.M[N2C(c)+r];
+const ord=(n,f)=>n+"-"+(n===1?(f?"ва":"ви"):n===2?(f?"ра":"ри"):n===7||n===8?(f?"ма":"ми"):(f?"та":"ти"));
+function crit(c){let s=String(c).trim();if(/^".*"$/.test(s))s=s.slice(1,-1);const m=s.match(/^(>=|<=|<>|>|<|=)?(.*)$/),op=m[1]||"=",v=m[2].replace(/^"|"$/g,"");
+  return x=>{if(NUM.test(v)){if(!NUM.test(x))return op==="<>";const a=+x,b=+v;return op==="="?a===b:op==="<>"?a!==b:op===">"?a>b:op==="<"?a<b:op===">="?a>=b:a<=b}
+    const e=x.localeCompare(v,"bg",{sensitivity:"base"})===0;return op==="<>"?!e:e}}
+/* търсене в първата колона/ред: точно или последното <= (приблизително) */
+function seek(S,ar,v,byRow,approx){if(!ar||v==null)return null;const L=[];
+  if(byRow)for(let c=ar.c1;c<=ar.c2;c++)L.push([cell(S,c,ar.r1),c]);else for(let r=ar.r1;r<=ar.r2;r++)L.push([cell(S,ar.c1,r),r]);
+  let hit=null;L.forEach(([td,k])=>{if(!td)return;const x=td.textContent.trim();
+    if(approx){if(NUM.test(x)&&NUM.test(v)&&+x<=+v)hit=[td,k]}else if(!hit&&eq(x,v))hit=[td,k]});return hit}
+const NAMES={VLOOKUP:["търсена стойност","табличен масив – къде търсим","номер на колона – откъде връщаме","начин на търсене"],
+  HLOOKUP:["търсена стойност","табличен масив – къде търсим","номер на ред – откъде връщаме","начин на търсене"],
+  LOOKUP:["търсена стойност","вектор за търсене","вектор на резултатите"],XLOOKUP:["търсена стойност","къде търсим","откъде връщаме","ако няма"],
+  MATCH:["търсена стойност","къде търсим","вид на съвпадението"],INDEX:["област","номер на ред","номер на колона"]};
+const STW={AVERAGE:"средното",MEDIAN:"медианата",MIN:"най-малкото",MAX:"най-голямото",COUNT:"броят на числата",STDEV:"",TRIMMEAN:"средното без крайните стойности","STDEV.S":"стандартното отклонение (извадка)","STDEV.P":"стандартното отклонение (цялата съвкупност)","VAR.S":"дисперсията","MODE.SNGL":"модата – най-честото число",LARGE:"k-тото по големина",SMALL:"k-тото най-малко","QUARTILE.INC":"квартилът","PERCENTILE.INC":"перцентилът","RANK.EQ":"мястото",FREQUENCY:"честотата",CORREL:"корелацията","FORECAST.LINEAR":"прогнозата",SLOPE:"наклонът"};
+function explain(S,fn,A,k){const on=[],no=(cl,L)=>L.forEach(x=>on.push([x.td,cl]));const t=A[k];let n="";
+  const nm=(NAMES[fn]||[])[k],lab=nm?`<b>${E(t)}</b> – ${nm}`:`<b>${E(t)}</b>`;
+  if(fn==="VLOOKUP"||fn==="HLOOKUP"){const H=fn==="HLOOKUP",ar=area(A[1]),v=val(S,A[0]),approx=A[3]==null||/^(TRUE|1)$/i.test(A[3]);
+    const hit=seek(S,ar,v,H,approx),idx=+A[2];
+    const line=(L,cl)=>{if(!ar)return;if(H)for(let c=ar.c1;c<=ar.c2;c++){const td=cell(S,c,L);td&&on.push([td,cl])}else for(let r=ar.r1;r<=ar.r2;r++){const td=cell(S,L,r);td&&on.push([td,cl])}};
+    if(k===0){if(ar)line(H?ar.r1:ar.c1,"hl-r");if(hit)on.push([hit[0],"hl-v"]);no("hl-v",cellsOf(S,t));
+      n=`${lab}. Търси се в ${H?"първия ред":"първата колона"} на ${E(A[1])}`+(v!=null&&!/^"/.test(t)&&t!==v?` (в ${E(t)} е „${E(v)}“)`:"")+(hit?` – ${approx&&!eq(hit[0].textContent.trim(),v)?"най-близката по-малка стойност е":"намерена"} ${H?"в колона "+N2C(hit[1]):"на ред "+hit[1]}.`:v==null?".":" – няма я в таблицата.")}
+    else if(k===1){no("hl-r",cellsOf(S,t));if(ar)line(H?ar.r1:ar.c1,"hl-v");n=`${lab}. В ${H?"първия му ред (ред "+(ar&&ar.r1)+")":"първата му колона ("+(ar&&N2C(ar.c1))+")"} се търси, от другите се връща.`}
+    else if(k===2&&ar&&idx>=1){const L=H?ar.r1+idx-1:ar.c1+idx-1;line(L,"hl-i");let res="";
+      if(hit){const td=H?cell(S,hit[1],L):cell(S,L,hit[1]);if(td){on.push([td,"hl-res"]);res=` На реда на намерената стойност това е <b>${E(td.textContent.trim())}</b>.`}}
+      const hd=H?cell(S,ar.c1,L):cell(S,L,ar.r1-1)||cell(S,L,ar.r1);
+      n=`${lab}: ${ord(idx,!H)} ${H?"ред":"колона"} на ${E(A[1])}, броено от началото на областта → ${H?"ред "+L:"колона "+N2C(L)}`+(hd&&!H?` („${E(hd.textContent.trim())}“)`:"")+"."+res}
+    else if(k===3){if(hit)on.push([hit[0],"hl-v"]);n=/^(FALSE|0)$/i.test(t)?`<b>${E(t)}</b> – точно съвпадение: ако стойността я няма, резултатът е #N/A.`:`<b>${E(t)}</b> – приблизително: взима най-близката по-малка стойност; ${H?"първият ред":"първата колона"} трябва да е сортиран(а) възходящо.`}}
+  else if(fn==="LOOKUP"||fn==="XLOOKUP"||fn==="MATCH"){const ar=area(A[1]),v=val(S,A[0]),byRow=ar&&ar.r1===ar.r2&&ar.c1!==ar.c2;
+    const hit=seek(S,ar,v,byRow,fn==="LOOKUP"||(fn==="MATCH"&&A[2]!=null&&A[2]!=="0"));
+    if(k===0){no("hl-r",cellsOf(S,A[1]));if(hit)on.push([hit[0],"hl-v"]);no("hl-v",cellsOf(S,t));n=`${lab}`+(hit?` – намерена ${byRow?"в колона "+N2C(hit[1]):"на ред "+hit[1]}.`:".")}
+    else if(k===1){no("hl-r",cellsOf(S,t));if(hit)on.push([hit[0],"hl-v"]);n=lab+".";
+      if(fn==="MATCH"&&hit&&ar)n+=` Стойността е на <b>${(byRow?hit[1]-ar.c1:hit[1]-ar.r1)+1}</b>-о място в областта – това връща MATCH.`}
+    else if(k===2&&fn!=="MATCH"){const b=area(t);no("hl-i",cellsOf(S,t));if(hit&&ar&&b){const pos=byRow?hit[1]-ar.c1:hit[1]-ar.r1,bR=b.r1===b.r2&&b.c1!==b.c2,td=bR?cell(S,b.c1+pos,b.r1):cell(S,b.c1,b.r1+pos);
+        if(td){on.push([td,"hl-res"]);n=`${lab}. На същото място е <b>${E(td.textContent.trim())}</b> – това е резултатът.`}}if(!n)n=lab+"."}
+    else n=fn==="MATCH"?`<b>${E(t)}</b> – ${t==="0"?"точно съвпадение":"приблизително съвпадение (сортирани данни)"}.`:lab+"."}
+  else if(fn==="INDEX"){const ar=area(A[0]),r=+A[1],c=A[2]==null?1:+A[2];
+    if(k===0)no("hl-r",cellsOf(S,t));
+    if(ar&&r>=1){const one=ar.c1===ar.c2,R=ar.r1+r-1,C=ar.c1+c-1;
+      if(k===1){for(let q=ar.c1;q<=ar.c2;q++){const td=cell(S,q,R);td&&on.push([td,"hl-i"])}}
+      if(k===2){for(let q=ar.r1;q<=ar.r2;q++){const td=cell(S,C,q);td&&on.push([td,"hl-i"])}}
+      const td=cell(S,C,R);if(td)on.push([td,"hl-res"]);
+      n=`${lab}`+(k===0?".":k===1?`: ${ord(r,false)} ред на областта → ред ${R}.`:`: ${ord(c,true)} колона на областта → колона ${N2C(C)}.`)+(td?` В пресечната клетка е <b>${E(td.textContent.trim())}</b>.`:"")}
+    else n=lab+"."}
+  else if(/^(SUM|COUNT|AVERAGE|MAX|MIN)IFS$/.test(fn)||fn==="SUMIF"||fn==="COUNTIF"){
+    const cnt=fn.startsWith("COUNT"),sumif=fn==="SUMIF"||fn==="COUNTIF",pairs=[];
+    if(sumif)pairs.push([A[0],A[1]]);else for(let j=cnt?0:1;j+1<A.length;j+=2)pairs.push([A[j],A[j+1]]);
+    const sr=fn==="SUMIF"?area(A[2]||A[0]):cnt?null:area(A[0]);
+    const isCritR=sumif?k===0:cnt?k%2===0:k%2===1&&k>0,isCrit=sumif?k===1:cnt?k%2===1:k%2===0&&k>0;
+    const ok=r=>pairs.every(([ra,cv])=>{const a=area(ra);if(!a)return true;const td=cell(S,a.c1,a.r1+r);return td&&crit(cv)(td.textContent.trim())});
+    const base=area(pairs[0]&&pairs[0][0]),nR=base?base.r2-base.r1+1:0,good=[];for(let r=0;r<nR;r++)if(ok(r))good.push(r);
+    if(isCritR){no("hl-r",cellsOf(S,t));n=`<b>${E(t)}</b> – колоната, в която се проверява условието ${E(A[sumif?1:k+1])}.`}
+    else if(isCrit){const ra=area(A[sumif?0:k-1]);let y=0;if(ra)for(let r=ra.r1;r<=ra.r2;r++){const td=cell(S,ra.c1,r);if(!td)continue;const g=crit(t)(td.textContent.trim());if(g)y++;on.push([td,g?"hl-v":"hl-no"])}
+      n=`<b>${E(t)}</b> – условието: отговарят ${y} ${y===1?"клетка":"клетки"} (жълто), останалите не (червено).`}
+    else if(sr&&(k===0||fn==="SUMIF"&&k===2)){const v=[];for(let r=sr.r1;r<=sr.r2;r++){const td=cell(S,sr.c1,r);if(!td)continue;const g=good.includes(r-sr.r1);on.push([td,g?"hl-res":"hl-i"]);if(g)v.push(td.textContent.trim())}
+      n=`<b>${E(t)}</b> – колоната, от която се ${fn.startsWith("SUM")?"сумира":fn.startsWith("AVERAGE")?"пресмята средното":"търси най-"+(fn.startsWith("MAX")?"голямото":"малкото")}. Взимат се само редовете, които отговарят на всички условия: ${v.join(", ")||"няма"}.`}}
+  else if(fn==="UNIQUE"){const seen=[];cellsOf(S,t).forEach(x=>{const v=x.td.textContent.trim(),d=seen.some(y=>eq(y,v));if(!d)seen.push(v);on.push([x.td,d?"hl-no":"hl-v"])});
+    n=`<b>${E(t)}</b> – взима всяка стойност при първата ѝ поява (жълто), повторенията се пропускат (червено): ${seen.map(E).join(", ")}.`}
+  else if(fn==="SORT"){const ar=area(A[0]);if(k===0){no("hl-r",cellsOf(S,t));n=`<b>${E(t)}</b> – таблицата, която се подрежда (изходните данни не се променят).`}
+    else if(k===1&&ar){const C=ar.c1+(+t)-1;for(let r=ar.r1;r<=ar.r2;r++){const td=cell(S,C,r);td&&on.push([td,"hl-i"])}const hd=cell(S,C,ar.r1-1);
+      n=`<b>${E(t)}</b> – подрежда се по ${ord(+t,true)} колона на областта → колона ${N2C(C)}`+(hd?` („${E(hd.textContent.trim())}“)`:"")+"."}
+    else n=`<b>${E(t)}</b> – ${t==="-1"?"низходящо (от голямо към малко)":"възходящо (от малко към голямо, А→Я)"}.`}
+  else if(STW[fn]){const nums=L=>L.filter(x=>NUM.test(x.td.textContent.trim()));
+    if(/^(CORREL|FORECAST\.LINEAR|SLOPE)$/.test(fn)){const fc=fn==="FORECAST.LINEAR",j=fc?k-1:k,isY=fc||fn==="SLOPE"?j===0:j===1;
+      if(fc&&k===0)n=`<b>${E(t)}</b> – стойността на x, за която се прави прогноза.`;
+      else{no(isY?"hl-r":"hl-i",cellsOf(S,t));n=`<b>${E(t)}</b> – ${isY?"стойностите y (това, което се прогнозира / зависи)":"стойностите x (това, от което зависи)"}; ${fn==="CORREL"?"CORREL сравнява двойките x и y":"по двойките (x; y) се прекарва права линия"}.`}}
+    else if(fn==="FREQUENCY"){no(k===0?"hl-r":"hl-i",cellsOf(S,t));n=k===0?`<b>${E(t)}</b> – числата, които се разпределят по интервали.`:`<b>${E(t)}</b> – горните граници на интервалите (≤ граница); резултатът има с 1 число повече – за всичко над последната граница.`}
+    else if(fn==="RANK.EQ"){if(k===0){no("hl-v",cellsOf(S,t));n=`<b>${E(t)}</b> – числото, чието място търсим.`}
+      else if(k===1){no("hl-r",cellsOf(S,t));n=`<b>${E(t)}</b> – всички числа, сред които се класира${/\$/.test(t)?"; с $ областта не се мести при копиране надолу":""}.`}
+      else n=`<b>${E(t)}</b> – ${t==="1"?"възходящо: най-малкото число е 1-во (напр. време в бягане)":"низходящо: най-голямото число е 1-во"}.`}
+    else if(/^(LARGE|SMALL|PERCENTILE\.INC|QUARTILE\.INC|TRIMMEAN)$/.test(fn)&&k===1){const L=nums(cellsOf(S,A[0])),v=L.map(x=>+x.td.textContent.trim()),kk=+t;
+      if(/^(LARGE|SMALL)$/.test(fn)){const srt=v.slice().sort((a,b)=>fn==="LARGE"?b-a:a-b),w=srt[kk-1];L.forEach(x=>on.push([x.td,"hl-r"]));const h=L.find(x=>+x.td.textContent.trim()===w);if(h)on.push([h.td,"hl-res"]);
+        n=`<b>${E(t)}</b> – ${kk}-${kk===1?"вото":kk===2?"рото":kk===7||kk===8?"мото":"тото"} ${fn==="LARGE"?"по големина":"най-малко"} число`+(w!=null?` → <b>${w}</b> (зелено).`:".")}
+      else n=fn==="TRIMMEAN"?`<b>${E(t)}</b> – каква част от стойностите се махат (поравно отгоре и отдолу), преди да се сметне средното.`:fn==="QUARTILE.INC"?`<b>${E(t)}</b> – кой квартил: 0 = най-малкото, 1 = 25%, 2 = медианата, 3 = 75%, 4 = най-голямото.`:`<b>${E(t)}</b> – процентът стойности под търсената граница (0.9 = 90%).`}
+    else{no("hl-r",nums(cellsOf(S,t)));n=`<b>${E(t)}</b> – числата, от които се смята ${STW[fn]}.`}}
+  else{const cs=conds(S,A.join(";"));
+    if(fn==="FILTER"&&k===2){n=`<b>${E(t)}</b> – какво да се покаже, ако нито един ред не отговаря (иначе #CALC!).`}
+    else if(fn==="FILTER"&&k===0){const ar=area(t);let y=0;if(ar)for(let r=ar.r1;r<=ar.r2;r++){const g=cs.every(c=>c.ok(r));if(g)y++;for(let q=ar.c1;q<=ar.c2;q++){const td=cell(S,q,r);td&&on.push([td,g?"hl-res":"hl-r"])}}
+      n=`<b>${E(t)}</b> – таблицата; FILTER връща само редовете, които отговарят на условието (зелено) – ${y} ${y===1?"ред":"реда"}.`}
+    else{const c2=conds(S,t);
+      if(c2.length){c2.forEach(c=>c.cells.forEach(([td,g])=>on.push([td,g?"hl-v":"hl-no"])));cellsOf(S,t.replace(/(\$?[A-Z]{1,2}\$?\d+:\$?[A-Z]{1,2}\$?\d+)\s*(>=|<=|<>|>|<|=)\s*("[^"]*"|-?\d+(\.\d+)?)/g,"")).forEach(x=>on.push([x.td,"hl-i"]));
+        n=`<b>${E(t)}</b> – `+c2.map(c=>`условието <b>${E(c.s)}</b> е вярно (1) за жълтите клетки и невярно (0) за червените`).join("; ")+(/\*/.test(t)?". Знакът * означава „и“ – редът се брои само ако всички условия са 1.":".")}
+      else{no(fn==="SUMPRODUCT"?"hl-i":"hl-r",cellsOf(S,t));n=`<b>${E(t)}</b>`+(cellsOf(S,t).length?(fn==="SUMPRODUCT"?" – тези стойности се умножават по двойки с другите области и се събират.":" – оцветено в таблицата."):".")}}}
+  return{on,n}}
+
+/* ---------- свързване ---------- */
+/* условия в израз: B2:B7="Север", F2:F7>=2000 */
+function conds(S,t){const L=[];String(t).replace(/(\$?[A-Z]{1,2}\$?\d+:\$?[A-Z]{1,2}\$?\d+)\s*(>=|<=|<>|>|<|=)\s*("[^"]*"|-?\d+(\.\d+)?)/g,(m,ref,op,v)=>{
+  const ar=area(ref),f=crit(op+v.replace(/^"|"$/g,"")),cells=[];if(ar)for(let r=ar.r1;r<=ar.r2;r++){const td=cell(S,ar.c1,r);if(td)cells.push([td,f(td.textContent.trim())])}
+  L.push({s:m,cells,ok:r=>{const td=ar&&cell(S,ar.c1,r);return !!td&&f(td.textContent.trim())}});return m});return L}
+function findSheet(fx){let a=fx.parentElement;
+  while(a&&a!==document.body){if(a.tagName==="MAIN")return null;const c=[...a.querySelectorAll("table.sh")].filter(s=>(s.compareDocumentPosition(fx)&Node.DOCUMENT_POSITION_FOLLOWING)&&(()=>{const k=s.closest(".card,.lk-2>div,.ex"),n=k&&k.matches(".lk-2>div")&&k.nextElementSibling;return !k||k.contains(fx)||!!n&&n.contains(fx)&&!n.querySelector("table.sh")})());
+    if(c.length)return c[c.length-1];if(a.tagName==="SECTION")return null;a=a.parentElement}return null}
+const tipDone=new Set();
+document.querySelectorAll("main .fx").forEach(fx=>{const code=fx.querySelector("code");if(!code)return;const f=code.textContent.trim();
+  if(!/^=/.test(f)||!/[A-Z]{1,2}\d/.test(f))return;const tb=findSheet(fx);if(!tb)return;const S=sheetMap(tb);
+  if(!cellsOf(S,f).length||/!/.test(f.replace(/"[^"]*"/g,"")))return;const nodes=parse(f.slice(1));if(!nodes.some(x=>typeof x!=="string"))return;
+  /* само ако всички области са в таблицата и няма имена на области */
+  let fits=true;const walk=ns=>ns.forEach(x=>{if(typeof x==="string")return;x.a.forEach(a=>{if(a.every(y=>typeof y==="string")){const t=txt(a).trim();
+      if(/^[A-Za-zА-Яа-я_][A-Za-zА-Яа-я_0-9.]*$/.test(t)&&!/^(TRUE|FALSE|\$?[A-Z]{1,2}\$?\d+)$/i.test(t))fits=false}walk(a)})});walk(nodes);
+  String(f).replace(/"[^"]*"/g,"").replace(/\$?([A-Z]{1,2})\$?(\d+):\$?([A-Z]{1,2})\$?(\d+)/g,(m,a,b,c,d)=>{if(!S.M[a+b]||!S.M[c+d])fits=false;return m});
+  if(!fits)return;
+  code.innerHTML="="+html(nodes);const sec=fx.closest("section");
+  if(!tipDone.has(sec)){tipDone.add(sec);const p=document.createElement("p");p.className="fx-tip";p.textContent="Щракнете върху част от формулата – в таблицата се оцветява какво означава.";fx.appendChild(p)}
+  const note=document.createElement("span");note.className="fxn";note.hidden=true;fx.appendChild(note);
+  code.addEventListener("click",e=>{const sp=e.target.closest(".fa");if(!sp)return;const fc=sp.closest(".fc"),A=JSON.parse(fc.dataset.a),k=+sp.dataset.i;
+    document.querySelectorAll("table.sh td").forEach(td=>td.classList.remove("hl-r","hl-v","hl-i","hl-res","hl-no"));document.querySelectorAll(".fx .fa.on").forEach(x=>x.classList.remove("on"));
+    document.querySelectorAll(".fx .fxn").forEach(x=>{if(x!==note)x.hidden=true});
+    if(note.dataset.k===fc.dataset.f+k+sp.textContent&&!note.hidden){note.hidden=true;note.dataset.k="";return}
+    const r=explain(S,fc.dataset.f,A,k);r.on.forEach(([td,cl])=>td.classList.add(cl));sp.classList.add("on");note.innerHTML=r.n;note.hidden=false;note.dataset.k=fc.dataset.f+k+sp.textContent})});
+})();
+
+</script>
+</body>
+</html>
