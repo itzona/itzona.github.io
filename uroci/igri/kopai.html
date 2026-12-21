@@ -109,6 +109,9 @@ details.own{margin-top:12px}details.own summary{cursor:pointer;font-weight:700;c
 .msg{text-align:center;padding:18px 6px}
 .msg .big{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:700;margin:4px 0}
 .msg.ok .big{color:#15803D}.msg.no .big{color:#B91C1C}
+.expl{background:#EEF2FF;border-left:4px solid var(--m);border-radius:10px;padding:10px 14px;margin:10px 0;text-align:left;font-size:.98rem;line-height:1.5;color:#1F2937}
+.expl b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--m);margin-bottom:2px}
+.hq .expl{font-size:1.08rem}
 .finds{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
 .finds span{background:#F5F5F4;border-radius:999px;padding:3px 10px;font-weight:600;font-size:.88rem}
 .finds i{display:inline-block;width:10px;height:10px;transform:rotate(45deg);margin-right:6px;border:1px solid rgba(0,0,0,.35)}
@@ -170,7 +173,7 @@ details.own{margin-top:12px}details.own summary{cursor:pointer;font-weight:700;c
   <div class="seg" id="klas" style="margin-bottom:14px"></div>
   <div class="sets" id="sets"></div>
   <details class="own" id="ownBox"><summary>Свои въпроси</summary>
-   <p class="mut">По един въпрос на ред: въпросът, после <b>верният</b> отговор и 1–3 грешни, разделени с чертичка <code>|</code>. Играта разбърква отговорите. Пазят се на този компютър.</p>
+   <p class="mut">По един въпрос на ред: въпросът, после <b>верният</b> отговор и 1–3 грешни, разделени с чертичка <code>|</code>. Накрая може да добавите обяснение след две чертички <code>||</code> – то се показва след отговора. Играта разбърква отговорите. Пазят се на този компютър.</p>
    <textarea id="own" placeholder="Колко бита има в един байт? | 8 | 4 | 16 | 2&#10;Кой таг прави връзка в HTML? | &lt;a&gt; | &lt;p&gt; | &lt;img&gt;"></textarea>
    <p class="mut" id="ownInfo"></p>
   </details>
@@ -225,6 +228,7 @@ details.own{margin-top:12px}details.own summary{cursor:pointer;font-weight:700;c
    <div class="qn" id="hQn"></div>
    <p class="qt" id="hQt"></p>
    <div class="opts" id="hOpts"></div>
+   <div class="expl" id="hExp" hidden></div>
    <div class="row" style="justify-content:space-between;margin-top:12px"><span class="mut" id="hAns"></span>
     <span class="row"><button class="btn2" id="hShow">Покажи отговора</button><button class="btn" id="hNext">Следващ въпрос</button></span></div>
   </div>
@@ -254,7 +258,7 @@ details.own{margin-top:12px}details.own summary{cursor:pointer;font-weight:700;c
 </div>
 <button class="mute" id="mute" hidden>Звук: вкл.</button>
 <script src="qrcode.min.js?v=20261217a"></script>
-<script src="kopai-vaprosi.js?v=20261218a"></script>
+<script src="kopai-vaprosi.js?v=20261221a"></script>
 <script>
 (function(){
 'use strict';
@@ -320,7 +324,8 @@ var COLORS=['#EF4444','#F97316','#EAB308','#22C55E','#06B6D4','#3B82F6','#8B5CF6
 var SHAPES=['A','B','C','D'].map(function(l){return '<span class="ltr">'+l+'</span>'});
 /* точки (метри) за верен отговор: 3 + бързина (до 2) + серия (до 2) */
 function gain(ok,frac,streak){if(!ok)return 0;return 3+(frac<1/3?2:frac<2/3?1:0)+(streak>=5?2:streak>=3?1:0)}
-var FREE_T=15000,REV_T=6000; // REV_T – колко дълго се вижда верният отговор, преди да дойде следващият въпрос
+var FREE_T=15000,REV_T=6000,EXP_T=15000; // REV_T – колко дълго се вижда верният отговор, преди да дойде следващият въпрос; EXP_T – същото, когато има обяснение
+function explHtml(q){return q&&q[3]?'<div class="expl"><b>Знаете ли, че…</b>'+esc(q[3])+'</div>':''}
 
 /* ===== звук ===== */
 var AC=null,muted=localStorage.getItem('kopai-mute')==='1';
@@ -514,7 +519,7 @@ function render(full){
         :r===0?'<div class="msg no"><div class="big">Грешно</div><p>Верният отговор е <b>'+esc(q[1][k])+'</b>.</p></div>'
         :'<div class="msg no"><div class="big">Не отговори навреме</div><p>Верният отговор е <b>'+esc(q[1][k])+'</b>.</p></div>';
       if(full&&P.revFx!==st.qi){P.revFx=st.qi;(r===1?sOk:sNo)()}
-      M.innerHTML=h+'<p class="pq">'+esc(q[0])+'</p>'+optsHtml(q[1],P.picked,k,true)+txt+'<p class="mut" style="text-align:center">'+(st.qi+1>=st.nq?'Следват резултатите.':'Следващият въпрос идва сам след малко.')+'</p>';
+      M.innerHTML=h+'<p class="pq">'+esc(q[0])+'</p>'+optsHtml(q[1],P.picked,k,true)+txt+explHtml([0,0,0,st.e])+'<p class="mut" style="text-align:center">'+(st.qi+1>=st.nq?'Следват резултатите.':'Следващият въпрос идва сам след малко.')+'</p>';
     }
   }else{
     if(st.ph==='run'){var nd2=P.rcv+st.rem;if(!P.deadline||Math.abs(nd2-P.deadline)>1500)P.deadline=nd2;
@@ -534,7 +539,7 @@ function freeShow(fb){
   var qi=P.order[P.oi],q=P.qs[qi];
   var wait=P.penalty-Date.now();
   if(wait>0){M.innerHTML=(fb||'')+'<div class="msg"><p>Изчакване след грешен отговор: <b id="pPen">'+Math.ceil(wait/1000)+'</b> с</p></div>';
-    clearTimeout(P.pt);P.pt=setTimeout(function(){if(P&&P.st&&P.st.ph==='run')freeShow()},wait);return}
+    clearTimeout(P.pt);P.pt=setTimeout(function(){if(P&&P.st&&P.st.ph==='run')freeShow(fb)},wait);return}
   P.cur=qi;P.t0=Date.now();
   M.innerHTML=(fb||'')+'<p class="pq">'+esc(q[0])+'</p>'+optsHtml(q[1],-1,-1);bindOpts(answerFree);
 }
@@ -544,8 +549,8 @@ function answerFree(i){
   P.streak=ok?P.streak+1:0;var g=gain(ok,ms/FREE_T,P.streak);
   D.target+=g;P.oi++;
   var fb;
-  if(ok){sOk();fb='<div class="msg ok" style="padding:4px"><div class="big" style="font-size:1.4rem">Вярно · +'+g+' м'+(P.streak>=3?' · серия '+P.streak:'')+'</div></div>'}
-  else{sNo();P.penalty=Date.now()+3000;fb='<div class="msg no" style="padding:4px"><div class="big" style="font-size:1.4rem">Грешно</div><p style="margin:2px">Верният отговор: <b>'+esc(q[1][q[2]])+'</b></p></div>'}
+  if(ok){sOk();fb='<div class="msg ok" style="padding:4px"><div class="big" style="font-size:1.4rem">Вярно · +'+g+' м'+(P.streak>=3?' · серия '+P.streak:'')+'</div></div>'+explHtml(q)}
+  else{sNo();P.penalty=Date.now()+3000;fb='<div class="msg no" style="padding:4px"><div class="big" style="font-size:1.4rem">Грешно</div><p style="margin:2px">Верният отговор: <b>'+esc(q[1][q[2]])+'</b></p></div>'+explHtml(q)}
   freeShow(fb);
 }
 function findsHtml(){var k=Object.keys(P.finds);if(!k.length)return '';
@@ -621,8 +626,8 @@ function renderSets(keep){
   document.querySelector('input[name=set][value=own]').onchange=function(){$('ownBox').open=true};
   ownInfo();
 }
-function parseOwn(){var out=[],bad=0;$('own').value.split('\n').forEach(function(l){l=l.trim();if(!l)return;var p=l.split('|').map(function(s){return s.trim()}).filter(Boolean);
-  if(p.length<3||p.length>5){bad++;return}out.push(p)});return {q:out,bad:bad}}
+function parseOwn(){var out=[],bad=0;$('own').value.split('\n').forEach(function(l){l=l.trim();if(!l)return;var ex='',i2=l.indexOf('||');if(i2>=0){ex=l.slice(i2+2).trim();l=l.slice(0,i2)}var p=l.split('|').map(function(s){return s.trim()}).filter(Boolean);
+  if(p.length<3||p.length>5){bad++;return}while(p.length<5)p.push('');p.push(ex);out.push(p)});return {q:out,bad:bad}}
 function ownInfo(){var r=parseOwn();$('ownInfo').textContent=r.q.length+' въпроса'+(r.bad?' · '+r.bad+' реда не са наред (трябват въпрос и 2–4 отговора)':'');var c=$('ownCnt');if(c)c.textContent=r.q.length?r.q.length+' въпроса':'напишете ги отдолу'}
 function val(n){return document.querySelector('input[name='+n+']:checked').value}
 $('sGo').onclick=function(){
@@ -631,7 +636,7 @@ $('sGo').onclick=function(){
   else if(sk==='mix'){var kk=val('klas');set={t:kk==='all'?'Смесени въпроси':'Въпроси за '+kk+' клас'};src=[];setsFor(kk).forEach(function(s){src=src.concat(s.q)})}
   else{set=KOPAI_SETS.filter(function(s){return s.k===sk})[0];src=set.q}
   var nq=+val('nq'),list=shuffle(src.slice());if(nq)list=list.slice(0,nq);
-  var qs=list.map(function(a){var right=a[1],o=shuffle(a.slice(1));return [a[0],o,o.indexOf(right)]});
+  var qs=list.map(function(a){var right=a[1],o=shuffle(a.slice(1,5).filter(Boolean));return a[5]?[a[0],o,o.indexOf(right),a[5]]:[a[0],o,o.indexOf(right)]});
   hostCreate({set:set.t,qs:qs,mode:val('mode'),dir:val('dir'),tq:+val('tq'),dur:+val('dur')});
 };
 
@@ -697,7 +702,7 @@ function pubQs(){var qs=H.qs.map(function(q){return H.mode==='free'?q:[q[0],q[1]
 function pubSt(){if(!H||!HM)return;
   var pl=Object.keys(H.pl).map(function(k){var p=H.pl[k];return [k,p.n,p.av,p.d,p.c,p.a,p.s,p.r,p.g,p.seq,p.j]});
   var m={g:H.g,sq:++H.sq,ph:H.ph,mode:H.mode,dir:H.dir||'down',qi:H.qi,nq:H.qs.length,tq:H.tq,rem:H.endAt?H.endAt-Date.now():0,pl:pl,x:H.x,cnt:Object.keys(H.ans).length};
-  if(H.ph==='rev'){m.k=H.qs[H.qi][2]}
+  if(H.ph==='rev'){m.k=H.qs[H.qi][2];if(H.qs[H.qi][3])m.e=H.qs[H.qi][3]}
   enc(HR.key,m).then(function(u){HM.pub(HR.topic+'/st',u,true)})}
 function hostTick(){if(!H)return;var now=Date.now();
   if(H.ph==='q'&&now>=H.endAt)reveal();
@@ -723,7 +728,7 @@ function reveal(){if(H.ph!=='q')return;var k=H.qs[H.qi][2];H.dist=[0,0,0,0];
   Object.keys(H.pl).forEach(function(id){var p=H.pl[id],a=H.ans[id];
     if(a){H.dist[a.c]++;p.a++}
     if(a&&a.c===k){p.s++;p.c++;p.g=gain(true,a.ms/(H.tq*1000),p.s);p.d+=p.g;p.r=1}else{p.s=0;p.g=0;p.r=a?0:-1}});
-  H.ph='rev';H.endAt=Date.now()+REV_T;sOk();pubSt();hostView();save()}
+  H.ph='rev';H.endAt=Date.now()+(H.qs[H.qi][3]?EXP_T:REV_T);sOk();pubSt();hostView();save()}
 function finish(){H.ph='end';H.endAt=0;pubSt();hostView();save()}
 function kick(id){if(!confirm('Да махна ли '+H.pl[id].n+' от играта?'))return;H.x.push(id);delete H.pl[id];delete H.ans[id];dirty()}
 function sorted(){return Object.keys(H.pl).map(function(k){return H.pl[k]}).sort(function(a,b){return b.d-a.d||b.c-a.c||a.j-b.j})}
@@ -743,6 +748,7 @@ function hostView(){
     var n=Object.keys(H.ans).length;
     setH($('hOpts'),q[1].map(function(t,i){var c=rev?(i===q[2]?' right':' dim'):'';var cnt=rev?H.dist[i]:0;
       return '<div class="opt'+c+'">'+SHAPES[i]+'<span>'+esc(t)+'</span>'+(rev?'<span class="cnt">'+cnt+'</span><i class="bar" style="width:'+(n?cnt/n*100:0)+'%"></i>':'')+'</div>'}).join(''));
+    var he=$('hExp');he.hidden=!(rev&&q[3]);if(rev&&q[3])he.innerHTML='<b>Знаете ли, че…</b>'+esc(q[3]);
     $('hAns').textContent=rev?'Верни: '+(H.dist[q[2]]||0)+' от '+n+' отговорили':'Отговорили: '+n+' от '+tot;
     $('hShow').hidden=rev;$('hNext').hidden=!rev;$('hNext').textContent=H.qi+1>=H.qs.length?'Към резултатите':'Следващ въпрос'}
   else $('hQ').hidden=true;
