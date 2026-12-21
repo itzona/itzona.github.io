@@ -36,7 +36,7 @@ function tg(g,e){e.stopPropagation();og=og==g?-1:g;nav()}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".menu a"))return;if(og!=-1){og=-1;nav()}});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&og!=-1){og=-1;nav()}});
 function nav(){
-  $("#nav").innerHTML='<a class="grp home" href="https://itzona.github.io/"><svg class="ln" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Начало</a><a class="grp cls" href="../index.html">12. клас</a>'+G.map((g,gi)=>{
+  $("#nav").innerHTML='<a class="grp home" href="/"><svg class="ln" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Начало</a><a class="grp cls" href="../index.html">12. клас</a>'+G.map((g,gi)=>{
     const act=g.r.includes(cur);
     return `<div class="dd"><button class="grp ${act?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${g.r.map(i=>`<a class="${i==cur?'on':''}${done[i]!=null?' done':''}" href="${P[i][0]}"${i==cur?' aria-current="page"':''}><span class="n">${i+1}.</span><span class="t">${P[i][1]}</span></a>`).join("")}</div></div>`}).join("")+'<a class="grp home" href="startap.html">🚀 Стартъп за 4 седмици</a>';
 }

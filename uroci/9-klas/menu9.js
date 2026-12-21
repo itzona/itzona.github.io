@@ -26,7 +26,7 @@
   const here=(location.pathname.split("/").pop()||"index.html");
   const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const HOME='<svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>';
-  let h='<a class="grp home" href="https://itzona.github.io/">'+HOME+'Начало</a>'+
+  let h='<a class="grp home" href="/">'+HOME+'Начало</a>'+
         '<a class="grp cls'+(here==="index.html"?' on" aria-current="page':'')+'" href="index.html">9. клас</a>';
   G.forEach((g,gi)=>{
     const on=g[1].some(l=>l[0]===here);

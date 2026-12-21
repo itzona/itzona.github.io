@@ -81,7 +81,7 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&og!=-1){og=-1;nav()}
 const items=g=>g.r.map(i=>P[i][0]?`<a class="${i==cur?'on':''}" href="${B+P[i][0]}"${i==cur?' aria-current="page"':''}><span class="n">${P[i][2]}</span><span class="t">${P[i][1]}</span></a>`:`<a class="soon" aria-disabled="true" tabindex="-1"><span class="n">${P[i][2]}</span><span class="t">${P[i][1]}</span><span class="sn">скоро</span></a>`).join("");
 (()=>{const s=document.createElement("style");s.textContent=`.menu a.soon{opacity:.55;cursor:default;pointer-events:none}.menu a .sn{margin-left:auto;flex:none;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:99px;background:#eef0f4;color:#6b7280;align-self:center}`;document.head.appendChild(s)})();
 function navIndex(){
-  document.getElementById("nav").innerHTML='<a class="grp home" href="https://itzona.github.io/"><svg class="ln" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Начало</a>'+G.map((g,gi)=>
+  document.getElementById("nav").innerHTML='<a class="grp home" href="/"><svg class="ln" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Начало</a>'+G.map((g,gi)=>
     `<div class="dd"><button class="grp ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("");
 }
 function navLesson(){
@@ -110,7 +110,7 @@ function navLesson(){
     /* общият вид на уроците (urok-clean.css) и лентата със съдържанието */
     {const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261216w";document.head.appendChild(bs)}
   }
-  bar.innerHTML='<div class="itzb-in"><a class="itzb-g" href="https://itzona.github.io/"><svg class="ln" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></a><a class="itzb-g" href="../index.html">7. клас</a>'+G.map((g,gi)=>
+  bar.innerHTML='<div class="itzb-in"><a class="itzb-g" href="/"><svg class="ln" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></a><a class="itzb-g" href="../index.html">7. клас</a>'+G.map((g,gi)=>
     `<div class="itzb-dd"><button class="itzb-g ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("")+'</div>';
 }
 function nav(){cur<0?navIndex():navLesson()}

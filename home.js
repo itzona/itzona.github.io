@@ -77,11 +77,11 @@
 })();
 
 /* Падащо меню „Курсове“ в горната лента – всички класове, за да не се превърта до картите.
-   Списъкът е тук; при нов курс го добави и в site-top.js (хранилището uroci). */
+   Списъкът е тук; при нов курс го добави и в uroci/site-top.js. */
 (function () {
   var btn = document.getElementById('ddBtn'), box = document.getElementById('navDd');
   if (!btn || !box) return;
-  var U = 'https://itzona.github.io/uroci/';
+  var U = 'uroci/';
   var L = [
     ['6', '6-klas/', 'c-fuchsia'], ['7', '7-klas/', 'c-indigo'], ['9', '9-klas/', 'c-blue'],
     ['10', '10-klas/', 'c-green'], ['11', '11-klas/', 'c-teal'], ['12', '12-klas/', 'c-purple']

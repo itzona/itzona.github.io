@@ -20,11 +20,11 @@
     const h=document.createElement("div");
     h.className="itz-top";h.setAttribute("role","banner");
     h.innerHTML='<div class="itz-top-in">'+
-      '<a class="itz-logo" href="https://itzona.github.io/" aria-label="IT Зона – начало">'+
+      '<a class="itz-logo" href="/" aria-label="IT Зона – начало">'+
         '<span class="itz-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>'+
         '<span class="itz-name">IT Зона</span></a>'+
       '<div class="itz-top-nav" role="navigation" aria-label="Основна навигация">'+
-        '<a href="https://itzona.github.io/#za-portala">За портала</a></div>'+
+        '<a href="/#za-portala">За портала</a></div>'+
       '</div>';
     document.body.insertBefore(h,document.body.firstChild);
     // страници, в които body е flex/grid (някои игри) – лентата е отгоре, без да размества съдържанието

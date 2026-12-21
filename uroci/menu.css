@@ -25,40 +25,40 @@ html body :is(.itz-lhdr header,.theme-12klas.clean>header,.k9-hd) .ht p::before{
   border-radius:4px;margin:0 auto 12px!important;background:linear-gradient(90deg,var(--ua),color-mix(in srgb,var(--ua) 45%,#fff))!important}
 
 /* ---------- лентата на менюто ---------- */
-html body .itz-lhdr nav,html body.theme-12klas.clean #nav,html body.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"]),
+html body .itz-lhdr nav,html body.theme-12klas.clean #nav,html body.theme-12klas.clean nav:has(>a[href="/"]),
 html body #itzbar .itzb-in,html body.theme-9klas nav.top .nav-in{
   display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:8px!important;
   max-width:1132px;width:100%!important;box-sizing:border-box;margin-left:auto!important;margin-right:auto!important;padding:10px 0!important;overflow:visible!important;
   background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
-html body.theme-12klas.clean :is(#nav,nav:has(>a[href="https://itzona.github.io/"])){background:rgba(250,249,246,.92)!important}
+html body.theme-12klas.clean :is(#nav,nav:has(>a[href="/"])){background:rgba(250,249,246,.92)!important}
 html body #itzbar,html body.theme-9klas nav.top{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body #itzbar .itzb-in,html body.theme-9klas nav.top .nav-in{width:auto!important;margin:0 24px!important}
 @media(min-width:1180px){html body #itzbar .itzb-in,html body.theme-9klas nav.top .nav-in{margin:0 auto!important}}
-html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"]))>*,html body #itzbar .itzb-in>*{flex:0 0 auto!important;width:auto!important}
+html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,.theme-12klas.clean nav:has(>a[href="/"]))>*,html body #itzbar .itzb-in>*{flex:0 0 auto!important;width:auto!important}
 html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,#itzbar .itzb-in)>.dd,html body #itzbar .itzb-dd{display:inline-flex;position:relative}
 
 /* ---------- бутоните ---------- */
-html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])) :is(a.grp,button.grp),
-html body.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])>a,
+html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,.theme-12klas.clean nav:has(>a[href="/"])) :is(a.grp,button.grp),
+html body.theme-12klas.clean nav:has(>a[href="/"])>a,
 html body #itzbar .itzb-g,html body.theme-9klas nav.top .nav-in>a{
   display:inline-flex!important;align-items:center;justify-content:center;gap:6px;height:38px;box-sizing:border-box;white-space:nowrap;
   padding:0 16px!important;margin:0!important;border-radius:999px!important;border:1px solid var(--ua-b)!important;
   background:#fff!important;color:var(--ua-d)!important;font:600 14px/1 Inter,system-ui,sans-serif!important;letter-spacing:0!important;
   box-shadow:0 1px 2px rgba(26,26,26,.06)!important;text-decoration:none!important;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
 html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,.theme-12klas.clean nav,#itzbar,.theme-9klas nav.top) :is(a,button) svg{margin:0!important;vertical-align:0!important;flex:none;width:16px;height:16px}
-html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])) :is(a.grp,button.grp):hover,
-html body.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])>a:hover,
+html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,.theme-12klas.clean nav:has(>a[href="/"])) :is(a.grp,button.grp):hover,
+html body.theme-12klas.clean nav:has(>a[href="/"])>a:hover,
 html body #itzbar .itzb-g:hover,html body.theme-9klas nav.top .nav-in>a:hover{background:var(--ua-s)!important;color:var(--ua-d)!important;box-shadow:0 4px 12px -6px var(--ua)!important}
-html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])) :is(a.grp,button.grp):is(.on,[aria-expanded="true"],[aria-current]),
-html body.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])>a:is(.on,[aria-expanded="true"],[aria-current]),
+html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,.theme-12klas.clean nav:has(>a[href="/"])) :is(a.grp,button.grp):is(.on,[aria-expanded="true"],[aria-current]),
+html body.theme-12klas.clean nav:has(>a[href="/"])>a:is(.on,[aria-expanded="true"],[aria-current]),
 html body #itzbar .itzb-g:is(.on,[aria-expanded="true"]),html body.theme-9klas nav.top .nav-in>a:is(.on,[aria-current]){
   background:var(--ua)!important;color:#fff!important;border-color:var(--ua)!important;box-shadow:0 6px 16px -8px var(--ua)!important}
 html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,#itzbar) .menu{border:1px solid #E5E7EB;border-radius:12px;box-shadow:0 2px 4px rgba(26,26,26,.05),0 18px 40px -14px rgba(26,26,26,.22)}
 
 @media(max-width:640px){
   html body .itz-lhdr header,html body.theme-12klas.clean>header,html body .k9-hd{padding:28px 16px 16px!important}
-  html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])) :is(a.grp,button.grp),
-html body.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])>a,
+  html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,.theme-12klas.clean nav:has(>a[href="/"])) :is(a.grp,button.grp),
+html body.theme-12klas.clean nav:has(>a[href="/"])>a,
   html body #itzbar .itzb-g,html body.theme-9klas nav.top .nav-in>a{height:34px;padding:0 12px!important;font-size:13px!important}
   html body .itz-lhdr nav,html body.theme-12klas.clean :is(#nav,nav),html body #itzbar .itzb-in,html body.theme-9klas nav.top .nav-in{gap:6px!important}
   html body #itzbar .itzb-in,html body.theme-9klas nav.top .nav-in{margin:0 16px!important}}
@@ -129,7 +129,7 @@ body.theme-9klas .urok-toc{zoom:.8}
 
 /* ---------- началните страници на класовете и модулите: менюто остава горе при превъртане ----------
    (важи за всички класове – и за бъдещите: страница body.clean или 9. клас с body.k9-index; в уроците залепена е лентата на урока) */
-html:not(.uc) body.theme-12klas.clean :is(#nav,nav:has(>a[href="https://itzona.github.io/"])){position:sticky!important;top:0;z-index:30}
+html:not(.uc) body.theme-12klas.clean :is(#nav,nav:has(>a[href="/"])){position:sticky!important;top:0;z-index:30}
 html body.theme-9klas.k9-index nav.top{position:sticky!important;top:0;z-index:30;
   background:rgba(250,249,246,.92)!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
 /* ---------- 9. клас: раздели с падащо меню (прави ги 9-klas/menu9.js) ---------- */
