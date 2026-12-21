@@ -8,7 +8,7 @@ const G=[
  {n:"Операционна система",full:"Операционна система и носители на информация",r:[0,1,2,3,4]},
  {n:"Текстообработка",full:"Компютърна текстообработка",r:[5,6,7,8,9,10,11]},
  {n:"Таблични данни",full:"Обработка на таблични данни",r:[12,13,14,15,16,17]},
- {n:"Графични изображения",full:"Работа с графични изображения",r:[18,19,20,21,22,23]},
+ {n:"Графични изображения",full:"Работа с графични изображения",r:[18,19,50,20,21,22,23]},
  {n:"Презентация",full:"Компютърна презентация",r:[24,25,26,27,28,29]},
  {n:"Интернет",full:"Интернет и интегриране на дейности",r:[30,31,32,33,34]},
  {n:"Python",full:"Компютърно моделиране – вариант 1: Python",r:[35,36,37,38,39,40,41,42]},
@@ -65,7 +65,8 @@ const P=[
  ["","Функция","39"],
  ["","Създаване на анимация със скриптов текстов език. Проекти","40"],
  ["","Какво научихте в 6. клас (обобщение)","О"],
- ["","Какво научихте в 6. клас (тест)","Т"]];
+ ["","Какво научихте в 6. клас (тест)","Т"],
+ ["koledna-misiya.html","Коледна мисия: Спаси Коледа (игра)","★"]];
 const cur=typeof CUR=="number"?CUR:-1;
 /* KBASE – път до папката kmit/ от началната страница на класа (6-klas/index.html задава "kmit/"). */
 const B=typeof KBASE=="string"?KBASE:"";
@@ -381,7 +382,7 @@ return{sheet,formula,chart,climate,evalF};
    K6.transp(id)                     – лого с прозрачен фон върху 4 фона според формата
    K6.saveas(id)                     – прозорецът „Запиши като“ на Paint: истински файлове BMP (1/4/8/24 бита), JPG, GIF, TIFF, PNG и техните размери
    K6.editor(id,{src,tools,goals,title}) – редактор: завъртане, обръщане, изрязване, яркост, контраст, размер, запис;
-        src: "scene" (снимка) или "bad" (тъмна, бледа и обърната настрани); goals – цели за упражнение (проверка с бутон);
+        src: "scene" (снимка), "bad" (тъмна, бледа и обърната настрани) или функция, която връща canvas; goals – цели за упражнение (проверка с бутон);
         ученикът може да отвори и своя снимка. */
 const K6=(()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=IT.esc;
@@ -511,7 +512,7 @@ function editor(id,o={}){const el=document.getElementById(id);if(!el)return;el.c
   const tools=o.tools||["rot","flip","crop","light","size","save"];
   let base,ref,S,cropMode=false,sel=null,saved=null,name="snimka";
   const load=(c,isBad)=>{base=c;S={rot:0,fh:0,br:0,ct:0,crop:null,w:null};saved=null;if(isBad){ref=stats(scene(400,300))}};
-  if(o.src=="bad"){const sc=scene(1200,900);load(bc(orient(sc,1,0),BAD.br,BAD.ct),true)}else{load(scene(1200,900));ref=stats(base)}
+  if(typeof o.src=="function"){load(o.src());ref=stats(base)}else if(o.src=="bad"){const sc=scene(1200,900);load(bc(orient(sc,1,0),BAD.br,BAD.ct),true)}else{load(scene(1200,900));ref=stats(base)}
   const has=t=>tools.includes(t);
   el.innerHTML=`${o.title?`<div class="k7t">${esc(o.title)}</div>`:""}<div class="k6edw"><div class="k6view"><div class="k6win stage"><canvas class="ed"></canvas><div class="selr" hidden></div></div>
    <p class="dims"></p></div>

@@ -5,7 +5,7 @@
 import html, json, sys, os, importlib, subprocess, re
 D = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(D, "../../6-klas/kmit/")
-V = dict(js="20261215a", css="20261215a", mk="20261230", mkjs="20261230", ip="20261213p", ipjs="20261127", foot="20261128", top="20261218c", totop="20261202c")
+V = dict(js="20261221a", css="20261215a", mk="20261230", mkjs="20261230", ip="20261213p", ipjs="20261127", foot="20261128", top="20261218c", totop="20261202c")
 E = lambda s: html.escape(s, quote=False)
 EQ = lambda s: html.escape(s, quote=True)
 
@@ -132,7 +132,7 @@ def qesc(s): return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&
 def build(m):
     plist = P(); cur = m.CUR; f, title, lab = plist[cur]
     sec_name = [n for i, n in POS if i <= cur][-1]
-    cls = "s16" if 18 <= cur <= 23 else "s6"
+    cls = getattr(m, "CLS", "s16" if 18 <= cur <= 23 else "s6")
     isTest = lab == "Т"
     num = "" if isTest or not lab.isdigit() else f"Урок {lab} · "
     tag = getattr(m, "TAG", f"{num}{sec_name} · 6 клас")
